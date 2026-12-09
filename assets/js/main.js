@@ -6,6 +6,12 @@
 
   const SITE = window.SITE;
   const PRODUCTS = window.PRODUCTS || [];
+  try {
+    const adminSaved = JSON.parse(localStorage.getItem("pcn-admin-products") || "null");
+    if (Array.isArray(adminSaved) && adminSaved.length) {
+      PRODUCTS.splice(0, PRODUCTS.length, ...adminSaved);
+    }
+  } catch (_) {}
   const CATEGORIES = window.CATEGORIES || [];
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
@@ -168,6 +174,7 @@
               <a href="privacy.html">Privacy Policy</a>
               <a href="terms.html">Terms of Use</a>
               <a href="contact.html#faq">FAQ</a>
+              <a href="admin.html">Admin</a>
             </nav>
           </div>
         </div>
@@ -1304,11 +1311,46 @@
 
     const loginForm = $("[data-login-form]");
     if (loginForm) {
-      loginForm.addEventListener("submit", e => {
+      loginForm.addEventListener("submit", async e => {
         e.preventDefault();
         const ok = $$(".field", loginForm).map(validateField).every(Boolean);
         if (!ok) return;
         const contact = loginForm.contact.value.trim();
+        const password = loginForm.password ? loginForm.password.value : "";
+
+        try {
+          const res = await fetch("/api/auth/login", {
+            method: "POST",
+            credentials: "include",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email: contact, password })
+          });
+          const ct = res.headers.get("content-type") || "";
+          if (ct.includes("application/json")) {
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+              toast(data.error || "Unable to sign in");
+              return;
+            }
+            if (data.user && data.user.role === "admin") {
+              window.location.href = "admin.html";
+              return;
+            }
+            Account.save({ ...data.user, city: "Thoothukudi", pin: "628002", tier: "Patron Member" });
+            loginForm.reset();
+            closeAuthModal();
+            if (body.dataset.page !== "checkout") openProfileModal("info");
+            toast(`Welcome back, ${data.user.name.split(" ")[0]}`);
+            return;
+          }
+        } catch (_) {}
+
+        // Static / Local storefront fallback
+        if ((contact.toLowerCase() === "admin@pcnf.in" || contact.toLowerCase() === "admin") && password === "admin123") {
+          try { sessionStorage.setItem("pcn-admin-session", "1"); } catch (_) {}
+          window.location.href = "admin.html";
+          return;
+        }
         const existing = Account.getUsers().find(u => u.email === contact || u.phone === contact);
         const user = existing || {
           name: contact.includes("@") ? contact.split("@")[0].replace(/[._-]+/g, " ").replace(/\b\w/g, c => c.toUpperCase()) : "Showroom Patron",
@@ -1328,18 +1370,50 @@
 
     const signupForm = $("[data-signup-form]");
     if (signupForm) {
-      signupForm.addEventListener("submit", e => {
+      signupForm.addEventListener("submit", async e => {
         e.preventDefault();
         const ok = $$(".field", signupForm).map(validateField).every(Boolean);
         if (!ok) return;
-        const user = {
+        const payload = {
           name: signupForm.name.value.trim(),
           phone: signupForm.phone.value.trim(),
           email: signupForm.email.value.trim(),
+          password: signupForm.password ? signupForm.password.value : ""
+        };
+
+        try {
+          const res = await fetch("/api/auth/signup", {
+            method: "POST",
+            credentials: "include",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          const ct = res.headers.get("content-type") || "";
+          if (ct.includes("application/json")) {
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) {
+              toast(data.error || "Unable to create account");
+              return;
+            }
+            Account.save({ ...data.user, city: "Thoothukudi", pin: "628002", tier: "Patron Member" });
+            signupForm.reset();
+            closeAuthModal();
+            if (body.dataset.page !== "checkout") openProfileModal("info");
+            toast(`Account created. Welcome, ${data.user.name.split(" ")[0]}`);
+            return;
+          }
+        } catch (_) {}
+
+        // Static / Local storefront fallback
+        const user = {
+          name: payload.name,
+          phone: payload.phone,
+          email: payload.email,
           address: "",
           city: "Thoothukudi",
           pin: "628002",
-          tier: "Patron Member"
+          tier: "Patron Member",
+          created_at: new Date().toISOString()
         };
         const users = Account.getUsers().filter(x => x.email !== user.email && x.phone !== user.phone);
         users.push(user);
@@ -2811,4 +2885,22 @@
   cursor();
   magnetic();
   intro(() => { revealHero(); reveals(); });
+
+  /* Optional live API product hydration when Express + Supabase backend is running */
+  (async function syncApiProducts() {
+    try {
+      const res = await fetch("/api/products");
+      const ct = res.headers.get("content-type") || "";
+      if (!res.ok || !ct.includes("application/json")) return;
+      const data = await res.json();
+      if (Array.isArray(data.products) && data.products.length) {
+        PRODUCTS.splice(0, PRODUCTS.length, ...data.products);
+        featuredProducts();
+        if ($("[data-products]")) collectionsPage();
+        Cart.render();
+        Wishlist.render();
+        reveals();
+      }
+    } catch (_) {}
+  })();
 })();
