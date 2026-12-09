@@ -9,13 +9,66 @@
   const STORAGE_SESSION = "pcn-admin-session";
   const STORAGE_ORDERS = "pcn-orders";
   const STORAGE_USERS = "pcn-users";
+  const ADMIN_EMAIL = "pchinnakannunadarfirm@gmail.com";
+  const ADMIN_SALT = "pcnf-admin-v1:";
+  const ADMIN_HASH = "28e5d3021ad1609dc1d483607a2d204d801d21a67269b3ad8df16e9904a6f81c";
+
+  async function sha256Hex(str) {
+    const bytes = new TextEncoder().encode(str);
+    if (window.crypto && window.crypto.subtle) {
+      const buf = await window.crypto.subtle.digest("SHA-256", bytes);
+      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+    }
+    const K = [
+      1116352408,1899447441,3049323471,3921009573,961987163,1508970993,2453635748,2870763221,
+      3624381080,310598401,607225278,1426881987,1925078388,2162078206,2614888103,3248222580,
+      3835390401,4022224774,264347078,604807628,770255983,1249150122,1555081692,1996064986,
+      2554220882,2821834349,2952996808,3210313671,3336571891,3584528711,113926993,338241895,
+      666307205,773529912,1294757372,1396182291,1695183700,1986661051,2177026350,2456956037,
+      2730485921,2820302411,3259730800,3345764771,3516065817,3600352804,4094571909,275423344,
+      430227734,506948616,659060556,883997877,958139571,1322822218,1537002063,1747873779,
+      1955562222,2024104815,2227730452,2361852424,2428436474,2756734187,3204031479,3329325298
+    ];
+    let H = [1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225];
+    const l = bytes.length * 8;
+    const padded = new Uint8Array((((bytes.length + 9) + 63) >> 6) << 6);
+    padded.set(bytes);
+    padded[bytes.length] = 0x80;
+    const view = new DataView(padded.buffer);
+    view.setUint32(padded.length - 4, l >>> 0, false);
+    const rr = (n, x) => (x >>> n) | (x << (32 - n));
+    const W = new Uint32Array(64);
+    for (let o = 0; o < padded.length; o += 64) {
+      for (let i = 0; i < 16; i++) W[i] = view.getUint32(o + i * 4, false);
+      for (let i = 16; i < 64; i++) {
+        const s0 = rr(7, W[i - 15]) ^ rr(18, W[i - 15]) ^ (W[i - 15] >>> 3);
+        const s1 = rr(17, W[i - 2]) ^ rr(19, W[i - 2]) ^ (W[i - 2] >>> 10);
+        W[i] = (W[i - 16] + s0 + W[i - 7] + s1) >>> 0;
+      }
+      let [a, b, c, d, e, f, g, h] = H;
+      for (let i = 0; i < 64; i++) {
+        const S1 = rr(6, e) ^ rr(11, e) ^ rr(25, e);
+        const ch = (e & f) ^ (~e & g);
+        const t1 = (h + S1 + ch + K[i] + W[i]) >>> 0;
+        const S0 = rr(2, a) ^ rr(13, a) ^ rr(22, a);
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const t2 = (S0 + maj) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0; d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      H = H.map((v, i) => (v + [a, b, c, d, e, f, g, h][i]) >>> 0);
+    }
+    return H.map((v) => v.toString(16).padStart(8, "0")).join("");
+  }
+
+  async function verifyStaticAdmin(email, password) {
+    if (email !== ADMIN_EMAIL) return false;
+    return (await sha256Hex(ADMIN_SALT + password)) === ADMIN_HASH;
+  }
 
   const loginView = document.getElementById("loginView");
   const dashboardView = document.getElementById("dashboardView");
   const loginForm = document.getElementById("adminLoginForm");
   const loginError = document.getElementById("loginError");
-  const demoAdminBtn = document.getElementById("demoAdminBtn");
-  const demoHint = document.getElementById("demoHint");
   const modeBadge = document.getElementById("modeBadge");
   const logoutBtn = document.getElementById("logoutBtn");
 
@@ -574,22 +627,15 @@
         loginError.hidden = false;
       }
     } else {
-      if ((email === "admin@pcnf.in" || email === "admin") && password === "admin123") {
+      if (await verifyStaticAdmin(email, password)) {
         try { sessionStorage.setItem(STORAGE_SESSION, "1"); } catch (_) {}
         setLoggedIn(true);
         await loadDashboardData();
       } else {
-        loginError.textContent = "Invalid demo credentials. Use admin@pcnf.in / admin123 or click Demo Admin.";
+        loginError.textContent = "Invalid admin email or password.";
         loginError.hidden = false;
       }
     }
-  });
-
-  demoAdminBtn.addEventListener("click", async () => {
-    try { sessionStorage.setItem(STORAGE_SESSION, "1"); } catch (_) {}
-    setLoggedIn(true);
-    await loadDashboardData();
-    showToast("Signed in as Demo Admin");
   });
 
   logoutBtn.addEventListener("click", async () => {
@@ -785,8 +831,6 @@
 
     // Static / Local Storefront Mode (Vercel, GitHub Pages, or local static server)
     useApi = false;
-    demoAdminBtn.hidden = false;
-    demoHint.hidden = false;
     let hasSession = false;
     try { hasSession = sessionStorage.getItem(STORAGE_SESSION) === "1"; } catch (_) {}
     if (hasSession) {

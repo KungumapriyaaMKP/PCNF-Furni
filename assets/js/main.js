@@ -1292,9 +1292,21 @@
         } catch (_) {}
 
         // Static / Local storefront fallback
-        if ((contact.toLowerCase() === "admin@pcnf.in" || contact.toLowerCase() === "admin") && password === "admin123") {
-          try { sessionStorage.setItem("pcn-admin-session", "1"); } catch (_) {}
-          window.location.href = "admin.html";
+        if (contact.toLowerCase() === "pchinnakannunadarfirm@gmail.com") {
+          let okAdmin = false;
+          try {
+            if (window.crypto && window.crypto.subtle) {
+              const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode("pcnf-admin-v1:" + password));
+              const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+              okAdmin = hex === "28e5d3021ad1609dc1d483607a2d204d801d21a67269b3ad8df16e9904a6f81c";
+            }
+          } catch (_) {}
+          if (okAdmin) {
+            try { sessionStorage.setItem("pcn-admin-session", "1"); } catch (_) {}
+            window.location.href = "admin.html";
+            return;
+          }
+          toast("Invalid email or password");
           return;
         }
         const existing = Account.getUsers().find(u => u.email === contact || u.phone === contact);
