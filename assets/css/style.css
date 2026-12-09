@@ -672,7 +672,13 @@ h1, h2, h3, h4, h5, p, figure, blockquote { margin: 0; }
 .circle-btn:hover { background: var(--brass); border-color: var(--brass); color: var(--ivory); }
 .circle-btn svg { width: 20px; height: 10px; }
 .circle-btn.prev svg { transform: rotate(180deg); }
-.light-bg .circle-btn { border-color: var(--line); color: var(--ink); }
+.light-bg .circle-btn,
+.drawer .circle-btn { border-color: rgba(21, 18, 15, .24); color: var(--ink); background: rgba(247, 242, 234, .92); }
+.drawer .circle-btn:hover,
+.modal-close:hover { background: var(--ink); border-color: var(--ink); color: var(--ivory); }
+.drawer .circle-btn svg,
+.modal-close svg,
+.lb-close svg { width: 18px; height: 18px; }
 .t-count { font-family: var(--serif); font-size: 20px; font-style: italic; min-width: 72px; color: rgba(247, 242, 234, .88); }
 .t-count b { font-weight: 500; color: #f3d79e; }
 @media (max-width: 1024px) {
