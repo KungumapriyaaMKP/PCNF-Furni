@@ -257,7 +257,7 @@
     }
     return list.map((c, idx) => ({
       id: c.id || idx + 1,
-      name: c.name || "Showroom Patron",
+      name: c.name || "Customer",
       email: c.email || "-",
       phone: c.phone || "-",
       created_at: c.created_at || new Date().toISOString()

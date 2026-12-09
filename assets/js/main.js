@@ -240,7 +240,7 @@
         <div class="modal-backdrop" data-close-auth></div>
         <div class="auth-dialog">
           <button class="circle-btn modal-close" type="button" data-close-auth aria-label="Close account dialog">${ICON.close}</button>
-          <span class="eyebrow">Patron Account</span>
+          <span class="eyebrow">My Account</span>
           <h3 class="h3 mt-1" id="authTitle">Welcome <em>back.</em></h3>
           <div class="auth-tabs" role="tablist">
             <button type="button" class="is-active" data-auth-tab="login" role="tab" aria-selected="true">Log In</button>
@@ -263,7 +263,7 @@
             </div>
           </form>
           <div class="auth-divider">or</div>
-          <button class="btn block" type="button" data-demo-login>Explore as Demo Patron</button>
+          <button class="btn block" type="button" data-demo-login>Explore as Demo User</button>
         </div>
       </div>
       <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Image viewer">
@@ -1175,12 +1175,12 @@
           address: "42, Great Cotton Road, Shanmugapuram",
           city: "Thoothukudi",
           pin: "628002",
-          tier: "Heritage Patron",
+          tier: "Member",
           demo: true
         });
         closeAuthModal();
         if (body.dataset.page !== "checkout") openProfileModal("info");
-        toast("Signed in as Demo Patron");
+        toast("Signed in as Demo User");
         return;
       }
       if (t.closest("[data-signout]")) {
@@ -1282,7 +1282,7 @@
               window.location.href = "admin.html";
               return;
             }
-            Account.save({ ...data.user, city: "Thoothukudi", pin: "628002", tier: "Patron Member" });
+            Account.save({ ...data.user, city: "Thoothukudi", pin: "628002", tier: "Member" });
             loginForm.reset();
             closeAuthModal();
             if (body.dataset.page !== "checkout") openProfileModal("info");
@@ -1311,7 +1311,7 @@
         }
         const existing = Account.getUsers().find(u => u.email === contact || u.phone === contact);
         const user = existing || {
-          name: contact.includes("@") ? contact.split("@")[0].replace(/[._-]+/g, " ").replace(/\b\w/g, c => c.toUpperCase()) : "Showroom Patron",
+          name: contact.includes("@") ? contact.split("@")[0].replace(/[._-]+/g, " ").replace(/\b\w/g, c => c.toUpperCase()) : "Customer",
           phone: contact.includes("@") ? "" : contact,
           email: contact.includes("@") ? contact : "",
           city: "Thoothukudi",
@@ -1353,7 +1353,7 @@
               toast(data.error || "Unable to create account");
               return;
             }
-            Account.save({ ...data.user, city: "Thoothukudi", pin: "628002", tier: "Patron Member" });
+            Account.save({ ...data.user, city: "Thoothukudi", pin: "628002", tier: "Member" });
             signupForm.reset();
             closeAuthModal();
             if (body.dataset.page !== "checkout") openProfileModal("info");
@@ -1370,7 +1370,7 @@
           address: "",
           city: "Thoothukudi",
           pin: "628002",
-          tier: "Patron Member",
+          tier: "Member",
           created_at: new Date().toISOString()
         };
         const users = Account.getUsers().filter(x => x.email !== user.email && x.phone !== user.phone);
@@ -2405,7 +2405,7 @@
       receiptEl.hidden = false;
       setStep(3);
       const cust = orderObj.customer || {};
-      const custName = cust.name || (Account.user && Account.user.name) || "Patron";
+      const custName = cust.name || (Account.user && Account.user.name) || "Customer";
       const custPhone = cust.phone || (Account.user && Account.user.phone) || "";
       const custAddr = cust.address || "274, WGC Road, Thoothukudi 628002";
       const deliveryMode = cust.deliveryMode || "Home Delivery and Setup";
@@ -2650,7 +2650,7 @@
       if (suf) {
         const upi = $("#pay-upi", form);
         if (upi) {
-          const base = upi.value.trim().split("@")[0] || "patron";
+          const base = upi.value.trim().split("@")[0] || "customer";
           upi.value = base + suf.dataset.upiSuffix;
           upi.focus();
         }
