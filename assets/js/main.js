@@ -9,7 +9,8 @@
   try {
     const adminSaved = JSON.parse(localStorage.getItem("pcn-admin-products") || "null");
     if (Array.isArray(adminSaved) && adminSaved.length) {
-      PRODUCTS.splice(0, PRODUCTS.length, ...adminSaved);
+      const catFix = { dining: "office", "sleep-essentials": "home-essentials" };
+      PRODUCTS.splice(0, PRODUCTS.length, ...adminSaved.map(p => (catFix[p.category] ? { ...p, category: catFix[p.category] } : p)));
     }
   } catch (_) {}
   const CATEGORIES = window.CATEGORIES || [];
@@ -97,8 +98,8 @@
             <form class="nav-search-form" data-home-search role="search" autocomplete="off">
               <div class="hero-search-bar">
                 ${ICON.search}
-                <label class="sr-only" for="navSearchInput">Search mattresses, sofas, beds, wardrobes</label>
-                <input id="navSearchInput" type="search" name="q" placeholder="Search mattresses, sofas, beds, wardrobes..." data-home-search-input>
+                <label class="sr-only" for="navSearchInput">Search lockers, bags, mattresses, cots, sofas</label>
+                <input id="navSearchInput" type="search" name="q" placeholder="Search lockers, bags, mattresses, cots, sofas..." data-home-search-input>
                 <button class="hs-clear" type="button" data-home-search-clear aria-label="Clear search" hidden>&times;</button>
                 <button class="hs-submit" type="submit">Search</button>
                 <button class="nav-search-close" type="button" data-close-search aria-label="Close search">${ICON.close}</button>
@@ -1588,7 +1589,7 @@
     const clearBtn = $("[data-home-search-clear]", form);
     const panel = $("[data-home-search-panel]", form);
     const trigger = $("[data-open-search]");
-    const trending = ["Mattress", "Sofa", "Almirah", "Bed", "Pillow", "Dining", "Luggage"];
+    const trending = ["Lockers", "Bags", "Mattress", "Cot", "Wardrobe", "Sofa", "Office", "Essentials"];
 
     const open = () => {
       closeDrawers();

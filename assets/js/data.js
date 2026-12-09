@@ -37,14 +37,14 @@ window.SITE = {
 };
 
 window.CATEGORIES = [
+  { id: "lockers-locks", label: "Lockers & Locks", brand: "Godrej" },
+  { id: "travel", label: "Bags and Luggage", brand: "American Tourister" },
   { id: "mattresses", label: "Mattresses", brand: "Sleepwell" },
-  { id: "sofas", label: "Sofas and Seating", brand: "Godrej Interio" },
-  { id: "beds", label: "Beds", brand: "Godrej Interio" },
-  { id: "storage", label: "Wardrobes and Storage", brand: "Godrej Interio" },
-  { id: "dining", label: "Dining", brand: "Godrej Interio" },
-  { id: "office", label: "Office and Study", brand: "Godrej Interio" },
-  { id: "sleep-essentials", label: "Sleep Essentials", brand: "Sleepwell" },
-  { id: "travel", label: "Travel and Luggage", brand: "American Tourister" }
+  { id: "beds", label: "Cot / Beds", brand: "Godrej Interio" },
+  { id: "storage", label: "Wardrobes & Storage", brand: "Godrej Interio" },
+  { id: "sofas", label: "Sofas & Seating", brand: "Godrej Interio" },
+  { id: "office", label: "Home & Office Furnitures", brand: "Godrej Interio" },
+  { id: "home-essentials", label: "Home Essentials / Decors", brand: "PCNF" }
 ];
 
 window.PRODUCTS = [
@@ -160,55 +160,53 @@ window.PRODUCTS = [
     sizes: ["Standard", "Large"]
   },
   {
-    id: "home-locker", name: "Home Security Locker", brand: "Godrej", category: "storage",
-    image: "assets/img/store/store-safe.jpg", price: 14800,
+    id: "home-locker", name: "Home Security Locker", brand: "Godrej", category: "lockers-locks",
+    image: "assets/img/store/store-safe.jpg", badge: "Security", price: 14800,
     summary: "Heavy duty home lockers and digital safes to protect what matters most, from documents to jewellery.",
     specs: { Build: "High strength steel", Lock: "Key or digital", Mounting: "Floor bolting", Sizes: "Multiple capacities" },
     sizes: ["Key lock", "Digital"]
   },
 
-  /* ---------------- Dining ---------------- */
+  /* ---------------- Home & Office Furnitures ---------------- */
   {
-    id: "six-seater-dining", name: "Six Seater Dining", brand: "Godrej Interio", category: "dining",
+    id: "six-seater-dining", name: "Six Seater Dining", brand: "Godrej Interio", category: "office",
     image: "assets/img/store/store-dining-wood.jpg", featured: 8, price: 48500,
     summary: "A warm wood table with upholstered chairs, sized for festive meals and everyday gatherings.",
     specs: { Seating: "Six", Table: "Wood finish", Chairs: "Upholstered", Finish: "Walnut" },
     sizes: ["6 Seater"]
   },
   {
-    id: "four-seater-dining", name: "Four Seater Dining", brand: "Godrej Interio", category: "dining",
+    id: "four-seater-dining", name: "Four Seater Dining", brand: "Godrej Interio", category: "office",
     image: "assets/img/store/store-dining-wood.jpg", price: 31500,
     summary: "A compact dark wood dining set with cushioned chairs that keeps conversation close.",
     specs: { Seating: "Four", Table: "Dark wood finish", Chairs: "Cushioned", Finish: "Walnut" },
     sizes: ["4 Seater"]
   },
   {
-    id: "marble-dining", name: "Marble Top Dining", brand: "Godrej Interio", category: "dining",
+    id: "marble-dining", name: "Marble Top Dining", brand: "Godrej Interio", category: "office",
     image: "assets/img/store/store-dining-marble.jpg", price: 36900,
     summary: "A bright marble finish top paired with dark chairs. Contemporary, easy to clean and quietly striking.",
     specs: { Seating: "Four", Table: "Marble finish top", Chairs: "Upholstered", Finish: "White and black" },
     sizes: ["4 Seater"]
   },
-
-  /* ---------------- Office ---------------- */
   {
-    id: "ergonomic-high-back", name: "Godrej Digital Safe and Study", brand: "Godrej Interio", category: "office",
-    image: "assets/img/store/insta-12.jpg", badge: "Office", price: 14200,
-    summary: "Office seating, work desks and digital security units built for focused hours at home or work.",
-    specs: { Range: "Seating, desks and safes", Build: "Commercial grade", Warranty: "Brand warranty", Finish: "Multiple options" },
+    id: "ergonomic-high-back", name: "Godrej Digital Safe and Lock", brand: "Godrej", category: "lockers-locks",
+    image: "assets/img/store/insta-12.jpg", badge: "Digital Lock", price: 14200,
+    summary: "Digital safes, electronic locks and home security lockers built for peace of mind at home or office.",
+    specs: { Range: "Digital safes and locks", Build: "Commercial grade steel", Warranty: "Brand warranty", Finish: "Multiple options" },
     sizes: ["Standard"]
   },
 
-  /* ---------------- Sleep essentials ---------------- */
+  /* ---------------- Home Essentials / Decors ---------------- */
   {
-    id: "contour-pillow", name: "Sleepwell Comforters and Pillows", brand: "Sleepwell", category: "sleep-essentials",
+    id: "contour-pillow", name: "Sleepwell Comforters and Pillows", brand: "Sleepwell", category: "home-essentials",
     image: "assets/img/store/insta-02.jpg", price: 1650,
     summary: "Supportive pillows and soft comforters in fibre and memory foam, matched to how you sleep.",
     specs: { Fill: "Fibre or memory foam", Cover: "Removable, washable", Profile: "Standard and contour", Pack: "Single and pair" },
     sizes: ["Standard", "Contour"]
   },
   {
-    id: "mattress-protector", name: "Protector and Bedding", brand: "Sleepwell", category: "sleep-essentials",
+    id: "mattress-protector", name: "Protector and Bedding", brand: "Sleepwell", category: "home-essentials",
     image: "assets/img/store/insta-09.jpg", price: 2450,
     summary: "Waterproof protectors, comforters and bedsheets to keep your mattress and your nights fresh.",
     specs: { Protector: "Waterproof, breathable", Comforter: "Microfibre fill", Care: "Machine washable", Sizes: "All mattress sizes" },
