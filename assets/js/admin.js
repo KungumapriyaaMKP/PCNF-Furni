@@ -603,11 +603,34 @@
     document.getElementById("prodId").value = slug;
   });
 
+  const adminPwToggle = document.getElementById("adminPwToggle");
+  if (adminPwToggle) {
+    adminPwToggle.addEventListener("click", () => {
+      const inp = document.getElementById("adminPassword");
+      if (!inp) return;
+      const show = inp.type === "password";
+      inp.type = show ? "text" : "password";
+      adminPwToggle.setAttribute("aria-pressed", show ? "true" : "false");
+      adminPwToggle.setAttribute("aria-label", show ? "Hide password" : "Show password");
+    });
+  }
+
   loginForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     loginError.hidden = true;
     const email = document.getElementById("adminEmail").value.trim().toLowerCase();
     const password = document.getElementById("adminPassword").value;
+
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      loginError.textContent = "Please enter a valid admin email address.";
+      loginError.hidden = false;
+      return;
+    }
+    if (!password || password.length < 8) {
+      loginError.textContent = "Please enter your password (minimum 8 characters).";
+      loginError.hidden = false;
+      return;
+    }
 
     if (useApi) {
       try {

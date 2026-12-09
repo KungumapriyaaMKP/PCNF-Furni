@@ -13,8 +13,8 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600;700&display=swap">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="assets/css/style.css?v=49">
-  <link rel="stylesheet" href="assets/css/admin.css?v=49">
+  <link rel="stylesheet" href="assets/css/style.css?v=50">
+  <link rel="stylesheet" href="assets/css/admin.css?v=50">
 </head>
 <body class="admin-body" data-page="admin">
 
@@ -33,7 +33,12 @@
         </div>
         <div class="admin-field">
           <label for="adminPassword">Password</label>
-          <input type="password" id="adminPassword" required autocomplete="current-password" placeholder="Enter your password">
+          <div class="pw-wrap">
+            <input type="password" id="adminPassword" required autocomplete="current-password" placeholder="Enter your password">
+            <button type="button" class="pw-toggle" id="adminPwToggle" aria-label="Show password" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
         </div>
         <p id="loginError" class="admin-error" hidden></p>
         <button type="submit" id="loginSubmitBtn" class="btn btn-primary admin-btn-full">Sign In</button>
@@ -263,7 +268,7 @@
 
   <div id="adminToast" class="admin-toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/data.js?v=49" defer></script>
-  <script src="assets/js/admin.js?v=49" defer></script>
+  <script src="assets/js/data.js?v=50" defer></script>
+  <script src="assets/js/admin.js?v=50" defer></script>
 </body>
 </html>

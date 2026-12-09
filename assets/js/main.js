@@ -39,7 +39,9 @@
     star: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></svg>',
     heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><path d="M12 20.5s-7.5-4.7-9.3-9A5.4 5.4 0 0 1 12 6a5.4 5.4 0 0 1 9.3 5.5c-1.8 4.3-9.3 9-9.3 9z"/></svg>',
     user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c1.3-4 4.1-6 7.5-6s6.2 2 7.5 6"/></svg>',
-    search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>'
+    search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>',
+    eye: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+    eyeOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3l18 18M10.6 10.6a3 3 0 0 0 4.2 4.2M9.9 5.2A10.6 10.6 0 0 1 12 5c6.2 0 10 7 10 7a18 18 0 0 1-3.4 4.4M6.6 6.6A18.2 18.2 0 0 0 2 12s3.8 7 10 7a10.4 10.4 0 0 0 4.1-.8"/></svg>'
   };
   window.ICON = ICON;
   const fmtPrice = n => "\u20B9" + Number(n || 0).toLocaleString("en-IN");
@@ -246,10 +248,18 @@
             <button type="button" class="is-active" data-auth-tab="login" role="tab" aria-selected="true">Log In</button>
             <button type="button" data-auth-tab="signup" role="tab" aria-selected="false">Sign Up</button>
           </div>
+          <p class="auth-error" data-auth-error hidden role="alert"></p>
           <form data-login-form novalidate>
             <div class="form-grid">
-              <div class="field full"><label for="li-id">Phone or Email</label><input id="li-id" name="contact" type="text" placeholder="e.g. +91 98421 00000 or name@email.com" required><span class="bar"></span><span class="error"></span></div>
-              <div class="field full"><label for="li-pass">Password</label><input id="li-pass" name="password" type="password" placeholder="Enter your password" required><span class="bar"></span><span class="error"></span></div>
+              <div class="field full"><label for="li-id">Phone or Email</label><input id="li-id" name="contact" type="text" autocomplete="username" placeholder="e.g. +91 98421 00000 or name@email.com" required><span class="bar"></span><span class="error"></span></div>
+              <div class="field full">
+                <label for="li-pass">Password</label>
+                <div class="pw-wrap">
+                  <input id="li-pass" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+                  <button type="button" class="pw-toggle" data-pw-toggle="li-pass" aria-label="Show password" aria-pressed="false">${ICON.eye}</button>
+                </div>
+                <span class="bar"></span><span class="error"></span>
+              </div>
               <div class="full"><button class="btn solid block" type="submit">Log In ${ICON.arrow}</button></div>
             </div>
           </form>
@@ -258,7 +268,33 @@
               <div class="field full"><label for="su-name">Full name</label><input id="su-name" name="name" type="text" autocomplete="name" required><span class="bar"></span><span class="error"></span></div>
               <div class="field"><label for="su-phone">Phone number</label><input id="su-phone" name="phone" type="tel" autocomplete="tel" required><span class="bar"></span><span class="error"></span></div>
               <div class="field"><label for="su-email">Email</label><input id="su-email" name="email" type="email" autocomplete="email" required><span class="bar"></span><span class="error"></span></div>
-              <div class="field full"><label for="su-pass">Create password</label><input id="su-pass" name="password" type="password" placeholder="Minimum 4 characters" required><span class="bar"></span><span class="error"></span></div>
+              <div class="field full">
+                <label for="su-pass">Create password</label>
+                <div class="pw-wrap">
+                  <input id="su-pass" name="password" type="password" autocomplete="new-password" placeholder="Min. 8 chars with A-Z, a-z, 0-9 &amp; symbol" data-pw-strong required>
+                  <button type="button" class="pw-toggle" data-pw-toggle="su-pass" aria-label="Show password" aria-pressed="false">${ICON.eye}</button>
+                </div>
+                <span class="bar"></span>
+                <div class="pw-meter" data-pw-meter data-score="0" aria-live="polite">
+                  <div class="pw-bars"><i></i><i></i><i></i><i></i></div>
+                  <div class="pw-head"><span>Password strength</span><strong data-pw-label>Required</strong></div>
+                  <div class="pw-rules">
+                    <span data-pw-rule="len">8+ characters</span>
+                    <span data-pw-rule="case">Upper &amp; lowercase</span>
+                    <span data-pw-rule="num">Number (0-9)</span>
+                    <span data-pw-rule="sym">Special symbol</span>
+                  </div>
+                </div>
+                <span class="error"></span>
+              </div>
+              <div class="field full">
+                <label for="su-pass-confirm">Confirm password</label>
+                <div class="pw-wrap">
+                  <input id="su-pass-confirm" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Re-enter your password" data-pw-match="su-pass" required>
+                  <button type="button" class="pw-toggle" data-pw-toggle="su-pass-confirm" aria-label="Show password" aria-pressed="false">${ICON.eye}</button>
+                </div>
+                <span class="bar"></span><span class="error"></span>
+              </div>
               <div class="full"><button class="btn solid block" type="submit">Create Account ${ICON.arrow}</button></div>
             </div>
           </form>
@@ -954,6 +990,8 @@
     $("[data-login-form]", m).hidden = tab !== "login";
     $("[data-signup-form]", m).hidden = tab !== "signup";
     $("#authTitle", m).innerHTML = tab === "login" ? "Welcome <em>back.</em>" : "Create <em>your account.</em>";
+    const errEl = $("[data-auth-error]", m);
+    if (errEl) { errEl.textContent = ""; errEl.hidden = true; }
   }
 
   function openProfileModal(tab = "info") {
@@ -1237,13 +1275,97 @@
       if (qv) { e.preventDefault(); closeProfileModal(); openQuickView(qv.dataset.quickview); }
     });
 
+    async function sha256Text(str) {
+      const bytes = new TextEncoder().encode(str);
+      if (window.crypto && window.crypto.subtle) {
+        const buf = await window.crypto.subtle.digest("SHA-256", bytes);
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+      }
+      // Deterministic non-empty fallback for insecure file:// origins
+      let h1 = 0x811c9dc5, h2 = 0x1000193;
+      for (let i = 0; i < bytes.length; i++) {
+        h1 = Math.imul(h1 ^ bytes[i], 0x01000193) >>> 0;
+        h2 = Math.imul(h2 ^ (bytes[i] + i), 0x85ebca6b) >>> 0;
+      }
+      return h1.toString(16).padStart(8, "0") + h2.toString(16).padStart(8, "0");
+    }
+
+    const authErrEl = $("[data-auth-error]");
+    const setAuthError = msg => {
+      if (!authErrEl) return;
+      authErrEl.textContent = msg || "";
+      authErrEl.hidden = !msg;
+    };
+
+    document.addEventListener("click", e => {
+      const pwt = e.target.closest("[data-pw-toggle]");
+      if (!pwt) return;
+      const inp = document.getElementById(pwt.dataset.pwToggle);
+      if (!inp) return;
+      const show = inp.type === "password";
+      inp.type = show ? "text" : "password";
+      pwt.innerHTML = show ? ICON.eyeOff : ICON.eye;
+      pwt.setAttribute("aria-pressed", show ? "true" : "false");
+      pwt.setAttribute("aria-label", show ? "Hide password" : "Show password");
+    });
+
+    const suPass = $("#su-pass");
+    const suConfirm = $("#su-pass-confirm");
+    const pwMeter = $("[data-pw-meter]");
+    const updatePwMeter = () => {
+      if (!suPass || !pwMeter) return;
+      const v = suPass.value || "";
+      const rules = {
+        len: v.length >= 8 && v.length <= 128 && !/\s/.test(v),
+        case: /[A-Z]/.test(v) && /[a-z]/.test(v),
+        num: /\d/.test(v),
+        sym: /[^A-Za-z0-9\s]/.test(v)
+      };
+      const score = Object.values(rules).filter(Boolean).length;
+      pwMeter.dataset.score = v ? String(score) : "0";
+      const labels = ["Required", "Weak", "Fair", "Good", "Strong"];
+      const lbl = $("[data-pw-label]", pwMeter);
+      if (lbl) lbl.textContent = v ? labels[score] : "Required";
+      Object.keys(rules).forEach(k => {
+        const el = $(`[data-pw-rule="${k}"]`, pwMeter);
+        if (el) el.classList.toggle("is-ok", rules[k]);
+      });
+    };
+    if (suPass) {
+      suPass.addEventListener("input", () => {
+        updatePwMeter();
+        const f = suPass.closest(".field");
+        if (f && f.classList.contains("has-error")) validateField(f);
+        if (suConfirm && suConfirm.value) validateField(suConfirm.closest(".field"));
+      });
+    }
+    if (suConfirm) {
+      suConfirm.addEventListener("input", () => {
+        const f = suConfirm.closest(".field");
+        if (f && (f.classList.contains("has-error") || suConfirm.value.length >= (suPass ? suPass.value.length : 0))) {
+          validateField(f);
+        }
+      });
+    }
+    $$("#authModal .field").forEach(f => {
+      const inp = $("input", f);
+      if (!inp) return;
+      inp.addEventListener("blur", () => { if (inp.value) validateField(f); });
+      inp.addEventListener("input", () => {
+        setAuthError("");
+        if (f.classList.contains("has-error")) validateField(f);
+      });
+    });
+
     const loginForm = $("[data-login-form]");
     if (loginForm) {
       loginForm.addEventListener("submit", async e => {
         e.preventDefault();
+        setAuthError("");
         const ok = $$(".field", loginForm).map(validateField).every(Boolean);
         if (!ok) return;
         const contact = loginForm.contact.value.trim();
+        const contactLow = contact.toLowerCase();
         const password = loginForm.password ? loginForm.password.value : "";
 
         try {
@@ -1251,13 +1373,13 @@
             method: "POST",
             credentials: "include",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email: contact, password })
+            body: JSON.stringify({ email: contactLow, password })
           });
           const ct = res.headers.get("content-type") || "";
           if (ct.includes("application/json")) {
             const data = await res.json().catch(() => ({}));
             if (!res.ok) {
-              toast(data.error || "Unable to sign in");
+              setAuthError(data.error || "Invalid email or password.");
               return;
             }
             if (data.user && data.user.role === "admin") {
@@ -1274,37 +1396,34 @@
         } catch (_) {}
 
         // Static / Local storefront fallback
-        if (contact.toLowerCase() === "pchinnakannunadarfirm@gmail.com") {
-          let okAdmin = false;
-          try {
-            if (window.crypto && window.crypto.subtle) {
-              const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode("pcnf-admin-v1:" + password));
-              const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
-              okAdmin = hex === "28e5d3021ad1609dc1d483607a2d204d801d21a67269b3ad8df16e9904a6f81c";
-            }
-          } catch (_) {}
-          if (okAdmin) {
+        if (contactLow === "pchinnakannunadarfirm@gmail.com") {
+          const hex = await sha256Text("pcnf-admin-v1:" + password);
+          if (hex === "28e5d3021ad1609dc1d483607a2d204d801d21a67269b3ad8df16e9904a6f81c") {
             try { sessionStorage.setItem("pcn-admin-session", "1"); } catch (_) {}
             window.location.href = "admin.html";
             return;
           }
-          toast("Invalid email or password");
+          setAuthError("Incorrect password. Please try again.");
           return;
         }
-        const existing = Account.getUsers().find(u => u.email === contact || u.phone === contact);
-        const user = existing || {
-          name: contact.includes("@") ? contact.split("@")[0].replace(/[._-]+/g, " ").replace(/\b\w/g, c => c.toUpperCase()) : "Customer",
-          phone: contact.includes("@") ? "" : contact,
-          email: contact.includes("@") ? contact : "",
-          city: "Thoothukudi",
-          pin: "628002",
-          tier: "Showroom Member"
-        };
-        Account.save(user);
+        const existing = Account.getUsers().find(u => (u.email || "").toLowerCase() === contactLow || (u.phone || "").replace(/\s+/g, "") === contact.replace(/\s+/g, ""));
+        if (!existing) {
+          setAuthError("No account found with this email or phone. Please sign up first.");
+          return;
+        }
+        if (existing.passwordHash) {
+          const enteredHash = await sha256Text("pcnf-user-v1:" + (existing.email || existing.phone || "").toLowerCase() + ":" + password);
+          if (enteredHash !== existing.passwordHash) {
+            setAuthError("Incorrect password. Please try again.");
+            return;
+          }
+        }
+        const { passwordHash: _omit, ...safeUser } = existing;
+        Account.save(safeUser);
         loginForm.reset();
         closeAuthModal();
         if (body.dataset.page !== "checkout") openProfileModal("info");
-        toast(`Welcome back, ${user.name.split(" ")[0]}`);
+        toast(`Welcome back, ${safeUser.name.split(" ")[0]}`);
       });
     }
 
@@ -1312,12 +1431,13 @@
     if (signupForm) {
       signupForm.addEventListener("submit", async e => {
         e.preventDefault();
+        setAuthError("");
         const ok = $$(".field", signupForm).map(validateField).every(Boolean);
         if (!ok) return;
         const payload = {
           name: signupForm.name.value.trim(),
           phone: signupForm.phone.value.trim(),
-          email: signupForm.email.value.trim(),
+          email: signupForm.email.value.trim().toLowerCase(),
           password: signupForm.password ? signupForm.password.value : ""
         };
 
@@ -1332,11 +1452,12 @@
           if (ct.includes("application/json")) {
             const data = await res.json().catch(() => ({}));
             if (!res.ok) {
-              toast(data.error || "Unable to create account");
+              setAuthError(data.error || "Unable to create account.");
               return;
             }
             Account.save({ ...data.user, city: "Thoothukudi", pin: "628002", tier: "Member" });
             signupForm.reset();
+            updatePwMeter();
             closeAuthModal();
             if (body.dataset.page !== "checkout") openProfileModal("info");
             toast(`Account created. Welcome, ${data.user.name.split(" ")[0]}`);
@@ -1345,6 +1466,13 @@
         } catch (_) {}
 
         // Static / Local storefront fallback
+        const users = Account.getUsers();
+        const dup = users.find(x => (x.email || "").toLowerCase() === payload.email);
+        if (dup) {
+          setAuthError("An account with this email already exists. Please log in instead.");
+          return;
+        }
+        const passwordHash = await sha256Text("pcnf-user-v1:" + payload.email + ":" + payload.password);
         const user = {
           name: payload.name,
           phone: payload.phone,
@@ -1355,11 +1483,11 @@
           tier: "Member",
           created_at: new Date().toISOString()
         };
-        const users = Account.getUsers().filter(x => x.email !== user.email && x.phone !== user.phone);
-        users.push(user);
+        users.push({ ...user, passwordHash });
         Account.saveUsers(users);
         Account.save(user);
         signupForm.reset();
+        updatePwMeter();
         closeAuthModal();
         if (body.dataset.page !== "checkout") openProfileModal("info");
         toast(`Account created. Welcome, ${user.name.split(" ")[0]}`);
@@ -1773,9 +1901,22 @@
     const input = $("input, select, textarea", f);
     if (!input) return true;
     let msg = "";
-    const v = input.value.trim();
-    if (input.required && !v) msg = "This field is required.";
-    else if (input.type === "email" && v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) msg = "Please enter a valid email address.";
+    const raw = input.value;
+    const v = raw.trim();
+    const isPw = input.type === "password" || input.hasAttribute("data-pw-strong") || input.hasAttribute("data-pw-match") || input.name === "password" || input.name === "confirmPassword";
+    if (input.required && !(isPw ? raw : v)) msg = "This field is required.";
+    else if (input.hasAttribute("data-pw-strong") && raw) {
+      if (raw.length < 8) msg = "Password must be at least 8 characters.";
+      else if (raw.length > 128) msg = "Password must be 128 characters or fewer.";
+      else if (/\s/.test(raw)) msg = "Password cannot contain spaces.";
+      else if (!/[A-Z]/.test(raw)) msg = "Add at least one uppercase letter (A-Z).";
+      else if (!/[a-z]/.test(raw)) msg = "Add at least one lowercase letter (a-z).";
+      else if (!/\d/.test(raw)) msg = "Add at least one number (0-9).";
+      else if (!/[^A-Za-z0-9]/.test(raw)) msg = "Add at least one special character (e.g. @, #, !).";
+    } else if (input.hasAttribute("data-pw-match") && raw) {
+      const target = document.getElementById(input.dataset.pwMatch);
+      if (target && raw !== target.value) msg = "Passwords do not match.";
+    } else if (input.type === "email" && v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) msg = "Please enter a valid email address.";
     else if (input.type === "tel" && v && !/^[+]?[\d\s-]{10,15}$/.test(v)) msg = "Please enter a valid phone number.";
     else if (input.type === "date" && v) {
       const d = new Date(v + "T00:00:00"); const t = new Date(); t.setHours(0, 0, 0, 0);

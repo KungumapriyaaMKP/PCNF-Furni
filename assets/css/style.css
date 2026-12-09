@@ -1385,6 +1385,39 @@ h1, h2, h3, h4, h5, p, figure, blockquote { margin: 0; }
   transition: background .25s, color .25s;
 }
 .auth-tabs button.is-active { background: var(--ink); color: var(--ivory); }
+.pw-wrap { position: relative; display: flex; align-items: center; }
+.pw-wrap input { padding-right: 42px; }
+.pw-toggle {
+  position: absolute; right: 2px; top: 50%; transform: translateY(-50%);
+  width: 36px; height: 36px; display: grid; place-items: center;
+  color: var(--muted); border-radius: 50%; transition: color .2s, background .2s;
+}
+.pw-toggle:hover { color: var(--ink); background: rgba(21,18,15,.06); }
+.pw-toggle svg { width: 18px; height: 18px; }
+.pw-meter { margin-top: 10px; }
+.pw-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+.pw-bars i { display: block; height: 3px; border-radius: 99px; background: rgba(21,18,15,.12); transition: background .25s; }
+.pw-meter[data-score="1"] .pw-bars i:nth-child(1) { background: #b84a39; }
+.pw-meter[data-score="2"] .pw-bars i:nth-child(-n+2) { background: #c98a2e; }
+.pw-meter[data-score="3"] .pw-bars i:nth-child(-n+3) { background: #6b8e4e; }
+.pw-meter[data-score="4"] .pw-bars i { background: #2c6e49; }
+.pw-head { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; font-size: 11px; color: var(--muted); }
+.pw-head strong { font-weight: 600; text-transform: uppercase; letter-spacing: .12em; font-size: 10px; }
+.pw-rules { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 12px; margin-top: 8px; }
+.pw-rules span {
+  display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--muted); transition: color .2s;
+}
+.pw-rules span::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%; flex: none;
+  background: rgba(21,18,15,.2); transition: background .2s, transform .2s;
+}
+.pw-rules span.is-ok { color: #2c6e49; }
+.pw-rules span.is-ok::before { background: #2c6e49; transform: scale(1.15); }
+.auth-error {
+  margin: 0 0 14px; padding: 10px 14px; border-radius: 8px;
+  background: rgba(163, 82, 63, .1); border: 1px solid rgba(163, 82, 63, .28);
+  color: #8f3d2b; font-size: 12.5px; line-height: 1.45;
+}
 .auth-divider { display: flex; align-items: center; gap: 14px; margin: 20px 0; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
 .auth-divider::before, .auth-divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 

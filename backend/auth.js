@@ -28,7 +28,15 @@ const signupSchema = z.object({
   name: z.string().trim().min(2, "Name must be at least 2 characters").max(120),
   email: z.string().trim().email("Valid email is required").toLowerCase(),
   phone: z.string().trim().min(8).max(20).optional(),
-  password: z.string().min(8, "Password must be at least 8 characters").max(128)
+  password: z
+    .string()
+    .min(8, "Password must be at least 8 characters")
+    .max(128, "Password must be 128 characters or fewer")
+    .refine((v) => !/\s/.test(v), "Password cannot contain spaces")
+    .refine((v) => /[A-Z]/.test(v), "Password must include an uppercase letter")
+    .refine((v) => /[a-z]/.test(v), "Password must include a lowercase letter")
+    .refine((v) => /\d/.test(v), "Password must include a number")
+    .refine((v) => /[^A-Za-z0-9]/.test(v), "Password must include a special character")
 });
 
 const loginSchema = z.object({

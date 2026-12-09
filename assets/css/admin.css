@@ -149,6 +149,8 @@
   transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
 }
 
+.admin-field .pw-wrap { position: relative; width: 100%; }
+.admin-field .pw-wrap input { width: 100%; padding-right: 44px; }
 .admin-field input:focus,
 .admin-field select:focus,
 .admin-field textarea:focus,
