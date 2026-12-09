@@ -266,74 +266,6 @@
           <button class="btn block" type="button" data-demo-login>Explore as Demo Patron</button>
         </div>
       </div>
-      <div class="modal" id="profileModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="profTitle">
-        <div class="modal-backdrop" data-close-profile></div>
-        <div class="profile-dialog">
-          <button class="circle-btn modal-close" type="button" data-close-profile aria-label="Close profile">${ICON.close}</button>
-          <aside class="profile-side">
-            <div class="profile-user">
-              <span class="profile-avatar" data-prof-initials>P</span>
-              <div>
-                <strong id="profTitle" data-prof-name>Account</strong>
-              </div>
-            </div>
-            <nav class="profile-nav" aria-label="Profile sections">
-              <button type="button" class="is-active" data-prof-tab="info">Profile Info</button>
-              <button type="button" data-prof-tab="orders">My Orders <span data-prof-orders-count>0</span></button>
-              <button type="button" data-prof-tab="recent">Recently Viewed <span data-prof-recent-count>0</span></button>
-              <button type="button" data-prof-tab="coupons">Coupons and Offers <span data-prof-coupons-count>4</span></button>
-              <button type="button" data-prof-tab="wishlist">Saved Wishlist <span data-prof-wish-count>0</span></button>
-            </nav>
-            <button class="profile-signout" type="button" data-signout>Sign Out</button>
-          </aside>
-          <div class="profile-content">
-            <div class="profile-pane is-active" data-prof-pane="info">
-              <span class="eyebrow">Member Overview</span>
-              <h3 class="h3 mt-1">Your <em>profile</em></h3>
-              <div class="profile-kpis">
-                <div class="profile-kpi"><strong data-kpi-orders>0</strong><span>Orders</span></div>
-                <div class="profile-kpi"><strong data-kpi-wish>0</strong><span>Wishlist</span></div>
-                <div class="profile-kpi"><strong data-kpi-coupons>4</strong><span>Coupons</span></div>
-              </div>
-              <form data-profile-form novalidate>
-                <div class="form-grid">
-                  <div class="field"><label for="pf-name">Full name</label><input id="pf-name" name="name" type="text" required><span class="bar"></span><span class="error"></span></div>
-                  <div class="field"><label for="pf-phone">Phone</label><input id="pf-phone" name="phone" type="tel" required><span class="bar"></span><span class="error"></span></div>
-                  <div class="field full"><label for="pf-email">Email</label><input id="pf-email" name="email" type="email"><span class="bar"></span><span class="error"></span></div>
-                  <div class="field full"><label for="pf-address">Saved delivery address</label><input id="pf-address" name="address" type="text" placeholder="House number, street, locality"><span class="bar"></span><span class="error"></span></div>
-                  <div class="field"><label for="pf-city">City</label><input id="pf-city" name="city" type="text"><span class="bar"></span><span class="error"></span></div>
-                  <div class="field"><label for="pf-pin">Pincode</label><input id="pf-pin" name="pin" type="text"><span class="bar"></span><span class="error"></span></div>
-                  <div class="full" style="display:flex;gap:12px;flex-wrap:wrap">
-                    <button class="btn solid sm" type="submit">Save Details</button>
-                    <button class="btn sm" type="button" data-signout>Sign Out</button>
-                  </div>
-                </div>
-              </form>
-            </div>
-            <div class="profile-pane" data-prof-pane="orders">
-              <span class="eyebrow">Order History</span>
-              <h3 class="h3 mt-1 mb-3">Your <em>orders</em></h3>
-              <div data-prof-orders-list></div>
-            </div>
-            <div class="profile-pane" data-prof-pane="recent">
-              <span class="eyebrow">Browsing History</span>
-              <h3 class="h3 mt-1">Recently <em>viewed</em></h3>
-              <div class="recent-grid" data-prof-recent-list></div>
-            </div>
-            <div class="profile-pane" data-prof-pane="coupons">
-              <span class="eyebrow">Exclusive Privileges</span>
-              <h3 class="h3 mt-1">Coupons <em>and</em> offers</h3>
-              <p class="small muted mt-1">Apply any code directly to your checkout or copy it for showroom use.</p>
-              <div class="coupon-list" data-prof-coupons-list></div>
-            </div>
-            <div class="profile-pane" data-prof-pane="wishlist">
-              <span class="eyebrow">Saved Pieces</span>
-              <h3 class="h3 mt-1">Your <em>wishlist</em></h3>
-              <div class="recent-grid" data-prof-wish-list></div>
-            </div>
-          </div>
-        </div>
-      </div>
       <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Image viewer">
         <button class="circle-btn lb-close" type="button" aria-label="Close">${ICON.close}</button>
         <button class="circle-btn lb-prev prev" type="button" aria-label="Previous image">${ICON.arrow}</button>
@@ -1031,42 +963,51 @@
     closeDrawers();
     closeQuickView();
     closeAuthModal();
-    renderProfile();
-    setProfileTab(tab);
-    const m = $("#profileModal");
-    m.classList.add("is-open");
-    m.setAttribute("aria-hidden", "false");
-    body.classList.add("is-locked");
+    if (body.dataset.page === "profile") {
+      renderProfile();
+      setProfileTab(tab);
+      return;
+    }
+    location.href = tab && tab !== "info" ? `profile.html#${encodeURIComponent(tab)}` : "profile.html";
   }
-  function closeProfileModal() {
-    const m = $("#profileModal");
-    if (!m) return;
-    m.classList.remove("is-open");
-    m.setAttribute("aria-hidden", "true");
-    body.classList.remove("is-locked");
-  }
+  function closeProfileModal() {}
   function setProfileTab(tab) {
-    const m = $("#profileModal");
-    if (!m) return;
-    $$("[data-prof-tab]", m).forEach(b => b.classList.toggle("is-active", b.dataset.profTab === tab));
-    $$("[data-prof-pane]", m).forEach(p => p.classList.toggle("is-active", p.dataset.profPane === tab));
+    const root = $("[data-profile-page]");
+    if (!root) return;
+    const allowed = ["info", "orders", "recent", "coupons", "wishlist"];
+    const next = allowed.includes(tab) ? tab : "info";
+    $$("[data-prof-tab]", root).forEach(b => b.classList.toggle("is-active", b.dataset.profTab === next));
+    $$("[data-prof-pane]", root).forEach(p => p.classList.toggle("is-active", p.dataset.profPane === next));
+    if (body.dataset.page === "profile" && location.hash !== `#${next}`) {
+      try { history.replaceState(null, "", next === "info" ? "profile.html" : `#${next}`); } catch (_) {}
+    }
   }
   function renderProfile() {
+    const root = $("[data-profile-page]");
+    if (!root) return;
     const u = Account.user;
-    const m = $("#profileModal");
-    if (!u || !m) return;
-    const orders = Account.orders();
-    $("[data-prof-initials]", m).textContent = Account.initials(u.name);
-    $("[data-prof-name]", m).textContent = u.name;
-    $("[data-prof-orders-count]", m).textContent = orders.length;
-    $("[data-prof-recent-count]", m).textContent = Recent.items.length;
-    $("[data-prof-coupons-count]", m).textContent = COUPONS.length;
-    $("[data-prof-wish-count]", m).textContent = Wishlist.items.length;
-    $("[data-kpi-orders]", m).textContent = orders.length;
-    $("[data-kpi-wish]", m).textContent = Wishlist.items.length;
-    $("[data-kpi-coupons]", m).textContent = COUPONS.length;
+    const guest = $("[data-pf-guest]", root);
+    const workspace = $("[data-pf-workspace]", root);
+    const heroActions = $("[data-pf-hero-actions]");
+    if (guest) guest.hidden = !!u;
+    if (workspace) workspace.hidden = !u;
+    if (heroActions) heroActions.hidden = !u;
+    if (!u) return;
 
-    const pf = $("[data-profile-form]", m);
+    const orders = Account.orders();
+    $("[data-prof-initials]", root).textContent = Account.initials(u.name);
+    $("[data-prof-name]", root).textContent = u.name;
+    const contactEl = $("[data-prof-contact]", root);
+    if (contactEl) contactEl.textContent = u.email || u.phone || "";
+    $("[data-prof-orders-count]", root).textContent = orders.length;
+    $("[data-prof-recent-count]", root).textContent = Recent.items.length;
+    $("[data-prof-coupons-count]", root).textContent = COUPONS.length;
+    $("[data-prof-wish-count]", root).textContent = Wishlist.items.length;
+    $("[data-kpi-orders]", root).textContent = orders.length;
+    $("[data-kpi-wish]", root).textContent = Wishlist.items.length;
+    $("[data-kpi-coupons]", root).textContent = COUPONS.length;
+
+    const pf = $("[data-profile-form]", root);
     if (pf) {
       pf.name.value = u.name || "";
       pf.phone.value = u.phone || "";
@@ -1076,7 +1017,7 @@
       pf.pin.value = u.pin || "628002";
     }
 
-    const oWrap = $("[data-prof-orders-list]", m);
+    const oWrap = $("[data-prof-orders-list]", root);
     if (!orders.length) {
       oWrap.innerHTML = `<div class="drawer-empty"><p class="serif">No orders yet</p><p>Once you place an order, it will appear here for easy tracking.</p><a class="btn sm mt-3" href="collections.html">Explore Collections ${ICON.arrow}</a></div>`;
     } else {
@@ -1120,13 +1061,13 @@
       </div>`;
     };
 
-    const rWrap = $("[data-prof-recent-list]", m);
+    const rWrap = $("[data-prof-recent-list]", root);
     rWrap.innerHTML = Recent.items.length ? Recent.items.map(cardHtml).join("") : `<p class="muted mt-2">Browse our collections to see your recently viewed pieces here.</p>`;
 
-    const wWrap = $("[data-prof-wish-list]", m);
+    const wWrap = $("[data-prof-wish-list]", root);
     wWrap.innerHTML = Wishlist.items.length ? Wishlist.items.map(cardHtml).join("") : `<p class="muted mt-2">No saved items yet. Tap the heart icon on any product to save it here.</p>`;
 
-    const cWrap = $("[data-prof-coupons-list]", m);
+    const cWrap = $("[data-prof-coupons-list]", root);
     cWrap.innerHTML = COUPONS.map(c => `
       <div class="coupon-card">
         <div>
@@ -1219,8 +1160,12 @@
 
       const authTab = t.closest("[data-auth-tab]");
       if (authTab) { setAuthTab(authTab.dataset.authTab); return; }
+      const pfAuth = t.closest("[data-pf-open-auth]");
+      if (pfAuth) { openAuthModal(pfAuth.dataset.pfOpenAuth || "login"); return; }
       const profTab = t.closest("[data-prof-tab]");
       if (profTab) { setProfileTab(profTab.dataset.profTab); return; }
+      const profJump = t.closest("[data-prof-tab-jump]");
+      if (profJump) { setProfileTab(profJump.dataset.profTabJump); return; }
 
       if (t.closest("[data-demo-login]")) {
         Account.save({
@@ -1240,7 +1185,7 @@
       }
       if (t.closest("[data-signout]")) {
         Account.save(null);
-        closeProfileModal();
+        renderProfile();
         toast("You have been signed out");
         return;
       }
@@ -1257,7 +1202,7 @@
         activeCouponCode = useC.dataset.useCoupon;
         toast(`Coupon ${activeCouponCode} ready for checkout`);
         if (Cart.items.length) openCheckout();
-        else { closeProfileModal(); location.href = "collections.html"; }
+        else { location.href = "collections.html"; }
         return;
       }
       if (t.closest("[data-apply-coupon]")) {
@@ -1268,20 +1213,22 @@
       }
 
       const wish = t.closest("[data-wishlist]");
-      if (wish) { e.preventDefault(); e.stopPropagation(); Recent.add(wish.dataset.wishlist); Wishlist.toggle(wish.dataset.wishlist); if ($("#profileModal").classList.contains("is-open")) renderProfile(); return; }
+      if (wish) { e.preventDefault(); e.stopPropagation(); Recent.add(wish.dataset.wishlist); Wishlist.toggle(wish.dataset.wishlist); if ($("[data-profile-page]")) renderProfile(); return; }
       const wRemove = t.closest("[data-wish-remove]");
-      if (wRemove) { Wishlist.remove(wRemove.dataset.wishRemove); return; }
+      if (wRemove) { Wishlist.remove(wRemove.dataset.wishRemove); if ($("[data-profile-page]")) renderProfile(); return; }
       const wToCart = t.closest("[data-wish-to-cart]");
       if (wToCart) {
         const id = wToCart.dataset.wishToCart;
         Cart.add(id);
         Wishlist.remove(id);
+        if ($("[data-profile-page]")) renderProfile();
         return;
       }
       if (t.closest("[data-wishlist-move-all]")) {
         Wishlist.items.slice().forEach(id => Cart.add(id, null, true));
         Wishlist.items = [];
         Wishlist.save();
+        if ($("[data-profile-page]")) renderProfile();
         openCartDrawer();
         toast("All wishlist items moved to cart");
         return;
@@ -1490,13 +1437,12 @@
       if ($("#quickView").classList.contains("is-open")) closeQuickView();
       if ($("#checkoutModal").classList.contains("is-open")) closeCheckout();
       if ($("#authModal").classList.contains("is-open")) closeAuthModal();
-      if ($("#profileModal").classList.contains("is-open")) closeProfileModal();
       if (body.classList.contains("menu-open")) $(".menu-toggle").click();
     });
     window.addEventListener("storage", e => {
       if (e.key === Cart.key) { Cart.load(); Cart.render(); }
-      if (e.key === Wishlist.key) { Wishlist.load(); Wishlist.render(); }
-      if (e.key === Account.key) { Account.load(); Account.syncHeader(); }
+      if (e.key === Wishlist.key) { Wishlist.load(); Wishlist.render(); if ($("[data-profile-page]")) renderProfile(); }
+      if (e.key === Account.key || e.key === "pcn-orders" || e.key === Recent.key) { Account.load(); Recent.load(); Account.syncHeader(); if ($("[data-profile-page]")) renderProfile(); }
     });
   }
 
@@ -2859,6 +2805,24 @@
   }
 
   /* ------------------------------------------------------------------
+     Dedicated Profile Page (profile.html)
+     ------------------------------------------------------------------ */
+  function profilePage() {
+    const root = $("[data-profile-page]");
+    if (!root) return;
+    renderProfile();
+    const initialTab = (location.hash || "").replace(/^#/, "");
+    if (initialTab) setProfileTab(initialTab);
+    window.addEventListener("hashchange", () => {
+      const tab = (location.hash || "").replace(/^#/, "") || "info";
+      setProfileTab(tab);
+    });
+    window.addEventListener("pcn-account-change", () => {
+      renderProfile();
+    });
+  }
+
+  /* ------------------------------------------------------------------
      Init
      ------------------------------------------------------------------ */
   renderLayout();
@@ -2872,6 +2836,7 @@
   homeSearch();
   collectionsPage();
   checkoutPage();
+  profilePage();
   sleepFinder();
   testimonials();
   lightbox();
@@ -2896,6 +2861,7 @@
         PRODUCTS.splice(0, PRODUCTS.length, ...data.products);
         featuredProducts();
         if ($("[data-products]")) collectionsPage();
+        if ($("[data-profile-page]")) renderProfile();
         Cart.render();
         Wishlist.render();
         reveals();
