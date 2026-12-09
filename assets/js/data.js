@@ -67,7 +67,7 @@ window.PRODUCTS = [
   },
   {
     id: "impressions-memory", name: "Impressions Memory Foam", brand: "Sleepwell", category: "mattresses",
-    image: "assets/img/store/store-mattress-mint.jpg", badge: "Plush", featured: 3, price: 26400,
+    image: "assets/img/catalogue/cat-mattress-pocket.jpg", badge: "Plush", featured: 3, price: 26400,
     firmness: "soft", type: "foam",
     summary: "Slow recovery memory foam that cradles pressure points and settles into a gentle, enveloping softness.",
     specs: { Comfort: "Soft to plush", Construction: "Memory foam over support foam", "Ideal for": "Side sleepers, pressure relief", Warranty: "As per Sleepwell brand terms" },
@@ -83,7 +83,7 @@ window.PRODUCTS = [
   },
   {
     id: "dignity-duo", name: "Dignity Duo", brand: "Sleepwell", category: "mattresses",
-    image: "assets/img/store/insta-05.jpg", price: 15900,
+    image: "assets/img/catalogue/cat-mattress-duorest.jpg", price: 15900,
     firmness: "medium", type: "foam",
     summary: "A dual comfort mattress with two distinct feels, one on each side. Flip it to choose the sleep that suits the season.",
     specs: { Comfort: "Dual: soft and firm", Construction: "Reversible foam", "Ideal for": "Changing preferences", Warranty: "As per Sleepwell brand terms" },
@@ -91,7 +91,7 @@ window.PRODUCTS = [
   },
   {
     id: "starlite-profiled", name: "Starlite Profiled Foam", brand: "Sleepwell", category: "mattresses",
-    image: "assets/img/store/store-mattress-aisle.jpg", price: 11200,
+    image: "assets/img/catalogue/cat-mattress-ortho.jpg", price: 11200,
     firmness: "medium", type: "foam",
     summary: "Profiled foam with a gentle egg crate surface that improves airflow and delivers dependable everyday comfort.",
     specs: { Comfort: "Medium", Construction: "Profiled PU foam", "Ideal for": "Everyday value, guest rooms", Warranty: "As per Sleepwell brand terms" },
@@ -101,14 +101,14 @@ window.PRODUCTS = [
   /* ---------------- Sofas ---------------- */
   {
     id: "tailored-three-seater", name: "Tailored Three Seater", brand: "Godrej Interio", category: "sofas",
-    image: "assets/img/store/store-sofa-charcoal.jpg", badge: "New", featured: 4, price: 38500,
+    image: "assets/img/catalogue/cat-sofa-upmods.jpg", badge: "New", featured: 4, price: 38500,
     summary: "Clean lines, deep seats and soft woven upholstery. A quiet centrepiece for the family living room.",
     specs: { Seating: "Three seater", Upholstery: "Woven fabric", Frame: "Engineered and solid wood", Finish: "Multiple fabric options" },
     sizes: ["2 Seater", "3 Seater"]
   },
   {
     id: "classic-sofa-set", name: "Classic Sofa Set", brand: "Godrej Interio", category: "sofas",
-    image: "assets/img/store/store-sofa-tan.jpg", featured: 5, price: 54000,
+    image: "assets/img/store/store-luggage-4.jpg", featured: 5, price: 54000,
     summary: "A generous sofa set in soft tan upholstery with a matching coffee table, made for long evenings and full houses.",
     specs: { Seating: "Three plus two", Upholstery: "Fabric", Frame: "Engineered and solid wood", Finish: "Multiple colourways" },
     sizes: ["3 Seater", "3 + 2 Set", "3 + 1 + 1 Set"]
@@ -131,7 +131,7 @@ window.PRODUCTS = [
   /* ---------------- Beds ---------------- */
   {
     id: "upholstered-king", name: "Upholstered King Bed", brand: "Godrej Interio", category: "beds",
-    image: "assets/img/store/store-carved-cot.jpg", badge: "Signature", featured: 6, price: 42500,
+    image: "assets/img/catalogue/cat-bed-float.jpg", badge: "Signature", featured: 6, price: 42500,
     summary: "A tall padded headboard and tailored frame bring hotel calm to the bedroom.",
     specs: { Size: "King and queen", Headboard: "Padded fabric", Frame: "Engineered wood", Storage: "Optional" },
     sizes: ["Queen", "King"]
@@ -143,14 +143,21 @@ window.PRODUCTS = [
     specs: { Size: "Double, queen and king", Material: "Solid wood", Headboard: "Carved medallion", Finish: "Natural polish" },
     sizes: ["Double", "Queen", "King"]
   },
+  {
+    id: "upmods-storage-bed", name: "Upmods NX Storage Bed", brand: "Godrej Interio", category: "beds",
+    image: "assets/img/catalogue/cat-bed-upmods.jpg", badge: "Storage", price: 39500,
+    summary: "A thoughtful engineered wood bed with under-bed storage and warm dual-tone headboard built for modern bedrooms.",
+    specs: { Size: "Queen and king", Storage: "Hydraulic / box storage", Frame: "Engineered wood", Finish: "Walnut and ivory" },
+    sizes: ["Queen", "King"]
+  },
 
   /* ---------------- Storage ---------------- */
   {
-    id: "sliding-wardrobe", name: "Godrej Wardrobe Range", brand: "Godrej Interio", category: "storage",
-    image: "assets/img/store/store-aisle.jpg", featured: 7, price: 39900,
-    summary: "Spacious wardrobes with a thoughtful interior of hanging, shelving and locker space across modern finishes.",
-    specs: { Doors: "Two or three door", Interior: "Hanging, shelves, drawers", Finish: "Multiple finishes", Locking: "Central lock" },
-    sizes: ["2 Door", "3 Door"]
+    id: "sliding-wardrobe", name: "Godrej Kreation Wardrobe", brand: "Godrej Interio", category: "storage",
+    image: "assets/img/catalogue/cat-wardrobe-kreation.jpg", featured: 7, price: 39900,
+    summary: "Spacious modular wardrobes with a thoughtful interior of hanging, shelving and locker space across modern finishes.",
+    specs: { Doors: "Two, three or four door", Interior: "Hanging, shelves, drawers", Finish: "Multiple finishes", Locking: "Central lock" },
+    sizes: ["2 Door", "3 Door", "4 Door"]
   },
   {
     id: "steel-almirah", name: "Godrej Steel Almirah", brand: "Godrej Interio", category: "storage",
@@ -166,20 +173,27 @@ window.PRODUCTS = [
     specs: { Build: "High strength steel", Lock: "Key or digital", Mounting: "Floor bolting", Sizes: "Multiple capacities" },
     sizes: ["Key lock", "Digital"]
   },
+  {
+    id: "ergonomic-high-back", name: "Godrej Slimline Locker Cabinet", brand: "Godrej", category: "lockers-locks",
+    image: "assets/img/catalogue/cat-almirah-slimline.jpg", badge: "Multi-Point Lock", price: 31200,
+    summary: "Powder-coated steel 3-door locker almirah with secret vault compartment, full-length mirror and multi-point security lock.",
+    specs: { Range: "Slimline Locker Series", Build: "High-grade CRCA steel", Mirror: "Full-length door mirror", Warranty: "Brand warranty" },
+    sizes: ["2 Door", "3 Door"]
+  },
 
   /* ---------------- Home & Office Furnitures ---------------- */
   {
     id: "six-seater-dining", name: "Six Seater Dining", brand: "Godrej Interio", category: "office",
-    image: "assets/img/store/store-dining-wood.jpg", featured: 8, price: 48500,
+    image: "assets/img/catalogue/cat-dining-six.jpg", featured: 8, price: 48500,
     summary: "A warm wood table with upholstered chairs, sized for festive meals and everyday gatherings.",
     specs: { Seating: "Six", Table: "Wood finish", Chairs: "Upholstered", Finish: "Walnut" },
     sizes: ["6 Seater"]
   },
   {
     id: "four-seater-dining", name: "Four Seater Dining", brand: "Godrej Interio", category: "office",
-    image: "assets/img/store/store-dining-wood.jpg", price: 31500,
-    summary: "A compact dark wood dining set with cushioned chairs that keeps conversation close.",
-    specs: { Seating: "Four", Table: "Dark wood finish", Chairs: "Cushioned", Finish: "Walnut" },
+    image: "assets/img/catalogue/cat-dining-four.jpg", price: 31500,
+    summary: "A compact modern dining set with sculpted upholstered chairs that keeps conversation close.",
+    specs: { Seating: "Four", Table: "Tempered glass and wood", Chairs: "Cushioned", Finish: "Dark walnut" },
     sizes: ["4 Seater"]
   },
   {
@@ -190,26 +204,40 @@ window.PRODUCTS = [
     sizes: ["4 Seater"]
   },
   {
-    id: "ergonomic-high-back", name: "Godrej Digital Safe and Lock", brand: "Godrej", category: "lockers-locks",
-    image: "assets/img/store/insta-12.jpg", badge: "Digital Lock", price: 14200,
-    summary: "Digital safes, electronic locks and home security lockers built for peace of mind at home or office.",
-    specs: { Range: "Digital safes and locks", Build: "Commercial grade steel", Warranty: "Brand warranty", Finish: "Multiple options" },
+    id: "study-workstation", name: "Home Office Study Desk", brand: "Godrej Interio", category: "office",
+    image: "assets/img/catalogue/cat-office-desk.jpg", badge: "Work From Home", price: 18900,
+    summary: "Ergonomic home and office workstation with integrated overhead storage and clean cable routing.",
+    specs: { Material: "Engineered wood", Storage: "Side cabinet and shelving", Use: "Study and home office", Finish: "Warm walnut" },
     sizes: ["Standard"]
+  },
+  {
+    id: "virtue-work-chair", name: "Virtue Ergonomic Work Chair", brand: "Godrej Interio", category: "office",
+    image: "assets/img/catalogue/cat-office-chair.jpg", price: 8950,
+    summary: "Breathable mesh backrest with contoured lumbar support, pneumatic height lift and smooth-rolling castors.",
+    specs: { Backrest: "Breathable mesh", Base: "5-star nylon swivel", Adjustment: "Gas lift and tilt", Colour: "Matte black" },
+    sizes: ["Mid Back", "High Back"]
   },
 
   /* ---------------- Home Essentials / Decors ---------------- */
   {
-    id: "contour-pillow", name: "Sleepwell Comforters and Pillows", brand: "Sleepwell", category: "home-essentials",
-    image: "assets/img/store/insta-02.jpg", price: 1650,
-    summary: "Supportive pillows and soft comforters in fibre and memory foam, matched to how you sleep.",
-    specs: { Fill: "Fibre or memory foam", Cover: "Removable, washable", Profile: "Standard and contour", Pack: "Single and pair" },
+    id: "meraki-living-unit", name: "Meraki Living & Decor Unit", brand: "Godrej Interio", category: "home-essentials",
+    image: "assets/img/catalogue/cat-living-decor.jpg", badge: "Living Decor", price: 34500,
+    summary: "Architectural media wall unit with open display shelves, soft-close cabinets and warm dual-tone walnut finish.",
+    specs: { Use: "Entertainment and display", Material: "Pre-laminated board", Storage: "Closed and open shelving", Finish: "Walnut and ivory" },
+    sizes: ["Standard", "Full Wall"]
+  },
+  {
+    id: "contour-pillow", name: "Sleepwell & Interio Pillows", brand: "Sleepwell", category: "home-essentials",
+    image: "assets/img/catalogue/cat-pillow-studio.jpg", price: 1650,
+    summary: "Supportive pillows and soft comforters in microfibre and memory foam, matched to how you sleep.",
+    specs: { Fill: "Microfibre or memory foam", Cover: "Removable, washable", Profile: "Standard and contour", Pack: "Single and pair" },
     sizes: ["Standard", "Contour"]
   },
   {
     id: "mattress-protector", name: "Protector and Bedding", brand: "Sleepwell", category: "home-essentials",
-    image: "assets/img/store/insta-09.jpg", price: 2450,
-    summary: "Waterproof protectors, comforters and bedsheets to keep your mattress and your nights fresh.",
-    specs: { Protector: "Waterproof, breathable", Comforter: "Microfibre fill", Care: "Machine washable", Sizes: "All mattress sizes" },
+    image: "assets/img/catalogue/cat-mattress-latex.jpg", price: 2450,
+    summary: "Waterproof breathable protectors, quilted covers and comforters to keep your mattress and nights fresh.",
+    specs: { Protector: "Waterproof, breathable", Fabric: "Soft knitted cotton blend", Care: "Machine washable", Sizes: "All mattress sizes" },
     sizes: ["Single", "Double", "Queen", "King"]
   },
 
