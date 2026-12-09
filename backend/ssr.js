@@ -256,6 +256,31 @@ const SSR_PAGES = new Set([
   "terms.html"
 ]);
 
+function buildCanonicalUrl(req, fileName, products = []) {
+  const configured = (process.env.SITE_URL || "").replace(/\/+$/, "");
+  const rawHost = String(req.get("x-forwarded-host") || req.get("host") || "").split(",")[0].trim();
+  const host = /^[a-z0-9.-]+(?::\d+)?$/i.test(rawHost) ? rawHost : "";
+  const isLocal = !host || /^(localhost|127\.0\.0\.1)(:\d+)?$/i.test(host);
+  const rawProto = String(req.get("x-forwarded-proto") || req.protocol || "https").split(",")[0].trim().toLowerCase();
+  const proto = rawProto === "http" ? "http" : "https";
+  const base = configured || (isLocal ? "https://kungumapriyaamkp.github.io/PCNF-Furni" : `${proto}://${host}`);
+  const pathPart = fileName === "index.html" ? "/" : `/${fileName}`;
+  if (fileName === "collections.html") {
+    const cat = String(req.query.cat || "").trim();
+    const brand = String(req.query.brand || "").trim();
+    if (cat && CATEGORIES.some((c) => c.id === cat)) {
+      return `${base}/collections.html?cat=${encodeURIComponent(cat)}`;
+    }
+    if (brand && brand.toLowerCase() !== "all") {
+      const matched = products.find((p) => p.brand && p.brand.toLowerCase() === brand.toLowerCase());
+      if (matched) {
+        return `${base}/collections.html?brand=${encodeURIComponent(matched.brand)}`;
+      }
+    }
+  }
+  return `${base}${pathPart}`;
+}
+
 async function renderPage(req, res, fileName) {
   try {
     let html = readTemplate(fileName);
@@ -264,6 +289,14 @@ async function renderPage(req, res, fileName) {
       getLiveProducts(),
       resolveSessionUser(req)
     ]);
+    const canonicalUrl = buildCanonicalUrl(req, fileName, products);
+    if (/<link rel="canonical" href="[^"]*">/.test(html)) {
+      html = html.replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${esc(canonicalUrl)}">`);
+    } else {
+      html = html.replace("</head>", `  <link rel="canonical" href="${esc(canonicalUrl)}">\n</head>`);
+    }
+    html = html.replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${esc(canonicalUrl)}">`);
+    res.set("Link", `<${canonicalUrl}>; rel="canonical"`);
 
     const ssrState = {
       ssr: true,
