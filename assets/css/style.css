@@ -1551,7 +1551,7 @@ h1, h2, h3, h4, h5, p, figure, blockquote { margin: 0; }
 [hidden] { display: none !important; }
 
 .co-hero {
-  padding: 84px 0 18px;
+  padding: calc(var(--header-h) + 32px) 0 26px;
   border-bottom: 1px solid rgba(21,18,15,.08);
   background: rgba(247,243,236,.8);
 }
@@ -2008,7 +2008,7 @@ h1, h2, h3, h4, h5, p, figure, blockquote { margin: 0; }
   .co-summary-col { position: static; order: -1; }
 }
 @media (max-width: 680px) {
-  .co-hero { padding: 84px 0 20px; }
+  .co-hero { padding: 92px 0 22px; }
   .co-fulfil-row, .co-pay-tabs, .co-row-2, .co-row-3 { grid-template-columns: 1fr; }
   .co-card, .co-receipt { padding: 20px 18px; }
   .co-summary-body { padding: 20px 18px 16px; }
