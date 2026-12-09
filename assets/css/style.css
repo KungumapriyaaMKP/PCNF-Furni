@@ -836,8 +836,8 @@ h1, h2, h3, h4, h5, p, figure, blockquote { margin: 0; }
 }
 .float-btn:hover { transform: translateY(-4px); background: var(--brass); }
 .float-btn svg { width: 22px; height: 22px; }
-.float-btn.whatsapp { background: var(--brass); }
-.float-btn.whatsapp:hover { background: var(--ink); }
+.float-btn.whatsapp { background: #25D366; color: #ffffff; box-shadow: 0 12px 28px rgba(37, 211, 102, .35); }
+.float-btn.whatsapp:hover { background: #1ebe5d; color: #ffffff; }
 .float-btn.to-top { opacity: 0; pointer-events: none; transform: translateY(10px); }
 .float-btn.to-top.is-visible { opacity: 1; pointer-events: auto; transform: none; }
 .float-btn.to-top svg { width: 14px; height: 18px; }
