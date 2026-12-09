@@ -838,6 +838,23 @@ h1, h2, h3, h4, h5, p, figure, blockquote { margin: 0; }
 .float-btn svg { width: 22px; height: 22px; }
 .float-btn.whatsapp { background: #25D366; color: #ffffff; box-shadow: 0 12px 28px rgba(37, 211, 102, .35); }
 .float-btn.whatsapp:hover { background: #1ebe5d; color: #ffffff; }
+.btn[data-insta] {
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  border-color: transparent;
+  color: #ffffff;
+  border-radius: 999px;
+  box-shadow: 0 10px 24px rgba(220, 39, 67, .28);
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease), filter .3s var(--ease);
+}
+.btn[data-insta]::before { display: none; }
+.btn[data-insta]:hover {
+  color: #ffffff;
+  border-color: transparent;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(220, 39, 67, .38);
+  filter: brightness(1.06);
+}
+.btn[data-insta] svg { width: 16px; height: 16px; flex: none; }
 .float-btn.to-top { opacity: 0; pointer-events: none; transform: translateY(10px); }
 .float-btn.to-top.is-visible { opacity: 1; pointer-events: auto; transform: none; }
 .float-btn.to-top svg { width: 14px; height: 18px; }
