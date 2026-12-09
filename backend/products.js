@@ -5,6 +5,7 @@ const multer = require("multer");
 const { z } = require("zod");
 const { supabase } = require("./db");
 const { requireAdmin } = require("./auth");
+const { invalidateProductCache } = require("./ssr");
 
 const router = express.Router();
 
@@ -98,6 +99,7 @@ router.post("/", requireAdmin, async (req, res) => {
       }
       throw error;
     }
+    invalidateProductCache();
     return res.status(201).json({ product: data });
   } catch (err) {
     console.error("POST /api/products error:", err.message);
@@ -122,6 +124,7 @@ router.put("/:id", requireAdmin, async (req, res) => {
 
     if (error) throw error;
     if (!data) return res.status(404).json({ error: "Product not found" });
+    invalidateProductCache();
     return res.json({ product: data });
   } catch (err) {
     console.error("PUT /api/products error:", err.message);
@@ -146,6 +149,7 @@ router.patch("/:id/stock", requireAdmin, async (req, res) => {
 
     if (error) throw error;
     if (!data) return res.status(404).json({ error: "Product not found" });
+    invalidateProductCache();
     return res.json({ product: data });
   } catch (err) {
     console.error("PATCH /api/products/stock error:", err.message);
@@ -158,6 +162,7 @@ router.delete("/:id", requireAdmin, async (req, res) => {
   try {
     const { error } = await supabase.from("products").delete().eq("id", req.params.id);
     if (error) throw error;
+    invalidateProductCache();
     return res.json({ ok: true });
   } catch (err) {
     console.error("DELETE /api/products error:", err.message);

@@ -5,14 +5,19 @@
   "use strict";
 
   const SITE = window.SITE;
+  const SSR = window.__SSR_STATE__ || null;
   const PRODUCTS = window.PRODUCTS || [];
-  try {
-    const adminSaved = JSON.parse(localStorage.getItem("pcn-admin-products") || "null");
-    if (Array.isArray(adminSaved) && adminSaved.length) {
-      const catFix = { dining: "office", "sleep-essentials": "home-essentials" };
-      PRODUCTS.splice(0, PRODUCTS.length, ...adminSaved.map(p => (catFix[p.category] ? { ...p, category: catFix[p.category] } : p)));
-    }
-  } catch (_) {}
+  if (SSR && Array.isArray(SSR.products) && SSR.products.length) {
+    PRODUCTS.splice(0, PRODUCTS.length, ...SSR.products);
+  } else {
+    try {
+      const adminSaved = JSON.parse(localStorage.getItem("pcn-admin-products") || "null");
+      if (Array.isArray(adminSaved) && adminSaved.length) {
+        const catFix = { dining: "office", "sleep-essentials": "home-essentials" };
+        PRODUCTS.splice(0, PRODUCTS.length, ...adminSaved.map(p => (catFix[p.category] ? { ...p, category: catFix[p.category] } : p)));
+      }
+    } catch (_) {}
+  }
   const CATEGORIES = window.CATEGORIES || [];
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
@@ -940,7 +945,18 @@
     key: "pcn-user",
     usersKey: "pcn-users",
     user: null,
-    load() { try { this.user = JSON.parse(localStorage.getItem(this.key)) || null; } catch (e) { this.user = null; } },
+    load() {
+      if (SSR && SSR.ssr) {
+        this.user = SSR.user ? { ...SSR.user, tier: "Member" } : null;
+        if (Array.isArray(SSR.orders)) this.remoteOrders = SSR.orders;
+        try {
+          if (this.user) localStorage.setItem(this.key, JSON.stringify(this.user));
+          else localStorage.removeItem(this.key);
+        } catch (_) {}
+        return;
+      }
+      try { this.user = JSON.parse(localStorage.getItem(this.key)) || null; } catch (e) { this.user = null; }
+    },
     save(u) {
       this.user = u;
       try {
@@ -1760,6 +1776,10 @@
   function featuredProducts() {
     const wrap = $("[data-featured]");
     if (!wrap) return;
+    if (wrap.dataset.ssr === "1" && wrap.children.length) {
+      delete wrap.dataset.ssr;
+      return;
+    }
     const list = PRODUCTS.filter(p => p.featured).sort((a, b) => a.featured - b.featured).slice(0, Number(wrap.dataset.featured) || 6);
     wrap.innerHTML = list.map(productCard).join("");
   }
@@ -1909,7 +1929,14 @@
       if (state.q) searchEl.value = state.q;
       searchEl.addEventListener("input", e => { clearTimeout(deb); deb = setTimeout(() => { state.q = e.target.value.trim(); draw(); }, 180); });
     }
-    draw();
+    if (grid.dataset.ssr === "1" && grid.children.length) {
+      delete grid.dataset.ssr;
+      $$(".chip", chips).forEach(c => c.classList.toggle("is-active", c.dataset.cat === state.cat));
+      Cart.render();
+      Wishlist.render();
+    } else {
+      draw();
+    }
     grid.addEventListener("keydown", e => {
       if ((e.key === "Enter" || e.key === " ") && e.target.matches(".product-media")) { e.preventDefault(); openQuickView(e.target.dataset.quickview); }
     });
@@ -3108,6 +3135,10 @@
 
     const orderParam = new URLSearchParams(location.search).get("order");
     if (orderParam) {
+      if (SSR && SSR.trackedOrder && SSR.trackedOrder.orderId === orderParam) {
+        showConfirmation(SSR.trackedOrder);
+        return;
+      }
       const found = Account.orders().find(o => o.orderId === orderParam);
       if (found) {
         showConfirmation(found);
@@ -3176,6 +3207,7 @@
 
   /* Live Backend Sync: Products, Real JWT Session, and Member Orders */
   (async function syncBackendState() {
+    if (SSR && SSR.ssr) return;
     // 1. Sync live catalogue & real inventory from Supabase
     try {
       const res = await fetch("/api/products");

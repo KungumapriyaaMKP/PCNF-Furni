@@ -9,6 +9,7 @@ const { productsRouter } = require("./products");
 const { customersRouter } = require("./customers");
 const { ordersRouter } = require("./orders");
 const { enquiriesRouter } = require("./enquiries");
+const { ssrMiddleware } = require("./ssr");
 const { supabase } = require("./db");
 
 const app = express();
@@ -51,7 +52,10 @@ app.use("/api/customers", customersRouter);
 app.use("/api/orders", ordersRouter);
 app.use("/api/enquiries", enquiriesRouter);
 
-// Static Frontend (repo root)
+// Server-Side Rendered Storefront Pages (SEO + Live Supabase Data)
+app.use(ssrMiddleware);
+
+// Static Frontend Assets (CSS, JS, Images, Admin)
 app.use(express.static(ROOT, { extensions: ["html"] }));
 
 app.use((req, res) => {

@@ -3,6 +3,7 @@ const rateLimit = require("express-rate-limit");
 const { z } = require("zod");
 const { supabase } = require("./db");
 const { requireAuth, requireAdmin, optionalAuth } = require("./auth");
+const { invalidateProductCache } = require("./ssr");
 
 const router = express.Router();
 
@@ -197,6 +198,7 @@ router.post("/", orderLimiter, optionalAuth, async (req, res) => {
         .eq("id", prodId);
       if (stockErr) throw stockErr;
     }
+    invalidateProductCache();
 
     const { data: created, error: insErr } = await supabase
       .from("orders")
@@ -374,6 +376,7 @@ router.patch("/:id/status", requireAdmin, async (req, res) => {
       .single();
 
     if (updErr) throw updErr;
+    if (prevCancelled !== nowCancelled) invalidateProductCache();
     return res.json({ order: serializeOrder(updated) });
   } catch (err) {
     console.error("PATCH /api/orders/status error:", err.message);

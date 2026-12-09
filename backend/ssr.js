@@ -1,0 +1,402 @@
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+const jwt = require("jsonwebtoken");
+const { supabase } = require("./db");
+
+const ROOT = path.join(__dirname, "..");
+const COOKIE_NAME = "pcnf_token";
+const CACHE_TTL_MS = 30 * 1000;
+
+const CATEGORIES = [
+  { id: "lockers-locks", label: "Lockers & Locks", brand: "Godrej" },
+  { id: "travel", label: "Bags and Luggage", brand: "American Tourister" },
+  { id: "mattresses", label: "Mattresses", brand: "Sleepwell" },
+  { id: "beds", label: "Cot / Beds", brand: "Godrej Interio" },
+  { id: "storage", label: "Wardrobes & Storage", brand: "Godrej Interio" },
+  { id: "sofas", label: "Sofas & Seating", brand: "Godrej Interio" },
+  { id: "office", label: "Home & Office Furnitures", brand: "Godrej Interio" },
+  { id: "home-essentials", label: "Home Essentials / Decors", brand: "PCNF" }
+];
+
+const HEART_SVG =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><path d="M12 20.5s-7.5-4.7-9.3-9A5.4 5.4 0 0 1 12 6a5.4 5.4 0 0 1 9.3 5.5c-1.8 4.3-9.3 9-9.3 9z"/></svg>';
+
+let fallbackProductsCache = null;
+let productsCache = { items: null, expiresAt: 0 };
+const templateCache = new Map();
+
+function invalidateProductCache() {
+  productsCache = { items: null, expiresAt: 0 };
+}
+
+function getFallbackProducts() {
+  if (fallbackProductsCache) return fallbackProductsCache;
+  try {
+    const sandbox = { window: {} };
+    vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets", "js", "data.js"), "utf8"), sandbox);
+    fallbackProductsCache = Array.isArray(sandbox.window.PRODUCTS) ? sandbox.window.PRODUCTS : [];
+  } catch (_) {
+    fallbackProductsCache = [];
+  }
+  return fallbackProductsCache;
+}
+
+async function getLiveProducts() {
+  const now = Date.now();
+  if (productsCache.items && now < productsCache.expiresAt) {
+    return productsCache.items;
+  }
+  try {
+    const { data, error } = await supabase
+      .from("products")
+      .select("*")
+      .order("featured", { ascending: true, nullsFirst: false })
+      .order("created_at", { ascending: false });
+    if (!error && Array.isArray(data) && data.length) {
+      productsCache = { items: data, expiresAt: now + CACHE_TTL_MS };
+      return data;
+    }
+  } catch (_) {}
+  return getFallbackProducts();
+}
+
+function readTemplate(fileName) {
+  if (process.env.NODE_ENV === "production" && templateCache.has(fileName)) {
+    return templateCache.get(fileName);
+  }
+  const fullPath = path.join(ROOT, fileName);
+  const html = fs.readFileSync(fullPath, "utf8");
+  if (process.env.NODE_ENV === "production") {
+    templateCache.set(fileName, html);
+  }
+  return html;
+}
+
+function esc(str) {
+  return String(str == null ? "" : str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function safeJson(obj) {
+  return JSON.stringify(obj)
+    .replace(/</g, "\\u003c")
+    .replace(/>/g, "\\u003e")
+    .replace(/&/g, "\\u0026")
+    .replace(/\u2028/g, "\\u2028")
+    .replace(/\u2029/g, "\\u2029");
+}
+
+function fmtPrice(n) {
+  return "\u20B9" + Number(n || 0).toLocaleString("en-IN");
+}
+
+function renderProductCard(p, k) {
+  const cat = CATEGORIES.find((c) => c.id === p.category) || {};
+  const stock = typeof p.stock === "number" ? p.stock : 10;
+  const oos = stock === 0;
+  const badgeLabel = oos ? "Out of Stock" : stock <= 3 ? `Only ${stock} Left` : p.badge;
+  const searchAttr = `${(p.name || "").toLowerCase()} ${(p.brand || "").toLowerCase()} ${(cat.label || "").toLowerCase()}`;
+
+  return `<article class="product reveal is-in" data-delay="${(k % 3) + 1}" data-cat="${esc(p.category)}" data-brand="${esc(p.brand)}" data-name="${esc(searchAttr)}">
+      <div class="product-media" data-quickview="${esc(p.id)}" data-cursor="view" role="button" tabindex="0" aria-label="View details for ${esc(p.name)}">
+        ${badgeLabel ? `<span class="product-badge">${esc(badgeLabel)}</span>` : ""}
+        <button class="wishlist-btn" type="button" data-wishlist="${esc(p.id)}" aria-label="Save ${esc(p.name)} to wishlist" aria-pressed="false">${HEART_SVG}</button>
+        <img src="${esc(p.image)}" alt="${esc(p.name)} by ${esc(p.brand)}" loading="${k < 3 ? "eager" : "lazy"}" decoding="async">
+        <div class="product-actions">
+          <button type="button" data-add="${esc(p.id)}"${oos ? " disabled" : ""}>${oos ? "Out of Stock" : "Add to Cart"}</button>
+          <button type="button" class="buy-btn" data-buy="${esc(p.id)}"${oos ? " disabled" : ""}>Buy Now</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div><h3 data-quickview="${esc(p.id)}">${esc(p.name)}</h3><p>${esc(p.brand)} . ${esc(cat.label || "")}</p></div>
+        <span class="price">${fmtPrice(p.price)}</span>
+      </div>
+    </article>`;
+}
+
+function buildItemListJsonLd(products) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    numberOfItems: products.length,
+    itemListElement: products.slice(0, 24).map((p, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      item: {
+        "@type": "Product",
+        name: `${p.brand} ${p.name}`,
+        image: p.image,
+        description: p.summary || p.name,
+        brand: { "@type": "Brand", name: p.brand },
+        offers: {
+          "@type": "Offer",
+          priceCurrency: "INR",
+          price: Number(p.price || 0),
+          availability:
+            typeof p.stock === "number" && p.stock <= 0
+              ? "https://schema.org/OutOfStock"
+              : "https://schema.org/InStock"
+        }
+      }
+    }))
+  };
+}
+
+async function resolveSessionUser(req) {
+  const token = req.cookies && req.cookies[COOKIE_NAME];
+  const secret = process.env.JWT_SECRET;
+  if (!token || !secret) return null;
+  try {
+    const decoded = jwt.verify(token, secret);
+    const { data: user } = await supabase
+      .from("users")
+      .select("id, name, email, phone, address, city, pin, role, created_at")
+      .eq("id", decoded.sub)
+      .maybeSingle();
+    return user || null;
+  } catch (_) {
+    return null;
+  }
+}
+
+async function fetchUserOrders(user) {
+  if (!user) return [];
+  try {
+    const { data } = await supabase
+      .from("orders")
+      .select("*")
+      .or(`user_id.eq.${user.id},customer_email.eq.${user.email}`)
+      .order("created_at", { ascending: false })
+      .limit(50);
+    return (data || []).map((row) => {
+      const total = Math.round((row.amount_paise || 0) / 100);
+      return {
+        id: row.id,
+        orderId: row.order_ref || `PCN-${String(row.id).padStart(6, "0")}`,
+        status: row.status || "Confirmed",
+        paymentStatus: row.payment_status || "pending",
+        items: Array.isArray(row.items) ? row.items : [],
+        subtotal: Number(row.subtotal || total),
+        discount: Number(row.discount || 0),
+        coupon: row.coupon_code || "",
+        gst: Number(row.gst_amount || Math.round(total - total / 1.18)),
+        total,
+        customer: {
+          name: row.customer_name || "",
+          phone: row.customer_phone || "",
+          email: row.customer_email || "",
+          address: row.shipping_address || "",
+          city: row.city || "Thoothukudi",
+          pin: row.pin || "628002",
+          notes: row.notes || "",
+          payment: row.payment_method || "Pay on Delivery"
+        },
+        at: row.created_at
+      };
+    });
+  } catch (_) {
+    return [];
+  }
+}
+
+async function fetchTrackedOrder(orderRef, user) {
+  const ref = String(orderRef || "").trim().toUpperCase();
+  if (!ref || !ref.startsWith("PCN-")) return null;
+  try {
+    const { data: row } = await supabase.from("orders").select("*").eq("order_ref", ref).maybeSingle();
+    if (!row) return null;
+    const total = Math.round((row.amount_paise || 0) / 100);
+    const isOwnerOrAdmin =
+      user &&
+      (user.role === "admin" ||
+        user.id === row.user_id ||
+        (row.customer_email && user.email === row.customer_email.toLowerCase()));
+    const rawPhone = row.customer_phone || "";
+    return {
+      id: row.id,
+      orderId: row.order_ref || ref,
+      status: row.status || "Confirmed",
+      items: Array.isArray(row.items) ? row.items : [],
+      subtotal: Number(row.subtotal || total),
+      discount: Number(row.discount || 0),
+      coupon: row.coupon_code || "",
+      gst: Number(row.gst_amount || Math.round(total - total / 1.18)),
+      total,
+      customer: {
+        name: row.customer_name || "",
+        phone: isOwnerOrAdmin ? rawPhone : rawPhone.replace(/\d(?=\d{4})/g, "*"),
+        email: isOwnerOrAdmin ? row.customer_email || "" : "",
+        address: row.shipping_address || "",
+        city: row.city || "Thoothukudi",
+        pin: row.pin || "628002",
+        notes: row.notes || "",
+        payment: row.payment_method || "Showroom Order"
+      },
+      at: row.created_at
+    };
+  } catch (_) {
+    return null;
+  }
+}
+
+const SSR_PAGES = new Set([
+  "index.html",
+  "collections.html",
+  "about.html",
+  "sleep-finder.html",
+  "contact.html",
+  "checkout.html",
+  "profile.html",
+  "privacy.html",
+  "terms.html"
+]);
+
+async function renderPage(req, res, fileName) {
+  try {
+    let html = readTemplate(fileName);
+    const years = Math.max(79, new Date().getFullYear() - 1947);
+    const [products, sessionUser] = await Promise.all([
+      getLiveProducts(),
+      resolveSessionUser(req)
+    ]);
+
+    const ssrState = {
+      ssr: true,
+      renderedAt: new Date().toISOString(),
+      products,
+      user: sessionUser,
+      orders: null,
+      trackedOrder: null
+    };
+
+    let extraHead = "";
+
+    // Replace dynamic years count server-side
+    html = html.replace(/<span data-years>\d+<\/span>/g, `<span data-years>${years}</span>`);
+
+    if (fileName === "index.html") {
+      const featured = products
+        .filter((p) => p.featured)
+        .sort((a, b) => Number(a.featured) - Number(b.featured))
+        .slice(0, 6);
+      const renderedCards = (featured.length ? featured : products.slice(0, 6))
+        .map((p, k) => renderProductCard(p, k))
+        .join("");
+      html = html.replace(
+        '<div class="products" data-featured="6"></div>',
+        `<div class="products" data-featured="6" data-ssr="1">${renderedCards}</div>`
+      );
+      extraHead += `\n  <script type="application/ld+json">${safeJson(buildItemListJsonLd(featured.length ? featured : products))}</script>`;
+    }
+
+    if (fileName === "collections.html") {
+      const cat = String(req.query.cat || "all").trim();
+      const brand = String(req.query.brand || "all").trim();
+      const q = String(req.query.q || "").trim();
+
+      let filtered = products.slice();
+      if (cat && cat !== "all") filtered = filtered.filter((p) => p.category === cat);
+      if (brand && brand !== "all") filtered = filtered.filter((p) => p.brand === brand);
+      if (q) {
+        const low = q.toLowerCase();
+        filtered = filtered.filter((p) => `${p.name} ${p.brand} ${p.summary || ""}`.toLowerCase().includes(low));
+      }
+
+      // Render category chips server-side
+      const chipsHtml = [
+        `<button class="chip${cat === "all" ? " is-active" : ""}" type="button" data-cat="all">All</button>`
+      ]
+        .concat(
+          CATEGORIES.map(
+            (c) => `<button class="chip${cat === c.id ? " is-active" : ""}" type="button" data-cat="${esc(c.id)}">${esc(c.label)}</button>`
+          )
+        )
+        .join("");
+
+      html = html.replace(
+        '<div class="filter-bar" data-cat-chips role="tablist" aria-label="Filter by category"></div>',
+        `<div class="filter-bar" data-cat-chips role="tablist" aria-label="Filter by category">${chipsHtml}</div>`
+      );
+
+      const gridHtml = filtered.length
+        ? filtered.map((p, k) => renderProductCard(p, k)).join("")
+        : '<div class="center" style="grid-column:1/-1;padding:64px 0"><p class="h3">No pieces match that filter.</p><p class="muted mt-2">Try clearing your search or choosing another category.</p></div>';
+
+      html = html.replace(
+        '<div class="products" data-products></div>',
+        `<div class="products" data-products data-ssr="1">${gridHtml}</div>`
+      );
+
+      // Dynamic SEO title & H1 for filtered category/brand URLs
+      const catObj = CATEGORIES.find((c) => c.id === cat);
+      if (catObj) {
+        html = html.replace(
+          /<title>.*?<\/title>/,
+          `<title>${esc(catObj.label)} | P Chinnakannu Nadar Firm, Thoothukudi</title>`
+        );
+        html = html.replace(
+          '<span data-cat-title>The full <em>collection</em></span>',
+          `<span data-cat-title>${esc(catObj.label)} <em>collection</em></span>`
+        );
+      } else if (brand && brand !== "all") {
+        html = html.replace(
+          /<title>.*?<\/title>/,
+          `<title>${esc(brand)} Collection | P Chinnakannu Nadar Firm, Thoothukudi</title>`
+        );
+        html = html.replace(
+          '<span data-cat-title>The full <em>collection</em></span>',
+          `<span data-cat-title>${esc(brand)} <em>collection</em></span>`
+        );
+      }
+
+      extraHead += `\n  <script type="application/ld+json">${safeJson(buildItemListJsonLd(filtered))}</script>`;
+    }
+
+    if (fileName === "profile.html" && sessionUser) {
+      ssrState.orders = await fetchUserOrders(sessionUser);
+    }
+
+    if (fileName === "checkout.html" && req.query.order) {
+      ssrState.trackedOrder = await fetchTrackedOrder(req.query.order, sessionUser);
+    }
+
+    // Inject XSS-safe SSR hydration payload right before </head>
+    const stateScript = `\n  <script>window.__SSR_STATE__=${safeJson(ssrState)};</script>`;
+    html = html.replace("</head>", `${extraHead}${stateScript}\n</head>`);
+
+    const isPrivate = fileName === "profile.html" || fileName === "checkout.html" || Boolean(sessionUser);
+    res.setHeader("Content-Type", "text/html; charset=utf-8");
+    res.setHeader("X-Rendered-By", "PCNF-SSR");
+    res.setHeader(
+      "Cache-Control",
+      isPrivate ? "private, no-store" : "public, max-age=0, s-maxage=30, stale-while-revalidate=300"
+    );
+    return res.status(200).send(html);
+  } catch (err) {
+    console.error(`SSR error (${fileName}):`, err.message);
+    return res.sendFile(path.join(ROOT, fileName));
+  }
+}
+
+function ssrMiddleware(req, res, next) {
+  if (req.method !== "GET") return next();
+  const cleanPath = req.path;
+  if (cleanPath === "/" || cleanPath === "/index.html") {
+    return renderPage(req, res, "index.html");
+  }
+  const fileName = cleanPath.replace(/^\/+/, "");
+  if (SSR_PAGES.has(fileName)) {
+    return renderPage(req, res, fileName);
+  }
+  if (!fileName.includes(".") && SSR_PAGES.has(`${fileName}.html`)) {
+    return renderPage(req, res, `${fileName}.html`);
+  }
+  return next();
+}
+
+module.exports = { ssrMiddleware, invalidateProductCache };
