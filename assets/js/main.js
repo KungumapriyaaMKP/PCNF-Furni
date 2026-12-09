@@ -274,8 +274,7 @@
             <div class="profile-user">
               <span class="profile-avatar" data-prof-initials>P</span>
               <div>
-                <strong id="profTitle" data-prof-name>Patron</strong>
-                <small data-prof-tier>Showroom Member</small>
+                <strong id="profTitle" data-prof-name>Account</strong>
               </div>
             </div>
             <nav class="profile-nav" aria-label="Profile sections">
@@ -1059,7 +1058,6 @@
     const orders = Account.orders();
     $("[data-prof-initials]", m).textContent = Account.initials(u.name);
     $("[data-prof-name]", m).textContent = u.name;
-    $("[data-prof-tier]", m).textContent = u.tier || "Showroom Member";
     $("[data-prof-orders-count]", m).textContent = orders.length;
     $("[data-prof-recent-count]", m).textContent = Recent.items.length;
     $("[data-prof-coupons-count]", m).textContent = COUPONS.length;
