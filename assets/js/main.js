@@ -2664,7 +2664,6 @@
       const custPhone = cust.phone || (Account.user && Account.user.phone) || "";
       const custAddr = cust.address || "274, WGC Road, Thoothukudi 628002";
       const deliveryMode = cust.deliveryMode || "Home Delivery and Setup";
-      const slot = cust.slot || "Afternoon (1:00 PM to 5:00 PM)";
       const paymentDetail = cust.payment || "Showroom Order";
       const subtotal = orderObj.subtotal != null ? orderObj.subtotal : orderObj.items.reduce((s, it) => {
         const p = PRODUCTS.find(x => x.id === it.id);
@@ -2698,14 +2697,13 @@
         <div><dt>Status</dt><dd>${orderObj.status || "Confirmed"}</dd></div>
         <div><dt>Payment</dt><dd>${paymentDetail}</dd></div>
         <div><dt>Customer</dt><dd>${custName}${custPhone ? "<br>" + custPhone : ""}</dd></div>
-        <div><dt>Delivery</dt><dd>${deliveryMode}<br>${custAddr}</dd></div>
-        <div><dt>Time Slot</dt><dd>${slot}</dd></div>`;
+        <div><dt>Delivery</dt><dd>${deliveryMode}<br>${custAddr}</dd></div>`;
 
       const lines = orderObj.items.map((it, k) => {
         const p = PRODUCTS.find(x => x.id === it.id) || { name: it.id, brand: "", price: 0 };
         return `${k + 1}. ${p.name} (${p.brand}), Size: ${it.size}, Qty: ${it.qty} . ${fmtPrice((p.price || 0) * it.qty)}`;
       });
-      const waMsg = `Hello ${SITE.name}, my order #${orderObj.orderId} is confirmed.\n\nItems:\n${lines.join("\n")}${orderObj.coupon ? `\nCoupon: ${orderObj.coupon} (-${fmtPrice(discount)})` : ""}\nTotal: ${fmtPrice(total)}\nPayment: ${paymentDetail}\n\nCustomer:\n${custName}${custPhone ? " (" + custPhone + ")" : ""}\n${custAddr}\nPreferred slot: ${slot}`;
+      const waMsg = `Hello ${SITE.name}, my order #${orderObj.orderId} is confirmed.\n\nItems:\n${lines.join("\n")}${orderObj.coupon ? `\nCoupon: ${orderObj.coupon} (-${fmtPrice(discount)})` : ""}\nTotal: ${fmtPrice(total)}\nPayment: ${paymentDetail}\n\nCustomer:\n${custName}${custPhone ? " (" + custPhone + ")" : ""}\n${custAddr}`;
       $("[data-rec-wa]", receiptEl).setAttribute("href", waLink(waMsg));
 
       if (activePrinter) activePrinter.destroy();
@@ -2765,7 +2763,7 @@
           ? "Showroom Pickup (274, WGC Road)"
           : `${d.address}, ${d.city} ${d.pin}`;
         if (deliveryStripText) {
-          deliveryStripText.textContent = `${d.name} (${d.phone}) . ${addr} . ${d.slot}`;
+          deliveryStripText.textContent = `${d.name} (${d.phone}) . ${addr}`;
         }
         if (sec1) sec1.hidden = true;
         if (deliveryStrip) deliveryStrip.hidden = false;
@@ -3039,7 +3037,7 @@
               address: fullAddress,
               city: data.city || "Thoothukudi",
               pin: data.pin || "628002",
-              notes: `${data.deliveryMode} . Slot: ${data.slot}`,
+              notes: data.deliveryMode || "Home Delivery and Setup",
               payment: paymentDetail
             }
           })
@@ -3055,7 +3053,6 @@
           }
           const orderObj = payload.order;
           orderObj.customer.deliveryMode = data.deliveryMode;
-          orderObj.customer.slot = data.slot;
           // Sync local stock immediately
           (orderObj.items || []).forEach(it => {
             const p = PRODUCTS.find(x => x.id === it.id);
@@ -3095,7 +3092,6 @@
           address: data.deliveryMode.startsWith("Showroom Pickup")
             ? fullAddress
             : `${fullAddress}, ${data.city} ${data.pin}`,
-          slot: data.slot,
           payment: paymentDetail
         },
         at: new Date().toISOString()
