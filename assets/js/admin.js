@@ -90,6 +90,12 @@
   const stockFilter = document.getElementById("stockFilter");
   const inventoryGrid = document.getElementById("inventoryGrid");
   const inventoryEmpty = document.getElementById("inventoryEmpty");
+  const lowStockSearch = document.getElementById("lowStockSearch");
+  const lowStockFilter = document.getElementById("lowStockFilter");
+  const lowStockGrid = document.getElementById("lowStockGrid");
+  const lowStockEmpty = document.getElementById("lowStockEmpty");
+  const lowStockTabBadge = document.getElementById("lowStockTabBadge");
+  const kpiLowStockCard = document.getElementById("kpiLowStockCard");
 
   const orderSearch = document.getElementById("orderSearch");
   const orderStatusFilter = document.getElementById("orderStatusFilter");
@@ -279,6 +285,10 @@
     if (elL) elL.textContent = lowCount;
     if (elO) elO.textContent = orders.length;
     if (elC) elC.textContent = customers.length;
+    if (lowStockTabBadge) {
+      lowStockTabBadge.textContent = lowCount;
+      lowStockTabBadge.hidden = lowCount === 0;
+    }
   }
 
   function renderTable() {
@@ -362,6 +372,58 @@
               <button type="button" class="admin-action-btn" data-stock-inc="${esc(p.id)}" aria-label="Increase stock">+</button>
             </div>
           </div>
+        </div>
+      </article>`;
+      })
+      .join("");
+    updateKPIs();
+  }
+
+  function renderLowStock() {
+    if (!lowStockGrid) return;
+    const q = (lowStockSearch ? lowStockSearch.value : "").trim().toLowerCase();
+    const mode = lowStockFilter ? lowStockFilter.value : "all";
+
+    const filtered = products
+      .filter((p) => {
+        const qty = Number(p.stock ?? 0);
+        if (qty > 5) return false;
+        if (mode === "out" && qty !== 0) return false;
+        if (mode === "low" && (qty < 1 || qty > 5)) return false;
+        return (
+          !q ||
+          (p.name || "").toLowerCase().includes(q) ||
+          (p.brand || "").toLowerCase().includes(q) ||
+          (p.id || "").toLowerCase().includes(q)
+        );
+      })
+      .sort((a, b) => Number(a.stock ?? 0) - Number(b.stock ?? 0));
+
+    if (lowStockEmpty) lowStockEmpty.hidden = filtered.length > 0;
+    lowStockGrid.innerHTML = filtered
+      .map((p) => {
+        const qty = Number(p.stock ?? 0);
+        const st = getStockStatus(qty);
+        return `
+      <article class="admin-card">
+        <div class="admin-card-body">
+          <div class="admin-card-meta">${esc(p.brand)} . ${esc(getCategoryLabel(p.category))}</div>
+          <h3 class="admin-card-title">${esc(p.name)}</h3>
+          <div class="admin-card-id">${esc(p.id)}</div>
+          <div style="margin-top:8px;">
+            <span class="admin-stock-pill ${st.key}">${st.label}</span>
+          </div>
+        </div>
+        <div class="admin-card-footer" style="flex-wrap:wrap;gap:8px;">
+          <div class="admin-stock-controls" style="flex:1;">
+            <span style="font-size:12px;color:var(--muted);">Stock</span>
+            <div class="admin-qty-btns">
+              <button type="button" class="admin-action-btn" data-stock-dec="${esc(p.id)}" aria-label="Decrease stock">&minus;</button>
+              <span class="admin-qty-val">${qty}</span>
+              <button type="button" class="admin-action-btn" data-stock-inc="${esc(p.id)}" aria-label="Increase stock">+</button>
+            </div>
+          </div>
+          <button type="button" class="admin-action-btn" data-stock-restock="${esc(p.id)}" style="flex:none">+5 Restock</button>
         </div>
       </article>`;
       })
@@ -524,6 +586,7 @@
     }
     renderTable();
     renderInventory();
+    renderLowStock();
     renderOrders();
     renderCustomers();
     renderEnquiries();
@@ -786,6 +849,7 @@
       }
       renderTable();
       renderInventory();
+      renderLowStock();
       closeProductModal();
       showToast(originalId ? "Product updated" : "Product added to storefront");
     } catch (err) {
@@ -803,6 +867,7 @@
       if (!useApi) saveLocalProducts();
       renderTable();
       renderInventory();
+      renderLowStock();
       closeDeleteModal();
       showToast("Product deleted");
     } catch (err) {
@@ -817,36 +882,52 @@
     el.addEventListener("click", closeDeleteModal);
   });
 
+  function switchAdminTab(target) {
+    document.querySelectorAll(".admin-tab").forEach((t) => t.classList.toggle("is-active", t.getAttribute("data-tab") === target));
+    document.getElementById("tabProducts").hidden = target !== "products";
+    document.getElementById("tabInventory").hidden = target !== "inventory";
+    const lsTab = document.getElementById("tabLowStock");
+    if (lsTab) lsTab.hidden = target !== "lowstock";
+    document.getElementById("tabOrders").hidden = target !== "orders";
+    document.getElementById("tabCustomers").hidden = target !== "customers";
+    const enqTab = document.getElementById("tabEnquiries");
+    if (enqTab) enqTab.hidden = target !== "enquiries";
+  }
+
   document.querySelectorAll(".admin-tab").forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const target = tab.getAttribute("data-tab");
-      document.querySelectorAll(".admin-tab").forEach((t) => t.classList.toggle("is-active", t === tab));
-      document.getElementById("tabProducts").hidden = target !== "products";
-      document.getElementById("tabInventory").hidden = target !== "inventory";
-      document.getElementById("tabOrders").hidden = target !== "orders";
-      document.getElementById("tabCustomers").hidden = target !== "customers";
-      const enqTab = document.getElementById("tabEnquiries");
-      if (enqTab) enqTab.hidden = target !== "enquiries";
-    });
+    tab.addEventListener("click", () => switchAdminTab(tab.getAttribute("data-tab")));
   });
+  if (kpiLowStockCard) {
+    kpiLowStockCard.addEventListener("click", () => switchAdminTab("lowstock"));
+  }
 
   inventorySearch.addEventListener("input", renderInventory);
   stockFilter.addEventListener("change", renderInventory);
+  if (lowStockSearch) lowStockSearch.addEventListener("input", renderLowStock);
+  if (lowStockFilter) lowStockFilter.addEventListener("change", renderLowStock);
   orderSearch.addEventListener("input", renderOrders);
   orderStatusFilter.addEventListener("change", renderOrders);
   customerSearch.addEventListener("input", renderCustomers);
   if (enquirySearch) enquirySearch.addEventListener("input", renderEnquiries);
   if (enquiryStatusFilter) enquiryStatusFilter.addEventListener("change", renderEnquiries);
 
-  inventoryGrid.addEventListener("click", async (e) => {
+  async function handleStockButtonClick(e) {
     const incBtn = e.target.closest("[data-stock-inc]");
     const decBtn = e.target.closest("[data-stock-dec]");
-    const id = incBtn ? incBtn.getAttribute("data-stock-inc") : decBtn ? decBtn.getAttribute("data-stock-dec") : null;
+    const restockBtn = e.target.closest("[data-stock-restock]");
+    const id = incBtn
+      ? incBtn.getAttribute("data-stock-inc")
+      : decBtn
+        ? decBtn.getAttribute("data-stock-dec")
+        : restockBtn
+          ? restockBtn.getAttribute("data-stock-restock")
+          : null;
     if (!id) return;
 
     const item = products.find((p) => p.id === id);
     if (!item) return;
-    const nextStock = incBtn ? Number(item.stock ?? 0) + 1 : Math.max(0, Number(item.stock ?? 0) - 1);
+    const cur = Number(item.stock ?? 0);
+    const nextStock = restockBtn ? cur + 5 : incBtn ? cur + 1 : Math.max(0, cur - 1);
 
     try {
       if (useApi) {
@@ -860,10 +941,15 @@
         saveLocalProducts();
       }
       renderInventory();
+      renderLowStock();
+      if (restockBtn) showToast(`${item.name} restocked to ${item.stock}`);
     } catch (err) {
       showToast(err.message);
     }
-  });
+  }
+
+  inventoryGrid.addEventListener("click", handleStockButtonClick);
+  if (lowStockGrid) lowStockGrid.addEventListener("click", handleStockButtonClick);
 
   orderGrid.addEventListener("change", async (e) => {
     const sel = e.target.closest("[data-order-status]");
@@ -884,6 +970,7 @@
         if (prodRes && prodRes.products) {
           products = prodRes.products;
           renderInventory();
+          renderLowStock();
         }
       } else {
         order.status = sel.value;

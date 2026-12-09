@@ -13,8 +13,8 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600;700&display=swap">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="assets/css/style.css?v=59">
-  <link rel="stylesheet" href="assets/css/admin.css?v=59">
+  <link rel="stylesheet" href="assets/css/style.css?v=60">
+  <link rel="stylesheet" href="assets/css/admin.css?v=60">
 </head>
 <body class="admin-body" data-page="admin">
 
@@ -78,7 +78,7 @@
           <span>Products</span>
           <strong id="kpiProducts">0</strong>
         </div>
-        <div class="admin-kpi">
+        <div class="admin-kpi" id="kpiLowStockCard" style="cursor:pointer" title="View low stock items">
           <span>Low / Out of Stock</span>
           <strong id="kpiLowStock">0</strong>
         </div>
@@ -95,6 +95,7 @@
       <nav class="admin-tabs" aria-label="Admin sections">
         <button type="button" class="admin-tab is-active" data-tab="products">Products</button>
         <button type="button" class="admin-tab" data-tab="inventory">Inventory</button>
+        <button type="button" class="admin-tab" data-tab="lowstock">Low Stock <span class="admin-tab-badge" id="lowStockTabBadge" hidden>0</span></button>
         <button type="button" class="admin-tab" data-tab="orders">Orders</button>
         <button type="button" class="admin-tab" data-tab="customers">Customers</button>
         <button type="button" class="admin-tab" data-tab="enquiries">Enquiries</button>
@@ -138,6 +139,24 @@
         </div>
         <div id="inventoryGrid" class="admin-card-grid"></div>
         <div id="inventoryEmpty" class="admin-empty" hidden>No inventory items match your filter.</div>
+      </section>
+
+      <!-- Low Stock Tab -->
+      <section id="tabLowStock" class="admin-tab-panel" hidden>
+        <div class="admin-toolbar">
+          <div class="admin-search-wrap">
+            <input type="search" id="lowStockSearch" placeholder="Search low stock items by product name or SKU...">
+          </div>
+          <div class="admin-filter-wrap">
+            <select id="lowStockFilter" aria-label="Filter low stock severity">
+              <option value="all">All Low &amp; Out of Stock (&le; 5)</option>
+              <option value="out">Out of Stock Only (0)</option>
+              <option value="low">Low Stock (1 to 5)</option>
+            </select>
+          </div>
+        </div>
+        <div id="lowStockGrid" class="admin-card-grid"></div>
+        <div id="lowStockEmpty" class="admin-empty" hidden>All products are well stocked. No items at 5 or fewer units.</div>
       </section>
 
       <!-- Orders Tab -->
@@ -292,7 +311,7 @@
 
   <div id="adminToast" class="admin-toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/data.js?v=59" defer></script>
-  <script src="assets/js/admin.js?v=59" defer></script>
+  <script src="assets/js/data.js?v=60" defer></script>
+  <script src="assets/js/admin.js?v=60" defer></script>
 </body>
 </html>
