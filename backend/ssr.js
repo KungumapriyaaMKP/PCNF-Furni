@@ -383,9 +383,26 @@ async function renderPage(req, res, fileName) {
   }
 }
 
+const LEGACY_REDIRECTS = {
+  "/home": "/",
+  "/shop": "/collections.html",
+  "/products": "/collections.html",
+  "/heritage": "/about.html",
+  "/gallery": "/about.html#gallery",
+  "/gallery.html": "/about.html#gallery",
+  "/account": "/profile.html",
+  "/cart": "/checkout.html",
+  "/wishlist": "/profile.html#wishlist",
+  "/faq": "/index.html#faq",
+  "/admin": "/admin.html"
+};
+
 function ssrMiddleware(req, res, next) {
   if (req.method !== "GET") return next();
-  const cleanPath = req.path;
+  const cleanPath = req.path.replace(/\/+$/, "") || "/";
+  if (LEGACY_REDIRECTS[cleanPath.toLowerCase()]) {
+    return res.redirect(301, LEGACY_REDIRECTS[cleanPath.toLowerCase()]);
+  }
   if (cleanPath === "/" || cleanPath === "/index.html") {
     return renderPage(req, res, "index.html");
   }
