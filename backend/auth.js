@@ -40,7 +40,7 @@ const signupSchema = z.object({
 });
 
 const loginSchema = z.object({
-  email: z.string().trim().email("Valid email is required").toLowerCase(),
+  email: z.string().trim().min(3, "Email or phone is required").max(160),
   password: z.string().min(1, "Password is required")
 });
 
@@ -129,14 +129,19 @@ router.post("/login", authLimiter, async (req, res) => {
     return res.status(400).json({ error: parsed.error.issues[0].message });
   }
 
-  const { email, password } = parsed.data;
+  const identifier = parsed.data.email.trim();
+  const password = parsed.data.password;
 
   try {
-    const { data: user, error } = await supabase
+    let query = supabase
       .from("users")
-      .select("id, name, email, phone, password_hash, role")
-      .eq("email", email)
-      .maybeSingle();
+      .select("id, name, email, phone, password_hash, role");
+    if (identifier.includes("@")) {
+      query = query.eq("email", identifier.toLowerCase());
+    } else {
+      query = query.eq("phone", identifier);
+    }
+    const { data: user, error } = await query.maybeSingle();
 
     if (error) throw error;
 

@@ -1408,15 +1408,18 @@
         }
         const existing = Account.getUsers().find(u => (u.email || "").toLowerCase() === contactLow || (u.phone || "").replace(/\s+/g, "") === contact.replace(/\s+/g, ""));
         if (!existing) {
-          setAuthError("No account found with this email or phone. Please sign up first.");
+          setAuthError("Account not found. Please sign up first.");
           return;
         }
-        if (existing.passwordHash) {
-          const enteredHash = await sha256Text("pcnf-user-v1:" + (existing.email || existing.phone || "").toLowerCase() + ":" + password);
-          if (enteredHash !== existing.passwordHash) {
-            setAuthError("Incorrect password. Please try again.");
-            return;
-          }
+        if (!existing.passwordHash) {
+          Account.saveUsers(Account.getUsers().filter(u => u !== existing));
+          setAuthError("This older local account has no password saved. Please sign up again.");
+          return;
+        }
+        const enteredHash = await sha256Text("pcnf-user-v1:" + (existing.email || existing.phone || "").toLowerCase() + ":" + password);
+        if (enteredHash !== existing.passwordHash) {
+          setAuthError("Incorrect password. Please try again.");
+          return;
         }
         const { passwordHash: _omit, ...safeUser } = existing;
         Account.save(safeUser);
