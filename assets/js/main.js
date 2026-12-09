@@ -262,8 +262,6 @@
               <div class="full"><button class="btn solid block" type="submit">Create Account ${ICON.arrow}</button></div>
             </div>
           </form>
-          <div class="auth-divider">or</div>
-          <button class="btn block" type="button" data-demo-login>Explore as Demo User</button>
         </div>
       </div>
       <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Image viewer">
@@ -1167,22 +1165,6 @@
       const profJump = t.closest("[data-prof-tab-jump]");
       if (profJump) { setProfileTab(profJump.dataset.profTabJump); return; }
 
-      if (t.closest("[data-demo-login]")) {
-        Account.save({
-          name: "Karthik Sundaram",
-          phone: "+91 98421 47194",
-          email: "karthik@example.com",
-          address: "42, Great Cotton Road, Shanmugapuram",
-          city: "Thoothukudi",
-          pin: "628002",
-          tier: "Member",
-          demo: true
-        });
-        closeAuthModal();
-        if (body.dataset.page !== "checkout") openProfileModal("info");
-        toast("Signed in as Demo User");
-        return;
-      }
       if (t.closest("[data-signout]")) {
         Account.save(null);
         renderProfile();
