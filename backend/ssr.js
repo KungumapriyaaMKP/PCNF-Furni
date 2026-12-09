@@ -399,4 +399,8 @@ function ssrMiddleware(req, res, next) {
   return next();
 }
 
-module.exports = { ssrMiddleware, invalidateProductCache };
+function warmCache() {
+  getLiveProducts().catch(() => {});
+}
+
+module.exports = { ssrMiddleware, invalidateProductCache, warmCache };

@@ -340,7 +340,22 @@
     $$("[data-maps]").forEach(el => el.setAttribute("href", SITE.mapsLink));
     $$("[data-insta]").forEach(el => el.setAttribute("href", SITE.instagram));
     $$("[data-map-embed]").forEach(el => {
-      el.innerHTML = `<iframe title="Map to ${SITE.name}" loading="lazy" decoding="async" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${encodeURIComponent(SITE.mapQuery)}&output=embed"></iframe>`;
+      const mountMap = () => {
+        if (el.dataset.mapLoaded) return;
+        el.dataset.mapLoaded = "1";
+        el.innerHTML = `<iframe title="Map to ${SITE.name}" loading="lazy" decoding="async" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=${encodeURIComponent(SITE.mapQuery)}&output=embed"></iframe>`;
+      };
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver(entries => {
+          if (entries.some(en => en.isIntersecting)) {
+            mountMap();
+            io.disconnect();
+          }
+        }, { rootMargin: "300px" });
+        io.observe(el);
+      } else {
+        mountMap();
+      }
     });
     renderHours();
   }
