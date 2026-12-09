@@ -1,10 +1,13 @@
--- PCNF Production Database Schema (PostgreSQL / Supabase)
+-- PCNF Production E-Commerce Database Schema (PostgreSQL / Supabase)
 
 CREATE TABLE IF NOT EXISTS users (
   id SERIAL PRIMARY KEY,
   name VARCHAR(120) NOT NULL,
   email VARCHAR(180) UNIQUE NOT NULL,
   phone VARCHAR(20),
+  address TEXT NOT NULL DEFAULT '',
+  city VARCHAR(80) NOT NULL DEFAULT 'Thoothukudi',
+  pin VARCHAR(12) NOT NULL DEFAULT '628002',
   password_hash TEXT NOT NULL,
   role VARCHAR(20) NOT NULL DEFAULT 'customer' CHECK (role IN ('admin', 'customer')),
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
@@ -21,6 +24,9 @@ CREATE TABLE IF NOT EXISTS products (
   featured INTEGER,
   sizes TEXT[] NOT NULL DEFAULT '{}',
   summary TEXT NOT NULL DEFAULT '',
+  specs JSONB NOT NULL DEFAULT '{}'::jsonb,
+  firmness VARCHAR(20),
+  type VARCHAR(20),
   stock INTEGER NOT NULL DEFAULT 0 CHECK (stock >= 0),
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
@@ -28,10 +34,39 @@ CREATE TABLE IF NOT EXISTS products (
 
 CREATE TABLE IF NOT EXISTS orders (
   id SERIAL PRIMARY KEY,
+  order_ref VARCHAR(40) UNIQUE,
   user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
   razorpay_order_id VARCHAR(120) UNIQUE,
   razorpay_payment_id VARCHAR(120),
+  items JSONB NOT NULL DEFAULT '[]'::jsonb,
+  subtotal INTEGER NOT NULL DEFAULT 0,
+  discount INTEGER NOT NULL DEFAULT 0,
+  coupon_code VARCHAR(40) NOT NULL DEFAULT '',
+  gst_amount INTEGER NOT NULL DEFAULT 0,
   amount_paise INTEGER NOT NULL CHECK (amount_paise > 0),
-  status VARCHAR(30) NOT NULL DEFAULT 'created',
+  payment_method VARCHAR(80) NOT NULL DEFAULT 'Pay on Delivery',
+  payment_status VARCHAR(30) NOT NULL DEFAULT 'pending',
+  customer_name VARCHAR(120) NOT NULL DEFAULT '',
+  customer_phone VARCHAR(30) NOT NULL DEFAULT '',
+  customer_email VARCHAR(180) NOT NULL DEFAULT '',
+  shipping_address TEXT NOT NULL DEFAULT '',
+  city VARCHAR(80) NOT NULL DEFAULT 'Thoothukudi',
+  pin VARCHAR(12) NOT NULL DEFAULT '628002',
+  notes TEXT NOT NULL DEFAULT '',
+  status VARCHAR(30) NOT NULL DEFAULT 'Confirmed',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS enquiries (
+  id SERIAL PRIMARY KEY,
+  type VARCHAR(40) NOT NULL DEFAULT 'showroom',
+  name VARCHAR(120) NOT NULL,
+  phone VARCHAR(30) NOT NULL,
+  email VARCHAR(180) NOT NULL DEFAULT '',
+  product VARCHAR(200) NOT NULL DEFAULT '',
+  visit_date VARCHAR(30) NOT NULL DEFAULT '',
+  message TEXT NOT NULL DEFAULT '',
+  status VARCHAR(30) NOT NULL DEFAULT 'New',
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );

@@ -2395,6 +2395,38 @@ body.is-locked { overscroll-behavior: none; }
   border-radius: 12px; background: #faf7f2; border-color: rgba(21,18,15,.09);
 }
 .pf-card .recent-card img { border-radius: 8px; }
+.pf-sec-divider { height: 1px; background: rgba(21,18,15,.08); margin: 32px 0 26px; }
+
+/* Stock badges & Order progress timeline */
+.stock-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 10.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+  padding: 3px 9px; border-radius: 999px; margin-top: 6px;
+}
+.stock-tag.is-in { background: rgba(44,110,73,.1); color: #2c6e49; }
+.stock-tag.is-low { background: rgba(196,138,46,.14); color: #9c6514; }
+.stock-tag.is-out { background: rgba(163,82,63,.12); color: #9a3e2a; }
+.product-actions button:disabled { opacity: .48; cursor: not-allowed; pointer-events: none; }
+
+.order-track {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+  margin: 14px 0 12px; padding: 12px 14px; border-radius: 10px;
+  background: #ffffff; border: 1px solid rgba(21,18,15,.07);
+}
+.order-track-step {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  text-align: center; font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  color: rgba(21,18,15,.38);
+}
+.order-track-step i {
+  width: 10px; height: 10px; border-radius: 50%; background: rgba(21,18,15,.16);
+  position: relative; z-index: 1;
+}
+.order-track-step.is-done { color: var(--ink); }
+.order-track-step.is-done i { background: #2c6e49; }
+.order-track-step.is-current { color: var(--brass-3); }
+.order-track-step.is-current i { background: var(--brass); box-shadow: 0 0 0 4px rgba(176,138,82,.22); }
+.order-status.is-cancelled { background: rgba(163,82,63,.14); color: #9a3e2a; }
 
 @media (max-width: 900px) {
   .pf-grid { grid-template-columns: 1fr; }

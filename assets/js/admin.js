@@ -99,6 +99,10 @@
   const customerSearch = document.getElementById("customerSearch");
   const customerGrid = document.getElementById("customerGrid");
   const customerEmpty = document.getElementById("customerEmpty");
+  const enquirySearch = document.getElementById("enquirySearch");
+  const enquiryStatusFilter = document.getElementById("enquiryStatusFilter");
+  const enquiryGrid = document.getElementById("enquiryGrid");
+  const enquiryEmpty = document.getElementById("enquiryEmpty");
 
   const deleteModal = document.getElementById("deleteModal");
   const deleteProductName = document.getElementById("deleteProductName");
@@ -109,6 +113,7 @@
   let products = [];
   let customers = [];
   let orders = [];
+  let enquiries = [];
   let pendingDeleteId = null;
   let toastTimer = null;
 
@@ -206,26 +211,30 @@
   function loadLocalOrders() {
     try {
       const list = JSON.parse(localStorage.getItem(STORAGE_ORDERS) || "[]");
-      if (Array.isArray(list) && list.length) return list.slice().reverse();
+      if (Array.isArray(list)) return list.slice().reverse();
     } catch (_) {}
-    return [{
-      orderId: "PCN-194782",
-      status: "Delivered",
-      items: [
-        { id: "ortho-pro-spring", size: "Queen", qty: 1 },
-        { id: "contour-pillow", size: "Contour", qty: 2 }
-      ],
-      total: 20300,
-      discount: 1500,
-      coupon: "WELCOME1947",
-      customer: {
-        name: "Karthik Sundaram",
-        phone: "+91 98421 47194",
-        address: "42, Great Cotton Road, Shanmugapuram, Thoothukudi 628002",
-        payment: "UPI (karthik@okicici)"
-      },
-      at: new Date(Date.now() - 86400000 * 3).toISOString()
-    }];
+    return [];
+  }
+
+  function loadLocalEnquiries() {
+    try {
+      const stored = JSON.parse(localStorage.getItem("pcn-submissions") || "[]");
+      if (Array.isArray(stored)) {
+        return stored.slice().reverse().map((s, idx) => ({
+          id: idx + 1,
+          type: s.type || "showroom",
+          name: (s.data && s.data.name) || "Visitor",
+          phone: (s.data && s.data.phone) || "-",
+          email: (s.data && s.data.email) || "",
+          product: (s.data && (s.data.interest || s.data.topic)) || "",
+          visit_date: (s.data && s.data.date) || "",
+          message: (s.data && (s.data.message || s.data.notes)) || "",
+          status: "New",
+          created_at: s.at || new Date().toISOString()
+        }));
+      }
+    } catch (_) {}
+    return [];
   }
 
   function saveLocalOrders() {
@@ -246,15 +255,6 @@
     if (activeUser && !list.some((u) => u.email === activeUser.email && u.phone === activeUser.phone)) {
       list = [activeUser, ...list];
     }
-    if (!list.length) {
-      list = [{
-        id: 1,
-        name: "Karthik Sundaram",
-        email: "karthik@example.com",
-        phone: "+91 98421 47194",
-        created_at: new Date(Date.now() - 86400000 * 12).toISOString()
-      }];
-    }
     return list.map((c, idx) => ({
       id: c.id || idx + 1,
       name: c.name || "Customer",
@@ -266,10 +266,15 @@
 
   function updateKPIs() {
     const lowCount = products.filter((p) => Number(p.stock ?? 0) <= 5).length;
+    const rev = orders
+      .filter((o) => !/cancel/i.test(String(o.status || "")))
+      .reduce((sum, o) => sum + Number(o.total || 0), 0);
+    const elR = document.getElementById("kpiRevenue");
     const elP = document.getElementById("kpiProducts");
     const elL = document.getElementById("kpiLowStock");
     const elO = document.getElementById("kpiOrders");
     const elC = document.getElementById("kpiCustomers");
+    if (elR) elR.textContent = formatPrice(rev);
     if (elP) elP.textContent = products.length;
     if (elL) elL.textContent = lowCount;
     if (elO) elO.textContent = orders.length;
@@ -380,7 +385,7 @@
     });
 
     orderEmpty.hidden = filtered.length > 0;
-    const statuses = ["Confirmed", "Processing", "Out for Delivery", "Delivered", "Cancelled"];
+    const statuses = ["Confirmed", "Packed", "Out for Delivery", "Delivered", "Cancelled"];
 
     orderGrid.innerHTML = filtered
       .map((o) => {
@@ -451,22 +456,68 @@
     updateKPIs();
   }
 
+  function renderEnquiries() {
+    if (!enquiryGrid) return;
+    const q = (enquirySearch ? enquirySearch.value : "").trim().toLowerCase();
+    const stFilter = enquiryStatusFilter ? enquiryStatusFilter.value : "";
+    const filtered = enquiries.filter((en) => {
+      const okQ =
+        !q ||
+        (en.name || "").toLowerCase().includes(q) ||
+        (en.phone || "").toLowerCase().includes(q) ||
+        (en.product || "").toLowerCase().includes(q) ||
+        (en.message || "").toLowerCase().includes(q);
+      const okS = !stFilter || (en.status || "New") === stFilter;
+      return okQ && okS;
+    });
+
+    if (enquiryEmpty) enquiryEmpty.hidden = filtered.length > 0;
+    const statuses = ["New", "Contacted", "Closed"];
+    enquiryGrid.innerHTML = filtered
+      .map((en) => {
+        const dt = en.created_at ? new Date(en.created_at).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "-";
+        const opts = statuses.map((s) => `<option value="${s}"${(en.status || "New") === s ? " selected" : ""}>${s}</option>`).join("");
+        return `
+      <article class="admin-card">
+        <div class="admin-card-body">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span class="admin-card-meta">${esc((en.type || "showroom").toUpperCase())} . ${esc(dt)}</span>
+            <span class="admin-stock-pill ${en.status === "Closed" ? "is-in" : en.status === "Contacted" ? "is-low" : "is-out"}">${esc(en.status || "New")}</span>
+          </div>
+          <h3 class="admin-card-title">${esc(en.name)}</h3>
+          <div class="admin-customer-row"><span>Phone</span><strong><a href="tel:${esc(en.phone)}">${esc(en.phone)}</a></strong></div>
+          ${en.product ? `<div class="admin-customer-row"><span>Topic</span><strong>${esc(en.product)}</strong></div>` : ""}
+          ${en.visit_date ? `<div class="admin-customer-row"><span>Visit</span><strong>${esc(en.visit_date)}</strong></div>` : ""}
+          ${en.message ? `<p style="font-size:12.5px;color:#5a5248;margin-top:8px;line-height:1.45">${esc(en.message)}</p>` : ""}
+        </div>
+        <div class="admin-card-footer">
+          <select class="admin-status-select" data-enquiry-status="${esc(en.id)}" aria-label="Update enquiry status">${opts}</select>
+        </div>
+      </article>`;
+      })
+      .join("");
+  }
+
   async function loadDashboardData() {
     if (useApi) {
-      const [prodRes, custRes] = await Promise.all([
+      const [prodRes, custRes, ordRes, enqRes] = await Promise.all([
         api("/api/products"),
-        api("/api/customers")
+        api("/api/customers"),
+        api("/api/orders").catch(() => ({ orders: [] })),
+        api("/api/enquiries").catch(() => ({ enquiries: [] }))
       ]);
       products = prodRes.products || [];
       customers = custRes.customers || [];
-      orders = loadLocalOrders();
-      modeBadge.textContent = "Live API";
+      orders = ordRes.orders || [];
+      enquiries = enqRes.enquiries || [];
+      modeBadge.textContent = "Live DB";
       modeBadge.classList.remove("is-local");
       modeBadge.hidden = false;
     } else {
       products = loadLocalProducts();
       customers = loadLocalCustomers();
       orders = loadLocalOrders();
+      enquiries = loadLocalEnquiries();
       modeBadge.textContent = "Storefront Sync";
       modeBadge.classList.add("is-local");
       modeBadge.hidden = false;
@@ -475,6 +526,7 @@
     renderInventory();
     renderOrders();
     renderCustomers();
+    renderEnquiries();
   }
 
   function setLoggedIn(isLoggedIn) {
@@ -773,6 +825,8 @@
       document.getElementById("tabInventory").hidden = target !== "inventory";
       document.getElementById("tabOrders").hidden = target !== "orders";
       document.getElementById("tabCustomers").hidden = target !== "customers";
+      const enqTab = document.getElementById("tabEnquiries");
+      if (enqTab) enqTab.hidden = target !== "enquiries";
     });
   });
 
@@ -781,6 +835,8 @@
   orderSearch.addEventListener("input", renderOrders);
   orderStatusFilter.addEventListener("change", renderOrders);
   customerSearch.addEventListener("input", renderCustomers);
+  if (enquirySearch) enquirySearch.addEventListener("input", renderEnquiries);
+  if (enquiryStatusFilter) enquiryStatusFilter.addEventListener("change", renderEnquiries);
 
   inventoryGrid.addEventListener("click", async (e) => {
     const incBtn = e.target.closest("[data-stock-inc]");
@@ -809,17 +865,61 @@
     }
   });
 
-  orderGrid.addEventListener("change", (e) => {
+  orderGrid.addEventListener("change", async (e) => {
     const sel = e.target.closest("[data-order-status]");
     if (!sel) return;
     const oid = sel.getAttribute("data-order-status");
     const order = orders.find((o) => String(o.orderId) === String(oid));
     if (!order) return;
-    order.status = sel.value;
-    saveLocalOrders();
-    renderOrders();
-    showToast(`Order #${oid} marked ${sel.value}`);
+    const prev = order.status;
+    try {
+      if (useApi) {
+        const res = await api(`/api/orders/${encodeURIComponent(order.id || oid)}/status`, {
+          method: "PATCH",
+          body: JSON.stringify({ status: sel.value })
+        });
+        if (res && res.order) Object.assign(order, res.order);
+        // Refresh stock in case cancellation restored inventory
+        const prodRes = await api("/api/products").catch(() => null);
+        if (prodRes && prodRes.products) {
+          products = prodRes.products;
+          renderInventory();
+        }
+      } else {
+        order.status = sel.value;
+        saveLocalOrders();
+      }
+      renderOrders();
+      showToast(`Order #${oid} marked ${sel.value}`);
+    } catch (err) {
+      order.status = prev;
+      renderOrders();
+      showToast(err.message);
+    }
   });
+
+  if (enquiryGrid) {
+    enquiryGrid.addEventListener("change", async (e) => {
+      const sel = e.target.closest("[data-enquiry-status]");
+      if (!sel) return;
+      const eid = sel.getAttribute("data-enquiry-status");
+      const item = enquiries.find((x) => String(x.id) === String(eid));
+      if (!item) return;
+      try {
+        if (useApi) {
+          await api(`/api/enquiries/${encodeURIComponent(eid)}`, {
+            method: "PATCH",
+            body: JSON.stringify({ status: sel.value })
+          });
+        }
+        item.status = sel.value;
+        renderEnquiries();
+        showToast(`Enquiry marked ${sel.value}`);
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+  }
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {

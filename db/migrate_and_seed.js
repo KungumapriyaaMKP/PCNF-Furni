@@ -1,0 +1,106 @@
+const path = require("path");
+const fs = require("fs");
+const vm = require("vm");
+require(path.join(__dirname, "..", "backend", "node_modules", "dotenv")).config({
+  path: path.join(__dirname, "..", "backend", ".env")
+});
+const { Client } = require(path.join(__dirname, "..", "backend", "node_modules", "pg"));
+const { createClient } = require(path.join(__dirname, "..", "backend", "node_modules", "@supabase/supabase-js"));
+
+// Load window.PRODUCTS from assets/js/data.js cleanly
+const sandbox = { window: {} };
+vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "assets", "js", "data.js"), "utf8"), sandbox);
+const products = sandbox.window.PRODUCTS || [];
+
+const MIGRATION_SQL = `
+ALTER TABLE users ADD COLUMN IF NOT EXISTS address TEXT NOT NULL DEFAULT '';
+ALTER TABLE users ADD COLUMN IF NOT EXISTS city VARCHAR(80) NOT NULL DEFAULT 'Thoothukudi';
+ALTER TABLE users ADD COLUMN IF NOT EXISTS pin VARCHAR(12) NOT NULL DEFAULT '628002';
+
+ALTER TABLE products ADD COLUMN IF NOT EXISTS specs JSONB NOT NULL DEFAULT '{}'::jsonb;
+ALTER TABLE products ADD COLUMN IF NOT EXISTS firmness VARCHAR(20);
+ALTER TABLE products ADD COLUMN IF NOT EXISTS type VARCHAR(20);
+
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS order_ref VARCHAR(40) UNIQUE;
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS items JSONB NOT NULL DEFAULT '[]'::jsonb;
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS subtotal INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS discount INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS coupon_code VARCHAR(40) NOT NULL DEFAULT '';
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS gst_amount INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS payment_method VARCHAR(80) NOT NULL DEFAULT 'Pay on Delivery';
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS payment_status VARCHAR(30) NOT NULL DEFAULT 'pending';
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS customer_name VARCHAR(120) NOT NULL DEFAULT '';
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS customer_phone VARCHAR(30) NOT NULL DEFAULT '';
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS customer_email VARCHAR(180) NOT NULL DEFAULT '';
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS shipping_address TEXT NOT NULL DEFAULT '';
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS city VARCHAR(80) NOT NULL DEFAULT 'Thoothukudi';
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS pin VARCHAR(12) NOT NULL DEFAULT '628002';
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS notes TEXT NOT NULL DEFAULT '';
+ALTER TABLE orders ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW();
+
+CREATE TABLE IF NOT EXISTS enquiries (
+  id SERIAL PRIMARY KEY,
+  type VARCHAR(40) NOT NULL DEFAULT 'showroom',
+  name VARCHAR(120) NOT NULL,
+  phone VARCHAR(30) NOT NULL,
+  email VARCHAR(180) NOT NULL DEFAULT '',
+  product VARCHAR(200) NOT NULL DEFAULT '',
+  visit_date VARCHAR(30) NOT NULL DEFAULT '',
+  message TEXT NOT NULL DEFAULT '',
+  status VARCHAR(30) NOT NULL DEFAULT 'New',
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+GRANT ALL ON TABLE public.enquiries, public.orders, public.products, public.users TO service_role;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO service_role;
+NOTIFY pgrst, 'reload schema';
+`;
+
+(async () => {
+  const client = new Client({
+    connectionString: process.env.DATABASE_URL,
+    ssl: { rejectUnauthorized: false }
+  });
+  await client.connect();
+  console.log("Connected to Supabase Postgres.");
+  await client.query(MIGRATION_SQL);
+  console.log("Schema migration applied and PostgREST schema reload triggered.");
+
+  // Remove old dummy test product if present
+  await client.query("DELETE FROM products WHERE id = $1", ["matress-sleepwell"]);
+
+  // Upsert all 27 official products with realistic inventory levels
+  for (let i = 0; i < products.length; i++) {
+    const p = products[i];
+    const defaultStock = p.price >= 40000 ? 5 : p.price >= 20000 ? 8 : 14;
+    await client.query(
+      `INSERT INTO products (id, name, brand, category, price, image, badge, featured, sizes, summary, specs, firmness, type, stock, updated_at)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,NOW())
+       ON CONFLICT (id) DO UPDATE SET
+         name=EXCLUDED.name, brand=EXCLUDED.brand, category=EXCLUDED.category,
+         price=EXCLUDED.price, image=EXCLUDED.image, badge=EXCLUDED.badge,
+         featured=EXCLUDED.featured, sizes=EXCLUDED.sizes, summary=EXCLUDED.summary,
+         specs=EXCLUDED.specs, firmness=EXCLUDED.firmness, type=EXCLUDED.type,
+         updated_at=NOW()`,
+      [
+        p.id, p.name, p.brand, p.category, Number(p.price), p.image,
+        p.badge || null, p.featured || null, p.sizes || [], p.summary || "",
+        JSON.stringify(p.specs || {}), p.firmness || null, p.type || null, defaultStock
+      ]
+    );
+  }
+  const { rows } = await client.query("SELECT COUNT(*)::int AS cnt FROM products");
+  console.log("Seeded products in Supabase:", rows[0].cnt);
+  await client.end();
+
+  // Verify PostgREST API sees the new schema cleanly
+  await new Promise((r) => setTimeout(r, 1200));
+  const sb = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY);
+  const { data: prodCheck, error: pErr } = await sb.from("products").select("id,name,stock,specs").limit(3);
+  const { error: eErr } = await sb.from("enquiries").select("id").limit(1);
+  console.log("PostgREST products check:", pErr ? pErr.message : `${prodCheck.length} sample rows OK`);
+  console.log("PostgREST enquiries check:", eErr ? eErr.message : "OK");
+})().catch((err) => {
+  console.error("MIGRATION ERROR:", err.message);
+  process.exit(1);
+});

@@ -8,8 +8,13 @@ const { requireAdmin } = require("./auth");
 
 const router = express.Router();
 
-const UPLOAD_DIR = path.join(__dirname, "..", "assets", "img", "uploads");
-fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+let UPLOAD_DIR = path.join(__dirname, "..", "assets", "img", "uploads");
+try {
+  fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+} catch (_) {
+  UPLOAD_DIR = path.join(require("os").tmpdir(), "pcnf-uploads");
+  try { fs.mkdirSync(UPLOAD_DIR, { recursive: true }); } catch (__) {}
+}
 
 const storage = multer.diskStorage({
   destination: (_req, _file, cb) => cb(null, UPLOAD_DIR),

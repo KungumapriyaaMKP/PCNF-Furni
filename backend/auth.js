@@ -24,24 +24,39 @@ const authLimiter = rateLimit({
   message: { error: "Too many auth attempts. Please try again later." }
 });
 
+const strongPassword = z
+  .string()
+  .min(8, "Password must be at least 8 characters")
+  .max(128, "Password must be 128 characters or fewer")
+  .refine((v) => !/\s/.test(v), "Password cannot contain spaces")
+  .refine((v) => /[A-Z]/.test(v), "Password must include an uppercase letter")
+  .refine((v) => /[a-z]/.test(v), "Password must include a lowercase letter")
+  .refine((v) => /\d/.test(v), "Password must include a number")
+  .refine((v) => /[^A-Za-z0-9]/.test(v), "Password must include a special character");
+
 const signupSchema = z.object({
   name: z.string().trim().min(2, "Name must be at least 2 characters").max(120),
   email: z.string().trim().email("Valid email is required").toLowerCase(),
   phone: z.string().trim().min(8).max(20).optional(),
-  password: z
-    .string()
-    .min(8, "Password must be at least 8 characters")
-    .max(128, "Password must be 128 characters or fewer")
-    .refine((v) => !/\s/.test(v), "Password cannot contain spaces")
-    .refine((v) => /[A-Z]/.test(v), "Password must include an uppercase letter")
-    .refine((v) => /[a-z]/.test(v), "Password must include a lowercase letter")
-    .refine((v) => /\d/.test(v), "Password must include a number")
-    .refine((v) => /[^A-Za-z0-9]/.test(v), "Password must include a special character")
+  password: strongPassword
 });
 
 const loginSchema = z.object({
   email: z.string().trim().min(3, "Email or phone is required").max(160),
   password: z.string().min(1, "Password is required")
+});
+
+const updateProfileSchema = z.object({
+  name: z.string().trim().min(2, "Name must be at least 2 characters").max(120),
+  phone: z.string().trim().min(8, "Valid phone number is required").max(20),
+  address: z.string().trim().max(400).optional().default(""),
+  city: z.string().trim().max(80).optional().default("Thoothukudi"),
+  pin: z.string().trim().max(12).optional().default("628002")
+});
+
+const changePasswordSchema = z.object({
+  currentPassword: z.string().min(1, "Current password is required"),
+  newPassword: strongPassword
 });
 
 function setAuthCookie(res, user) {
@@ -59,6 +74,15 @@ function setAuthCookie(res, user) {
   });
 }
 
+function optionalAuth(req, _res, next) {
+  const token = req.cookies && req.cookies[COOKIE_NAME];
+  if (!token) return next();
+  try {
+    req.user = jwt.verify(token, getJwtSecret());
+  } catch (_) {}
+  return next();
+}
+
 function requireAuth(req, res, next) {
   const token = req.cookies && req.cookies[COOKIE_NAME];
   if (!token) return res.status(401).json({ error: "Authentication required" });
@@ -66,7 +90,7 @@ function requireAuth(req, res, next) {
   try {
     req.user = jwt.verify(token, getJwtSecret());
     return next();
-  } catch {
+  } catch (_) {
     return res.status(401).json({ error: "Invalid or expired session" });
   }
 }
@@ -79,6 +103,8 @@ function requireAdmin(req, res, next) {
     return next();
   });
 }
+
+const USER_FIELDS = "id, name, email, phone, address, city, pin, role, created_at";
 
 router.post("/signup", authLimiter, async (req, res) => {
   const parsed = signupSchema.safeParse(req.body);
@@ -110,7 +136,7 @@ router.post("/signup", authLimiter, async (req, res) => {
         password_hash: passwordHash,
         role: "customer"
       })
-      .select("id, name, email, phone, role, created_at")
+      .select(USER_FIELDS)
       .single();
 
     if (insertErr) throw insertErr;
@@ -135,7 +161,7 @@ router.post("/login", authLimiter, async (req, res) => {
   try {
     let query = supabase
       .from("users")
-      .select("id, name, email, phone, password_hash, role");
+      .select(`${USER_FIELDS}, password_hash`);
     if (identifier.includes("@")) {
       query = query.eq("email", identifier.toLowerCase());
     } else {
@@ -144,19 +170,16 @@ router.post("/login", authLimiter, async (req, res) => {
     const { data: user, error } = await query.maybeSingle();
 
     if (error) throw error;
-
     if (!user) {
       return res.status(404).json({ error: "Account not found. Please register first." });
     }
-
     if (!(await bcrypt.compare(password, user.password_hash))) {
       return res.status(401).json({ error: "Incorrect password." });
     }
 
     setAuthCookie(res, user);
-    return res.json({
-      user: { id: user.id, name: user.name, email: user.email, phone: user.phone, role: user.role }
-    });
+    const { password_hash: _omitted, ...safeUser } = user;
+    return res.json({ user: safeUser });
   } catch (err) {
     console.error("Login error:", err.message);
     return res.status(500).json({ error: "Unable to sign in" });
@@ -164,7 +187,11 @@ router.post("/login", authLimiter, async (req, res) => {
 });
 
 router.post("/logout", (_req, res) => {
-  res.clearCookie(COOKIE_NAME);
+  res.clearCookie(COOKIE_NAME, {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production"
+  });
   return res.json({ ok: true });
 });
 
@@ -172,17 +199,74 @@ router.get("/me", requireAuth, async (req, res) => {
   try {
     const { data: user, error } = await supabase
       .from("users")
-      .select("id, name, email, phone, role, created_at")
+      .select(USER_FIELDS)
       .eq("id", req.user.sub)
       .maybeSingle();
 
     if (error) throw error;
-    if (!user) return res.status(404).json({ error: "User not found" });
+    if (!user) return res.status(401).json({ error: "Session user not found" });
     return res.json({ user });
   } catch (err) {
-    console.error("Auth me error:", err.message);
-    return res.status(500).json({ error: "Unable to fetch user" });
+    console.error("/me error:", err.message);
+    return res.status(500).json({ error: "Failed to load session" });
   }
 });
 
-module.exports = { authRouter: router, requireAuth, requireAdmin };
+router.put("/me", requireAuth, async (req, res) => {
+  const parsed = updateProfileSchema.safeParse(req.body);
+  if (!parsed.success) {
+    return res.status(400).json({ error: parsed.error.issues[0].message });
+  }
+
+  try {
+    const { data: user, error } = await supabase
+      .from("users")
+      .update(parsed.data)
+      .eq("id", req.user.sub)
+      .select(USER_FIELDS)
+      .single();
+
+    if (error) throw error;
+    return res.json({ user });
+  } catch (err) {
+    console.error("PUT /me error:", err.message);
+    return res.status(500).json({ error: "Unable to save profile details" });
+  }
+});
+
+router.post("/change-password", requireAuth, authLimiter, async (req, res) => {
+  const parsed = changePasswordSchema.safeParse(req.body);
+  if (!parsed.success) {
+    return res.status(400).json({ error: parsed.error.issues[0].message });
+  }
+
+  try {
+    const { data: user, error } = await supabase
+      .from("users")
+      .select("id, password_hash")
+      .eq("id", req.user.sub)
+      .maybeSingle();
+
+    if (error) throw error;
+    if (!user) return res.status(404).json({ error: "Account not found" });
+
+    const valid = await bcrypt.compare(parsed.data.currentPassword, user.password_hash);
+    if (!valid) {
+      return res.status(401).json({ error: "Current password is incorrect." });
+    }
+
+    const newHash = await bcrypt.hash(parsed.data.newPassword, 12);
+    const { error: updErr } = await supabase
+      .from("users")
+      .update({ password_hash: newHash })
+      .eq("id", user.id);
+
+    if (updErr) throw updErr;
+    return res.json({ ok: true });
+  } catch (err) {
+    console.error("POST /change-password error:", err.message);
+    return res.status(500).json({ error: "Unable to update password" });
+  }
+});
+
+module.exports = { authRouter: router, requireAuth, requireAdmin, optionalAuth };

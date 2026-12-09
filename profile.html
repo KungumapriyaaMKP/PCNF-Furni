@@ -15,7 +15,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600;700&display=swap">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="assets/css/style.css?v=51">
+  <link rel="stylesheet" href="assets/css/style.css?v=52">
 </head>
 <body data-page="profile">
   <main id="main">
@@ -129,6 +129,52 @@
                   <button class="co-primary-btn" type="submit">Save Profile Details</button>
                 </div>
               </form>
+
+              <div class="pf-sec-divider"></div>
+              <div class="co-card-head" style="margin-bottom:16px">
+                <div>
+                  <span class="co-kicker">Account Security</span>
+                  <h3 class="co-heading" style="font-size:clamp(1.45rem,2.4vw,1.9rem)">Update <em>password</em></h3>
+                </div>
+              </div>
+              <p class="auth-error" data-pw-change-error hidden role="alert"></p>
+              <form class="co-fields" data-change-pw-form novalidate>
+                <div class="co-field field">
+                  <label for="pf-cur-pw">Current password</label>
+                  <div class="pw-wrap">
+                    <input id="pf-cur-pw" name="currentPassword" type="password" autocomplete="current-password" placeholder="Enter your current password" required>
+                    <button type="button" class="pw-toggle" data-pw-toggle="pf-cur-pw" aria-label="Show password" aria-pressed="false">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                  </div>
+                  <span class="error"></span>
+                </div>
+                <div class="co-row-2">
+                  <div class="co-field field">
+                    <label for="pf-new-pw">New password</label>
+                    <div class="pw-wrap">
+                      <input id="pf-new-pw" name="newPassword" type="password" autocomplete="new-password" placeholder="Min. 8 chars with A-Z, 0-9 &amp; symbol" data-pw-strong required>
+                      <button type="button" class="pw-toggle" data-pw-toggle="pf-new-pw" aria-label="Show password" aria-pressed="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                      </button>
+                    </div>
+                    <span class="error"></span>
+                  </div>
+                  <div class="co-field field">
+                    <label for="pf-conf-pw">Confirm new password</label>
+                    <div class="pw-wrap">
+                      <input id="pf-conf-pw" name="confirmNewPassword" type="password" autocomplete="new-password" placeholder="Re-enter new password" data-pw-match="pf-new-pw" required>
+                      <button type="button" class="pw-toggle" data-pw-toggle="pf-conf-pw" aria-label="Show password" aria-pressed="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 12s3.8-7 10-7 10 7 10 7-3.8 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                      </button>
+                    </div>
+                    <span class="error"></span>
+                  </div>
+                </div>
+                <div class="co-actions-bar" style="justify-content:flex-end">
+                  <button class="co-edit-btn" style="height:44px;padding:0 22px" type="submit">Change Password</button>
+                </div>
+              </form>
             </div>
 
             <!-- My Orders -->
@@ -182,7 +228,7 @@
 
   </main>
 
-  <script src="assets/js/data.js?v=51" defer></script>
-  <script src="assets/js/main.js?v=51" defer></script>
+  <script src="assets/js/data.js?v=52" defer></script>
+  <script src="assets/js/main.js?v=52" defer></script>
 </body>
 </html>

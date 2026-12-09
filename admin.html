@@ -13,8 +13,8 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600;700&display=swap">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="assets/css/style.css?v=51">
-  <link rel="stylesheet" href="assets/css/admin.css?v=51">
+  <link rel="stylesheet" href="assets/css/style.css?v=52">
+  <link rel="stylesheet" href="assets/css/admin.css?v=52">
 </head>
 <body class="admin-body" data-page="admin">
 
@@ -71,6 +71,10 @@
       <!-- KPI Overview -->
       <section class="admin-kpis" aria-label="Showroom summary">
         <div class="admin-kpi">
+          <span>Total Revenue</span>
+          <strong id="kpiRevenue">&#8377;0</strong>
+        </div>
+        <div class="admin-kpi">
           <span>Products</span>
           <strong id="kpiProducts">0</strong>
         </div>
@@ -93,6 +97,7 @@
         <button type="button" class="admin-tab" data-tab="inventory">Inventory</button>
         <button type="button" class="admin-tab" data-tab="orders">Orders</button>
         <button type="button" class="admin-tab" data-tab="customers">Customers</button>
+        <button type="button" class="admin-tab" data-tab="enquiries">Enquiries</button>
       </nav>
 
       <!-- Products Tab -->
@@ -145,7 +150,7 @@
             <select id="orderStatusFilter" aria-label="Filter by order status">
               <option value="">All Statuses</option>
               <option value="Confirmed">Confirmed</option>
-              <option value="Processing">Processing</option>
+              <option value="Packed">Packed</option>
               <option value="Out for Delivery">Out for Delivery</option>
               <option value="Delivered">Delivered</option>
               <option value="Cancelled">Cancelled</option>
@@ -165,6 +170,25 @@
         </div>
         <div id="customerGrid" class="admin-card-grid"></div>
         <div id="customerEmpty" class="admin-empty" hidden>No customers found.</div>
+      </section>
+
+      <!-- Enquiries Tab -->
+      <section id="tabEnquiries" class="admin-tab-panel" hidden>
+        <div class="admin-toolbar">
+          <div class="admin-search-wrap">
+            <input type="search" id="enquirySearch" placeholder="Search enquiries by name, phone, or topic...">
+          </div>
+          <div class="admin-filter-wrap">
+            <select id="enquiryStatusFilter" aria-label="Filter by enquiry status">
+              <option value="">All Statuses</option>
+              <option value="New">New</option>
+              <option value="Contacted">Contacted</option>
+              <option value="Closed">Closed</option>
+            </select>
+          </div>
+        </div>
+        <div id="enquiryGrid" class="admin-card-grid"></div>
+        <div id="enquiryEmpty" class="admin-empty" hidden>No showroom enquiries yet. Contact and visit requests will appear here.</div>
       </section>
     </main>
   </div>
@@ -268,7 +292,7 @@
 
   <div id="adminToast" class="admin-toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/data.js?v=51" defer></script>
-  <script src="assets/js/admin.js?v=51" defer></script>
+  <script src="assets/js/data.js?v=52" defer></script>
+  <script src="assets/js/admin.js?v=52" defer></script>
 </body>
 </html>

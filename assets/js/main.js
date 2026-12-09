@@ -730,6 +730,27 @@
   /* ------------------------------------------------------------------
      Cart, Wishlist and Checkout
      ------------------------------------------------------------------ */
+  const getStock = p => (p && typeof p.stock === "number" ? p.stock : 10);
+  const calcGst = total => Math.round(Number(total || 0) - Number(total || 0) / 1.18);
+  const luhnValid = num => {
+    const d = String(num || "").replace(/\D/g, "");
+    if (d.length < 13 || d.length > 19) return false;
+    let sum = 0, alt = false;
+    for (let i = d.length - 1; i >= 0; i--) {
+      let n = Number(d[i]);
+      if (alt) { n *= 2; if (n > 9) n -= 9; }
+      sum += n; alt = !alt;
+    }
+    return sum % 10 === 0;
+  };
+  const expiryValid = mmYY => {
+    const m = String(mmYY || "").trim().match(/^(0[1-9]|1[0-2])\/(\d{2})$/);
+    if (!m) return false;
+    const now = new Date();
+    const yr = 2000 + Number(m[2]), mo = Number(m[1]);
+    return yr > now.getFullYear() || (yr === now.getFullYear() && mo >= now.getMonth() + 1);
+  };
+
   const Cart = {
     key: "pcn-cart",
     items: [],
@@ -745,7 +766,11 @@
     add(id, size, silent) {
       const p = PRODUCTS.find(x => x.id === id);
       if (!p) return;
+      const stock = getStock(p);
+      if (stock <= 0) { if (!silent) toast(`${p.name} is currently out of stock`); return; }
       size = size || (p.sizes && p.sizes[0]) || "Standard";
+      const totalInCart = this.items.filter(x => x.id === id).reduce((s, x) => s + x.qty, 0);
+      if (totalInCart >= stock) { if (!silent) toast(`Only ${stock} available in showroom stock`); return; }
       const ex = this.items.find(x => x.id === id && x.size === size);
       if (ex) ex.qty += 1; else this.items.push({ id, size, qty: 1 });
       this.save();
@@ -754,7 +779,14 @@
       if (!silent) toast(`${p.name} added to cart`, "View Cart", openCartDrawer);
     },
     remove(i) { this.items.splice(i, 1); this.save(); },
-    qty(i, d) { const it = this.items[i]; if (!it) return; it.qty = Math.max(1, it.qty + d); this.save(); },
+    qty(i, d) {
+      const it = this.items[i]; if (!it) return;
+      const p = PRODUCTS.find(x => x.id === it.id);
+      const stock = getStock(p);
+      const next = Math.max(1, it.qty + d);
+      if (d > 0 && next > stock) { toast(`Only ${stock} available in showroom stock`); return; }
+      it.qty = next; this.save();
+    },
     clear() { this.items = []; this.save(); },
     message() {
       const lines = this.items.map((it, k) => {
@@ -932,22 +964,12 @@
       });
     },
     orders() {
+      if (Array.isArray(this.remoteOrders)) return this.remoteOrders;
       let list = [];
       try { list = JSON.parse(localStorage.getItem("pcn-orders") || "[]"); } catch (e) {}
-      if (!list.length && this.user && this.user.demo) {
-        return [{
-          orderId: "PCN-194782",
-          status: "Delivered",
-          items: [{ id: "ortho-pro-spring", size: "Queen", qty: 1 }, { id: "contour-pillow", size: "Contour", qty: 2 }],
-          total: 20300,
-          discount: 1500,
-          coupon: "WELCOME1947",
-          customer: { payment: "UPI / QR on Delivery" },
-          at: new Date(Date.now() - 86400000 * 12).toISOString()
-        }];
-      }
       return list.slice().reverse();
-    }
+    },
+    remoteOrders: null
   };
   window.Account = Account;
 
@@ -1060,20 +1082,30 @@
       oWrap.innerHTML = orders.map(o => {
         const dt = new Date(o.at).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
         const rows = (o.items || []).map(it => {
-          const p = PRODUCTS.find(x => x.id === it.id) || { name: it.id, price: 0 };
-          return `<div class="order-item-row"><span>${p.name} (${it.size}) x ${it.qty}</span><span>${fmtPrice((p.price || 0) * it.qty)}</span></div>`;
+          const p = PRODUCTS.find(x => x.id === it.id) || { name: it.name || it.id, price: it.price || 0 };
+          const unit = it.price != null ? it.price : (p.price || 0);
+          return `<div class="order-item-row"><span>${it.name || p.name} (${it.size}) x ${it.qty}</span><span>${fmtPrice(unit * it.qty)}</span></div>`;
         }).join("");
+        const st = o.status || "Confirmed";
+        const isCancelled = /cancel/i.test(st);
+        const stages = ["Confirmed", "Packed", "Out for Delivery", "Delivered"];
+        const stageIdx = isCancelled ? -1 : Math.max(0, stages.findIndex(s => st.toLowerCase().includes(s.toLowerCase())));
+        const trackHtml = isCancelled ? "" : `<div class="order-track" aria-label="Order progress">${stages.map((s, idx) => {
+          const cls = idx < stageIdx ? "is-done" : idx === stageIdx ? "is-current" : "";
+          return `<div class="order-track-step ${cls}"><i></i><span>${s}</span></div>`;
+        }).join("")}</div>`;
         return `<div class="order-card">
           <div class="order-head">
             <div><strong>Order #${o.orderId}</strong><div class="small muted">${dt} . ${(o.customer && o.customer.payment) || "Showroom Order"}</div></div>
-            <span class="order-status">${o.status || "Confirmed"}</span>
+            <span class="order-status${isCancelled ? " is-cancelled" : ""}">${st}</span>
           </div>
+          ${trackHtml}
           <div class="order-items">${rows}</div>
           <div class="order-foot">
             <span>${o.coupon ? `Coupon ${o.coupon} applied` : "Complimentary showroom delivery"}</span>
             <div style="display:flex;align-items:center;gap:12px">
               <b>Total: ${fmtPrice(o.total)}</b>
-              <a class="mini-btn" href="checkout.html?order=${encodeURIComponent(o.orderId)}">Receipt</a>
+              <a class="mini-btn" href="checkout.html?order=${encodeURIComponent(o.orderId)}">Invoice &amp; Receipt</a>
             </div>
           </div>
         </div>`;
@@ -1204,6 +1236,8 @@
       if (profJump) { setProfileTab(profJump.dataset.profTabJump); return; }
 
       if (t.closest("[data-signout]")) {
+        fetch("/api/auth/logout", { method: "POST", credentials: "include" }).catch(() => {});
+        Account.remoteOrders = null;
         Account.save(null);
         renderProfile();
         toast("You have been signed out");
@@ -1499,21 +1533,94 @@
 
     const profForm = $("[data-profile-form]");
     if (profForm) {
-      profForm.addEventListener("submit", e => {
+      profForm.addEventListener("submit", async e => {
         e.preventDefault();
         const ok = $$(".field", profForm).map(validateField).every(Boolean);
         if (!ok || !Account.user) return;
-        Account.save({
-          ...Account.user,
+        const nextData = {
           name: profForm.name.value.trim(),
           phone: profForm.phone.value.trim(),
           email: profForm.email.value.trim(),
           address: profForm.address.value.trim(),
-          city: profForm.city.value.trim(),
-          pin: profForm.pin.value.trim()
-        });
+          city: profForm.city.value.trim() || "Thoothukudi",
+          pin: profForm.pin.value.trim() || "628002"
+        };
+        try {
+          const res = await fetch("/api/auth/me", {
+            method: "PUT",
+            credentials: "include",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(nextData)
+          });
+          const ct = res.headers.get("content-type") || "";
+          if (ct.includes("application/json")) {
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) { toast(data.error || "Unable to save profile"); return; }
+            Account.save({ ...Account.user, ...data.user });
+            renderProfile();
+            toast("Profile details saved");
+            return;
+          }
+        } catch (_) {}
+        Account.save({ ...Account.user, ...nextData });
         renderProfile();
         toast("Profile details saved");
+      });
+    }
+
+    const changePwForm = $("[data-change-pw-form]");
+    if (changePwForm) {
+      const pwErr = $("[data-pw-change-error]");
+      const setPwErr = msg => { if (!pwErr) return; pwErr.textContent = msg || ""; pwErr.hidden = !msg; };
+      $$(".field", changePwForm).forEach(f => {
+        const inp = $("input", f);
+        if (inp) {
+          inp.addEventListener("blur", () => { if (inp.value) validateField(f); });
+          inp.addEventListener("input", () => { setPwErr(""); if (f.classList.contains("has-error")) validateField(f); });
+        }
+      });
+      changePwForm.addEventListener("submit", async e => {
+        e.preventDefault();
+        setPwErr("");
+        if (!Account.user) return;
+        const ok = $$(".field", changePwForm).map(validateField).every(Boolean);
+        if (!ok) return;
+        const currentPassword = changePwForm.currentPassword.value;
+        const newPassword = changePwForm.newPassword.value;
+        try {
+          const res = await fetch("/api/auth/change-password", {
+            method: "POST",
+            credentials: "include",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ currentPassword, newPassword })
+          });
+          const ct = res.headers.get("content-type") || "";
+          if (ct.includes("application/json")) {
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) { setPwErr(data.error || "Unable to update password"); return; }
+            changePwForm.reset();
+            toast("Password updated successfully");
+            return;
+          }
+        } catch (_) {}
+
+        // Offline local fallback
+        const users = Account.getUsers();
+        const key = (Account.user.email || Account.user.phone || "").toLowerCase();
+        const idx = users.findIndex(u => (u.email || "").toLowerCase() === key || (u.phone || "").toLowerCase() === key);
+        if (idx < 0 || !users[idx].passwordHash) {
+          setPwErr("Unable to verify current password offline.");
+          return;
+        }
+        const curHash = await sha256Text("pcnf-user-v1:" + key + ":" + currentPassword);
+        if (curHash !== users[idx].passwordHash) {
+          setPwErr("Current password is incorrect.");
+          return;
+        }
+        users[idx].passwordHash = await sha256Text("pcnf-user-v1:" + key + ":" + newPassword);
+        Account.saveUsers(users);
+        changePwForm.reset();
+        toast("Password updated successfully");
       });
     }
 
@@ -1585,7 +1692,9 @@
     $("[data-qv-img]", m).alt = p.name;
     $("[data-qv-brand]", m).textContent = `${p.brand} . ${(CATEGORIES.find(c => c.id === p.category) || {}).label || ""}`;
     $("[data-qv-name]", m).textContent = p.name;
-    $("[data-qv-price]", m).textContent = fmtPrice(p.price);
+    const stock = getStock(p);
+    const stockNote = stock === 0 ? "Out of stock" : stock <= 3 ? `Only ${stock} left in showroom` : "In stock . Ready for delivery";
+    $("[data-qv-price]", m).innerHTML = `${fmtPrice(p.price)} <span class="stock-tag ${stock === 0 ? "is-out" : stock <= 3 ? "is-low" : "is-in"}" style="margin-left:10px;vertical-align:middle">${stockNote}</span>`;
     $("[data-qv-summary]", m).textContent = p.summary;
     $("[data-qv-specs]", m).innerHTML = Object.entries(p.specs || {}).map(([k, v]) => `<li><span>${k}</span><span>${v}</span></li>`).join("");
     const sizes = p.sizes || ["Standard"];
@@ -1604,8 +1713,12 @@
     };
     syncWish();
     wishBtn.onclick = () => { Wishlist.toggle(p.id); syncWish(); };
-    $("[data-qv-add]", m).onclick = () => { Cart.add(p.id, chosen); closeQuickView(); };
-    $("[data-qv-buy]", m).onclick = () => { openCheckout([{ id: p.id, size: chosen, qty: 1 }]); };
+    const qvAdd = $("[data-qv-add]", m), qvBuy = $("[data-qv-buy]", m);
+    qvAdd.disabled = stock === 0;
+    qvBuy.disabled = stock === 0;
+    qvAdd.textContent = stock === 0 ? "Out of Stock" : "Add to Cart";
+    qvAdd.onclick = () => { Cart.add(p.id, chosen); closeQuickView(); };
+    qvBuy.onclick = () => { if (stock > 0) openCheckout([{ id: p.id, size: chosen, qty: 1 }]); };
     m.classList.add("is-open"); m.setAttribute("aria-hidden", "false"); body.classList.add("is-locked");
     setTimeout(() => $(".modal-close", m).focus(), 50);
   }
@@ -1624,14 +1737,17 @@
   function productCard(p, k) {
     const cat = CATEGORIES.find(c => c.id === p.category) || {};
     const wished = Wishlist.has(p.id);
+    const stock = getStock(p);
+    const oos = stock === 0;
+    const badgeLabel = oos ? "Out of Stock" : (stock <= 3 ? `Only ${stock} Left` : p.badge);
     return `<article class="product reveal" data-delay="${(k % 3) + 1}" data-cat="${p.category}" data-brand="${p.brand}" data-name="${p.name.toLowerCase()} ${p.brand.toLowerCase()} ${cat.label ? cat.label.toLowerCase() : ""}">
       <div class="product-media" data-quickview="${p.id}" data-cursor="view" role="button" tabindex="0" aria-label="View details for ${p.name}">
-        ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ""}
+        ${badgeLabel ? `<span class="product-badge">${badgeLabel}</span>` : ""}
         <button class="wishlist-btn${wished ? " is-active" : ""}" type="button" data-wishlist="${p.id}" aria-label="Save ${p.name} to wishlist" aria-pressed="${wished}">${ICON.heart}</button>
         <img src="${p.image}" alt="${p.name} by ${p.brand}" loading="lazy" decoding="async">
         <div class="product-actions">
-          <button type="button" data-add="${p.id}">Add to Cart</button>
-          <button type="button" class="buy-btn" data-buy="${p.id}">Buy Now</button>
+          <button type="button" data-add="${p.id}"${oos ? " disabled" : ""}>${oos ? "Out of Stock" : "Add to Cart"}</button>
+          <button type="button" class="buy-btn" data-buy="${p.id}"${oos ? " disabled" : ""}>Buy Now</button>
         </div>
       </div>
       <div class="product-info">
@@ -1920,7 +2036,8 @@
       const target = document.getElementById(input.dataset.pwMatch);
       if (target && raw !== target.value) msg = "Passwords do not match.";
     } else if (input.type === "email" && v && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) msg = "Please enter a valid email address.";
-    else if (input.type === "tel" && v && !/^[+]?[\d\s-]{10,15}$/.test(v)) msg = "Please enter a valid phone number.";
+    else if (input.type === "tel" && v && !/^(\+?91[\s-]?)?[6-9]\d{9}$/.test(v.replace(/\s+/g, ""))) msg = "Please enter a valid 10-digit Indian mobile number.";
+    else if (input.name === "pin" && v && !/^[1-9]\d{5}$/.test(v)) msg = "Please enter a valid 6-digit Indian pincode.";
     else if (input.type === "date" && v) {
       const d = new Date(v + "T00:00:00"); const t = new Date(); t.setHours(0, 0, 0, 0);
       if (d < t) msg = "Please choose a date from today onwards.";
@@ -1964,6 +2081,19 @@
         } else {
           msg = `Hello ${SITE.name},\n\nName: ${data.name}\nPhone: ${data.phone}\n${data.email ? "Email: " + data.email + "\n" : ""}Topic: ${data.topic}\n\n${data.message}`;
         }
+        fetch("/api/enquiries", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            type: type || "showroom",
+            name: data.name || "",
+            phone: data.phone || "",
+            email: data.email || "",
+            product: data.interest || data.topic || "",
+            visit_date: data.date ? `${data.date} ${data.time || ""}`.trim() : "",
+            message: data.message || data.notes || ""
+          })
+        }).catch(() => {});
         try {
           const log = JSON.parse(localStorage.getItem("pcn-submissions") || "[]");
           log.push({ type, data, at: new Date().toISOString() });
@@ -2555,6 +2685,8 @@
         </div>`;
       }).join("");
       $("[data-rec-sub]", receiptEl).textContent = fmtPrice(subtotal);
+      const recGstEl = $("[data-rec-gst]", receiptEl);
+      if (recGstEl) recGstEl.textContent = fmtPrice(orderObj.gst != null ? orderObj.gst : calcGst(total));
       const recDiscRow = $("[data-rec-disc-row]", receiptEl);
       if (discount > 0) {
         recDiscRow.hidden = false;
@@ -2713,6 +2845,8 @@
       const disc = res.valid ? res.discount : 0;
       const total = Math.max(0, sum - disc);
       $("[data-cp-sub]", root).textContent = fmtPrice(sum);
+      const gstEl = $("[data-cp-gst]", root);
+      if (gstEl) gstEl.textContent = fmtPrice(calcGst(total));
       const discRow = $("[data-cp-disc-row]", root);
       if (res.valid) {
         discRow.hidden = false;
@@ -2755,7 +2889,15 @@
       const q = e.target.closest("[data-cp-qty]");
       if (q) {
         const idx = Number(q.dataset.cpQty);
-        if (items[idx]) { items[idx].qty = Math.max(1, items[idx].qty + Number(q.dataset.d)); syncTotals(); }
+        if (items[idx]) {
+          const d = Number(q.dataset.d);
+          const p = PRODUCTS.find(x => x.id === items[idx].id);
+          const maxStock = getStock(p);
+          const nextQty = Math.max(1, items[idx].qty + d);
+          if (d > 0 && nextQty > maxStock) { toast(`Only ${maxStock} available in showroom stock`); return; }
+          items[idx].qty = nextQty;
+          syncTotals();
+        }
         return;
       }
       const r = e.target.closest("[data-cp-remove]");
@@ -2826,8 +2968,16 @@
       if (i) i.addEventListener("input", () => { if (f.classList.contains("has-error")) validateField(f); });
     });
 
-    form.addEventListener("submit", e => {
+    const coErrEl = $("[data-co-error]", form);
+    const setCoErr = msg => {
+      if (!coErrEl) return;
+      coErrEl.textContent = msg || "";
+      coErrEl.hidden = !msg;
+    };
+
+    form.addEventListener("submit", async e => {
       e.preventDefault();
+      setCoErr("");
       if (!validateStep1()) { goToStep(1); return; }
 
       const method = getPaymentMethod();
@@ -2836,7 +2986,7 @@
         const upiInp = $("#pay-upi", form);
         const v = upiInp.value.trim();
         const f = upiInp.closest(".field");
-        if (!v || !/^[\w.-]+@[\w.-]+$/.test(v)) {
+        if (!v || !/^[\w.-]{2,}@[a-zA-Z]{2,}$/.test(v)) {
           f.classList.add("has-error");
           $(".error", f).textContent = "Please enter a valid UPI ID (for example name@okicici).";
           upiInp.focus();
@@ -2854,9 +3004,9 @@
           return cond;
         };
         const okC = [
-          checkField(num, rawNum.length >= 12, "Enter a valid card number."),
+          checkField(num, luhnValid(rawNum), "Enter a valid 16-digit card number."),
           checkField(nm, nm.value.trim().length >= 2, "Enter the name printed on card."),
-          checkField(exp, /^(0[1-9]|1[0-2])\/\d{2}$/.test(exp.value.trim()), "Enter expiry as MM/YY."),
+          checkField(exp, expiryValid(exp.value.trim()), "Enter a valid, non-expired MM/YY."),
           checkField(cvv, /^\d{3,4}$/.test(cvv.value.trim()), "Enter a 3 or 4 digit CVV.")
         ].every(Boolean);
         if (!okC) { const first = $('[data-pay-panel="Card"] .has-error input', form); if (first) first.focus(); return; }
@@ -2868,70 +3018,111 @@
       const data = Object.fromEntries(new FormData(form).entries());
       const totals = syncTotals();
       submitBtn.disabled = true;
-      submitText.textContent = method === "Pay on Delivery" ? "Confirming order..." : "Verifying payment...";
+      submitText.textContent = method === "Pay on Delivery" ? "Confirming order..." : "Processing payment...";
 
-      setTimeout(() => {
-        const orderId = "PCN-" + Math.floor(100000 + Math.random() * 900000);
-        const status = method === "Pay on Delivery" ? "Confirmed (Pay on Delivery)" : `Paid via ${method}`;
-        const orderObj = {
-          orderId,
-          status,
-          items: items.map(x => ({ ...x })),
-          subtotal: totals.sum,
-          discount: totals.discount,
-          coupon: totals.coupon,
-          total: totals.total,
-          customer: {
-            name: data.name,
-            phone: data.phone,
-            email: data.email || "",
-            deliveryMode: data.deliveryMode,
-            address: data.deliveryMode.startsWith("Showroom Pickup")
-              ? "Showroom Pickup at 274, WGC Road, Thoothukudi 628002"
-              : `${data.address}${data.landmark ? ", " + data.landmark : ""}, ${data.city} ${data.pin}`,
-            slot: data.slot,
-            payment: paymentDetail
-          },
-          at: new Date().toISOString()
-        };
+      const fullAddress = data.deliveryMode.startsWith("Showroom Pickup")
+        ? "Showroom Pickup at 274, WGC Road, Thoothukudi 628002"
+        : `${data.address}${data.landmark ? ", " + data.landmark : ""}`;
 
-        try {
-          const orders = JSON.parse(localStorage.getItem("pcn-orders") || "[]");
-          orders.push(orderObj);
-          localStorage.setItem("pcn-orders", JSON.stringify(orders.slice(-20)));
-          sessionStorage.removeItem("pcn-checkout");
-        } catch (err) {}
-        if (fromCart) Cart.clear();
-        showConfirmation(orderObj);
-      }, 550);
+      // 1. Primary production path: Authoritative server-side order & inventory decrement
+      try {
+        const res = await fetch("/api/orders", {
+          method: "POST",
+          credentials: "include",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            items: items.map(x => ({ id: x.id, size: x.size || "Standard", qty: Number(x.qty) || 1 })),
+            coupon: totals.coupon || "",
+            customer: {
+              name: data.name,
+              phone: data.phone,
+              email: data.email || "",
+              address: fullAddress,
+              city: data.city || "Thoothukudi",
+              pin: data.pin || "628002",
+              notes: `${data.deliveryMode} . Slot: ${data.slot}`,
+              payment: paymentDetail
+            }
+          })
+        });
+        const ct = res.headers.get("content-type") || "";
+        if (ct.includes("application/json")) {
+          const payload = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            submitBtn.disabled = false;
+            syncTotals();
+            setCoErr(payload.error || "Unable to complete order. Please check your details.");
+            return;
+          }
+          const orderObj = payload.order;
+          orderObj.customer.deliveryMode = data.deliveryMode;
+          orderObj.customer.slot = data.slot;
+          // Sync local stock immediately
+          (orderObj.items || []).forEach(it => {
+            const p = PRODUCTS.find(x => x.id === it.id);
+            if (p && typeof p.stock === "number") p.stock = Math.max(0, p.stock - it.qty);
+          });
+          try {
+            const localOrders = JSON.parse(localStorage.getItem("pcn-orders") || "[]");
+            localOrders.push(orderObj);
+            localStorage.setItem("pcn-orders", JSON.stringify(localOrders.slice(-30)));
+            sessionStorage.removeItem("pcn-checkout");
+          } catch (_) {}
+          if (fromCart) Cart.clear();
+          showConfirmation(orderObj);
+          return;
+        }
+      } catch (_) {}
+
+      // 2. Offline / static preview fallback
+      const orderId = "PCN-" + Math.floor(100000 + Math.random() * 900000);
+      const orderObj = {
+        orderId,
+        status: "Confirmed",
+        items: items.map(x => {
+          const p = PRODUCTS.find(pr => pr.id === x.id) || {};
+          return { ...x, name: p.name || x.id, price: p.price || 0 };
+        }),
+        subtotal: totals.sum,
+        discount: totals.discount,
+        coupon: totals.coupon,
+        gst: calcGst(totals.total),
+        total: totals.total,
+        customer: {
+          name: data.name,
+          phone: data.phone,
+          email: data.email || "",
+          deliveryMode: data.deliveryMode,
+          address: data.deliveryMode.startsWith("Showroom Pickup")
+            ? fullAddress
+            : `${fullAddress}, ${data.city} ${data.pin}`,
+          slot: data.slot,
+          payment: paymentDetail
+        },
+        at: new Date().toISOString()
+      };
+      try {
+        const orders = JSON.parse(localStorage.getItem("pcn-orders") || "[]");
+        orders.push(orderObj);
+        localStorage.setItem("pcn-orders", JSON.stringify(orders.slice(-30)));
+        sessionStorage.removeItem("pcn-checkout");
+      } catch (err) {}
+      if (fromCart) Cart.clear();
+      showConfirmation(orderObj);
     });
 
     const orderParam = new URLSearchParams(location.search).get("order");
     if (orderParam) {
-      let found = Account.orders().find(o => o.orderId === orderParam);
-      if (!found && orderParam === "demo") {
-        found = {
-          orderId: "PCN-194782",
-          status: "Paid via UPI",
-          items: [{ id: "ortho-pro-spring", size: "Queen", qty: 1 }, { id: "contour-pillow", size: "Contour", qty: 2 }],
-          subtotal: 21800,
-          discount: 1500,
-          coupon: "WELCOME1947",
-          total: 20300,
-          customer: {
-            name: "Karthik Sundaram",
-            phone: "+91 98421 47194",
-            deliveryMode: "Home Delivery and Setup",
-            address: "42, Great Cotton Road, Shanmugapuram, Thoothukudi 628002",
-            slot: "Afternoon (1:00 PM to 5:00 PM)",
-            payment: "UPI (karthik@okicici)"
-          },
-          at: new Date().toISOString()
-        };
-      }
+      const found = Account.orders().find(o => o.orderId === orderParam);
       if (found) {
         showConfirmation(found);
         return;
+      }
+      if (orderParam.startsWith("PCN-")) {
+        fetch(`/api/orders/track/${encodeURIComponent(orderParam)}`, { credentials: "include" })
+          .then(r => (r.ok ? r.json() : null))
+          .then(d => { if (d && d.order) showConfirmation(d.order); })
+          .catch(() => {});
       }
     }
 
@@ -2988,21 +3179,50 @@
   magnetic();
   intro(() => { revealHero(); reveals(); });
 
-  /* Optional live API product hydration when Express + Supabase backend is running */
-  (async function syncApiProducts() {
+  /* Live Backend Sync: Products, Real JWT Session, and Member Orders */
+  (async function syncBackendState() {
+    // 1. Sync live catalogue & real inventory from Supabase
     try {
       const res = await fetch("/api/products");
       const ct = res.headers.get("content-type") || "";
-      if (!res.ok || !ct.includes("application/json")) return;
-      const data = await res.json();
-      if (Array.isArray(data.products) && data.products.length) {
-        PRODUCTS.splice(0, PRODUCTS.length, ...data.products);
-        featuredProducts();
-        if ($("[data-products]")) collectionsPage();
-        if ($("[data-profile-page]")) renderProfile();
-        Cart.render();
-        Wishlist.render();
-        reveals();
+      if (res.ok && ct.includes("application/json")) {
+        const data = await res.json();
+        if (Array.isArray(data.products) && data.products.length) {
+          PRODUCTS.splice(0, PRODUCTS.length, ...data.products);
+          featuredProducts();
+          if ($("[data-products]")) collectionsPage();
+          if ($("[data-profile-page]")) renderProfile();
+          Cart.render();
+          Wishlist.render();
+          reveals();
+        }
+      }
+    } catch (_) {}
+
+    // 2. Sync real JWT session & member orders from Supabase
+    try {
+      const meRes = await fetch("/api/auth/me", { credentials: "include" });
+      const meCt = meRes.headers.get("content-type") || "";
+      if (meCt.includes("application/json")) {
+        if (meRes.ok) {
+          const meData = await meRes.json();
+          if (meData && meData.user) {
+            Account.save({ ...meData.user, tier: "Member" });
+            const ordRes = await fetch("/api/orders/mine", { credentials: "include" });
+            if (ordRes.ok) {
+              const ordData = await ordRes.json();
+              if (Array.isArray(ordData.orders)) {
+                Account.remoteOrders = ordData.orders;
+                if ($("[data-profile-page]")) renderProfile();
+              }
+            }
+          }
+        } else if (meRes.status === 401 && Account.user) {
+          // Server session expired or signed out: clear stale browser state
+          Account.remoteOrders = null;
+          Account.save(null);
+          if ($("[data-profile-page]")) renderProfile();
+        }
       }
     } catch (_) {}
   })();
