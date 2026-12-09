@@ -177,7 +177,6 @@
               <a href="privacy.html">Privacy Policy</a>
               <a href="terms.html">Terms of Use</a>
               <a href="contact.html#faq">FAQ</a>
-              <a href="admin.html">Admin</a>
             </nav>
           </div>
         </div>
