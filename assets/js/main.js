@@ -176,7 +176,7 @@
             <nav aria-label="Legal">
               <a href="privacy.html">Privacy Policy</a>
               <a href="terms.html">Terms of Use</a>
-              <a href="contact.html#faq">FAQ</a>
+              <a href="index.html#faq">FAQ</a>
             </nav>
           </div>
         </div>
