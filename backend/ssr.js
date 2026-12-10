@@ -159,31 +159,52 @@ function renderProductCard(p, k) {
     </article>`;
 }
 
-function buildItemListJsonLd(products) {
+function buildItemListJsonLd(products, siteBase = "https://kungumapriyaamkp.github.io/PCNF-Furni") {
+  const base = String(siteBase || "https://kungumapriyaamkp.github.io/PCNF-Furni").replace(/\/+$/, "");
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
     numberOfItems: products.length,
-    itemListElement: products.slice(0, 24).map((p, idx) => ({
-      "@type": "ListItem",
-      position: idx + 1,
-      item: {
-        "@type": "Product",
-        name: `${p.brand} ${p.name}`,
-        image: p.image,
-        description: p.summary || p.name,
-        brand: { "@type": "Brand", name: p.brand },
-        offers: {
-          "@type": "Offer",
-          priceCurrency: "INR",
-          price: Number(p.price || 0),
-          availability:
-            typeof p.stock === "number" && p.stock <= 0
-              ? "https://schema.org/OutOfStock"
-              : "https://schema.org/InStock"
+    itemListElement: products.slice(0, 27).map((p, idx) => {
+      const img = p.image && /^https?:\/\//i.test(p.image) ? p.image : `${base}/${String(p.image || "").replace(/^\/+/, "")}`;
+      return {
+        "@type": "ListItem",
+        position: idx + 1,
+        item: {
+          "@type": "Product",
+          sku: String(p.id || idx + 1),
+          name: `${p.brand} ${p.name}`,
+          image: img,
+          url: `${base}/collections.html?cat=${encodeURIComponent(p.category || "")}`,
+          description: p.summary || p.name,
+          brand: { "@type": "Brand", name: p.brand },
+          offers: {
+            "@type": "Offer",
+            priceCurrency: "INR",
+            price: Number(p.price || 0),
+            itemCondition: "https://schema.org/NewCondition",
+            availability:
+              typeof p.stock === "number" && p.stock <= 0
+                ? "https://schema.org/OutOfStock"
+                : "https://schema.org/InStock",
+            seller: {
+              "@type": "FurnitureStore",
+              name: "P Chinnakannu Nadar Firm",
+              url: `${base}/`
+            },
+            shippingDetails: {
+              "@type": "OfferShippingDetails",
+              shippingRate: { "@type": "MonetaryAmount", value: "0", currency: "INR" },
+              shippingDestination: {
+                "@type": "DefinedRegion",
+                addressCountry: "IN",
+                addressRegion: "TN"
+              }
+            }
+          }
         }
-      }
-    }))
+      };
+    })
   };
 }
 
@@ -425,7 +446,7 @@ async function renderPage(req, res, fileName) {
         '<div class="products" data-featured="6"></div>',
         `<div class="products" data-featured="6" data-ssr="1">${renderedCards}</div>`
       );
-      extraHead += `\n  <script type="application/ld+json">${safeJson(buildItemListJsonLd(featured.length ? featured : products))}</script>`;
+      extraHead += `\n  <script type="application/ld+json">${safeJson(buildItemListJsonLd(featured.length ? featured : products, siteBase))}</script>`;
     }
 
     if (fileName === "collections.html") {
@@ -508,7 +529,7 @@ async function renderPage(req, res, fileName) {
         html = html.replace(/<meta name="twitter:description" content="[^"]*">/, `<meta name="twitter:description" content="${esc(dynamicDesc)}">`);
       }
 
-      extraHead += `\n  <script type="application/ld+json">${safeJson(buildItemListJsonLd(filtered))}</script>`;
+      extraHead += `\n  <script type="application/ld+json">${safeJson(buildItemListJsonLd(filtered, siteBase))}</script>`;
     }
 
     const breadcrumbLd = buildBreadcrumbJsonLd(siteBase, fileName, extraCrumb);
@@ -566,9 +587,41 @@ const LEGACY_REDIRECTS = {
   "/admin": "/admin.html"
 };
 
+function renderDynamicSitemap(req, res) {
+  const base = resolveSiteBase(req);
+  const today = new Date().toISOString().slice(0, 10);
+  const brands = ["Sleepwell", "Godrej Interio", "Godrej", "American Tourister"];
+  const entries = [
+    { loc: `${base}/`, freq: "weekly", prio: "1.0" },
+    { loc: `${base}/collections.html`, freq: "weekly", prio: "0.95" },
+    ...CATEGORIES.map((c) => ({ loc: `${base}/collections.html?cat=${encodeURIComponent(c.id)}`, freq: "weekly", prio: "0.9" })),
+    ...brands.map((b) => ({ loc: `${base}/collections.html?brand=${encodeURIComponent(b)}`, freq: "weekly", prio: "0.85" })),
+    { loc: `${base}/sleep-finder.html`, freq: "monthly", prio: "0.85" },
+    { loc: `${base}/about.html`, freq: "monthly", prio: "0.85" },
+    { loc: `${base}/contact.html`, freq: "monthly", prio: "0.85" },
+    { loc: `${base}/checkout.html`, freq: "monthly", prio: "0.5" },
+    { loc: `${base}/profile.html`, freq: "monthly", prio: "0.4" },
+    { loc: `${base}/privacy.html`, freq: "yearly", prio: "0.3" },
+    { loc: `${base}/terms.html`, freq: "yearly", prio: "0.3" },
+    { loc: `${base}/llms.txt`, freq: "weekly", prio: "0.7" }
+  ];
+  const xml =
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    entries
+      .map((e) => `  <url><loc>${esc(e.loc)}</loc><lastmod>${today}</lastmod><changefreq>${e.freq}</changefreq><priority>${e.prio}</priority></url>`)
+      .join("\n") +
+    "\n</urlset>\n";
+  res.setHeader("Content-Type", "application/xml; charset=utf-8");
+  res.setHeader("Cache-Control", "public, max-age=3600, stale-while-revalidate=86400");
+  return res.status(200).send(xml);
+}
+
 function ssrMiddleware(req, res, next) {
   if (req.method !== "GET") return next();
   const cleanPath = req.path.replace(/\/+$/, "") || "/";
+  if (cleanPath === "/sitemap.xml") {
+    return renderDynamicSitemap(req, res);
+  }
   if (LEGACY_REDIRECTS[cleanPath.toLowerCase()]) {
     return res.redirect(301, LEGACY_REDIRECTS[cleanPath.toLowerCase()]);
   }

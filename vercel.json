@@ -38,7 +38,8 @@
     { "source": "/privacy", "destination": "/api/index.js" },
     { "source": "/privacy.html", "destination": "/api/index.js" },
     { "source": "/terms", "destination": "/api/index.js" },
-    { "source": "/terms.html", "destination": "/api/index.js" }
+    { "source": "/terms.html", "destination": "/api/index.js" },
+    { "source": "/sitemap.xml", "destination": "/api/index.js" }
   ],
   "headers": [
     {
