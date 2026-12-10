@@ -1922,9 +1922,16 @@
       Wishlist.render();
       requestAnimationFrame(() => $$(".product.reveal", grid).forEach((el, k) => setTimeout(() => el.classList.add("is-in"), 40 * k)));
       const title = $("[data-cat-title]");
+      const c = CATEGORIES.find(x => x.id === state.cat);
       if (title) {
-        const c = CATEGORIES.find(x => x.id === state.cat);
         title.innerHTML = c ? `${c.label.replace(" and ", " <em>and</em> ")}` : "The full <em>collection</em>";
+      }
+      const crumb = $("[data-collections-crumb]");
+      if (crumb) {
+        const subLabel = c ? c.label : (state.brand && state.brand !== "all" ? state.brand : "");
+        crumb.innerHTML = subLabel
+          ? `<a href="index.html">Home</a><span aria-hidden="true">/</span><a href="collections.html">Collections</a><span aria-hidden="true">/</span><span aria-current="page">${esc(subLabel)}</span>`
+          : `<a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Collections</span>`;
       }
     };
     chips.addEventListener("click", e => {

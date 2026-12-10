@@ -296,14 +296,32 @@ const SSR_PAGES = new Set([
   "terms.html"
 ]);
 
-function buildCanonicalUrl(req, fileName, products = []) {
+const PAGE_CRUMBS = {
+  "collections.html": [{ name: "Collections", path: "/collections.html" }],
+  "about.html": [{ name: "Heritage", path: "/about.html" }],
+  "sleep-finder.html": [{ name: "Sleep Finder", path: "/sleep-finder.html" }],
+  "contact.html": [{ name: "Contact", path: "/contact.html" }],
+  "checkout.html": [
+    { name: "Collections", path: "/collections.html" },
+    { name: "Checkout", path: "/checkout.html" }
+  ],
+  "profile.html": [{ name: "Profile", path: "/profile.html" }],
+  "privacy.html": [{ name: "Privacy Policy", path: "/privacy.html" }],
+  "terms.html": [{ name: "Terms of Use", path: "/terms.html" }]
+};
+
+function resolveSiteBase(req) {
   const configured = (process.env.SITE_URL || "").replace(/\/+$/, "");
   const rawHost = String(req.get("x-forwarded-host") || req.get("host") || "").split(",")[0].trim();
   const host = /^[a-z0-9.-]+(?::\d+)?$/i.test(rawHost) ? rawHost : "";
   const isLocal = !host || /^(localhost|127\.0\.0\.1)(:\d+)?$/i.test(host);
   const rawProto = String(req.get("x-forwarded-proto") || req.protocol || "https").split(",")[0].trim().toLowerCase();
   const proto = rawProto === "http" ? "http" : "https";
-  const base = configured || (isLocal ? "https://kungumapriyaamkp.github.io/PCNF-Furni" : `${proto}://${host}`);
+  return configured || (isLocal ? "https://kungumapriyaamkp.github.io/PCNF-Furni" : `${proto}://${host}`);
+}
+
+function buildCanonicalUrl(req, fileName, products = []) {
+  const base = resolveSiteBase(req);
   const pathPart = fileName === "index.html" ? "/" : `/${fileName}`;
   if (fileName === "collections.html") {
     const cat = String(req.query.cat || "").trim();
@@ -321,6 +339,24 @@ function buildCanonicalUrl(req, fileName, products = []) {
   return `${base}${pathPart}`;
 }
 
+function buildBreadcrumbJsonLd(base, fileName, extraCrumb = null) {
+  const trail = PAGE_CRUMBS[fileName];
+  if (!trail) return null;
+  const items = [{ name: "Home", item: `${base}/` }];
+  trail.forEach((step) => items.push({ name: step.name, item: `${base}${step.path}` }));
+  if (extraCrumb) items.push({ name: extraCrumb.name, item: extraCrumb.item });
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((entry, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: entry.name,
+      item: entry.item
+    }))
+  };
+}
+
 async function renderPage(req, res, fileName) {
   try {
     let html = readTemplate(fileName);
@@ -329,7 +365,9 @@ async function renderPage(req, res, fileName) {
       getLiveProducts(),
       resolveSessionUser(req)
     ]);
+    const siteBase = resolveSiteBase(req);
     const canonicalUrl = buildCanonicalUrl(req, fileName, products);
+    let extraCrumb = null;
     if (/<link rel="canonical" href="[^"]*">/.test(html)) {
       html = html.replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${esc(canonicalUrl)}">`);
     } else {
@@ -416,6 +454,7 @@ async function renderPage(req, res, fileName) {
       if (catObj) {
         dynamicTitle = `${catObj.label} | P Chinnakannu Nadar Firm, Thoothukudi`;
         dynamicDesc = catObj.desc;
+        extraCrumb = { name: catObj.label, item: canonicalUrl };
         html = html.replace(
           '<span data-cat-title>The full <em>collection</em></span>',
           `<span data-cat-title>${esc(catObj.label)} <em>collection</em></span>`
@@ -423,9 +462,16 @@ async function renderPage(req, res, fileName) {
       } else if (matchedBrand) {
         dynamicTitle = `${matchedBrand} Collection | P Chinnakannu Nadar Firm, Thoothukudi`;
         dynamicDesc = `Explore genuine ${matchedBrand} products at P Chinnakannu Nadar Firm on WGC Road, Thoothukudi, with authorized warranty and local delivery.`;
+        extraCrumb = { name: matchedBrand, item: canonicalUrl };
         html = html.replace(
           '<span data-cat-title>The full <em>collection</em></span>',
           `<span data-cat-title>${esc(matchedBrand)} <em>collection</em></span>`
+        );
+      }
+      if (extraCrumb) {
+        html = html.replace(
+          /<nav class="breadcrumb reveal" data-hero-reveal data-collections-crumb aria-label="Breadcrumb">[\s\S]*?<\/nav>/,
+          `<nav class="breadcrumb reveal" data-hero-reveal data-collections-crumb aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="collections.html">Collections</a><span aria-hidden="true">/</span><span aria-current="page">${esc(extraCrumb.name)}</span></nav>`
         );
       }
       if (dynamicTitle) {
@@ -440,6 +486,16 @@ async function renderPage(req, res, fileName) {
       }
 
       extraHead += `\n  <script type="application/ld+json">${safeJson(buildItemListJsonLd(filtered))}</script>`;
+    }
+
+    const breadcrumbLd = buildBreadcrumbJsonLd(siteBase, fileName, extraCrumb);
+    if (breadcrumbLd) {
+      const ldTag = `<script type="application/ld+json" data-breadcrumb-schema>${safeJson(breadcrumbLd)}</script>`;
+      if (/<script type="application\/ld\+json" data-breadcrumb-schema>[\s\S]*?<\/script>/.test(html)) {
+        html = html.replace(/<script type="application\/ld\+json" data-breadcrumb-schema>[\s\S]*?<\/script>/, ldTag);
+      } else {
+        extraHead += `\n  ${ldTag}`;
+      }
     }
 
     if (fileName === "profile.html" && sessionUser) {
