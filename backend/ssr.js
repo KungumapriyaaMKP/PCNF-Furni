@@ -357,6 +357,29 @@ function buildBreadcrumbJsonLd(base, fileName, extraCrumb = null) {
   };
 }
 
+const NAV_ITEMS = [
+  { href: "index.html", label: "Home" },
+  { href: "collections.html", label: "Collections" },
+  { href: "about.html", label: "Heritage" },
+  { href: "sleep-finder.html", label: "Sleep Finder" },
+  { href: "contact.html", label: "Contact" }
+];
+
+function renderSsrHeader(fileName, isLight) {
+  const links = NAV_ITEMS.map(
+    (n) => `<li><a href="${n.href}"${n.href === fileName ? ' aria-current="page"' : ""}>${n.label}</a></li>`
+  ).join("");
+  return `<header class="site-header${isLight ? " is-light" : ""}" data-ssr-chrome="1"><div class="container wide header-inner"><a class="brand" href="index.html" aria-label="P Chinnakannu Nadar Firm home"><span class="brand-mark">Pc</span><span class="brand-text"><span class="brand-name">P Chinnakannu Nadar</span><span class="brand-sub">Firm . Since 1947</span></span></a><nav class="main-nav" aria-label="Primary"><ul>${links}</ul></nav><div class="header-actions"><a class="icon-btn" href="collections.html" aria-label="Collections"></a><a class="icon-btn" href="checkout.html" aria-label="Checkout"></a><a class="icon-btn profile-btn" href="profile.html" aria-label="My Account"></a></div></div></header>`;
+}
+
+function renderSsrFooter(year) {
+  const exploreLinks =
+    NAV_ITEMS.map((n) => `<li><a href="${n.href}">${n.label}</a></li>`).join("") +
+    '<li><a href="profile.html">My Account</a></li><li><a href="checkout.html">Checkout</a></li>';
+  const catLinks = CATEGORIES.map((c) => `<li><a href="collections.html?cat=${esc(c.id)}">${esc(c.label)}</a></li>`).join("");
+  return `<footer class="site-footer on-dark" data-ssr-chrome="1"><div class="container wide"><div class="footer-top"><div class="footer-brand"><a class="brand" href="index.html"><span class="brand-mark">Pc</span><span class="brand-text"><span class="brand-name">P Chinnakannu Nadar</span><span class="brand-sub">Firm . Since 1947</span></span></a><p>A Thoothukudi institution since 1947. Home of the Sleepwell Gallery and Godrej Interio, furnishing homes with quiet confidence for over seven decades.</p></div><div class="footer-col"><h4>Explore</h4><ul>${exploreLinks}</ul></div><div class="footer-col"><h4>Collections</h4><ul>${catLinks}</ul></div><div class="footer-col"><h4>Visit the Showroom</h4><address>274, WGC Road, Shanmugapuram<br>Thoothukudi 628002<br>Tamil Nadu, India</address><ul class="mt-1"><li><a href="tel:+918248893174">+91 82488 93174</a></li><li><a href="tel:+918220445548">+91 82204 45548</a></li></ul></div></div></div><div class="footer-word" aria-hidden="true">Since 1947</div><div class="container wide"><div class="footer-bottom"><span>&copy; ${year} P Chinnakannu Nadar Firm. All rights reserved.</span><nav aria-label="Legal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="index.html#faq">FAQ</a></nav></div></div></footer>`;
+}
+
 async function renderPage(req, res, fileName) {
   try {
     let html = readTemplate(fileName);
@@ -505,6 +528,11 @@ async function renderPage(req, res, fileName) {
     if (fileName === "checkout.html" && req.query.order) {
       ssrState.trackedOrder = await fetchTrackedOrder(req.query.order, sessionUser);
     }
+
+    // Inject SSR header and footer navigation for immediate crawlability and zero orphan pages
+    const isLightHeader = /<body[^>]*data-header="light"/i.test(html);
+    html = html.replace(/(<body[^>]*>)/i, `$1\n${renderSsrHeader(fileName, isLightHeader)}`);
+    html = html.replace(/<\/main>/i, `</main>\n${renderSsrFooter(new Date().getFullYear())}`);
 
     // Inject XSS-safe SSR hydration payload right before </head>
     const stateScript = `\n  <script>window.__SSR_STATE__=${safeJson(ssrState)};</script>`;

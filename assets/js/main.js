@@ -149,7 +149,7 @@
             </div>
             <div class="footer-col">
               <h4>Explore</h4>
-              <ul>${NAV.map(n => `<li><a href="${n.href}">${n.label}</a></li>`).join("")}</ul>
+              <ul>${NAV.map(n => `<li><a href="${n.href}">${n.label}</a></li>`).join("")}<li><a href="profile.html">My Account</a></li><li><a href="checkout.html">Checkout</a></li></ul>
             </div>
             <div class="footer-col">
               <h4>Collections</h4>
@@ -313,6 +313,7 @@
       <div class="toast" role="status" aria-live="polite"><i>${ICON.check}</i><span data-toast-text></span><button type="button" data-toast-action hidden></button></div>
       <div class="page-curtain" aria-hidden="true"></div>`;
 
+    $$("[data-ssr-chrome]").forEach(el => el.remove());
     body.insertAdjacentHTML("afterbegin", header);
     const main = $("main");
     if (main) main.insertAdjacentHTML("afterend", footer);
