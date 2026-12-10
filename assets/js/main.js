@@ -1775,7 +1775,7 @@
       <div class="product-media" data-quickview="${p.id}" data-cursor="view" role="button" tabindex="0" aria-label="View details for ${p.name}">
         ${badgeLabel ? `<span class="product-badge">${badgeLabel}</span>` : ""}
         <button class="wishlist-btn${wished ? " is-active" : ""}" type="button" data-wishlist="${p.id}" aria-label="Save ${p.name} to wishlist" aria-pressed="${wished}">${ICON.heart}</button>
-        <img src="${p.image}" alt="${p.name} by ${p.brand}" loading="lazy" decoding="async">
+        <img src="${p.image}" alt="${p.name} by ${p.brand}" width="800" height="1000" loading="lazy" decoding="async">
         <div class="product-actions">
           <button type="button" data-add="${p.id}"${oos ? " disabled" : ""}>${oos ? "Out of Stock" : "Add to Cart"}</button>
           <button type="button" class="buy-btn" data-buy="${p.id}"${oos ? " disabled" : ""}>Buy Now</button>

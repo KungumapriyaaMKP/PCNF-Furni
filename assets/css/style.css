@@ -3,6 +3,23 @@
    Design system and components
    ========================================================================== */
 
+@font-face {
+  font-family: "Cormorant Fallback";
+  src: local("Times New Roman"), local("Georgia");
+  size-adjust: 88%;
+  ascent-override: 94%;
+  descent-override: 27%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Manrope Fallback";
+  src: local("Segoe UI"), local("Arial");
+  size-adjust: 105%;
+  ascent-override: 101%;
+  descent-override: 29%;
+  line-gap-override: 0%;
+}
+
 :root {
   --ink: #15120f;
   --ink-2: #1e1a16;
@@ -19,8 +36,8 @@
   --line: rgba(21, 18, 15, 0.12);
   --line-light: rgba(247, 242, 234, 0.16);
 
-  --serif: "Cormorant Garamond", "Times New Roman", serif;
-  --sans: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --serif: "Cormorant Garamond", "Cormorant Fallback", "Times New Roman", serif;
+  --sans: "Manrope", "Manrope Fallback", "Segoe UI", system-ui, sans-serif;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
@@ -2464,6 +2481,19 @@ body.is-locked { overscroll-behavior: none; }
   .pf-kpi { padding: 14px; }
   .pf-kpi strong { font-size: 1.7rem; }
   .pf-card .recent-grid { grid-template-columns: 1fr; }
+}
+
+/* Layout shift prevention (CLS) */
+.t-viewport { min-height: 280px; }
+.products { min-height: 460px; }
+.filter-bar { min-height: 44px; }
+.hours-table { min-height: 266px; }
+.open-status { min-height: 22px; }
+.co-main { min-height: 60vh; }
+.hero-slide img, .page-hero-media img, .cta-band-media img, .mosaic-item img, .insta-grid img, .product-media img, .cat-tile img, .brand-card img { display: block; }
+@media (max-width: 680px) {
+  .t-viewport { min-height: 230px; }
+  .products { min-height: 360px; }
 }
 
 @media print {

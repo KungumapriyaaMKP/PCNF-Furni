@@ -146,7 +146,7 @@ function renderProductCard(p, k) {
       <div class="product-media" data-quickview="${esc(p.id)}" data-cursor="view" role="button" tabindex="0" aria-label="View details for ${esc(p.name)}">
         ${badgeLabel ? `<span class="product-badge">${esc(badgeLabel)}</span>` : ""}
         <button class="wishlist-btn" type="button" data-wishlist="${esc(p.id)}" aria-label="Save ${esc(p.name)} to wishlist" aria-pressed="false">${HEART_SVG}</button>
-        <img src="${esc(p.image)}" alt="${esc(p.name)} by ${esc(p.brand)}" loading="${k < 3 ? "eager" : "lazy"}" decoding="async">
+        <img src="${esc(p.image)}" alt="${esc(p.name)} by ${esc(p.brand)}" width="800" height="1000" loading="${k < 3 ? "eager" : "lazy"}" decoding="async">
         <div class="product-actions">
           <button type="button" data-add="${esc(p.id)}"${oos ? " disabled" : ""}>${oos ? "Out of Stock" : "Add to Cart"}</button>
           <button type="button" class="buy-btn" data-buy="${esc(p.id)}"${oos ? " disabled" : ""}>Buy Now</button>
