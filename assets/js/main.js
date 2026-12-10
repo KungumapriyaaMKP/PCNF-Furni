@@ -220,7 +220,7 @@
         <div class="modal-backdrop" data-close-modal></div>
         <div class="modal-dialog">
           <button class="circle-btn modal-close" type="button" data-close-modal aria-label="Close">${ICON.close}</button>
-          <div class="qv-media"><img alt="" data-qv-img></div>
+          <div class="qv-media"><img alt="Product preview" data-qv-img></div>
           <div class="qv-body">
             <span class="eyebrow" data-qv-brand></span>
             <h3 class="h3" id="qvTitle" data-qv-name></h3>
@@ -307,7 +307,7 @@
       <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Image viewer">
         <button class="circle-btn lb-close" type="button" aria-label="Close">${ICON.close}</button>
         <button class="circle-btn lb-prev prev" type="button" aria-label="Previous image">${ICON.arrow}</button>
-        <figure><img alt=""><figcaption></figcaption></figure>
+        <figure><img alt="Showroom photograph"><figcaption></figcaption></figure>
         <button class="circle-btn lb-next" type="button" aria-label="Next image">${ICON.arrow}</button>
       </div>
       <div class="toast" role="status" aria-live="polite"><i>${ICON.check}</i><span data-toast-text></span><button type="button" data-toast-action hidden></button></div>
