@@ -9,14 +9,54 @@ const COOKIE_NAME = "pcnf_token";
 const CACHE_TTL_MS = 30 * 1000;
 
 const CATEGORIES = [
-  { id: "lockers-locks", label: "Lockers & Locks", brand: "Godrej" },
-  { id: "travel", label: "Bags and Luggage", brand: "American Tourister" },
-  { id: "mattresses", label: "Mattresses", brand: "Sleepwell" },
-  { id: "beds", label: "Cot / Beds", brand: "Godrej Interio" },
-  { id: "storage", label: "Wardrobes & Storage", brand: "Godrej Interio" },
-  { id: "sofas", label: "Sofas & Seating", brand: "Godrej Interio" },
-  { id: "office", label: "Home & Office Furnitures", brand: "Godrej Interio" },
-  { id: "home-essentials", label: "Home Essentials / Decors", brand: "PCNF" }
+  {
+    id: "lockers-locks",
+    label: "Lockers & Locks",
+    brand: "Godrej",
+    desc: "Shop Godrej home lockers, safes, and high-security locks at P Chinnakannu Nadar Firm on WGC Road, Thoothukudi, with genuine warranty and support."
+  },
+  {
+    id: "travel",
+    label: "Bags and Luggage",
+    brand: "American Tourister",
+    desc: "Explore American Tourister trolley bags, cabin luggage, and travel gear at P Chinnakannu Nadar Firm, Thoothukudi, backed by official brand warranty."
+  },
+  {
+    id: "mattresses",
+    label: "Mattresses",
+    brand: "Sleepwell",
+    desc: "Shop Sleepwell orthopedic, memory foam, and dual-comfort mattresses at P Chinnakannu Nadar Firm, authorized Sleepwell Gallery in Thoothukudi."
+  },
+  {
+    id: "beds",
+    label: "Cot / Beds",
+    brand: "Godrej Interio",
+    desc: "Browse Godrej Interio wooden and hydraulic storage beds and cots at P Chinnakannu Nadar Firm on WGC Road, Thoothukudi, with local home delivery."
+  },
+  {
+    id: "storage",
+    label: "Wardrobes & Storage",
+    brand: "Godrej Interio",
+    desc: "Discover Godrej Interio steel almirahs, slimline wardrobes, and bedroom storage at P Chinnakannu Nadar Firm, Thoothukudi, with showroom installation."
+  },
+  {
+    id: "sofas",
+    label: "Sofas & Seating",
+    brand: "Godrej Interio",
+    desc: "Explore Godrej Interio fabric sofas, recliners, and living room seating at P Chinnakannu Nadar Firm on WGC Road, Thoothukudi, trusted since 1947."
+  },
+  {
+    id: "office",
+    label: "Home & Office Furnitures",
+    brand: "Godrej Interio",
+    desc: "Shop Godrej Interio ergonomic office chairs, study tables, and dining sets at P Chinnakannu Nadar Firm, Thoothukudi, for home and workspace comfort."
+  },
+  {
+    id: "home-essentials",
+    label: "Home Essentials / Decors",
+    brand: "PCNF",
+    desc: "Browse curated home essentials, pillows, bed linen, and practical decor at P Chinnakannu Nadar Firm on WGC Road, Thoothukudi, trusted since 1947."
+  }
 ];
 
 const HEART_SVG =
@@ -365,26 +405,38 @@ async function renderPage(req, res, fileName) {
         `<div class="products" data-products data-ssr="1">${gridHtml}</div>`
       );
 
-      // Dynamic SEO title & H1 for filtered category/brand URLs
+      // Dynamic SEO title, meta description & H1 for filtered category/brand URLs
       const catObj = CATEGORIES.find((c) => c.id === cat);
+      const matchedBrand =
+        brand && brand.toLowerCase() !== "all"
+          ? (products.find((p) => p.brand && p.brand.toLowerCase() === brand.toLowerCase()) || {}).brand || ""
+          : "";
+      let dynamicTitle = "";
+      let dynamicDesc = "";
       if (catObj) {
-        html = html.replace(
-          /<title>.*?<\/title>/,
-          `<title>${esc(catObj.label)} | P Chinnakannu Nadar Firm, Thoothukudi</title>`
-        );
+        dynamicTitle = `${catObj.label} | P Chinnakannu Nadar Firm, Thoothukudi`;
+        dynamicDesc = catObj.desc;
         html = html.replace(
           '<span data-cat-title>The full <em>collection</em></span>',
           `<span data-cat-title>${esc(catObj.label)} <em>collection</em></span>`
         );
-      } else if (brand && brand !== "all") {
-        html = html.replace(
-          /<title>.*?<\/title>/,
-          `<title>${esc(brand)} Collection | P Chinnakannu Nadar Firm, Thoothukudi</title>`
-        );
+      } else if (matchedBrand) {
+        dynamicTitle = `${matchedBrand} Collection | P Chinnakannu Nadar Firm, Thoothukudi`;
+        dynamicDesc = `Explore genuine ${matchedBrand} products at P Chinnakannu Nadar Firm on WGC Road, Thoothukudi, with authorized warranty and local delivery.`;
         html = html.replace(
           '<span data-cat-title>The full <em>collection</em></span>',
-          `<span data-cat-title>${esc(brand)} <em>collection</em></span>`
+          `<span data-cat-title>${esc(matchedBrand)} <em>collection</em></span>`
         );
+      }
+      if (dynamicTitle) {
+        html = html.replace(/<title>.*?<\/title>/, `<title>${esc(dynamicTitle)}</title>`);
+        html = html.replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(dynamicTitle)}">`);
+        html = html.replace(/<meta name="twitter:title" content="[^"]*">/, `<meta name="twitter:title" content="${esc(dynamicTitle)}">`);
+      }
+      if (dynamicDesc) {
+        html = html.replace(/<meta name="description" content="[^"]*">/, `<meta name="description" content="${esc(dynamicDesc)}">`);
+        html = html.replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(dynamicDesc)}">`);
+        html = html.replace(/<meta name="twitter:description" content="[^"]*">/, `<meta name="twitter:description" content="${esc(dynamicDesc)}">`);
       }
 
       extraHead += `\n  <script type="application/ld+json">${safeJson(buildItemListJsonLd(filtered))}</script>`;
