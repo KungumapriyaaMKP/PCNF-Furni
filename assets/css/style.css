@@ -2247,11 +2247,13 @@ img { max-width: 100%; }
 
 @media (max-width: 420px) {
   :root { --gutter: 16px; }
-  .brand-mark { width: 36px; height: 36px; font-size: 15px; }
-  .brand-name { font-size: 16.5px; }
-  .brand-sub { font-size: 8.5px; letter-spacing: .15em; }
-  .icon-btn, .menu-toggle { width: 38px; height: 38px; }
-  .icon-btn svg { width: 20px; height: 20px; }
+  .brand { gap: 8px; }
+  .brand-mark { width: 32px; height: 32px; font-size: 13.5px; }
+  .brand-name { font-size: 15px; letter-spacing: -.01em; }
+  .brand-sub { font-size: 8px; letter-spacing: .12em; }
+  .header-actions { gap: 2px; }
+  .icon-btn, .menu-toggle { width: 36px; height: 36px; }
+  .icon-btn svg { width: 19px; height: 19px; }
   .nav-search-inner { padding: 14px 0 16px; }
   .nav-search-close { width: 32px; height: 32px; }
   .co-summary-strip { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px 16px; }
@@ -2262,10 +2264,18 @@ img { max-width: 100%; }
   .rp-card { width: 100%; border-radius: 20px; }
 }
 
-@media (max-width: 360px) {
+@media (max-width: 375px) {
+  .brand-mark { width: 30px; height: 30px; font-size: 12.5px; }
+  .brand-name { font-size: 14px; }
+  .brand-sub { font-size: 7.5px; letter-spacing: .1em; }
+  .icon-btn, .menu-toggle { width: 34px; height: 34px; }
+  .icon-btn svg { width: 18px; height: 18px; }
   .rp-paper { width: 236px; margin-left: -118px; }
   .rp-body { padding: 20px 14px 26px; font-size: 10.5px; }
-  .co-step-label { display: none; }
+  .co-steps { gap: 4px; }
+  .co-step-num { width: 22px; height: 22px; font-size: 10.5px; }
+  .co-step-label { font-size: 8.5px; letter-spacing: .08em; }
+  .co-step-sep { min-width: 6px; max-width: 14px; }
 }
 
 /* --------------------------------------------------------------------------
@@ -2275,24 +2285,74 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
-body.is-locked { overscroll-behavior: none; }
+html:has(body.is-locked), html:has(body.menu-open) { overflow: hidden; }
+body.is-locked, body.menu-open { overscroll-behavior: none; overflow: hidden; }
 .finder { min-height: 100svh; }
 .notfound { min-height: 100svh; }
+.modal { overflow: hidden; }
+.modal-backdrop { background: rgba(21, 18, 15, .74); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 .modal-dialog { max-height: calc(100dvh - 32px); }
 .auth-dialog { max-height: calc(100dvh - 32px); }
 .profile-dialog { height: min(740px, calc(100dvh - 32px)); }
+.stock-tag { white-space: nowrap; }
+.qv-price-row { flex-wrap: wrap; gap: 6px 10px; }
 
-.site-header, .nav-search-inner, .menu-panel {
+/* Hide floating WhatsApp FAB on checkout (helpline & WhatsApp already integrated in-page) */
+body[data-page="checkout"] .float-actions { display: none; }
+
+/* Crisp single dropdown chevron on filter selects across all browsers */
+.select { display: flex; align-items: center; }
+.select select {
+  display: block;
+  width: 100%;
+  height: 42px;
+  line-height: 40px;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  background-image: none !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.select select::-ms-expand { display: none; }
+.select select::picker-icon { display: none !important; }
+.select::after { top: 50%; transform: translateY(-60%) rotate(45deg); }
+
+/* Stronger text readability over bright showroom photos without darkening photos */
+.hero h1,
+.page-hero.has-media .h1,
+.finder-aside-text .h2 {
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .78), 0 1px 4px rgba(0, 0, 0, .65);
+}
+.hero h1 em,
+.page-hero.has-media .h1 em,
+.finder-aside-text .h2 em {
+  color: #f6dfa9;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .85), 0 1px 5px rgba(0, 0, 0, .75);
+}
+.page-hero.has-media .breadcrumb {
+  color: rgba(247, 242, 234, .92);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, .8);
+}
+
+.site-header, .nav-search-inner {
   padding-left: env(safe-area-inset-left);
   padding-right: env(safe-area-inset-right);
+}
+.menu-panel {
+  padding-left: max(var(--gutter), env(safe-area-inset-left));
+  padding-right: max(var(--gutter), env(safe-area-inset-right));
 }
 .nav-search-inner {
   padding-top: calc(16px + env(safe-area-inset-top));
 }
 
-/* Prevent iOS Safari auto-zoom on all form controls across phones & tablets */
+/* Prevent iOS Safari auto-zoom on text inputs while keeping compact filter select pills */
 @media (max-width: 1024px) {
-  input, select, textarea { font-size: 16px; }
+  input, textarea, .field select, .co-field select { font-size: 16px; }
+  .select select { font-size: 12.5px; letter-spacing: .06em; padding: 0 32px 0 14px; }
+  .select::after { right: 14px; top: 50%; transform: translateY(-65%) rotate(45deg); }
 }
 
 /* Tablet Layout (iPad Mini, iPad Air, Galaxy Tab: 681px to 1024px) */
@@ -2300,7 +2360,9 @@ body.is-locked { overscroll-behavior: none; }
   :root { --gutter: 28px; }
   .brands { grid-template-columns: 1fr 1fr; gap: 16px; }
   .brand-card { min-height: 440px; }
-  .contact-cards { grid-template-columns: repeat(2, 1fr); }
+  .contact-cards { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .contact-card { padding: 24px 18px; }
+  .contact-card strong { font-size: clamp(1rem, 2.2vw, 1.25rem); }
   .cards-3 { grid-template-columns: repeat(2, 1fr); }
   .hscroll.is-native .hscroll-sticky { padding: 64px 0; }
   .hscroll.is-native .cat-card { width: min(44vw, 340px); }
@@ -2309,8 +2371,18 @@ body.is-locked { overscroll-behavior: none; }
   .profile-dialog { width: min(92vw, 900px); }
 }
 
-/* Mobile Extra Overlap Guards */
+/* Mobile Extra Overlap & Spacing Guards */
 @media (max-width: 680px) {
+  .menu-panel {
+    gap: 18px;
+    padding-top: calc(var(--header-h) + 18px);
+    padding-bottom: calc(24px + env(safe-area-inset-bottom));
+  }
+  .menu-panel nav a { font-size: clamp(1.65rem, 7.2vw, 2.2rem); padding: 10px 0; }
+  .menu-quick-actions { margin: 12px 0 4px; gap: 8px; }
+  .menu-panel-foot { gap: 12px; font-size: 13px; }
+  .menu-panel-foot strong { margin-bottom: 4px; }
+  .finder-main { padding-bottom: 96px; }
   .brand-card-index { top: 18px; left: 20px; font-size: 9.5px; letter-spacing: .22em; }
   .brand-card-body { padding-top: 66px; }
   .cta-band { padding: 72px 0; }
@@ -2319,6 +2391,7 @@ body.is-locked { overscroll-behavior: none; }
   .cta-band .actions .btn { width: 100%; }
   .modal-dialog, .auth-dialog, .profile-dialog { max-height: 92dvh; }
   .profile-dialog { height: 92dvh; }
+  .qv-price .stock-tag { display: inline-block; margin-left: 0 !important; margin-top: 4px; font-size: 9.5px; }
 }
 
 /* Phone Landscape Mode (iPhone / Android rotated sideways) */

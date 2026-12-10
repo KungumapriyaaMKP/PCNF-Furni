@@ -106,7 +106,7 @@
               <div class="hero-search-bar">
                 ${ICON.search}
                 <label class="sr-only" for="navSearchInput">Search lockers, bags, mattresses, cots, sofas</label>
-                <input id="navSearchInput" type="search" name="q" placeholder="Search lockers, bags, mattresses, cots, sofas..." data-home-search-input>
+                <input id="navSearchInput" type="search" name="q" placeholder="Search mattresses, sofas, cots..." data-home-search-input>
                 <button class="hs-clear" type="button" data-home-search-clear aria-label="Clear search" hidden>&times;</button>
                 <button class="hs-submit" type="submit">Search</button>
                 <button class="nav-search-close" type="button" data-close-search aria-label="Close search">${ICON.close}</button>
@@ -256,7 +256,7 @@
           <p class="auth-info" data-auth-info hidden role="status"></p>
           <form data-login-form novalidate>
             <div class="form-grid">
-              <div class="field full"><label for="li-id">Phone or Email</label><input id="li-id" name="contact" type="text" autocomplete="username" placeholder="e.g. +91 98421 00000 or name@email.com" required><span class="bar"></span><span class="error"></span></div>
+              <div class="field full"><label for="li-id">Phone or Email</label><input id="li-id" name="contact" type="text" autocomplete="username" placeholder="Phone number or email address" required><span class="bar"></span><span class="error"></span></div>
               <div class="field full">
                 <div class="auth-label-row">
                   <label for="li-pass">Password</label>
@@ -491,8 +491,9 @@
       link.href = key;
       document.head.appendChild(link);
     };
-    document.addEventListener("pointerenter", e => prefetch(e.target.closest("a")), { capture: true, passive: true });
-    document.addEventListener("touchstart", e => prefetch(e.target.closest("a")), { capture: true, passive: true });
+    const getAnchor = e => (e.target && typeof e.target.closest === "function" ? e.target.closest("a") : null);
+    document.addEventListener("pointerenter", e => prefetch(getAnchor(e)), { capture: true, passive: true });
+    document.addEventListener("touchstart", e => prefetch(getAnchor(e)), { capture: true, passive: true });
   }
 
   /* ------------------------------------------------------------------
@@ -1955,11 +1956,12 @@
 
     document.addEventListener("keydown", e => {
       if (e.key !== "Escape") return;
-      if ($("#cartDrawer").classList.contains("is-open") || $("#wishlistDrawer").classList.contains("is-open")) closeDrawers();
-      if ($("#quickView").classList.contains("is-open")) closeQuickView();
-      if ($("#checkoutModal").classList.contains("is-open")) closeCheckout();
-      if ($("#authModal").classList.contains("is-open")) closeAuthModal();
-      if (body.classList.contains("menu-open")) $(".menu-toggle").click();
+      const cd = $("#cartDrawer"), wd = $("#wishlistDrawer"), qv = $("#quickView"), am = $("#authModal"), ns = $("#navSearch");
+      if ((cd && cd.classList.contains("is-open")) || (wd && wd.classList.contains("is-open"))) closeDrawers();
+      if (qv && qv.classList.contains("is-open")) closeQuickView();
+      if (am && am.classList.contains("is-open")) closeAuthModal();
+      if (ns && ns.classList.contains("is-open")) { const c = $("[data-close-search]", ns); if (c) c.click(); }
+      if (body.classList.contains("menu-open")) { const mt = $(".menu-toggle"); if (mt) mt.click(); }
     });
     window.addEventListener("storage", e => {
       if (e.key === Cart.key) { Cart.load(); Cart.render(); }
