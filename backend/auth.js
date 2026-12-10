@@ -39,34 +39,42 @@ const strongPassword = z
   .refine((v) => /\d/.test(v), "Password must include a number")
   .refine((v) => /[^A-Za-z0-9]/.test(v), "Password must include a special character");
 
-const signupSchema = z.object({
-  name: z.string().trim().min(2, "Name must be at least 2 characters").max(120),
-  email: z.string().trim().email("Valid email is required").toLowerCase(),
-  phone: z.string().trim().min(8).max(20).optional(),
-  password: strongPassword
-});
+const signupSchema = z
+  .object({
+    name: z.string().trim().min(2, "Name must be at least 2 characters").max(120),
+    email: z.string().trim().email("Valid email is required").toLowerCase(),
+    phone: z.string().trim().min(8).max(20).optional(),
+    password: strongPassword
+  })
+  .strict();
 
-const loginSchema = z.object({
-  email: z.string().trim().min(3, "Email or phone is required").max(160),
-  password: z.string().min(1, "Password is required")
-});
+const loginSchema = z
+  .object({
+    email: z.string().trim().min(3, "Email or phone is required").max(160),
+    password: z.string().min(1, "Password is required").max(128)
+  })
+  .strict();
 
-const updateProfileSchema = z.object({
-  name: z.string().trim().min(2, "Name must be at least 2 characters").max(120),
-  phone: z.string().trim().min(8, "Valid phone number is required").max(20),
-  address: z.string().trim().max(400).optional().default(""),
-  city: z.string().trim().max(80).optional().default("Thoothukudi"),
-  pin: z.string().trim().max(12).optional().default("628002")
-});
+const updateProfileSchema = z
+  .object({
+    name: z.string().trim().min(2, "Name must be at least 2 characters").max(120),
+    phone: z.string().trim().min(8, "Valid phone number is required").max(20),
+    address: z.string().trim().max(400).optional().default(""),
+    city: z.string().trim().max(80).optional().default("Thoothukudi"),
+    pin: z.string().trim().max(12).optional().default("628002")
+  })
+  .strict();
 
-const changePasswordSchema = z.object({
-  currentPassword: z.string().min(1, "Current password is required"),
-  newPassword: strongPassword
-});
+const changePasswordSchema = z
+  .object({
+    currentPassword: z.string().min(1, "Current password is required").max(128),
+    newPassword: strongPassword
+  })
+  .strict();
 
 function setAuthCookie(res, user) {
   const token = jwt.sign(
-    { sub: user.id, email: user.email, role: user.role },
+    { sub: user.id, email: user.email, role: user.role, tv: Number(user.token_version || 0) },
     getJwtSecret(),
     { expiresIn: JWT_EXPIRES_IN }
   );
@@ -79,21 +87,45 @@ function setAuthCookie(res, user) {
   });
 }
 
-function optionalAuth(req, _res, next) {
+async function verifySessionToken(token) {
+  const decoded = jwt.verify(token, getJwtSecret());
+  const { data: user, error } = await supabase
+    .from("users")
+    .select("id, email, role, token_version")
+    .eq("id", decoded.sub)
+    .maybeSingle();
+  if (error || !user) return null;
+  if (typeof decoded.tv === "number" && Number(user.token_version || 0) !== decoded.tv) {
+    return null;
+  }
+  return { sub: user.id, email: user.email, role: user.role, tv: Number(user.token_version || 0) };
+}
+
+async function optionalAuth(req, _res, next) {
   const token = req.cookies && req.cookies[COOKIE_NAME];
   if (!token) return next();
   try {
-    req.user = jwt.verify(token, getJwtSecret());
+    const verified = await verifySessionToken(token);
+    if (verified) req.user = verified;
   } catch (_) {}
   return next();
 }
 
-function requireAuth(req, res, next) {
+async function requireAuth(req, res, next) {
   const token = req.cookies && req.cookies[COOKIE_NAME];
   if (!token) return res.status(401).json({ error: "Authentication required" });
 
   try {
-    req.user = jwt.verify(token, getJwtSecret());
+    const verified = await verifySessionToken(token);
+    if (!verified) {
+      res.clearCookie(COOKIE_NAME, {
+        httpOnly: true,
+        sameSite: "lax",
+        secure: process.env.NODE_ENV === "production"
+      });
+      return res.status(401).json({ error: "Session revoked or expired. Please log in again." });
+    }
+    req.user = verified;
     return next();
   } catch (_) {
     return res.status(401).json({ error: "Invalid or expired session" });
@@ -166,7 +198,7 @@ router.post("/login", authLimiter, async (req, res) => {
   try {
     let query = supabase
       .from("users")
-      .select(`${USER_FIELDS}, password_hash`);
+      .select(`${USER_FIELDS}, password_hash, token_version`);
     if (identifier.includes("@")) {
       query = query.eq("email", identifier.toLowerCase());
     } else {
@@ -175,15 +207,16 @@ router.post("/login", authLimiter, async (req, res) => {
     const { data: user, error } = await query.maybeSingle();
 
     if (error) throw error;
-    if (!user) {
-      return res.status(404).json({ error: "Account not found. Please register first." });
-    }
-    if (!(await bcrypt.compare(password, user.password_hash))) {
-      return res.status(401).json({ error: "Incorrect password." });
+    if (!user || !(await bcrypt.compare(password, user.password_hash))) {
+      console.warn(`[SECURITY] Failed login attempt for ${identifier} from ${req.ip}`);
+      return res.status(401).json({ error: "Invalid email/phone or password." });
     }
 
+    if (user.role === "admin") {
+      console.info(`[SECURITY] Admin login: ${user.email} from ${req.ip}`);
+    }
     setAuthCookie(res, user);
-    const { password_hash: _omitted, ...safeUser } = user;
+    const { password_hash: _omitted, token_version: _tv, ...safeUser } = user;
     return res.json({ user: safeUser });
   } catch (err) {
     console.error("Login error:", err.message);
@@ -248,7 +281,7 @@ router.post("/change-password", requireAuth, authLimiter, async (req, res) => {
   try {
     const { data: user, error } = await supabase
       .from("users")
-      .select("id, password_hash")
+      .select("id, email, role, password_hash, token_version")
       .eq("id", req.user.sub)
       .maybeSingle();
 
@@ -257,16 +290,21 @@ router.post("/change-password", requireAuth, authLimiter, async (req, res) => {
 
     const valid = await bcrypt.compare(parsed.data.currentPassword, user.password_hash);
     if (!valid) {
+      console.warn(`[SECURITY] Failed password change attempt for user ${user.id} from ${req.ip}`);
       return res.status(401).json({ error: "Current password is incorrect." });
     }
 
+    const nextVersion = Number(user.token_version || 0) + 1;
     const newHash = await bcrypt.hash(parsed.data.newPassword, 12);
     const { error: updErr } = await supabase
       .from("users")
-      .update({ password_hash: newHash })
+      .update({ password_hash: newHash, token_version: nextVersion })
       .eq("id", user.id);
 
     if (updErr) throw updErr;
+    // Rotate current session cookie with new token_version (immediately revoking all prior sessions)
+    setAuthCookie(res, { id: user.id, email: user.email, role: user.role, token_version: nextVersion });
+    console.info(`[SECURITY] Password changed & sessions rotated for user ${user.id}`);
     return res.json({ ok: true });
   } catch (err) {
     console.error("POST /change-password error:", err.message);
@@ -282,21 +320,27 @@ const resetLimiter = rateLimit({
   message: { error: "Too many password reset requests. Please wait a few minutes." }
 });
 
-const forgotPasswordSchema = z.object({
-  email: z.string().trim().email("Please enter a valid registered email address").toLowerCase()
-});
+const forgotPasswordSchema = z
+  .object({
+    email: z.string().trim().email("Please enter a valid registered email address").toLowerCase()
+  })
+  .strict();
 
-const verifyResetCodeSchema = z.object({
-  email: z.string().trim().email("Valid email is required").toLowerCase(),
-  code: z.string().trim().regex(/^\d{6}$/, "Enter the 6-digit verification code from your email")
-});
+const verifyResetCodeSchema = z
+  .object({
+    email: z.string().trim().email("Valid email is required").toLowerCase(),
+    code: z.string().trim().regex(/^\d{6}$/, "Enter the 6-digit verification code from your email")
+  })
+  .strict();
 
-const resetPasswordSchema = z.object({
-  resetToken: z.string().min(10).optional(),
-  email: z.string().trim().email("Valid email is required").toLowerCase().optional(),
-  code: z.string().trim().regex(/^\d{6}$/, "Enter the 6-digit verification code from your email").optional(),
-  newPassword: strongPassword
-});
+const resetPasswordSchema = z
+  .object({
+    resetToken: z.string().min(10).optional(),
+    email: z.string().trim().email("Valid email is required").toLowerCase().optional(),
+    code: z.string().trim().regex(/^\d{6}$/, "Enter the 6-digit verification code from your email").optional(),
+    newPassword: strongPassword
+  })
+  .strict();
 
 async function verifyActiveResetCode(email, code) {
   const { data: row, error } = await supabase
@@ -493,10 +537,17 @@ router.post("/reset-password", resetLimiter, async (req, res) => {
       return res.status(400).json({ error: "This verification code has already been used or expired. Please request a new code." });
     }
 
+    const { data: targetUser } = await supabase
+      .from("users")
+      .select("token_version")
+      .eq("id", userId)
+      .maybeSingle();
+    const nextVersion = Number((targetUser && targetUser.token_version) || 0) + 1;
+
     const newHash = await bcrypt.hash(newPassword, 12);
     const { error: updErr } = await supabase
       .from("users")
-      .update({ password_hash: newHash })
+      .update({ password_hash: newHash, token_version: nextVersion })
       .eq("id", userId);
 
     if (updErr) throw updErr;
@@ -506,6 +557,7 @@ router.post("/reset-password", resetLimiter, async (req, res) => {
       sameSite: "lax",
       secure: process.env.NODE_ENV === "production"
     });
+    console.info(`[SECURITY] Password reset & all sessions revoked for user ${userId}`);
 
     return res.json({ ok: true, message: "Password reset successfully. You can now log in with your new password." });
   } catch (err) {

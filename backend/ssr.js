@@ -216,10 +216,15 @@ async function resolveSessionUser(req) {
     const decoded = jwt.verify(token, secret);
     const { data: user } = await supabase
       .from("users")
-      .select("id, name, email, phone, address, city, pin, role, created_at")
+      .select("id, name, email, phone, address, city, pin, role, token_version, created_at")
       .eq("id", decoded.sub)
       .maybeSingle();
-    return user || null;
+    if (!user) return null;
+    if (typeof decoded.tv === "number" && Number(user.token_version || 0) !== decoded.tv) {
+      return null;
+    }
+    const { token_version: _tv, ...safeUser } = user;
+    return safeUser;
   } catch (_) {
     return null;
   }
@@ -228,10 +233,11 @@ async function resolveSessionUser(req) {
 async function fetchUserOrders(user) {
   if (!user) return [];
   try {
+    const safeEmail = String(user.email || "").replace(/"/g, "");
     const { data } = await supabase
       .from("orders")
       .select("*")
-      .or(`user_id.eq.${user.id},customer_email.eq.${user.email}`)
+      .or(`user_id.eq.${Number(user.id)},customer_email.eq."${safeEmail}"`)
       .order("created_at", { ascending: false })
       .limit(50);
     return (data || []).map((row) => {
@@ -278,6 +284,7 @@ async function fetchTrackedOrder(orderRef, user) {
         user.id === row.user_id ||
         (row.customer_email && user.email === row.customer_email.toLowerCase()));
     const rawPhone = row.customer_phone || "";
+    const rawName = (row.customer_name || "").trim();
     return {
       id: row.id,
       orderId: row.order_ref || ref,
@@ -289,13 +296,13 @@ async function fetchTrackedOrder(orderRef, user) {
       gst: Number(row.gst_amount || Math.round(total - total / 1.18)),
       total,
       customer: {
-        name: row.customer_name || "",
+        name: isOwnerOrAdmin ? rawName : (rawName ? `${rawName.charAt(0)}***` : "Customer"),
         phone: isOwnerOrAdmin ? rawPhone : rawPhone.replace(/\d(?=\d{4})/g, "*"),
         email: isOwnerOrAdmin ? row.customer_email || "" : "",
-        address: row.shipping_address || "",
+        address: isOwnerOrAdmin ? row.shipping_address || "" : `${row.city || "Thoothukudi"}, ${row.pin || "628002"}`,
         city: row.city || "Thoothukudi",
         pin: row.pin || "628002",
-        notes: row.notes || "",
+        notes: isOwnerOrAdmin ? row.notes || "" : "",
         payment: row.payment_method || "Showroom Order"
       },
       at: row.created_at

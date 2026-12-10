@@ -14,19 +14,23 @@ const enquiryLimiter = rateLimit({
   message: { error: "Too many enquiry submissions. Please call us directly on +91 82488 93174." }
 });
 
-const createEnquirySchema = z.object({
-  type: z.string().trim().max(40).default("showroom"),
-  name: z.string().trim().min(2, "Please enter your name").max(120),
-  phone: z.string().trim().min(8, "Please enter a valid phone number").max(30),
-  email: z.string().trim().max(180).optional().default(""),
-  product: z.string().trim().max(200).optional().default(""),
-  visit_date: z.string().trim().max(30).optional().default(""),
-  message: z.string().trim().max(1000).optional().default("")
-});
+const createEnquirySchema = z
+  .object({
+    type: z.string().trim().max(40).default("showroom"),
+    name: z.string().trim().min(2, "Please enter your name").max(120),
+    phone: z.string().trim().min(8, "Please enter a valid phone number").max(30),
+    email: z.string().trim().max(180).optional().default(""),
+    product: z.string().trim().max(200).optional().default(""),
+    visit_date: z.string().trim().max(30).optional().default(""),
+    message: z.string().trim().max(1000).optional().default("")
+  })
+  .strict();
 
-const statusSchema = z.object({
-  status: z.enum(["New", "Contacted", "Closed"])
-});
+const statusSchema = z
+  .object({
+    status: z.enum(["New", "Contacted", "Closed"])
+  })
+  .strict();
 
 // Public: submit showroom visit / quote enquiry
 router.post("/", enquiryLimiter, async (req, res) => {
@@ -69,6 +73,10 @@ router.get("/", requireAdmin, async (_req, res) => {
 
 // Admin: update enquiry status
 router.patch("/:id", requireAdmin, async (req, res) => {
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id) || id <= 0) {
+    return res.status(400).json({ error: "Invalid enquiry ID" });
+  }
   const parsed = statusSchema.safeParse(req.body);
   if (!parsed.success) {
     return res.status(400).json({ error: parsed.error.issues[0].message });
@@ -78,7 +86,7 @@ router.patch("/:id", requireAdmin, async (req, res) => {
     const { data, error } = await supabase
       .from("enquiries")
       .update({ status: parsed.data.status })
-      .eq("id", Number(req.params.id))
+      .eq("id", id)
       .select("*")
       .maybeSingle();
 

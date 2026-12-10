@@ -77,36 +77,45 @@ function serializeOrder(row) {
   };
 }
 
-const createOrderSchema = z.object({
-  items: z
-    .array(
-      z.object({
-        id: z.string().trim().min(1).max(120),
-        size: z.string().trim().max(60).default("Standard"),
-        qty: z.number().int().min(1).max(20)
+const createOrderSchema = z
+  .object({
+    items: z
+      .array(
+        z
+          .object({
+            id: z.string().trim().min(1).max(120),
+            size: z.string().trim().max(60).default("Standard"),
+            qty: z.number().int().min(1).max(20)
+          })
+          .strict()
+      )
+      .min(1, "Your cart is empty")
+      .max(40),
+    coupon: z.string().trim().max(40).optional().default(""),
+    customer: z
+      .object({
+        name: z.string().trim().min(2, "Full name is required").max(120),
+        phone: z
+          .string()
+          .trim()
+          .refine((v) => /^(\+?91[\s-]?)?[6-9]\d{9}$/.test(v.replace(/\s+/g, "")), "Enter a valid 10-digit Indian mobile number"),
+        email: z.string().trim().email("Enter a valid email address").or(z.literal("")).optional().default(""),
+        address: z.string().trim().min(6, "Complete delivery address is required").max(400),
+        city: z.string().trim().min(2, "City is required").max(80),
+        pin: z.string().trim().regex(/^[1-9]\d{5}$/, "Enter a valid 6-digit Indian pincode"),
+        notes: z.string().trim().max(400).optional().default(""),
+        payment: z.string().trim().min(2).max(80).default("Pay on Delivery")
       })
-    )
-    .min(1, "Your cart is empty"),
-  coupon: z.string().trim().max(40).optional().default(""),
-  customer: z.object({
-    name: z.string().trim().min(2, "Full name is required").max(120),
-    phone: z
-      .string()
-      .trim()
-      .refine((v) => /^(\+?91[\s-]?)?[6-9]\d{9}$/.test(v.replace(/\s+/g, "")), "Enter a valid 10-digit Indian mobile number"),
-    email: z.string().trim().email("Enter a valid email address").or(z.literal("")).optional().default(""),
-    address: z.string().trim().min(6, "Complete delivery address is required").max(400),
-    city: z.string().trim().min(2, "City is required").max(80),
-    pin: z.string().trim().regex(/^[1-9]\d{5}$/, "Enter a valid 6-digit Indian pincode"),
-    notes: z.string().trim().max(400).optional().default(""),
-    payment: z.string().trim().min(2).max(80).default("Pay on Delivery")
+      .strict()
   })
-});
+  .strict();
 
-const statusSchema = z.object({
-  status: z.enum(ORDER_STATUSES),
-  paymentStatus: z.enum(["pending", "paid", "refunded"]).optional()
-});
+const statusSchema = z
+  .object({
+    status: z.enum(ORDER_STATUSES),
+    paymentStatus: z.enum(["pending", "paid", "refunded"]).optional()
+  })
+  .strict();
 
 // Public: validate coupon server-side against live product prices
 router.post("/validate-coupon", async (req, res) => {
@@ -250,10 +259,11 @@ router.post("/", orderLimiter, optionalAuth, async (req, res) => {
 // Authenticated user: list own orders
 router.get("/mine", requireAuth, async (req, res) => {
   try {
+    const safeEmail = String(req.user.email || "").replace(/"/g, "");
     const { data, error } = await supabase
       .from("orders")
       .select("*")
-      .or(`user_id.eq.${req.user.sub},customer_email.eq.${req.user.email}`)
+      .or(`user_id.eq.${Number(req.user.sub)},customer_email.eq."${safeEmail}"`)
       .order("created_at", { ascending: false })
       .limit(50);
 
@@ -265,10 +275,10 @@ router.get("/mine", requireAuth, async (req, res) => {
   }
 });
 
-// Public: look up an order receipt by order reference (e.g. PCN-123456)
-router.get("/track/:orderRef", optionalAuth, async (req, res) => {
+// Public: look up an order receipt by order reference (rate-limited; masks PII for non-owners)
+router.get("/track/:orderRef", orderLimiter, optionalAuth, async (req, res) => {
   const ref = String(req.params.orderRef || "").trim().toUpperCase();
-  if (!ref) return res.status(400).json({ error: "Order ID is required" });
+  if (!/^PCN-[A-Z0-9-]{4,24}$/.test(ref)) return res.status(400).json({ error: "Valid Order ID is required" });
 
   try {
     const { data, error } = await supabase
@@ -288,11 +298,14 @@ router.get("/track/:orderRef", optionalAuth, async (req, res) => {
         (data.customer_email && req.user.email === data.customer_email.toLowerCase()));
 
     if (!isOwnerOrAdmin) {
-      // Mask sensitive personal details for anonymous link access while keeping receipt usable
+      const first = (serialized.customer.name || "").trim().charAt(0);
+      serialized.customer.name = first ? `${first}***` : "Customer";
       serialized.customer.phone = serialized.customer.phone
         ? serialized.customer.phone.replace(/\d(?=\d{4})/g, "*")
         : "";
       serialized.customer.email = "";
+      serialized.customer.address = `${serialized.customer.city || "Thoothukudi"}, ${serialized.customer.pin || "628002"}`;
+      serialized.customer.notes = "";
     }
     return res.json({ order: serialized });
   } catch (err) {

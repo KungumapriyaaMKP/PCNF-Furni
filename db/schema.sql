@@ -9,6 +9,7 @@ CREATE TABLE IF NOT EXISTS users (
   city VARCHAR(80) NOT NULL DEFAULT 'Thoothukudi',
   pin VARCHAR(12) NOT NULL DEFAULT '628002',
   password_hash TEXT NOT NULL,
+  token_version INTEGER NOT NULL DEFAULT 0,
   role VARCHAR(20) NOT NULL DEFAULT 'customer' CHECK (role IN ('admin', 'customer')),
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );

@@ -1,7 +1,9 @@
+const crypto = require("crypto");
 const express = require("express");
 const fs = require("fs");
 const path = require("path");
 const multer = require("multer");
+const rateLimit = require("express-rate-limit");
 const { z } = require("zod");
 const { supabase } = require("./db");
 const { requireAdmin } = require("./auth");
@@ -17,58 +19,143 @@ try {
   try { fs.mkdirSync(UPLOAD_DIR, { recursive: true }); } catch (__) {}
 }
 
+const ALLOWED_IMAGE_MIMES = {
+  "image/jpeg": ".jpg",
+  "image/png": ".png",
+  "image/webp": ".webp"
+};
+
+function detectImageTypeFromSignature(filePath) {
+  let fd;
+  try {
+    fd = fs.openSync(filePath, "r");
+    const buf = Buffer.alloc(12);
+    const bytesRead = fs.readSync(fd, buf, 0, 12, 0);
+    if (bytesRead < 12) return null;
+    // JPEG: FF D8 FF
+    if (buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) return "image/jpeg";
+    // PNG: 89 50 4E 47 0D 0A 1A 0A
+    if (
+      buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47 &&
+      buf[4] === 0x0d && buf[5] === 0x0a && buf[6] === 0x1a && buf[7] === 0x0a
+    ) {
+      return "image/png";
+    }
+    // WEBP: RIFF....WEBP
+    if (buf.subarray(0, 4).toString("ascii") === "RIFF" && buf.subarray(8, 12).toString("ascii") === "WEBP") {
+      return "image/webp";
+    }
+    return null;
+  } catch (_) {
+    return null;
+  } finally {
+    if (fd !== undefined) {
+      try { fs.closeSync(fd); } catch (_) {}
+    }
+  }
+}
+
+const uploadLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 25,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: "Too many file upload requests. Please wait a few minutes." }
+});
+
 const storage = multer.diskStorage({
   destination: (_req, _file, cb) => cb(null, UPLOAD_DIR),
   filename: (_req, file, cb) => {
-    const ext = path.extname(file.originalname).toLowerCase() || ".jpg";
-    const base = path.basename(file.originalname, ext).replace(/[^a-z0-9-_]/gi, "-").toLowerCase();
-    cb(null, `${Date.now()}-${base}${ext}`);
+    const ext = ALLOWED_IMAGE_MIMES[file.mimetype] || ".bin";
+    const randomName = `${Date.now()}-${crypto.randomBytes(16).toString("hex")}${ext}`;
+    cb(null, randomName);
   }
 });
 
 const upload = multer({
   storage,
-  limits: { fileSize: 10 * 1024 * 1024 },
+  limits: { fileSize: 5 * 1024 * 1024, files: 1 },
   fileFilter: (_req, file, cb) => {
-    const isImage = file.mimetype && file.mimetype.startsWith("image/");
-    cb(isImage ? null : new Error("Only image files are allowed"), isImage);
+    if (file.mimetype && Object.prototype.hasOwnProperty.call(ALLOWED_IMAGE_MIMES, file.mimetype)) {
+      return cb(null, true);
+    }
+    return cb(new Error("Only JPEG, PNG, and WebP images are allowed"), false);
   }
 });
 
-// Admin: upload product image
-router.post("/upload", requireAdmin, (req, res) => {
+// Admin: upload product image (validates magic bytes, size limit, and random server filename)
+router.post("/upload", requireAdmin, uploadLimiter, (req, res) => {
   upload.single("image")(req, res, (err) => {
-    if (err) return res.status(400).json({ error: err.message });
+    if (err) {
+      if (err.code === "LIMIT_FILE_SIZE") {
+        return res.status(400).json({ error: "Image must be 5 MB or smaller" });
+      }
+      return res.status(400).json({ error: err.message || "Invalid image upload" });
+    }
     if (!req.file) return res.status(400).json({ error: "No image file provided" });
+
+    const detected = detectImageTypeFromSignature(req.file.path);
+    if (!detected || detected !== req.file.mimetype) {
+      try { fs.unlinkSync(req.file.path); } catch (_) {}
+      console.warn(`[SECURITY] Rejected spoofed image upload (${req.file.mimetype}) from ${req.ip}`);
+      return res.status(400).json({ error: "File content does not match a valid JPEG, PNG, or WebP image" });
+    }
+
     return res.json({ url: `assets/img/uploads/${req.file.filename}` });
   });
 });
 
-const productSchema = z.object({
-  id: z.string().trim().min(1, "Product ID is required").max(120),
-  name: z.string().trim().min(1, "Product name is required").max(200),
-  brand: z.string().trim().min(1, "Brand is required").max(120),
-  category: z.string().trim().min(1, "Category is required").max(80),
-  price: z.number().int().min(0, "Price must be >= 0"),
-  image: z.string().trim().min(1, "Image path is required"),
-  badge: z.string().trim().max(60).nullable().optional(),
-  featured: z.number().int().min(1).nullable().optional(),
-  sizes: z.array(z.string().trim()).default([]),
-  summary: z.string().trim().default(""),
-  stock: z.number().int().min(0).default(10)
-});
+const safeImagePath = z
+  .string()
+  .trim()
+  .min(1, "Image path is required")
+  .max(400)
+  .refine(
+    (v) => /^(?:assets\/img\/[a-zA-Z0-9_./-]+\.(?:webp|jpg|jpeg|png)|https:\/\/[^\s"'<>]+)$/i.test(v) && !v.includes(".."),
+    "Image must be a valid local assets/img/ path or HTTPS URL"
+  );
 
-const stockSchema = z.object({
-  stock: z.number().int().min(0, "Stock cannot be negative")
-});
+const productSchema = z
+  .object({
+    id: z.string().trim().min(1, "Product ID is required").max(120).regex(/^[a-z0-9-]+$/i, "Product ID may only contain letters, numbers, and hyphens"),
+    name: z.string().trim().min(1, "Product name is required").max(200),
+    brand: z.string().trim().min(1, "Brand is required").max(120),
+    category: z.string().trim().min(1, "Category is required").max(80),
+    price: z.number().int().min(0, "Price must be >= 0").max(10000000),
+    image: safeImagePath,
+    badge: z.string().trim().max(60).nullable().optional(),
+    featured: z.number().int().min(1).max(99).nullable().optional(),
+    sizes: z.array(z.string().trim().max(60)).max(20).default([]),
+    summary: z.string().trim().max(1000).default(""),
+    stock: z.number().int().min(0).max(10000).default(10)
+  })
+  .strict();
 
-// Public: list products
+const stockSchema = z
+  .object({
+    stock: z.number().int().min(0, "Stock cannot be negative").max(10000)
+  })
+  .strict();
+
+// Public: list products (strict query allowlists prevent injection/WAF abuse)
 router.get("/", async (req, res) => {
   try {
-    let query = supabase.from("products").select("*").order("created_at", { ascending: false });
+    let query = supabase.from("products").select("*").order("created_at", { ascending: false }).limit(200);
 
-    if (req.query.category) query = query.eq("category", String(req.query.category));
-    if (req.query.brand) query = query.eq("brand", String(req.query.brand));
+    if (req.query.category) {
+      const cat = String(req.query.category).trim();
+      if (!/^[a-z0-9-]{1,60}$/i.test(cat)) {
+        return res.status(400).json({ error: "Invalid category filter" });
+      }
+      query = query.eq("category", cat);
+    }
+    if (req.query.brand) {
+      const brand = String(req.query.brand).trim();
+      if (!/^[a-z0-9 &.-]{1,80}$/i.test(brand)) {
+        return res.status(400).json({ error: "Invalid brand filter" });
+      }
+      query = query.eq("brand", brand);
+    }
 
     const { data, error } = await query;
     if (error) throw error;
@@ -109,7 +196,7 @@ router.post("/", requireAdmin, async (req, res) => {
 
 // Admin: update product
 router.put("/:id", requireAdmin, async (req, res) => {
-  const parsed = productSchema.partial().safeParse(req.body);
+  const parsed = productSchema.partial().strict().safeParse(req.body);
   if (!parsed.success) {
     return res.status(400).json({ error: parsed.error.issues[0].message });
   }
