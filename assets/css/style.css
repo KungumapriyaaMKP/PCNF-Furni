@@ -2483,6 +2483,29 @@ body.is-locked { overscroll-behavior: none; }
   .pf-card .recent-grid { grid-template-columns: 1fr; }
 }
 
+/* Password reset modal helpers */
+.auth-label-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.auth-label-row label { margin-bottom: 0; }
+.auth-text-link {
+  background: none; border: 0; padding: 0; cursor: pointer;
+  font-size: 12px; letter-spacing: .06em; color: var(--brass-3);
+  text-decoration: underline; text-underline-offset: 3px;
+  transition: color .2s;
+}
+.auth-text-link:hover { color: var(--ink); }
+.auth-text-link:disabled { opacity: .5; cursor: not-allowed; text-decoration: none; }
+.auth-note { font-size: 13.5px; line-height: 1.55; color: var(--muted); margin: 0 0 4px; }
+.auth-info {
+  margin: 0 0 14px; padding: 10px 14px; font-size: 13px; line-height: 1.5;
+  background: rgba(44, 110, 73, .08); border-left: 2px solid #2c6e49; color: #1f5135;
+}
+.auth-foot-links { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 2px; }
+.otp-input {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+  font-size: 1.35rem !important; font-weight: 600; letter-spacing: .42em;
+  text-align: center;
+}
+
 /* Layout shift prevention (CLS) */
 .t-viewport { min-height: 280px; }
 .products { min-height: 460px; }

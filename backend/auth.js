@@ -1,14 +1,19 @@
+const crypto = require("crypto");
 const express = require("express");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const rateLimit = require("express-rate-limit");
 const { z } = require("zod");
 const { supabase } = require("./db");
+const { isMailConfigured, sendPasswordResetEmail } = require("./mailer");
 
 const router = express.Router();
 
 const COOKIE_NAME = "pcnf_token";
 const JWT_EXPIRES_IN = "7d";
+const RESET_CODE_TTL_MS = 15 * 60 * 1000;
+const RESET_COOLDOWN_MS = 60 * 1000;
+const RESET_MAX_ATTEMPTS = 5;
 
 function getJwtSecret() {
   const secret = process.env.JWT_SECRET;
@@ -266,6 +271,246 @@ router.post("/change-password", requireAuth, authLimiter, async (req, res) => {
   } catch (err) {
     console.error("POST /change-password error:", err.message);
     return res.status(500).json({ error: "Unable to update password" });
+  }
+});
+
+const resetLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 12,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: "Too many password reset requests. Please wait a few minutes." }
+});
+
+const forgotPasswordSchema = z.object({
+  email: z.string().trim().email("Please enter a valid registered email address").toLowerCase()
+});
+
+const verifyResetCodeSchema = z.object({
+  email: z.string().trim().email("Valid email is required").toLowerCase(),
+  code: z.string().trim().regex(/^\d{6}$/, "Enter the 6-digit verification code from your email")
+});
+
+const resetPasswordSchema = z.object({
+  resetToken: z.string().min(10).optional(),
+  email: z.string().trim().email("Valid email is required").toLowerCase().optional(),
+  code: z.string().trim().regex(/^\d{6}$/, "Enter the 6-digit verification code from your email").optional(),
+  newPassword: strongPassword
+});
+
+async function verifyActiveResetCode(email, code) {
+  const { data: row, error } = await supabase
+    .from("password_resets")
+    .select("*")
+    .eq("email", email)
+    .eq("used", false)
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  if (error) throw error;
+  if (!row) {
+    return { ok: false, status: 400, error: "No active verification code found. Please request a new code." };
+  }
+  if (new Date(row.expires_at).getTime() < Date.now()) {
+    await supabase.from("password_resets").update({ used: true }).eq("id", row.id);
+    return { ok: false, status: 400, error: "Verification code has expired. Please request a new code." };
+  }
+  if (row.attempts >= RESET_MAX_ATTEMPTS) {
+    await supabase.from("password_resets").update({ used: true }).eq("id", row.id);
+    return { ok: false, status: 429, error: "Too many incorrect attempts. Please request a new verification code." };
+  }
+
+  const matched = await bcrypt.compare(code, row.code_hash);
+  if (!matched) {
+    const nextAttempts = (row.attempts || 0) + 1;
+    await supabase
+      .from("password_resets")
+      .update({ attempts: nextAttempts, used: nextAttempts >= RESET_MAX_ATTEMPTS })
+      .eq("id", row.id);
+    const left = Math.max(0, RESET_MAX_ATTEMPTS - nextAttempts);
+    return {
+      ok: false,
+      status: 400,
+      error: left > 0
+        ? `Invalid verification code. ${left} ${left === 1 ? "attempt" : "attempts"} remaining.`
+        : "Too many incorrect attempts. Please request a new verification code."
+    };
+  }
+  return { ok: true, row };
+}
+
+router.post("/forgot-password", resetLimiter, async (req, res) => {
+  const parsed = forgotPasswordSchema.safeParse(req.body);
+  if (!parsed.success) {
+    return res.status(400).json({ error: parsed.error.issues[0].message });
+  }
+
+  if (process.env.NODE_ENV === "production" && !isMailConfigured()) {
+    return res.status(503).json({
+      error: "Email verification is not configured on the server yet. Please contact the showroom at +91 82488 93174."
+    });
+  }
+
+  const { email } = parsed.data;
+  const genericOk = "If an account is registered with that email, a 6-digit verification code has been sent.";
+
+  try {
+    const { data: user, error: userErr } = await supabase
+      .from("users")
+      .select("id, name, email")
+      .eq("email", email)
+      .maybeSingle();
+
+    if (userErr) throw userErr;
+    if (!user) {
+      return res.json({ ok: true, message: genericOk });
+    }
+
+    const { data: recent } = await supabase
+      .from("password_resets")
+      .select("id, created_at")
+      .eq("email", email)
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+
+    if (recent) {
+      const elapsed = Date.now() - new Date(recent.created_at).getTime();
+      if (elapsed < RESET_COOLDOWN_MS) {
+        const waitSec = Math.ceil((RESET_COOLDOWN_MS - elapsed) / 1000);
+        return res.status(429).json({
+          error: `Please wait ${waitSec} seconds before requesting another verification code.`,
+          retryAfter: waitSec
+        });
+      }
+    }
+
+    await supabase.from("password_resets").update({ used: true }).eq("user_id", user.id).eq("used", false);
+
+    const code = String(crypto.randomInt(100000, 1000000));
+    const codeHash = await bcrypt.hash(code, 10);
+    const expiresAt = new Date(Date.now() + RESET_CODE_TTL_MS).toISOString();
+
+    const { error: insErr } = await supabase.from("password_resets").insert({
+      user_id: user.id,
+      email: user.email,
+      code_hash: codeHash,
+      expires_at: expiresAt,
+      attempts: 0,
+      used: false
+    });
+    if (insErr) throw insErr;
+
+    const mailRes = await sendPasswordResetEmail({ to: user.email, name: user.name, code });
+    return res.json({
+      ok: true,
+      message: genericOk,
+      expiresInMinutes: 15,
+      devConsole: mailRes.provider === "dev-console" ? true : undefined
+    });
+  } catch (err) {
+    console.error("POST /forgot-password error:", err.message);
+    if (err.code === "MAIL_NOT_CONFIGURED") {
+      return res.status(503).json({ error: err.message });
+    }
+    return res.status(500).json({ error: "Unable to send verification email right now. Please try again." });
+  }
+});
+
+router.post("/verify-reset-code", resetLimiter, async (req, res) => {
+  const parsed = verifyResetCodeSchema.safeParse(req.body);
+  if (!parsed.success) {
+    return res.status(400).json({ error: parsed.error.issues[0].message });
+  }
+
+  try {
+    const check = await verifyActiveResetCode(parsed.data.email, parsed.data.code);
+    if (!check.ok) {
+      return res.status(check.status).json({ error: check.error });
+    }
+
+    const resetToken = jwt.sign(
+      { purpose: "password_reset", sub: check.row.user_id, resetId: check.row.id, email: check.row.email },
+      getJwtSecret(),
+      { expiresIn: "10m" }
+    );
+    return res.json({ ok: true, resetToken });
+  } catch (err) {
+    console.error("POST /verify-reset-code error:", err.message);
+    return res.status(500).json({ error: "Unable to verify code" });
+  }
+});
+
+router.post("/reset-password", resetLimiter, async (req, res) => {
+  const parsed = resetPasswordSchema.safeParse(req.body);
+  if (!parsed.success) {
+    return res.status(400).json({ error: parsed.error.issues[0].message });
+  }
+
+  const { resetToken, email, code, newPassword } = parsed.data;
+
+  try {
+    let userId = null;
+    let resetId = null;
+
+    if (resetToken) {
+      let decoded;
+      try {
+        decoded = jwt.verify(resetToken, getJwtSecret());
+      } catch (_) {
+        return res.status(400).json({ error: "Reset session expired. Please verify your email code again." });
+      }
+      if (!decoded || decoded.purpose !== "password_reset" || !decoded.resetId || !decoded.sub) {
+        return res.status(400).json({ error: "Invalid reset session." });
+      }
+      userId = decoded.sub;
+      resetId = decoded.resetId;
+    } else if (email && code) {
+      const check = await verifyActiveResetCode(email, code);
+      if (!check.ok) {
+        return res.status(check.status).json({ error: check.error });
+      }
+      userId = check.row.user_id;
+      resetId = check.row.id;
+    } else {
+      return res.status(400).json({ error: "Email and 6-digit verification code are required." });
+    }
+
+    // Atomically mark reset code as used only if still unused and unexpired
+    const { data: consumed, error: useErr } = await supabase
+      .from("password_resets")
+      .update({ used: true })
+      .eq("id", resetId)
+      .eq("user_id", userId)
+      .eq("used", false)
+      .gt("expires_at", new Date().toISOString())
+      .select("id")
+      .maybeSingle();
+
+    if (useErr) throw useErr;
+    if (!consumed) {
+      return res.status(400).json({ error: "This verification code has already been used or expired. Please request a new code." });
+    }
+
+    const newHash = await bcrypt.hash(newPassword, 12);
+    const { error: updErr } = await supabase
+      .from("users")
+      .update({ password_hash: newHash })
+      .eq("id", userId);
+
+    if (updErr) throw updErr;
+
+    res.clearCookie(COOKIE_NAME, {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production"
+    });
+
+    return res.json({ ok: true, message: "Password reset successfully. You can now log in with your new password." });
+  } catch (err) {
+    console.error("POST /reset-password error:", err.message);
+    return res.status(500).json({ error: "Unable to reset password right now." });
   }
 });
 

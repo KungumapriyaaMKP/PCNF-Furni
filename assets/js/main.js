@@ -253,11 +253,15 @@
             <button type="button" data-auth-tab="signup" role="tab" aria-selected="false">Sign Up</button>
           </div>
           <p class="auth-error" data-auth-error hidden role="alert"></p>
+          <p class="auth-info" data-auth-info hidden role="status"></p>
           <form data-login-form novalidate>
             <div class="form-grid">
               <div class="field full"><label for="li-id">Phone or Email</label><input id="li-id" name="contact" type="text" autocomplete="username" placeholder="e.g. +91 98421 00000 or name@email.com" required><span class="bar"></span><span class="error"></span></div>
               <div class="field full">
-                <label for="li-pass">Password</label>
+                <div class="auth-label-row">
+                  <label for="li-pass">Password</label>
+                  <button type="button" class="auth-text-link" data-open-forgot>Forgot password?</button>
+                </div>
                 <div class="pw-wrap">
                   <input id="li-pass" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
                   <button type="button" class="pw-toggle" data-pw-toggle="li-pass" aria-label="Show password" aria-pressed="false">${ICON.eye}</button>
@@ -265,6 +269,56 @@
                 <span class="bar"></span><span class="error"></span>
               </div>
               <div class="full"><button class="btn solid block" type="submit">Log In ${ICON.arrow}</button></div>
+            </div>
+          </form>
+          <form data-forgot-form hidden novalidate>
+            <div class="form-grid">
+              <p class="auth-note full">Enter your registered email address. We will send a 6-digit verification code valid for 15 minutes.</p>
+              <div class="field full"><label for="fg-email">Registered Email</label><input id="fg-email" name="email" type="email" autocomplete="email" placeholder="name@email.com" required><span class="bar"></span><span class="error"></span></div>
+              <div class="full"><button class="btn solid block" type="submit" data-fg-submit>Send Verification Code ${ICON.arrow}</button></div>
+              <div class="full auth-foot-links"><button type="button" class="auth-text-link" data-auth-tab="login">Back to Log In</button></div>
+            </div>
+          </form>
+          <form data-reset-form hidden novalidate>
+            <div class="form-grid">
+              <p class="auth-note full">Enter the 6-digit code sent to <strong data-rs-email-label></strong> and choose a new password.</p>
+              <div class="field full">
+                <label for="rs-code">6-Digit Email Verification Code</label>
+                <input id="rs-code" name="code" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" placeholder="000000" class="otp-input" required>
+                <span class="bar"></span><span class="error"></span>
+              </div>
+              <div class="field full">
+                <label for="rs-pass">New password</label>
+                <div class="pw-wrap">
+                  <input id="rs-pass" name="password" type="password" autocomplete="new-password" placeholder="Min. 8 chars with A-Z, a-z, 0-9 &amp; symbol" data-pw-strong required>
+                  <button type="button" class="pw-toggle" data-pw-toggle="rs-pass" aria-label="Show password" aria-pressed="false">${ICON.eye}</button>
+                </div>
+                <span class="bar"></span>
+                <div class="pw-meter" data-rs-pw-meter data-score="0" aria-live="polite">
+                  <div class="pw-bars"><i></i><i></i><i></i><i></i></div>
+                  <div class="pw-head"><span>Password strength</span><strong data-pw-label>Required</strong></div>
+                  <div class="pw-rules">
+                    <span data-pw-rule="len">8+ characters</span>
+                    <span data-pw-rule="case">Upper &amp; lowercase</span>
+                    <span data-pw-rule="num">Number (0-9)</span>
+                    <span data-pw-rule="sym">Special symbol</span>
+                  </div>
+                </div>
+                <span class="error"></span>
+              </div>
+              <div class="field full">
+                <label for="rs-pass-confirm">Confirm new password</label>
+                <div class="pw-wrap">
+                  <input id="rs-pass-confirm" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Re-enter your new password" data-pw-match="rs-pass" required>
+                  <button type="button" class="pw-toggle" data-pw-toggle="rs-pass-confirm" aria-label="Show password" aria-pressed="false">${ICON.eye}</button>
+                </div>
+                <span class="bar"></span><span class="error"></span>
+              </div>
+              <div class="full"><button class="btn solid block" type="submit" data-rs-submit>Verify &amp; Reset Password ${ICON.arrow}</button></div>
+              <div class="full auth-foot-links">
+                <button type="button" class="auth-text-link" data-rs-resend>Resend code</button>
+                <button type="button" class="auth-text-link" data-open-forgot>Change email</button>
+              </div>
             </div>
           </form>
           <form data-signup-form hidden novalidate>
@@ -1035,16 +1089,33 @@
   function setAuthTab(tab) {
     const m = $("#authModal");
     if (!m) return;
+    const isResetFlow = tab === "forgot" || tab === "reset";
+    const tabsWrap = $(".auth-tabs", m);
+    if (tabsWrap) tabsWrap.hidden = isResetFlow;
     $$("[data-auth-tab]", m).forEach(b => {
       const on = b.dataset.authTab === tab;
       b.classList.toggle("is-active", on);
       b.setAttribute("aria-selected", on);
     });
-    $("[data-login-form]", m).hidden = tab !== "login";
-    $("[data-signup-form]", m).hidden = tab !== "signup";
-    $("#authTitle", m).innerHTML = tab === "login" ? "Welcome <em>back.</em>" : "Create <em>your account.</em>";
+    const loginF = $("[data-login-form]", m);
+    const signupF = $("[data-signup-form]", m);
+    const forgotF = $("[data-forgot-form]", m);
+    const resetF = $("[data-reset-form]", m);
+    if (loginF) loginF.hidden = tab !== "login";
+    if (signupF) signupF.hidden = tab !== "signup";
+    if (forgotF) forgotF.hidden = tab !== "forgot";
+    if (resetF) resetF.hidden = tab !== "reset";
+    const titles = {
+      login: "Welcome <em>back.</em>",
+      signup: "Create <em>your account.</em>",
+      forgot: "Reset <em>password.</em>",
+      reset: "Verify <em>your email.</em>"
+    };
+    $("#authTitle", m).innerHTML = titles[tab] || titles.login;
     const errEl = $("[data-auth-error]", m);
     if (errEl) { errEl.textContent = ""; errEl.hidden = true; }
+    const infoEl = $("[data-auth-info]", m);
+    if (infoEl && tab !== "reset") { infoEl.textContent = ""; infoEl.hidden = true; }
   }
 
   function openProfileModal(tab = "info") {
@@ -1259,6 +1330,14 @@
 
       const authTab = t.closest("[data-auth-tab]");
       if (authTab) { setAuthTab(authTab.dataset.authTab); return; }
+      if (t.closest("[data-open-forgot]")) {
+        const liId = $("#li-id");
+        const fgEmail = $("#fg-email");
+        if (liId && fgEmail && liId.value.includes("@") && !fgEmail.value) fgEmail.value = liId.value.trim();
+        setAuthTab("forgot");
+        if (fgEmail) fgEmail.focus();
+        return;
+      }
       const pfAuth = t.closest("[data-pf-open-auth]");
       if (pfAuth) { openAuthModal(pfAuth.dataset.pfOpenAuth || "login"); return; }
       const profTab = t.closest("[data-prof-tab]");
@@ -1559,6 +1638,186 @@
         closeAuthModal();
         if (body.dataset.page !== "checkout") openProfileModal("info");
         toast(`Account created. Welcome, ${user.name.split(" ")[0]}`);
+      });
+    }
+
+    const forgotForm = $("[data-forgot-form]");
+    const resetForm = $("[data-reset-form]");
+    const rsPass = $("#rs-pass");
+    const rsConfirm = $("#rs-pass-confirm");
+    const rsMeter = $("[data-rs-pw-meter]");
+    const rsCode = $("#rs-code");
+    const rsResendBtn = $("[data-rs-resend]");
+    let resetEmail = "";
+    let resendTimer = null;
+
+    const setAuthInfo = msg => {
+      const el = $("[data-auth-info]");
+      if (!el) return;
+      el.textContent = msg || "";
+      el.hidden = !msg;
+    };
+
+    const updateResetPwMeter = () => {
+      if (!rsPass || !rsMeter) return;
+      const v = rsPass.value || "";
+      const rules = {
+        len: v.length >= 8 && v.length <= 128 && !/\s/.test(v),
+        case: /[A-Z]/.test(v) && /[a-z]/.test(v),
+        num: /\d/.test(v),
+        sym: /[^A-Za-z0-9\s]/.test(v)
+      };
+      const score = Object.values(rules).filter(Boolean).length;
+      rsMeter.dataset.score = v ? String(score) : "0";
+      const lbl = $("[data-pw-label]", rsMeter);
+      const labels = ["Required", "Weak", "Fair", "Almost there", "Strong"];
+      if (lbl) lbl.textContent = v ? labels[score] : "Required";
+      Object.entries(rules).forEach(([k, pass]) => {
+        const chip = $(`[data-pw-rule="${k}"]`, rsMeter);
+        if (chip) chip.classList.toggle("is-ok", pass);
+      });
+    };
+
+    if (rsPass) {
+      rsPass.addEventListener("input", () => {
+        updateResetPwMeter();
+        const f = rsPass.closest(".field");
+        if (f && f.classList.contains("has-error")) validateField(f);
+        if (rsConfirm && rsConfirm.value) validateField(rsConfirm.closest(".field"));
+      });
+    }
+    if (rsConfirm) {
+      rsConfirm.addEventListener("input", () => {
+        const f = rsConfirm.closest(".field");
+        if (f && (f.classList.contains("has-error") || rsConfirm.value.length >= (rsPass ? rsPass.value.length : 0))) {
+          validateField(f);
+        }
+      });
+    }
+    if (rsCode) {
+      rsCode.addEventListener("input", () => {
+        rsCode.value = rsCode.value.replace(/\D/g, "").slice(0, 6);
+      });
+    }
+
+    const startResendCooldown = (seconds = 60) => {
+      if (!rsResendBtn) return;
+      clearInterval(resendTimer);
+      let left = seconds;
+      const paint = () => {
+        rsResendBtn.disabled = left > 0;
+        rsResendBtn.textContent = left > 0 ? `Resend code (${left}s)` : "Resend code";
+      };
+      paint();
+      resendTimer = setInterval(() => {
+        left -= 1;
+        if (left <= 0) { clearInterval(resendTimer); left = 0; }
+        paint();
+      }, 1000);
+    };
+
+    const requestResetCode = async email => {
+      setAuthError("");
+      setAuthInfo("");
+      try {
+        const res = await fetch("/api/auth/forgot-password", {
+          method: "POST",
+          credentials: "include",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          if (data.retryAfter) startResendCooldown(data.retryAfter);
+          setAuthError(data.error || "Unable to send verification code.");
+          return false;
+        }
+        resetEmail = email;
+        const emailLabel = $("[data-rs-email-label]");
+        if (emailLabel) emailLabel.textContent = email;
+        setAuthTab("reset");
+        setAuthInfo(
+          data.devConsole
+            ? "Verification code generated (check server console in local development mode). Enter the 6-digit code below."
+            : (data.message || "A 6-digit verification code has been sent to your email.")
+        );
+        startResendCooldown(60);
+        if (rsCode) rsCode.focus();
+        return true;
+      } catch (_) {
+        setAuthError("Password reset requires the live server connection. Please try again online or call +91 82488 93174.");
+        return false;
+      }
+    };
+
+    if (forgotForm) {
+      forgotForm.addEventListener("submit", async e => {
+        e.preventDefault();
+        setAuthError("");
+        const ok = $$(".field", forgotForm).map(validateField).every(Boolean);
+        if (!ok) return;
+        const btn = $("[data-fg-submit]", forgotForm);
+        const orig = btn ? btn.innerHTML : "";
+        if (btn) { btn.disabled = true; btn.textContent = "Sending code..."; }
+        await requestResetCode(forgotForm.email.value.trim().toLowerCase());
+        if (btn) { btn.disabled = false; btn.innerHTML = orig; }
+      });
+    }
+
+    if (rsResendBtn) {
+      rsResendBtn.addEventListener("click", async () => {
+        if (!resetEmail || rsResendBtn.disabled) return;
+        rsResendBtn.disabled = true;
+        rsResendBtn.textContent = "Sending...";
+        await requestResetCode(resetEmail);
+      });
+    }
+
+    if (resetForm) {
+      resetForm.addEventListener("submit", async e => {
+        e.preventDefault();
+        setAuthError("");
+        const ok = $$(".field", resetForm).map(validateField).every(Boolean);
+        if (!ok) return;
+        const code = (resetForm.code ? resetForm.code.value : "").replace(/\D/g, "");
+        if (code.length !== 6) {
+          setAuthError("Please enter the 6-digit verification code sent to your email.");
+          return;
+        }
+        const btn = $("[data-rs-submit]", resetForm);
+        const orig = btn ? btn.innerHTML : "";
+        if (btn) { btn.disabled = true; btn.textContent = "Verifying..."; }
+        try {
+          const res = await fetch("/api/auth/reset-password", {
+            method: "POST",
+            credentials: "include",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              email: resetEmail,
+              code,
+              newPassword: resetForm.password.value
+            })
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            setAuthError(data.error || "Unable to reset password.");
+            if (btn) { btn.disabled = false; btn.innerHTML = orig; }
+            return;
+          }
+          resetForm.reset();
+          updateResetPwMeter();
+          if (forgotForm) forgotForm.reset();
+          clearInterval(resendTimer);
+          const liId = $("#li-id");
+          if (liId && resetEmail) liId.value = resetEmail;
+          setAuthTab("login");
+          setAuthInfo("Password updated. Log in with your new password.");
+          toast("Password reset successfully");
+        } catch (_) {
+          setAuthError("Unable to reach the server. Please check your connection and try again.");
+        } finally {
+          if (btn) { btn.disabled = false; btn.innerHTML = orig; }
+        }
       });
     }
 
