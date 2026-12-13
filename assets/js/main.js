@@ -1135,7 +1135,7 @@
   function setProfileTab(tab) {
     const root = $("[data-profile-page]");
     if (!root) return;
-    const allowed = ["info", "orders", "recent", "wishlist"];
+    const allowed = ["info", "orders", "recent"];
     const next = allowed.includes(tab) ? tab : "info";
     $$("[data-prof-tab]", root).forEach(b => b.classList.toggle("is-active", b.dataset.profTab === next));
     $$("[data-prof-pane]", root).forEach(p => p.classList.toggle("is-active", p.dataset.profPane === next));

@@ -67,7 +67,7 @@
         <div class="pf-guest" data-pf-guest hidden>
           <span class="co-kicker">Member Account</span>
           <h2 class="h2 mt-2">Sign in to view <em>your profile.</em></h2>
-          <p class="muted mt-2" style="max-width:44ch;margin-left:auto;margin-right:auto">Access your saved delivery details, view showroom orders, revisit recently viewed pieces, and manage your saved wishlist.</p>
+          <p class="muted mt-2" style="max-width:44ch;margin-left:auto;margin-right:auto">Access your saved delivery details, view showroom orders, and revisit recently viewed pieces.</p>
           <div class="hero-actions mt-4" style="justify-content:center">
             <button type="button" class="co-primary-btn" data-pf-open-auth="login">Log In</button>
             <button type="button" class="co-edit-btn" style="height:48px;padding:0 24px" data-pf-open-auth="signup">Create Account</button>
@@ -97,10 +97,6 @@
                 <span>Recently Viewed</span>
                 <em data-prof-recent-count>0</em>
               </button>
-              <button type="button" data-prof-tab="wishlist">
-                <span>Saved Wishlist</span>
-                <em data-prof-wish-count>0</em>
-              </button>
             </nav>
 
             <button class="pf-signout" type="button" data-signout>Sign Out</button>
@@ -116,14 +112,10 @@
                 </div>
               </div>
 
-              <div class="pf-kpis">
+              <div class="pf-kpis" style="grid-template-columns:repeat(2,1fr)">
                 <button type="button" class="pf-kpi" data-prof-tab-jump="orders">
                   <strong data-kpi-orders>0</strong>
                   <span>Orders</span>
-                </button>
-                <button type="button" class="pf-kpi" data-prof-tab-jump="wishlist">
-                  <strong data-kpi-wish>0</strong>
-                  <span>Wishlist</span>
                 </button>
                 <button type="button" class="pf-kpi" data-prof-tab-jump="recent">
                   <strong data-kpi-recent>0</strong>
@@ -170,17 +162,6 @@
               </div>
               <div class="recent-grid" data-prof-recent-list></div>
             </div>
-
-            <!-- Saved Wishlist -->
-            <div class="profile-pane" data-prof-pane="wishlist">
-              <div class="co-card-head">
-                <div>
-                  <span class="co-kicker">Curated by You</span>
-                  <h2 class="co-heading">Saved <em>wishlist</em></h2>
-                </div>
-              </div>
-              <div class="recent-grid" data-prof-wish-list></div>
-            </div>
           </div>
         </div>
 
@@ -190,6 +171,6 @@
   </main>
 
   <script src="assets/js/data.js?v=65" defer></script>
-  <script src="assets/js/main.js?v=67" defer></script>
+  <script src="assets/js/main.js?v=68" defer></script>
 </body>
 </html>
