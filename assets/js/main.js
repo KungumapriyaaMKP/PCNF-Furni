@@ -1135,7 +1135,7 @@
   function setProfileTab(tab) {
     const root = $("[data-profile-page]");
     if (!root) return;
-    const allowed = ["info", "orders", "recent", "coupons", "wishlist"];
+    const allowed = ["info", "orders", "recent", "wishlist"];
     const next = allowed.includes(tab) ? tab : "info";
     $$("[data-prof-tab]", root).forEach(b => b.classList.toggle("is-active", b.dataset.profTab === next));
     $$("[data-prof-pane]", root).forEach(p => p.classList.toggle("is-active", p.dataset.profPane === next));
@@ -1160,13 +1160,13 @@
     $("[data-prof-name]", root).textContent = u.name;
     const contactEl = $("[data-prof-contact]", root);
     if (contactEl) contactEl.textContent = u.email || u.phone || "";
-    $("[data-prof-orders-count]", root).textContent = orders.length;
-    $("[data-prof-recent-count]", root).textContent = Recent.items.length;
-    $("[data-prof-coupons-count]", root).textContent = COUPONS.length;
-    $("[data-prof-wish-count]", root).textContent = Wishlist.items.length;
-    $("[data-kpi-orders]", root).textContent = orders.length;
-    $("[data-kpi-wish]", root).textContent = Wishlist.items.length;
-    $("[data-kpi-coupons]", root).textContent = COUPONS.length;
+    const setTxt = (sel, val) => { const el = $(sel, root); if (el) el.textContent = val; };
+    setTxt("[data-prof-orders-count]", orders.length);
+    setTxt("[data-prof-recent-count]", Recent.items.length);
+    setTxt("[data-prof-wish-count]", Wishlist.items.length);
+    setTxt("[data-kpi-orders]", orders.length);
+    setTxt("[data-kpi-wish]", Wishlist.items.length);
+    setTxt("[data-kpi-recent]", Recent.items.length);
 
     const pf = $("[data-profile-form]", root);
     if (pf) {
@@ -1229,21 +1229,7 @@
     rWrap.innerHTML = Recent.items.length ? Recent.items.map(cardHtml).join("") : `<p class="muted mt-2">Browse our collections to see your recently viewed pieces here.</p>`;
 
     const wWrap = $("[data-prof-wish-list]", root);
-    wWrap.innerHTML = Wishlist.items.length ? Wishlist.items.map(cardHtml).join("") : `<p class="muted mt-2">No saved items yet. Tap the heart icon on any product to save it here.</p>`;
-
-    const cWrap = $("[data-prof-coupons-list]", root);
-    cWrap.innerHTML = COUPONS.map(c => `
-      <div class="coupon-card">
-        <div>
-          <span class="coupon-code">${c.code}</span>
-          <h4>${c.title}</h4>
-          <p>${c.desc}</p>
-        </div>
-        <div class="coupon-actions">
-          <button class="mini-btn" type="button" data-copy-coupon="${c.code}">Copy Code</button>
-          <button class="mini-btn solid" type="button" data-use-coupon="${c.code}">Apply to Cart</button>
-        </div>
-      </div>`).join("");
+    if (wWrap) wWrap.innerHTML = Wishlist.items.length ? Wishlist.items.map(cardHtml).join("") : `<p class="muted mt-2">No saved items yet. Tap the heart icon on any product to save it here.</p>`;
   }
 
   let checkoutItems = [];

@@ -67,7 +67,7 @@
         <div class="pf-guest" data-pf-guest hidden>
           <span class="co-kicker">Member Account</span>
           <h2 class="h2 mt-2">Sign in to view <em>your profile.</em></h2>
-          <p class="muted mt-2" style="max-width:44ch;margin-left:auto;margin-right:auto">Access your saved delivery details, track showroom orders, revisit recently viewed pieces, and apply member coupons.</p>
+          <p class="muted mt-2" style="max-width:44ch;margin-left:auto;margin-right:auto">Access your saved delivery details, view showroom orders, revisit recently viewed pieces, and manage your saved wishlist.</p>
           <div class="hero-actions mt-4" style="justify-content:center">
             <button type="button" class="co-primary-btn" data-pf-open-auth="login">Log In</button>
             <button type="button" class="co-edit-btn" style="height:48px;padding:0 24px" data-pf-open-auth="signup">Create Account</button>
@@ -97,10 +97,6 @@
                 <span>Recently Viewed</span>
                 <em data-prof-recent-count>0</em>
               </button>
-              <button type="button" data-prof-tab="coupons">
-                <span>Coupons &amp; Offers</span>
-                <em data-prof-coupons-count>4</em>
-              </button>
               <button type="button" data-prof-tab="wishlist">
                 <span>Saved Wishlist</span>
                 <em data-prof-wish-count>0</em>
@@ -129,9 +125,9 @@
                   <strong data-kpi-wish>0</strong>
                   <span>Wishlist</span>
                 </button>
-                <button type="button" class="pf-kpi" data-prof-tab-jump="coupons">
-                  <strong data-kpi-coupons>4</strong>
-                  <span>Coupons</span>
+                <button type="button" class="pf-kpi" data-prof-tab-jump="recent">
+                  <strong data-kpi-recent>0</strong>
+                  <span>Viewed</span>
                 </button>
               </div>
 
@@ -175,17 +171,6 @@
               <div class="recent-grid" data-prof-recent-list></div>
             </div>
 
-            <!-- Coupons & Offers -->
-            <div class="profile-pane" data-prof-pane="coupons">
-              <div class="co-card-head">
-                <div>
-                  <span class="co-kicker">Showroom Privileges</span>
-                  <h2 class="co-heading">Coupons <em>and offers</em></h2>
-                </div>
-              </div>
-              <div class="coupon-list" data-prof-coupons-list></div>
-            </div>
-
             <!-- Saved Wishlist -->
             <div class="profile-pane" data-prof-pane="wishlist">
               <div class="co-card-head">
@@ -205,6 +190,6 @@
   </main>
 
   <script src="assets/js/data.js?v=65" defer></script>
-  <script src="assets/js/main.js?v=66" defer></script>
+  <script src="assets/js/main.js?v=67" defer></script>
 </body>
 </html>
