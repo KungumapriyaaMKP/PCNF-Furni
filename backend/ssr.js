@@ -418,6 +418,7 @@ async function renderPage(req, res, fileName) {
     ]);
     const siteBase = resolveSiteBase(req);
     const canonicalUrl = buildCanonicalUrl(req, fileName, products);
+    const ogImageUrl = `${siteBase}/assets/img/og-share.jpg?v=2`;
     let extraCrumb = null;
     if (/<link rel="canonical" href="[^"]*">/.test(html)) {
       html = html.replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${esc(canonicalUrl)}">`);
@@ -425,6 +426,10 @@ async function renderPage(req, res, fileName) {
       html = html.replace("</head>", `  <link rel="canonical" href="${esc(canonicalUrl)}">\n</head>`);
     }
     html = html.replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${esc(canonicalUrl)}">`);
+    html = html.replace(/<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${esc(ogImageUrl)}">`);
+    html = html.replace(/<meta property="og:image:secure_url" content="[^"]*">/, `<meta property="og:image:secure_url" content="${esc(ogImageUrl)}">`);
+    html = html.replace(/<meta name="twitter:image" content="[^"]*">/, `<meta name="twitter:image" content="${esc(ogImageUrl)}">`);
+    html = html.replace(/<meta itemprop="image" content="[^"]*">/, `<meta itemprop="image" content="${esc(ogImageUrl)}">`);
     res.set("Link", `<${canonicalUrl}>; rel="canonical"`);
 
     const ssrState = {
