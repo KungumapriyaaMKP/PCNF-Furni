@@ -95,6 +95,11 @@
   const lowStockGrid = document.getElementById("lowStockGrid");
   const lowStockEmpty = document.getElementById("lowStockEmpty");
   const lowStockTabBadge = document.getElementById("lowStockTabBadge");
+  const highSellingSearch = document.getElementById("highSellingSearch");
+  const highSellingSort = document.getElementById("highSellingSort");
+  const highSellingGrid = document.getElementById("highSellingGrid");
+  const highSellingEmpty = document.getElementById("highSellingEmpty");
+  const highSellingTabBadge = document.getElementById("highSellingTabBadge");
   const kpiLowStockCard = document.getElementById("kpiLowStockCard");
 
   const orderSearch = document.getElementById("orderSearch");
@@ -270,8 +275,78 @@
     }));
   }
 
+  function normalizeProductImage(src) {
+    const val = String(src || "");
+    if (/^assets\/img\/(?:store|catalogue)\/.*\.jpg$/i.test(val)) {
+      return val.replace(/\.jpg$/i, ".webp");
+    }
+    return val;
+  }
+
+  function getHighSellingData() {
+    const map = new Map();
+    const fallbackCatalog = Array.isArray(window.PRODUCTS) ? window.PRODUCTS : [];
+
+    orders.forEach((o, orderIdx) => {
+      if (/cancel/i.test(String(o.status || ""))) return;
+      const orderKey = String(o.orderId || o.id || `ord-${orderIdx}`);
+      const orderTime = o.at || o.created_at || "";
+      const items = Array.isArray(o.items) ? o.items : [];
+
+      items.forEach((it) => {
+        if (!it) return;
+        const itId = String(it.id || "").trim();
+        const itName = String(it.name || "").trim();
+        const matched =
+          (itId && (products.find((p) => p.id === itId) || fallbackCatalog.find((p) => p.id === itId))) ||
+          (itName && (products.find((p) => (p.name || "").toLowerCase() === itName.toLowerCase()) ||
+            fallbackCatalog.find((p) => (p.name || "").toLowerCase() === itName.toLowerCase()))) ||
+          null;
+
+        const key = (matched && matched.id) || itId || itName;
+        if (!key) return;
+
+        const qty = Math.max(1, Number(it.qty) || 1);
+        const unitPrice = Number(it.price != null ? it.price : (matched ? matched.price : 0)) || 0;
+        const catalogProduct = matched ? products.find((p) => p.id === matched.id) : null;
+
+        let entry = map.get(key);
+        if (!entry) {
+          entry = {
+            id: (matched && matched.id) || itId || key,
+            name: (matched && matched.name) || itName || key,
+            brand: (matched && matched.brand) || "Showroom",
+            category: (matched && matched.category) || "",
+            image: normalizeProductImage((matched && matched.image) || it.image || ""),
+            stock: catalogProduct ? Number(catalogProduct.stock ?? 0) : (matched && matched.stock != null ? Number(matched.stock) : null),
+            price: matched ? Number(matched.price || 0) : unitPrice,
+            inCatalog: Boolean(catalogProduct),
+            unitsSold: 0,
+            revenue: 0,
+            orderIds: new Set(),
+            lastSoldAt: orderTime
+          };
+          map.set(key, entry);
+        }
+
+        entry.unitsSold += qty;
+        entry.revenue += unitPrice * qty;
+        entry.orderIds.add(orderKey);
+        if (orderTime && (!entry.lastSoldAt || new Date(orderTime) > new Date(entry.lastSoldAt))) {
+          entry.lastSoldAt = orderTime;
+        }
+      });
+    });
+
+    return Array.from(map.values()).map((entry) => ({
+      ...entry,
+      orderCount: entry.orderIds.size
+    }));
+  }
+
   function updateKPIs() {
     const lowCount = products.filter((p) => Number(p.stock ?? 0) <= 5).length;
+    const highSellingCount = getHighSellingData().length;
     const rev = orders
       .filter((o) => !/cancel/i.test(String(o.status || "")))
       .reduce((sum, o) => sum + Number(o.total || 0), 0);
@@ -288,6 +363,10 @@
     if (lowStockTabBadge) {
       lowStockTabBadge.textContent = lowCount;
       lowStockTabBadge.hidden = lowCount === 0;
+    }
+    if (highSellingTabBadge) {
+      highSellingTabBadge.textContent = highSellingCount;
+      highSellingTabBadge.hidden = highSellingCount === 0;
     }
   }
 
@@ -437,6 +516,79 @@
           </div>
           <button type="button" class="admin-action-btn" data-stock-restock="${esc(p.id)}" style="flex:none">+5 Restock</button>
         </div>
+      </article>`;
+      })
+      .join("");
+    updateKPIs();
+  }
+
+  function renderHighSelling() {
+    if (!highSellingGrid) return;
+    const q = (highSellingSearch ? highSellingSearch.value : "").trim().toLowerCase();
+    const sortBy = highSellingSort ? highSellingSort.value : "units";
+
+    const ranked = getHighSellingData()
+      .sort((a, b) => {
+        if (sortBy === "revenue") {
+          return b.revenue - a.revenue || b.unitsSold - a.unitsSold;
+        }
+        if (sortBy === "orders") {
+          return b.orderCount - a.orderCount || b.unitsSold - a.unitsSold || b.revenue - a.revenue;
+        }
+        return b.unitsSold - a.unitsSold || b.revenue - a.revenue;
+      })
+      .map((item, idx) => ({ ...item, rank: idx + 1 }));
+
+    const filtered = ranked.filter((item) => {
+      if (!q) return true;
+      const catLabel = getCategoryLabel(item.category).toLowerCase();
+      return (
+        (item.name || "").toLowerCase().includes(q) ||
+        (item.brand || "").toLowerCase().includes(q) ||
+        (item.id || "").toLowerCase().includes(q) ||
+        catLabel.includes(q)
+      );
+    });
+
+    if (highSellingEmpty) {
+      highSellingEmpty.hidden = filtered.length > 0;
+      highSellingEmpty.textContent = ranked.length
+        ? "No high selling products match your search."
+        : "No sales recorded yet. Products from customer orders will be ranked here automatically.";
+    }
+
+    highSellingGrid.innerHTML = filtered
+      .map((item) => {
+        const hasStock = item.stock != null;
+        const st = hasStock ? getStockStatus(item.stock) : null;
+        const rankLabel = item.rank === 1 ? "#1 Top Seller" : `#${item.rank}`;
+        const metaText = item.category
+          ? `${esc(item.brand)} . ${esc(getCategoryLabel(item.category))}`
+          : esc(item.brand);
+
+        return `
+      <article class="admin-card">
+        <div class="admin-card-media">
+          <img src="${esc(item.image)}" alt="${esc(item.name)}" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">
+          <span class="admin-card-rank${item.rank === 1 ? " is-top" : ""}">${esc(rankLabel)}</span>
+          <span class="admin-card-featured">${esc(item.unitsSold)} sold</span>
+        </div>
+        <div class="admin-card-body">
+          <div class="admin-card-meta">${metaText}</div>
+          <h3 class="admin-card-title">${esc(item.name)}</h3>
+          <div class="admin-card-id">${esc(item.id)}</div>
+          ${st ? `<div style="margin-top:6px;"><span class="admin-stock-pill ${st.key}">${st.label} (${item.stock})</span></div>` : ""}
+          <div class="admin-sales-stats">
+            <div class="admin-customer-row"><span>Units Sold</span><strong>${esc(item.unitsSold)}</strong></div>
+            <div class="admin-customer-row"><span>Orders</span><strong>${esc(item.orderCount)}</strong></div>
+            <div class="admin-customer-row"><span>Sales Revenue</span><strong>${formatPrice(item.revenue)}</strong></div>
+          </div>
+        </div>
+        ${item.inCatalog ? `
+        <div class="admin-card-footer">
+          <button type="button" class="admin-action-btn" data-edit="${esc(item.id)}">Edit</button>
+          <button type="button" class="admin-action-btn" data-stock-restock="${esc(item.id)}">+5 Restock</button>
+        </div>` : ""}
       </article>`;
       })
       .join("");
@@ -599,6 +751,7 @@
     renderTable();
     renderInventory();
     renderLowStock();
+    renderHighSelling();
     renderOrders();
     renderCustomers();
     renderEnquiries();
@@ -862,6 +1015,7 @@
       renderTable();
       renderInventory();
       renderLowStock();
+      renderHighSelling();
       closeProductModal();
       showToast(originalId ? "Product updated" : "Product added to storefront");
     } catch (err) {
@@ -880,6 +1034,7 @@
       renderTable();
       renderInventory();
       renderLowStock();
+      renderHighSelling();
       closeDeleteModal();
       showToast("Product deleted");
     } catch (err) {
@@ -900,6 +1055,8 @@
     document.getElementById("tabInventory").hidden = target !== "inventory";
     const lsTab = document.getElementById("tabLowStock");
     if (lsTab) lsTab.hidden = target !== "lowstock";
+    const hsTab = document.getElementById("tabHighSelling");
+    if (hsTab) hsTab.hidden = target !== "highselling";
     document.getElementById("tabOrders").hidden = target !== "orders";
     document.getElementById("tabCustomers").hidden = target !== "customers";
     const enqTab = document.getElementById("tabEnquiries");
@@ -917,6 +1074,8 @@
   stockFilter.addEventListener("change", renderInventory);
   if (lowStockSearch) lowStockSearch.addEventListener("input", renderLowStock);
   if (lowStockFilter) lowStockFilter.addEventListener("change", renderLowStock);
+  if (highSellingSearch) highSellingSearch.addEventListener("input", renderHighSelling);
+  if (highSellingSort) highSellingSort.addEventListener("change", renderHighSelling);
   orderSearch.addEventListener("input", renderOrders);
   orderStatusFilter.addEventListener("change", renderOrders);
   customerSearch.addEventListener("input", renderCustomers);
@@ -954,6 +1113,7 @@
       }
       renderInventory();
       renderLowStock();
+      renderHighSelling();
       if (restockBtn) showToast(`${item.name} restocked to ${item.stock}`);
     } catch (err) {
       showToast(err.message);
@@ -962,6 +1122,17 @@
 
   inventoryGrid.addEventListener("click", handleStockButtonClick);
   if (lowStockGrid) lowStockGrid.addEventListener("click", handleStockButtonClick);
+  if (highSellingGrid) {
+    highSellingGrid.addEventListener("click", (e) => {
+      const editBtn = e.target.closest("[data-edit]");
+      if (editBtn) {
+        const item = products.find((p) => p.id === editBtn.getAttribute("data-edit"));
+        if (item) openProductModal(item);
+        return;
+      }
+      handleStockButtonClick(e);
+    });
+  }
 
   orderGrid.addEventListener("change", async (e) => {
     const sel = e.target.closest("[data-order-status]");
@@ -989,10 +1160,12 @@
         saveLocalOrders();
       }
       renderOrders();
+      renderHighSelling();
       showToast(`Order #${oid} marked ${sel.value}`);
     } catch (err) {
       order.status = prev;
       renderOrders();
+      renderHighSelling();
       showToast(err.message);
     }
   });

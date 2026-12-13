@@ -15,7 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="assets/css/style.css?v=65">
-  <link rel="stylesheet" href="assets/css/admin.css?v=65">
+  <link rel="stylesheet" href="assets/css/admin.css?v=66">
 </head>
 <body class="admin-body" data-page="admin">
 
@@ -97,6 +97,7 @@
         <button type="button" class="admin-tab is-active" data-tab="products">Products</button>
         <button type="button" class="admin-tab" data-tab="inventory">Inventory</button>
         <button type="button" class="admin-tab" data-tab="lowstock">Low Stock <span class="admin-tab-badge" id="lowStockTabBadge" hidden>0</span></button>
+        <button type="button" class="admin-tab" data-tab="highselling">High Selling <span class="admin-tab-badge is-sales" id="highSellingTabBadge" hidden>0</span></button>
         <button type="button" class="admin-tab" data-tab="orders">Orders</button>
         <button type="button" class="admin-tab" data-tab="customers">Customers</button>
         <button type="button" class="admin-tab" data-tab="enquiries">Enquiries</button>
@@ -158,6 +159,24 @@
         </div>
         <div id="lowStockGrid" class="admin-card-grid"></div>
         <div id="lowStockEmpty" class="admin-empty" hidden>All products are well stocked. No items at 5 or fewer units.</div>
+      </section>
+
+      <!-- High Selling Tab -->
+      <section id="tabHighSelling" class="admin-tab-panel" hidden>
+        <div class="admin-toolbar">
+          <div class="admin-search-wrap">
+            <input type="search" id="highSellingSearch" placeholder="Search high selling products by name, brand, or SKU...">
+          </div>
+          <div class="admin-filter-wrap">
+            <select id="highSellingSort" aria-label="Sort high selling products">
+              <option value="units">Sort by Units Sold</option>
+              <option value="revenue">Sort by Total Revenue</option>
+              <option value="orders">Sort by Order Count</option>
+            </select>
+          </div>
+        </div>
+        <div id="highSellingGrid" class="admin-card-grid"></div>
+        <div id="highSellingEmpty" class="admin-empty" hidden>No sales recorded yet. Products from customer orders will be ranked here automatically.</div>
       </section>
 
       <!-- Orders Tab -->
@@ -313,6 +332,6 @@
   <div id="adminToast" class="admin-toast" role="status" aria-live="polite"></div>
 
   <script src="assets/js/data.js?v=65" defer></script>
-  <script src="assets/js/admin.js?v=66" defer></script>
+  <script src="assets/js/admin.js?v=67" defer></script>
 </body>
 </html>

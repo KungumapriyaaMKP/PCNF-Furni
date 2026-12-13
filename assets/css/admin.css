@@ -356,6 +356,10 @@
   letter-spacing: 0;
   vertical-align: middle;
 }
+.admin-tab-badge.is-sales {
+  background: rgba(30, 107, 52, 0.13);
+  color: #1e6b34;
+}
 
 /* Stock, Order & Customer Cards */
 .admin-stock-pill {
@@ -518,6 +522,32 @@
   background: var(--brass);
   color: #fff;
   border-radius: 999px;
+}
+
+.admin-card-rank {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(21, 18, 15, 0.86);
+  color: var(--ivory);
+}
+.admin-card-rank.is-top {
+  background: var(--brass-3);
+  color: #fff;
+}
+
+.admin-sales-stats {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(21, 18, 15, 0.08);
+  display: grid;
+  gap: 2px;
 }
 
 .admin-card-body {
