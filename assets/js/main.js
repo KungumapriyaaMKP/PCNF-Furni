@@ -1191,18 +1191,11 @@
         }).join("");
         const st = o.status || "Confirmed";
         const isCancelled = /cancel/i.test(st);
-        const stages = ["Confirmed", "Packed", "Out for Delivery", "Delivered"];
-        const stageIdx = isCancelled ? -1 : Math.max(0, stages.findIndex(s => st.toLowerCase().includes(s.toLowerCase())));
-        const trackHtml = isCancelled ? "" : `<div class="order-track" aria-label="Order progress">${stages.map((s, idx) => {
-          const cls = idx < stageIdx ? "is-done" : idx === stageIdx ? "is-current" : "";
-          return `<div class="order-track-step ${cls}"><i></i><span>${s}</span></div>`;
-        }).join("")}</div>`;
         return `<div class="order-card">
           <div class="order-head">
             <div><strong>Order #${o.orderId}</strong><div class="small muted">${dt} . ${(o.customer && o.customer.payment) || "Showroom Order"}</div></div>
             <span class="order-status${isCancelled ? " is-cancelled" : ""}">${st}</span>
           </div>
-          ${trackHtml}
           <div class="order-items">${rows}</div>
           <div class="order-foot">
             <span>${o.coupon ? `Coupon ${o.coupon} applied` : "Complimentary showroom delivery"}</span>
