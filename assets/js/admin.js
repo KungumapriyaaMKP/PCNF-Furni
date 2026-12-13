@@ -353,8 +353,14 @@
       .map((p) => {
         const qty = Number(p.stock ?? 0);
         const st = getStockStatus(qty);
+        const img = /^assets\/img\/(?:store|catalogue)\/.*\.jpg$/i.test(p.image || "")
+          ? p.image.replace(/\.jpg$/i, ".webp")
+          : (p.image || "");
         return `
       <article class="admin-card">
+        <div class="admin-card-media">
+          <img src="${esc(img)}" alt="${esc(p.name)}" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">
+        </div>
         <div class="admin-card-body">
           <div class="admin-card-meta">${esc(p.brand)} . ${esc(getCategoryLabel(p.category))}</div>
           <h3 class="admin-card-title">${esc(p.name)}</h3>
@@ -404,8 +410,14 @@
       .map((p) => {
         const qty = Number(p.stock ?? 0);
         const st = getStockStatus(qty);
+        const img = /^assets\/img\/(?:store|catalogue)\/.*\.jpg$/i.test(p.image || "")
+          ? p.image.replace(/\.jpg$/i, ".webp")
+          : (p.image || "");
         return `
       <article class="admin-card">
+        <div class="admin-card-media">
+          <img src="${esc(img)}" alt="${esc(p.name)}" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">
+        </div>
         <div class="admin-card-body">
           <div class="admin-card-meta">${esc(p.brand)} . ${esc(getCategoryLabel(p.category))}</div>
           <h3 class="admin-card-title">${esc(p.name)}</h3>
