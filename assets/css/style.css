@@ -1504,8 +1504,14 @@ h1, h2, h3, h4, h5, p, figure, blockquote { margin: 0; }
   padding: 4px 12px; font-size: 10px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
   border: 1px solid var(--brass); color: var(--brass-3); background: rgba(176, 138, 82, .08);
 }
-.order-items { padding: 12px 0; display: grid; gap: 8px; font-size: 14px; }
-.order-item-row { display: flex; justify-content: space-between; gap: 14px; }
+.order-items { padding: 14px 0; display: grid; gap: 12px; font-size: 14px; }
+.order-item-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+.order-item-main { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.order-item-thumb { width: 58px; height: 58px; flex: none; border-radius: 8px; object-fit: cover; border: 1px solid rgba(21,18,15,.08); background: var(--sand); cursor: pointer; }
+.order-item-copy { display: grid; gap: 3px; min-width: 0; }
+.order-item-copy strong { font-weight: 600; color: var(--ink); line-height: 1.3; cursor: pointer; }
+.order-item-copy small { font-size: 12px; color: var(--muted); }
+.order-item-price { font-weight: 600; color: var(--ink); white-space: nowrap; }
 .order-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
 .order-foot b { font-family: var(--serif); font-size: 1.35rem; font-weight: 500; color: var(--ink); }
 
@@ -2554,6 +2560,8 @@ body[data-page="checkout"] .float-actions { display: none; }
   .pf-kpi { padding: 14px; }
   .pf-kpi strong { font-size: 1.7rem; }
   .pf-card .recent-grid { grid-template-columns: 1fr; }
+  .order-item-thumb { width: 48px; height: 48px; }
+  .order-item-main { gap: 10px; }
 }
 
 /* Password reset modal helpers */

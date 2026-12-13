@@ -1185,9 +1185,30 @@
       oWrap.innerHTML = orders.map(o => {
         const dt = new Date(o.at).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
         const rows = (o.items || []).map(it => {
-          const p = PRODUCTS.find(x => x.id === it.id) || { name: it.name || it.id, price: it.price || 0 };
+          const p =
+            PRODUCTS.find(x => x.id === it.id) ||
+            PRODUCTS.find(x => it.name && x.name.toLowerCase() === String(it.name).toLowerCase()) ||
+            { name: it.name || it.id, price: it.price || 0 };
           const unit = it.price != null ? it.price : (p.price || 0);
-          return `<div class="order-item-row"><span>${it.name || p.name} (${it.size}) x ${it.qty}</span><span>${fmtPrice(unit * it.qty)}</span></div>`;
+          const rawImg = p.image || it.image || "";
+          const img = /^assets\/img\/(?:store|catalogue)\/.*\.jpg$/i.test(rawImg)
+            ? rawImg.replace(/\.jpg$/i, ".webp")
+            : rawImg;
+          const label = it.name || p.name;
+          const meta = [p.brand, it.size, `Qty ${it.qty}`].filter(Boolean).join(" . ");
+          const thumb = img
+            ? `<img class="order-item-thumb" src="${esc(img)}" alt="${esc(label)}" width="58" height="58" loading="lazy" decoding="async"${p.id ? ` data-quickview="${esc(p.id)}"` : ""}>`
+            : "";
+          return `<div class="order-item-row">
+            <div class="order-item-main">
+              ${thumb}
+              <div class="order-item-copy">
+                <strong${p.id ? ` data-quickview="${esc(p.id)}"` : ""}>${esc(label)}</strong>
+                <small>${esc(meta)}</small>
+              </div>
+            </div>
+            <span class="order-item-price">${fmtPrice(unit * it.qty)}</span>
+          </div>`;
         }).join("");
         const st = o.status || "Confirmed";
         const isCancelled = /cancel/i.test(st);
