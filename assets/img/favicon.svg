@@ -1,1 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="32" fill="#15120f"/><circle cx="32" cy="32" r="27" fill="none" stroke="#cdab73" stroke-width="1.2"/><text x="32" y="41" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="25" fill="#cdab73">Pc</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#15120f"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="11.5" fill="none" stroke="#cdab73" stroke-opacity="0.45" stroke-width="1.4"/>
+  <!-- Subtle headboard silhouette -->
+  <rect x="9" y="16" width="5" height="31" rx="2.5" fill="#cdab73"/>
+  <!-- Soft plump pillow resting on mattress -->
+  <rect x="16" y="21.5" width="16" height="8.5" rx="4.25" fill="#f7f2ea"/>
+  <path d="M19.5 25.5 Q24 27 28.5 25.5" fill="none" stroke="#cdb690" stroke-width="1.2" stroke-linecap="round"/>
+  <!-- Main plush mattress pillow-top upper layer -->
+  <path d="M14 31.5 C14 29.5 15.8 28.5 18 28.5 L51 28.5 C53.4 28.5 55 30.1 55 32.5 L55 36.5 L14 36.5 Z" fill="#f7f2ea"/>
+  <!-- Brass piping trim separating pillow-top and support core -->
+  <rect x="14" y="35.5" width="41" height="2.4" fill="#cdab73"/>
+  <!-- Thick quilted mattress lower core -->
+  <path d="M14 37.9 L55 37.9 L55 43.5 C55 45.2 53.6 46.5 51.8 46.5 L14 46.5 Z" fill="#ebe1d1"/>
+  <!-- Quilted diamond stitches along mattress side -->
+  <path d="M19 39.2 L23 42.2 L19 45.2 M27 39.2 L31 42.2 L27 45.2 M35 39.2 L39 42.2 L35 45.2 M43 39.2 L47 42.2 L43 45.2 M23 39.2 L19 42.2 L23 45.2 M31 39.2 L27 42.2 L31 45.2 M39 39.2 L35 42.2 L39 45.2 M47 39.2 L43 42.2 L47 45.2" fill="none" stroke="#b99c6d" stroke-opacity="0.7" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Minimal bed base + legs -->
+  <rect x="9" y="46.5" width="46" height="3.2" rx="1.6" fill="#cdab73"/>
+  <rect x="11" y="49.5" width="3.5" height="4.5" rx="1.2" fill="#9c7b46"/>
+  <rect x="49.5" y="49.5" width="3.5" height="4.5" rx="1.2" fill="#9c7b46"/>
+</svg>
