@@ -13,19 +13,19 @@ const CATEGORIES = [
     id: "lockers-locks",
     label: "Lockers & Locks",
     brand: "Godrej",
-    desc: "Shop Godrej home lockers, safes, and high-security locks at P Chinnakannu Nadar Firm on WGC Road, Thoothukudi, with genuine warranty and support."
+    desc: "Shop genuine Godrej NX Pro, Matrix, Rhino V1, Safire fire-resistant, and Dreambox home lockers and digital safes at P Chinnakannu Nadar Firm on WGC Road, Thoothukudi."
   },
   {
     id: "travel",
     label: "Bags and Luggage",
     brand: "American Tourister",
-    desc: "Explore American Tourister trolley bags, cabin luggage, and travel gear at P Chinnakannu Nadar Firm, Thoothukudi, backed by official brand warranty."
+    desc: "Explore American Tourister trolley bags, cabin luggage, and travel gear at P Chinnakannu Nadar Firm on WGC Road, Thoothukudi, backed by official brand warranty."
   },
   {
     id: "mattresses",
     label: "Mattresses",
     brand: "Sleepwell",
-    desc: "Shop Sleepwell orthopedic, memory foam, and dual-comfort mattresses at P Chinnakannu Nadar Firm, authorized Sleepwell Gallery in Thoothukudi."
+    desc: "Compare Sleepwell, Peps, Cirrus, and Kurlon orthopedic, natural latex, pocket spring, and memory foam mattresses at P Chinnakannu Nadar Firm, Thoothukudi."
   },
   {
     id: "beds",
@@ -317,8 +317,8 @@ function renderProductCard(p, k) {
     </article>`;
 }
 
-function buildItemListJsonLd(products, siteBase = "https://kungumapriyaamkp.github.io/PCNF-Furni") {
-  const base = String(siteBase || "https://kungumapriyaamkp.github.io/PCNF-Furni").replace(/\/+$/, "");
+function buildItemListJsonLd(products, siteBase = "https://p-chinnakannu-nadar-firm-1947-thoot.vercel.app") {
+  const base = String(siteBase || "https://p-chinnakannu-nadar-firm-1947-thoot.vercel.app").replace(/\/+$/, "");
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
@@ -503,7 +503,7 @@ function resolveSiteBase(req) {
   const isLocal = !host || /^(localhost|127\.0\.0\.1)(:\d+)?$/i.test(host);
   const rawProto = String(req.get("x-forwarded-proto") || req.protocol || "https").split(",")[0].trim().toLowerCase();
   const proto = rawProto === "http" ? "http" : "https";
-  return configured || (isLocal ? "https://kungumapriyaamkp.github.io/PCNF-Furni" : `${proto}://${host}`);
+  return configured || (isLocal ? "https://p-chinnakannu-nadar-firm-1947-thoot.vercel.app" : `${proto}://${host}`);
 }
 
 function buildCanonicalUrl(req, fileName, products = []) {
@@ -779,7 +779,7 @@ const LEGACY_REDIRECTS = {
 function renderDynamicSitemap(req, res) {
   const base = resolveSiteBase(req);
   const today = new Date().toISOString().slice(0, 10);
-  const brands = ["Sleepwell", "Godrej Interio", "Godrej", "American Tourister"];
+  const brands = ["Sleepwell", "Peps", "Cirrus", "Kurlon", "Godrej Interio", "Godrej", "American Tourister"];
   const entries = [
     { loc: `${base}/`, freq: "weekly", prio: "1.0" },
     { loc: `${base}/collections.html`, freq: "weekly", prio: "0.95" },
@@ -792,7 +792,8 @@ function renderDynamicSitemap(req, res) {
     { loc: `${base}/profile.html`, freq: "monthly", prio: "0.4" },
     { loc: `${base}/privacy.html`, freq: "yearly", prio: "0.3" },
     { loc: `${base}/terms.html`, freq: "yearly", prio: "0.3" },
-    { loc: `${base}/llms.txt`, freq: "weekly", prio: "0.7" }
+    { loc: `${base}/llms.txt`, freq: "weekly", prio: "0.75" },
+    { loc: `${base}/llms-full.txt`, freq: "weekly", prio: "0.75" }
   ];
   const xml =
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +

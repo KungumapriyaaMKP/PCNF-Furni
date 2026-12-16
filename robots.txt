@@ -62,5 +62,6 @@ Disallow: /api/
 Disallow: /admin.html
 
 # Sitemap & AI Knowledge Index
-Sitemap: https://kungumapriyaamkp.github.io/PCNF-Furni/sitemap.xml
-# LLMs: https://kungumapriyaamkp.github.io/PCNF-Furni/llms.txt
+Sitemap: https://p-chinnakannu-nadar-firm-1947-thoot.vercel.app/sitemap.xml
+# LLMs: https://p-chinnakannu-nadar-firm-1947-thoot.vercel.app/llms.txt
+# LLMs Full: https://p-chinnakannu-nadar-firm-1947-thoot.vercel.app/llms-full.txt
