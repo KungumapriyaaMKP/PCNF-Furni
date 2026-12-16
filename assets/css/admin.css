@@ -603,6 +603,29 @@
   line-height: 1.4;
 }
 
+/* Category-Specific Dynamic Details */
+.admin-cat-specs {
+  padding: 14px;
+  border: 1px solid rgba(176, 138, 79, 0.34);
+  border-radius: 12px;
+  background: #faf6ee;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.admin-cat-specs[hidden] {
+  display: none;
+}
+.admin-cat-specs-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.admin-cat-specs input,
+.admin-cat-specs select {
+  background: #fff;
+}
+
 /* Size Selector Matrix in Admin Modal & Product Cards */
 .admin-size-box {
   display: flex;

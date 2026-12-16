@@ -15,7 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="assets/css/style.css?v=68">
-  <link rel="stylesheet" href="assets/css/admin.css?v=68">
+  <link rel="stylesheet" href="assets/css/admin.css?v=69">
 </head>
 <body class="admin-body" data-page="admin">
 
@@ -289,40 +289,20 @@
           </div>
         </div>
 
-        <div class="admin-field">
-          <label>Available Sizes (select sizes to show on storefront)</label>
-          <div class="admin-size-box" id="adminSizeBox">
-            <div class="admin-size-groups" id="sizePresetGroups">
-              <div class="admin-size-group">
-                <span class="admin-size-group-label">Single</span>
-                <div class="admin-size-pills">
-                  <button type="button" class="admin-size-pill" data-size-preset="Single (75x36)">75x36</button>
-                  <button type="button" class="admin-size-pill" data-size-preset="Single (72x30)">72x30</button>
-                </div>
-              </div>
-              <div class="admin-size-group">
-                <span class="admin-size-group-label">Double</span>
-                <div class="admin-size-pills">
-                  <button type="button" class="admin-size-pill" data-size-preset="Double (75x48)">75x48</button>
-                </div>
-              </div>
-              <div class="admin-size-group">
-                <span class="admin-size-group-label">Queen</span>
-                <div class="admin-size-pills">
-                  <button type="button" class="admin-size-pill" data-size-preset="Queen (75x60)">75x60</button>
-                  <button type="button" class="admin-size-pill" data-size-preset="Queen (78x60)">78x60</button>
-                </div>
-              </div>
-              <div class="admin-size-group">
-                <span class="admin-size-group-label">King</span>
-                <div class="admin-size-pills">
-                  <button type="button" class="admin-size-pill" data-size-preset="King (75x72)">75x72</button>
-                  <button type="button" class="admin-size-pill" data-size-preset="King (78x72)">78x72</button>
-                </div>
-              </div>
-            </div>
+        <!-- Dynamic Category-Specific Details -->
+        <div class="admin-cat-specs" id="categorySpecsWrap" hidden>
+          <div class="admin-cat-specs-head">
+            <span class="admin-size-sublabel" id="categorySpecsTitle">Category Specifications</span>
+          </div>
+          <div class="admin-grid-2" id="categorySpecsFields"></div>
+        </div>
 
-            <div class="admin-custom-size-block">
+        <div class="admin-field">
+          <label id="sizeSectionLabel">Available Sizes (select options to show on storefront)</label>
+          <div class="admin-size-box" id="adminSizeBox">
+            <div class="admin-size-groups" id="sizePresetGroups"></div>
+
+            <div class="admin-custom-size-block" id="customDimBlock">
               <span class="admin-size-sublabel">Custom Size (Width x Height in inches)</span>
               <div class="admin-custom-dim-row">
                 <select id="customSizeLabel" aria-label="Custom size category">
@@ -339,16 +319,16 @@
               </div>
             </div>
 
-            <div class="admin-custom-size-block">
-              <span class="admin-size-sublabel">Other Variant / Size (Sofas, Wardrobes, Bags)</span>
+            <div class="admin-custom-size-block" id="customTextBlock">
+              <span class="admin-size-sublabel" id="customTextLabel">Add Custom Variant / Option</span>
               <div class="admin-custom-text-row">
-                <input type="text" id="customSizeText" maxlength="50" placeholder="e.g. 3 Seater, 2 Door, Cabin, Standard">
+                <input type="text" id="customSizeText" maxlength="50" placeholder="e.g. 3 Seater, 2 Door, Cabin, 40L (Digi)">
                 <button type="button" class="admin-action-btn" id="addCustomTextBtn">+ Add</button>
               </div>
             </div>
 
             <div class="admin-selected-sizes-wrap">
-              <span class="admin-size-sublabel">Selected Sizes Shown to Customers</span>
+              <span class="admin-size-sublabel">Selected Options Shown to Customers</span>
               <div class="admin-selected-sizes" id="selectedSizesList"></div>
             </div>
             <input type="hidden" id="prodSizes">
@@ -396,7 +376,7 @@
 
   <div id="adminToast" class="admin-toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/data.js?v=67" defer></script>
-  <script src="assets/js/admin.js?v=72" defer></script>
+  <script src="assets/js/data.js?v=68" defer></script>
+  <script src="assets/js/admin.js?v=73" defer></script>
 </body>
 </html>

@@ -94,6 +94,13 @@
   const customSizeText = document.getElementById("customSizeText");
   const addCustomTextBtn = document.getElementById("addCustomTextBtn");
   const prodSizesHidden = document.getElementById("prodSizes");
+  const prodCategorySelect = document.getElementById("prodCategory");
+  const categorySpecsWrap = document.getElementById("categorySpecsWrap");
+  const categorySpecsTitle = document.getElementById("categorySpecsTitle");
+  const categorySpecsFields = document.getElementById("categorySpecsFields");
+  const sizeSectionLabel = document.getElementById("sizeSectionLabel");
+  const customDimBlock = document.getElementById("customDimBlock");
+  const customTextLabel = document.getElementById("customTextLabel");
 
   const inventorySearch = document.getElementById("inventorySearch");
   const stockFilter = document.getElementById("stockFilter");
@@ -137,6 +144,226 @@
   let pendingDeleteId = null;
   let toastTimer = null;
   let selectedSizes = [];
+  let editingExtraSpecs = {};
+
+  const MATTRESS_BED_GROUPS = [
+    { label: "Single", options: [{ text: "75x36", value: "Single (75x36)" }, { text: "72x30", value: "Single (72x30)" }] },
+    { label: "Double", options: [{ text: "75x48", value: "Double (75x48)" }] },
+    { label: "Queen", options: [{ text: "75x60", value: "Queen (75x60)" }, { text: "78x60", value: "Queen (78x60)" }] },
+    { label: "King", options: [{ text: "75x72", value: "King (75x72)" }, { text: "78x72", value: "King (78x72)" }] }
+  ];
+
+  const CATEGORY_FORMS = {
+    mattresses: {
+      title: "Mattress Details",
+      sizeLabel: "Available Mattress Sizes (click to toggle)",
+      showDimBuilder: true,
+      customPlaceholder: "e.g. 6 inch, 8 inch, Custom Round",
+      sizeGroups: MATTRESS_BED_GROUPS,
+      fields: [
+        { key: "Comfort", label: "Firmness / Comfort", type: "select", options: ["", "Firm", "Orthopaedic Firm", "Medium Firm", "Medium", "Medium Soft", "Soft", "Plush"], mapsTo: "firmness" },
+        { key: "Construction", label: "Mattress Type / Core", type: "select", options: ["", "Pocket Spring", "Bonnell Spring", "Natural Latex", "Memory Foam", "Orthopedic Foam", "Rubberised Coir"], mapsTo: "type" },
+        { key: "Thickness", label: "Thickness Options", type: "text", placeholder: "e.g. 6, 8, and 10 inch" },
+        { key: "Warranty", label: "Warranty Period", type: "text", placeholder: "e.g. 10 Years or Up to 8+2 Years" }
+      ]
+    },
+    beds: {
+      title: "Cot / Bed Details",
+      sizeLabel: "Available Bed Sizes (click to toggle)",
+      showDimBuilder: true,
+      customPlaceholder: "e.g. Queen with Hydraulic Storage",
+      sizeGroups: MATTRESS_BED_GROUPS,
+      fields: [
+        { key: "Storage", label: "Storage Type", type: "select", options: ["", "Box Storage", "Hydraulic / Pneumatic Lift", "Drawer Storage", "Motorized Lift Up Storage", "Half Drawer Half Manual", "No Storage"] },
+        { key: "Frame", label: "Material / Frame", type: "select", options: ["", "Engineered Wood", "Solid Sheesham Wood", "Solid Rubberwood", "Metal + Wood", "Upholstered Frame"] },
+        { key: "Finish", label: "Finish / Colour", type: "text", placeholder: "e.g. Dark Walnut & Ivory" },
+        { key: "Headboard", label: "Headboard Style", type: "text", placeholder: "e.g. Quilted upholstery, LED shelf" }
+      ]
+    },
+    "lockers-locks": {
+      title: "Locker & Safe Specifications",
+      sizeLabel: "Available Lock / Capacity Variants",
+      showDimBuilder: false,
+      customPlaceholder: "e.g. 40L (Digi+Bio), 100L (KL)",
+      sizeGroups: [
+        { label: "Lock Type", options: [{ text: "Key Lock (KL)", value: "Key Lock (KL)" }, { text: "Digital (Digi)", value: "Digital (Digi)" }, { text: "Digi + Key Lock", value: "Digi + KL" }, { text: "Digi + Biometric", value: "Digi + Bio" }, { text: "Digi + Bio + Face", value: "Digi + Bio + Face" }] },
+        { label: "Capacity", options: [{ text: "15L", value: "15L" }, { text: "30L", value: "30L" }, { text: "40L", value: "40L" }, { text: "55L", value: "55L" }, { text: "100L", value: "100L" }, { text: "160L", value: "160L" }] }
+      ],
+      fields: [
+        { key: "Strength", label: "Security / Strength Rating", type: "select", options: ["", "10X Standard Strength", "100X Moderate Strength", "200X High Strength", "300X Extreme Burglary Resistant", "60 Min Fire Resistant", "90 Min Fire Resistant", "120 Min Fire Resistant"] },
+        { key: "Lock", label: "Locking Mechanism", type: "select", options: ["", "Key Lock", "Digital Keypad", "Digital + Key Lock", "Digital + Biometric", "Digital + Biometric + Key Lock", "Digital + Biometric + Face", "Combination Lock"] },
+        { key: "Volume", label: "Capacity & Weight", type: "text", placeholder: "e.g. 40 L (20 kg)" },
+        { key: "Size", label: "Outer Dimensions (H x W x D)", type: "text", placeholder: "e.g. 42 x 35 x 35 cm" }
+      ]
+    },
+    sofas: {
+      title: "Sofa & Seating Details",
+      sizeLabel: "Available Seating Configurations",
+      showDimBuilder: false,
+      customPlaceholder: "e.g. L-Shaped 5 Seater with Chaise",
+      sizeGroups: [
+        { label: "Seating", options: [{ text: "1 Seater", value: "1 Seater" }, { text: "2 Seater", value: "2 Seater" }, { text: "3 Seater", value: "3 Seater" }, { text: "3 + 2 Set", value: "3 + 2 Set" }, { text: "3 + 1 + 1 Set", value: "3 + 1 + 1 Set" }] },
+        { label: "Special", options: [{ text: "Sofa-Cum-Bed", value: "Sofa-Cum-Bed" }, { text: "1 Seater Recliner", value: "1 Seater Recliner" }, { text: "L-Shaped", value: "L-Shaped" }] }
+      ],
+      fields: [
+        { key: "Upholstery", label: "Upholstery Material", type: "select", options: ["", "Fabric", "Synthetic Leather", "Pure Leather Touchpoints", "Boucle Fabric", "Suede Fabric", "Fabric + Synthetic Leather"] },
+        { key: "Frame", label: "Frame Material", type: "select", options: ["", "Seasoned Solid Wood", "Pinewood & Plywood", "Engineered & Solid Wood", "Metal Recliner Frame"] },
+        { key: "Mechanism", label: "Style / Mechanism", type: "select", options: ["", "Fixed Sofa", "Manual Recliner", "Power Recliner with USB", "Sofa-Cum-Bed with Storage"] },
+        { key: "Shades", label: "Available Colours", type: "text", placeholder: "e.g. Beige, Charcoal, Tan, Blue" }
+      ]
+    },
+    storage: {
+      title: "Wardrobe & Almirah Specifications",
+      sizeLabel: "Available Door / Wardrobe Configurations",
+      showDimBuilder: true,
+      customPlaceholder: "e.g. 3 Door with Mirror & OHU",
+      sizeGroups: [
+        { label: "Doors", options: [{ text: "2 Door", value: "2 Door" }, { text: "3 Door", value: "3 Door" }, { text: "4 Door", value: "4 Door" }, { text: "Sliding Door", value: "Sliding Door" }] },
+        { label: "Variants", options: [{ text: "2 Door with Mirror", value: "2 Door with Mirror" }, { text: "3 Door Locker", value: "3 Door Locker" }, { text: "3 Door Locker + Drawer", value: "3 Door Locker + Drawer" }] }
+      ],
+      fields: [
+        { key: "Material", label: "Body Material", type: "select", options: ["", "CRCA Steel", "Hardened CRCA Steel", "Engineered Wood", "Modular Steel + Glass"] },
+        { key: "Security", label: "Locking & Locker", type: "select", options: ["", "Internal Locker Included", "3-Point Lock + Numeric Locker", "High-Security EXS Lock", "Central Lock", "Slam-Shut Lock"] },
+        { key: "Mirror", label: "Mirror Option", type: "select", options: ["", "Included", "Optional Add-on", "Without Mirror"] },
+        { key: "Size", label: "Dimensions (H x W x D cm)", type: "text", placeholder: "e.g. 195 x 135 x 51 cm" }
+      ]
+    },
+    office: {
+      title: "Dining, Study & Office Details",
+      sizeLabel: "Available Configurations / Sizes",
+      showDimBuilder: true,
+      customPlaceholder: "e.g. 6 Seater Set, 120x60 cm Desk",
+      sizeGroups: [
+        { label: "Dining", options: [{ text: "4 Seater", value: "4 Seater" }, { text: "4 to 6 Seater", value: "4 to 6 Seater" }, { text: "6 Seater Set", value: "6 Seater Set" }, { text: "8 Seater Set", value: "8 Seater Set" }] },
+        { label: "Chairs / Desks", options: [{ text: "Mid Back", value: "Mid Back" }, { text: "High Back", value: "High Back" }, { text: "Standard", value: "Standard" }] }
+      ],
+      fields: [
+        { key: "Top", label: "Top / Primary Material", type: "select", options: ["", "Solid Sheesham Wood", "Tempered Glass", "Sintered Stone", "Artificial Marble", "Engineered Wood", "Mesh & Fabric", "Leatherette & Metal"] },
+        { key: "Seating", label: "Type / Capacity", type: "text", placeholder: "e.g. 6 Seater, Up to 29 pairs, WFH Desk" },
+        { key: "Finish", label: "Finish / Colour", type: "text", placeholder: "e.g. Walnut, Wenge, Black, White Gold" },
+        { key: "Size", label: "Dimensions (cm)", type: "text", placeholder: "e.g. 180 x 89 x 76 cm" }
+      ]
+    },
+    travel: {
+      title: "Bags & Luggage Details",
+      sizeLabel: "Available Luggage / Bag Sizes",
+      showDimBuilder: false,
+      customPlaceholder: "e.g. Set of 3 (Cabin + Medium + Large)",
+      sizeGroups: [
+        { label: "Trolleys", options: [{ text: "Cabin (55 cm)", value: "Cabin" }, { text: "Medium (68 cm)", value: "Medium" }, { text: "Large (79 cm)", value: "Large" }, { text: "Set of 3", value: "Set of 3" }] },
+        { label: "Backpacks", options: [{ text: "Standard", value: "Standard" }, { text: "Large (Laptop)", value: "Large" }] }
+      ],
+      fields: [
+        { key: "Shell", label: "Shell / Material", type: "select", options: ["", "Polycarbonate Hard Shell", "Polypropylene Hard Shell", "Durable Polyester Soft Shell", "Water-Resistant Nylon"] },
+        { key: "Wheels", label: "Wheels / Carry Type", type: "select", options: ["", "4 Spinner Wheels", "8 Dual-Spinner Wheels", "Shoulder Backpack"] },
+        { key: "Lock", label: "Lock Type", type: "select", options: ["", "TSA Combination Lock", "3-Digit Number Lock", "Standard Zipper"] },
+        { key: "Warranty", label: "Brand Warranty", type: "text", placeholder: "e.g. 3 Years International Warranty" }
+      ]
+    },
+    "home-essentials": {
+      title: "Home Essentials & Sleep Accessories Details",
+      sizeLabel: "Available Sizes / Profiles",
+      showDimBuilder: true,
+      customPlaceholder: "e.g. Pair (Set of 2), King (78x72)",
+      sizeGroups: [
+        { label: "Protectors", options: [{ text: "Single 72x36", value: "Single (72x36)" }, { text: "Queen 75x60", value: "Queen (75x60)" }, { text: "Queen 78x60", value: "Queen (78x60)" }, { text: "King 75x72", value: "King (75x72)" }, { text: "King 78x72", value: "King (78x72)" }] },
+        { label: "Pillows", options: [{ text: "Standard (27x17)", value: "Standard (27x17)" }, { text: "Regular", value: "Regular" }, { text: "Slim", value: "Slim" }, { text: "Contour", value: "Contour" }] }
+      ],
+      fields: [
+        { key: "Type", label: "Item Type", type: "select", options: ["", "Pillow", "Waterproof Mattress Protector", "Bedding / Comforter", "Living / Media Decor Unit"] },
+        { key: "Fill", label: "Fill / Material", type: "text", placeholder: "e.g. Memory Foam, Nexa Foam, Cotton Blend" },
+        { key: "Care", label: "Care / Feature", type: "text", placeholder: "e.g. Machine washable, Primary cover included" },
+        { key: "Colours", label: "Available Colours", type: "text", placeholder: "e.g. Beige & Grey, White" }
+      ]
+    }
+  };
+
+  function renderCategoryFormControls(catId, existingSpecs = {}, product = null) {
+    const cfg = CATEGORY_FORMS[catId] || CATEGORY_FORMS["home-essentials"];
+    if (categorySpecsWrap && categorySpecsFields) {
+      categorySpecsWrap.hidden = false;
+      if (categorySpecsTitle) categorySpecsTitle.textContent = cfg.title;
+
+      const usedKeys = new Set(cfg.fields.map((f) => f.key));
+      editingExtraSpecs = {};
+      Object.entries(existingSpecs || {}).forEach(([k, v]) => {
+        if (!usedKeys.has(k) && v != null && String(v).trim()) {
+          editingExtraSpecs[k] = String(v).trim();
+        }
+      });
+
+      categorySpecsFields.innerHTML = cfg.fields
+        .map((f) => {
+          let curVal = existingSpecs && existingSpecs[f.key] != null ? String(existingSpecs[f.key]) : "";
+          if (!curVal && product && f.mapsTo && product[f.mapsTo]) {
+            const raw = String(product[f.mapsTo]).toLowerCase();
+            curVal = (f.options || []).find((o) => o.toLowerCase().includes(raw)) || product[f.mapsTo];
+          }
+          if (f.type === "select") {
+            const opts = (f.options || []).slice();
+            if (curVal && !opts.includes(curVal)) opts.push(curVal);
+            return `<div class="admin-field">
+              <label for="catSpec_${esc(f.key)}">${esc(f.label)}</label>
+              <select id="catSpec_${esc(f.key)}" data-cat-spec="${esc(f.key)}" data-maps-to="${esc(f.mapsTo || "")}">
+                ${opts.map((o) => `<option value="${esc(o)}"${o === curVal ? " selected" : ""}>${o ? esc(o) : "Select..."}</option>`).join("")}
+              </select>
+            </div>`;
+          }
+          return `<div class="admin-field">
+            <label for="catSpec_${esc(f.key)}">${esc(f.label)}</label>
+            <input type="text" id="catSpec_${esc(f.key)}" data-cat-spec="${esc(f.key)}" data-maps-to="${esc(f.mapsTo || "")}" value="${esc(curVal)}" placeholder="${esc(f.placeholder || "")}">
+          </div>`;
+        })
+        .join("");
+    }
+
+    if (sizeSectionLabel) sizeSectionLabel.textContent = cfg.sizeLabel;
+    if (customDimBlock) customDimBlock.hidden = !cfg.showDimBuilder;
+    if (customSizeText) customSizeText.placeholder = cfg.customPlaceholder || "e.g. Custom variant";
+    if (customTextLabel) {
+      customTextLabel.textContent = cfg.showDimBuilder ? "Other Variant / Custom Label" : "Add Custom Variant / Size";
+    }
+    if (sizePresetGroups) {
+      sizePresetGroups.innerHTML = (cfg.sizeGroups || [])
+        .map(
+          (g) => `<div class="admin-size-group">
+            <span class="admin-size-group-label">${esc(g.label)}</span>
+            <div class="admin-size-pills">
+              ${g.options.map((opt) => `<button type="button" class="admin-size-pill" data-size-preset="${esc(opt.value)}">${esc(opt.text)}</button>`).join("")}
+            </div>
+          </div>`
+        )
+        .join("");
+    }
+    renderSelectedSizes();
+  }
+
+  function collectCategoryDetails(catId) {
+    const specs = { ...editingExtraSpecs };
+    let firmness = null;
+    let type = null;
+    if (categorySpecsFields) {
+      categorySpecsFields.querySelectorAll("[data-cat-spec]").forEach((el) => {
+        const key = el.getAttribute("data-cat-spec");
+        const mapsTo = el.getAttribute("data-maps-to");
+        const val = (el.value || "").trim();
+        if (val) {
+          specs[key] = val;
+          if (mapsTo === "firmness") {
+            const low = val.toLowerCase();
+            firmness = low.includes("soft") || low.includes("plush") ? "soft" : low.includes("firm") ? "firm" : "medium";
+          } else if (mapsTo === "type") {
+            type = val.toLowerCase().includes("spring") ? "spring" : "foam";
+          }
+        }
+      });
+    }
+    if (catId !== "mattresses") {
+      firmness = null;
+      type = null;
+    }
+    return { specs, firmness, type };
+  }
 
   function renderSelectedSizes() {
     if (prodSizesHidden) prodSizesHidden.value = selectedSizes.join(", ");
@@ -852,14 +1079,15 @@
       document.getElementById("prodFeatured").value = product.featured != null ? product.featured : "";
       document.getElementById("prodStock").value = product.stock != null ? product.stock : 10;
       selectedSizes = Array.isArray(product.sizes) ? product.sizes.map((s) => String(s).trim()).filter(Boolean) : [];
-      renderSelectedSizes();
+      renderCategoryFormControls(product.category || (prodCategorySelect ? prodCategorySelect.value : "mattresses"), product.specs || {}, product);
       document.getElementById("prodSummary").value = product.summary || "";
       const codEl = document.getElementById("prodCodEnabled");
       if (codEl) codEl.checked = Boolean(product.cod_enabled);
       syncImagePreview(product.image || "");
     } else {
       selectedSizes = [];
-      renderSelectedSizes();
+      const defaultCat = prodCategorySelect ? prodCategorySelect.value : "mattresses";
+      renderCategoryFormControls(defaultCat, {}, null);
       const codEl = document.getElementById("prodCodEnabled");
       if (codEl) codEl.checked = false;
       syncImagePreview("");
@@ -1066,6 +1294,14 @@
     }
   });
 
+  if (prodCategorySelect) {
+    prodCategorySelect.addEventListener("change", () => {
+      const catId = prodCategorySelect.value;
+      const currentSpecs = collectCategoryDetails(catId).specs;
+      renderCategoryFormControls(catId, currentSpecs, null);
+    });
+  }
+
   if (sizePresetGroups) {
     sizePresetGroups.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-size-preset]");
@@ -1152,12 +1388,14 @@
       return;
     }
     const resolvedId = originalId || generateUniqueProductId(prodNameVal, prodBrandVal);
+    const catId = document.getElementById("prodCategory").value;
+    const catDetails = collectCategoryDetails(catId);
 
     const payload = {
       id: resolvedId,
       name: prodNameVal,
       brand: prodBrandVal,
-      category: document.getElementById("prodCategory").value,
+      category: catId,
       price: Number(document.getElementById("prodPrice").value) || 0,
       image: imageVal,
       badge: document.getElementById("prodBadge").value.trim() || null,
@@ -1165,6 +1403,9 @@
       stock: Number(document.getElementById("prodStock").value) || 0,
       sizes: selectedSizes.slice(),
       summary: document.getElementById("prodSummary").value.trim(),
+      specs: catDetails.specs,
+      firmness: catDetails.firmness,
+      type: catDetails.type,
       cod_enabled: Boolean(codEl && codEl.checked)
     };
 

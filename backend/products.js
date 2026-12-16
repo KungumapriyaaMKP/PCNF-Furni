@@ -127,6 +127,9 @@ const productSchema = z
     featured: z.number().int().min(1).max(99).nullable().optional(),
     sizes: z.array(z.string().trim().max(60)).max(30).default([]),
     summary: z.string().trim().max(1000).default(""),
+    specs: z.record(z.string().trim().max(60), z.string().trim().max(200)).optional().default({}),
+    firmness: z.string().trim().max(30).nullable().optional(),
+    type: z.string().trim().max(30).nullable().optional(),
     stock: z.number().int().min(0).max(10000).default(10),
     cod_enabled: z.boolean().optional().default(false)
   })

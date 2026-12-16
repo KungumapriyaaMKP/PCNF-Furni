@@ -41,6 +41,7 @@ window.SITE = {
 
 window.CATEGORIES = [
   { id: "lockers-locks", label: "Lockers & Locks", brand: "Godrej" },
+  { id: "travel", label: "Bags and Luggage", brand: "American Tourister" },
   { id: "mattresses", label: "Mattresses", brand: "Sleepwell, Peps, Cirrus, Kurlon, Godrej Interio" },
   { id: "beds", label: "Cot / Beds", brand: "Godrej Interio" },
   { id: "storage", label: "Wardrobes & Storage", brand: "Godrej Interio" },
