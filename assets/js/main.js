@@ -59,6 +59,169 @@
   const fmtPrice = n => "\u20B9" + Number(n || 0).toLocaleString("en-IN");
   const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+  /* ------------------------------------------------------------------
+     Fuzzy search & relevance ranking (typo-tolerant, zero dependencies)
+     ------------------------------------------------------------------ */
+  const SEARCH_SYNONYMS = {
+    almirah: ["wardrobe", "cupboard"],
+    almira: ["almirah", "wardrobe"],
+    cupboard: ["wardrobe", "almirah"],
+    bureau: ["almirah", "wardrobe"],
+    buro: ["almirah", "wardrobe"],
+    safe: ["locker", "vault", "security"],
+    vault: ["locker", "safe"],
+    tijori: ["locker", "safe"],
+    couch: ["sofa", "recliner", "seating"],
+    settee: ["sofa", "seating"],
+    cot: ["bed", "beds"],
+    bed: ["cot", "beds"],
+    gadda: ["mattress", "mattresses"],
+    suitcase: ["luggage", "trolley", "bag", "travel"],
+    trolley: ["luggage", "suitcase", "bag", "travel"],
+    cushion: ["pillow", "pillows"],
+    desk: ["table", "study", "office"]
+  };
+
+  function normSearchText(s) {
+    return String(s == null ? "" : s).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  }
+
+  function damerauDist(a, b, maxDist) {
+    const la = a.length;
+    const lb = b.length;
+    if (Math.abs(la - lb) > maxDist) return maxDist + 1;
+    if (!la) return lb;
+    if (!lb) return la;
+    let prev2 = new Array(lb + 1);
+    let prev1 = new Array(lb + 1);
+    let curr = new Array(lb + 1);
+    for (let j = 0; j <= lb; j++) prev1[j] = j;
+    for (let i = 1; i <= la; i++) {
+      curr[0] = i;
+      let rowMin = i;
+      const ca = a.charCodeAt(i - 1);
+      for (let j = 1; j <= lb; j++) {
+        const cost = ca === b.charCodeAt(j - 1) ? 0 : 1;
+        let val = Math.min(prev1[j] + 1, curr[j - 1] + 1, prev1[j - 1] + cost);
+        if (i > 1 && j > 1 && ca === b.charCodeAt(j - 2) && a.charCodeAt(i - 2) === b.charCodeAt(j - 1)) {
+          val = Math.min(val, prev2[j - 2] + 1);
+        }
+        curr[j] = val;
+        if (val < rowMin) rowMin = val;
+      }
+      if (rowMin > maxDist) return maxDist + 1;
+      const tmp = prev2;
+      prev2 = prev1;
+      prev1 = curr;
+      curr = tmp;
+    }
+    return prev1[lb];
+  }
+
+  function scoreRawToken(token, text, words, compact) {
+    if (!token || !text) return 0;
+    let best = 0;
+    for (let i = 0; i < words.length; i++) {
+      const w = words[i];
+      if (w === token) return 100;
+      if (w.startsWith(token)) {
+        const sc = 86 + Math.min(10, Math.round((token.length / w.length) * 10));
+        if (sc > best) best = sc;
+      } else if (token.length >= 3 && w.includes(token)) {
+        if (72 > best) best = 72;
+      }
+    }
+    if (best >= 86) return best;
+    if (token.length >= 3 && compact.includes(token)) {
+      best = Math.max(best, 74);
+    }
+    if (token.length >= 4) {
+      const maxD = token.length >= 7 ? 2 : 1;
+      for (let i = 0; i < words.length; i++) {
+        const w = words[i];
+        if (w.length < 3) continue;
+        const d = damerauDist(token, w, maxD);
+        if (d <= maxD) {
+          const sc = d === 1 ? 66 : 52;
+          if (sc > best) best = sc;
+          continue;
+        }
+        if (w.length > token.length + maxD && (token.length >= 5 || token[0] === w[0])) {
+          const sliceLen = Math.min(w.length, token.length + 1);
+          const dPref = Math.min(
+            damerauDist(token, w.slice(0, token.length), 1),
+            damerauDist(token, w.slice(0, sliceLen), 1)
+          );
+          if (dPref <= 1) {
+            if (60 > best) best = 60;
+          }
+        }
+      }
+    }
+    return best;
+  }
+
+  function scoreTokenInField(token, field) {
+    let best = scoreRawToken(token, field.norm, field.words, field.compact);
+    const aliases = SEARCH_SYNONYMS[token];
+    if (aliases && best < 80) {
+      for (let i = 0; i < aliases.length; i++) {
+        const sc = Math.round(scoreRawToken(aliases[i], field.norm, field.words, field.compact) * 0.85);
+        if (sc > best) best = sc;
+      }
+    }
+    return best;
+  }
+
+  function prepField(raw, weight) {
+    const norm = normSearchText(raw);
+    return { norm, words: norm ? norm.split(" ") : [], compact: norm.replace(/\s+/g, ""), weight };
+  }
+
+  function fuzzyScoreProduct(product, query) {
+    const qNorm = normSearchText(query);
+    if (!qNorm) return 1;
+    const tokens = qNorm.split(" ").filter(Boolean);
+    if (!tokens.length) return 1;
+
+    const cat = CATEGORIES.find(c => c.id === product.category);
+    const specVals = product.specs && typeof product.specs === "object" ? Object.values(product.specs).join(" ") : "";
+    const sizesStr = Array.isArray(product.sizes) ? product.sizes.join(" ") : "";
+    const fields = [
+      prepField(product.name, 4.0),
+      prepField(product.brand, 3.0),
+      prepField(`${cat ? cat.label : ""} ${product.category || ""}`, 2.5),
+      prepField(`${sizesStr} ${product.type || ""} ${product.firmness || ""}`, 2.0),
+      prepField(`${product.summary || ""} ${specVals} ${product.id || ""}`, 1.2)
+    ];
+
+    let total = 0;
+    for (let t = 0; t < tokens.length; t++) {
+      const tok = tokens[t];
+      let tokBest = 0;
+      for (let f = 0; f < fields.length; f++) {
+        const sc = scoreTokenInField(tok, fields[f]);
+        if (sc > 0) {
+          const weighted = sc * fields[f].weight;
+          if (weighted > tokBest) tokBest = weighted;
+        }
+      }
+      if (tokBest === 0) {
+        const fullCompact = (fields[1].compact + fields[0].compact + fields[2].compact);
+        if (tokens.length === 1 && tok.length >= 6 && fullCompact.includes(tok)) {
+          tokBest = 140;
+        } else {
+          return 0;
+        }
+      }
+      total += tokBest;
+    }
+
+    if (fields[0].norm.includes(qNorm)) total += 160;
+    else if ((fields[1].norm + " " + fields[0].norm).includes(qNorm)) total += 90;
+    return total;
+  }
+
   const NAV = [
     { href: "index.html", label: "Home", id: "home" },
     { href: "collections.html", label: "Collections", id: "collections" },
@@ -2112,26 +2275,25 @@
         panel.hidden = false;
         return;
       }
-      const ql = q.toLowerCase();
-      const matches = PRODUCTS.filter(p => {
-        const cat = CATEGORIES.find(c => c.id === p.category);
-        const hay = `${p.name} ${p.brand} ${p.category} ${cat ? cat.label : ""} ${p.summary} ${Object.values(p.specs || {}).join(" ")}`.toLowerCase();
-        return hay.includes(ql);
-      });
+      const matches = PRODUCTS
+        .map(p => ({ p, score: fuzzyScoreProduct(p, q) }))
+        .filter(x => x.score > 0)
+        .sort((a, b) => b.score - a.score || (a.p.featured || 99) - (b.p.featured || 99))
+        .map(x => x.p);
       if (!matches.length) {
-        panel.innerHTML = `<div class="hs-empty">No pieces matched "${q}". Try searching for Sleepwell, Sofa, Bed or Almirah.</div>`;
+        panel.innerHTML = `<div class="hs-empty">No pieces matched "${esc(q)}". Try searching for Sleepwell, Sofa, Bed or Almirah.</div>`;
       } else {
         const top = matches.slice(0, 6);
         panel.innerHTML = `<div class="hs-label">${matches.length} ${matches.length === 1 ? "Match" : "Matches"}</div>` +
           top.map(p => `<div class="hs-item">
-            <img src="${p.image}" alt="${p.name}" data-quickview="${p.id}" loading="lazy" decoding="async">
-            <div class="hs-item-info" data-quickview="${p.id}">
-              <strong>${p.name}</strong>
-              <small>${p.brand}</small>
+            <img src="${esc(p.image)}" alt="${esc(p.name)}" data-quickview="${esc(p.id)}" loading="lazy" decoding="async">
+            <div class="hs-item-info" data-quickview="${esc(p.id)}">
+              <strong>${esc(p.name)}</strong>
+              <small>${esc(p.brand)}</small>
             </div>
             <div class="hs-item-right">
               <span class="hs-price">${fmtPrice(p.price)}</span>
-              <button type="button" class="hs-buy" data-buy="${p.id}">Buy</button>
+              <button type="button" class="hs-buy" data-buy="${esc(p.id)}">Buy</button>
             </div>
           </div>`).join("") +
           `<a class="hs-all" href="collections.html?q=${encodeURIComponent(q)}">View all ${matches.length} results in Collections <span>&rarr;</span></a>`;
@@ -2206,14 +2368,23 @@
       let list = PRODUCTS.slice();
       if (state.cat !== "all") list = list.filter(p => p.category === state.cat);
       if (state.brand !== "all") list = list.filter(p => p.brand === state.brand);
+      let scores = null;
       if (state.q) {
-        const q = state.q.toLowerCase();
-        list = list.filter(p => (p.name + " " + p.brand + " " + p.summary + " " + p.category).toLowerCase().includes(q));
+        scores = new Map();
+        list = list.filter(p => {
+          const sc = fuzzyScoreProduct(p, state.q);
+          if (sc > 0) {
+            scores.set(p.id, sc);
+            return true;
+          }
+          return false;
+        });
       }
       if (state.sort === "az") list.sort((a, b) => a.name.localeCompare(b.name));
       else if (state.sort === "za") list.sort((a, b) => b.name.localeCompare(a.name));
       else if (state.sort === "price-asc") list.sort((a, b) => (a.price || 0) - (b.price || 0));
       else if (state.sort === "price-desc") list.sort((a, b) => (b.price || 0) - (a.price || 0));
+      else if (scores) list.sort((a, b) => (scores.get(b.id) || 0) - (scores.get(a.id) || 0) || (a.featured || 99) - (b.featured || 99));
       else list.sort((a, b) => (a.featured || 99) - (b.featured || 99));
       grid.innerHTML = list.length ? list.map(productCard).join("") :
         `<div class="no-results"><p class="serif">Nothing matches that search yet.</p><p class="muted mt-1">Our showroom holds far more than we can show online. Ask us directly.</p><a class="btn mt-3" href="${waLink("Hello, I am looking for a specific product. Can you help?")}" target="_blank" rel="noopener">Ask on WhatsApp ${ICON.arrow}</a></div>`;

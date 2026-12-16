@@ -146,6 +146,91 @@
   let selectedSizes = [];
   let editingExtraSpecs = {};
 
+  function normSearchText(s) {
+    return String(s == null ? "" : s).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  }
+
+  function damerauDist(a, b, maxDist) {
+    const la = a.length;
+    const lb = b.length;
+    if (Math.abs(la - lb) > maxDist) return maxDist + 1;
+    if (!la) return lb;
+    if (!lb) return la;
+    let prev2 = new Array(lb + 1);
+    let prev1 = new Array(lb + 1);
+    let curr = new Array(lb + 1);
+    for (let j = 0; j <= lb; j++) prev1[j] = j;
+    for (let i = 1; i <= la; i++) {
+      curr[0] = i;
+      let rowMin = i;
+      const ca = a.charCodeAt(i - 1);
+      for (let j = 1; j <= lb; j++) {
+        const cost = ca === b.charCodeAt(j - 1) ? 0 : 1;
+        let val = Math.min(prev1[j] + 1, curr[j - 1] + 1, prev1[j - 1] + cost);
+        if (i > 1 && j > 1 && ca === b.charCodeAt(j - 2) && a.charCodeAt(i - 2) === b.charCodeAt(j - 1)) {
+          val = Math.min(val, prev2[j - 2] + 1);
+        }
+        curr[j] = val;
+        if (val < rowMin) rowMin = val;
+      }
+      if (rowMin > maxDist) return maxDist + 1;
+      const tmp = prev2;
+      prev2 = prev1;
+      prev1 = curr;
+      curr = tmp;
+    }
+    return prev1[lb];
+  }
+
+  function fuzzyScoreFields(query, rawFields) {
+    const qNorm = normSearchText(query);
+    if (!qNorm) return 1;
+    const tokens = qNorm.split(" ").filter(Boolean);
+    if (!tokens.length) return 1;
+    const fields = rawFields.map((raw, idx) => {
+      const norm = normSearchText(raw);
+      return { norm, words: norm ? norm.split(" ") : [], compact: norm.replace(/\s+/g, ""), weight: idx === 0 ? 3 : 1.5 };
+    });
+    let total = 0;
+    for (let t = 0; t < tokens.length; t++) {
+      const tok = tokens[t];
+      let tokBest = 0;
+      for (let f = 0; f < fields.length; f++) {
+        const { norm, words, compact, weight } = fields[f];
+        if (!norm) continue;
+        let sc = 0;
+        for (let i = 0; i < words.length; i++) {
+          const w = words[i];
+          if (w === tok) { sc = 100; break; }
+          if (w.startsWith(tok)) sc = Math.max(sc, 88);
+          else if (tok.length >= 3 && w.includes(tok)) sc = Math.max(sc, 72);
+        }
+        if (sc < 88 && tok.length >= 3 && compact.includes(tok)) sc = Math.max(sc, 74);
+        if (sc < 72 && tok.length >= 4) {
+          const maxD = tok.length >= 7 ? 2 : 1;
+          for (let i = 0; i < words.length; i++) {
+            const w = words[i];
+            if (w.length < 3) continue;
+            const d = damerauDist(tok, w, maxD);
+            if (d <= maxD) { sc = Math.max(sc, d === 1 ? 66 : 52); continue; }
+            if (w.length > tok.length + maxD && (tok.length >= 5 || tok[0] === w[0])) {
+              const dPref = Math.min(
+                damerauDist(tok, w.slice(0, tok.length), 1),
+                damerauDist(tok, w.slice(0, Math.min(w.length, tok.length + 1)), 1)
+              );
+              if (dPref <= 1) sc = Math.max(sc, 60);
+            }
+          }
+        }
+        if (sc > 0) tokBest = Math.max(tokBest, sc * weight);
+      }
+      if (tokBest === 0) return 0;
+      total += tokBest;
+    }
+    if (fields[0] && fields[0].norm.includes(qNorm)) total += 100;
+    return total;
+  }
+
   const MATTRESS_BED_GROUPS = [
     { label: "Single", options: [{ text: "75x36", value: "Single (75x36)" }, { text: "72x30", value: "Single (72x30)" }] },
     { label: "Double", options: [{ text: "75x48", value: "Double (75x48)" }] },
@@ -658,18 +743,20 @@
   }
 
   function renderTable() {
-    const q = searchInput.value.trim().toLowerCase();
+    const q = searchInput.value.trim();
     const cat = categoryFilter.value;
 
-    const filtered = products.filter((p) => {
-      const matchesCat = !cat || p.category === cat;
-      const matchesQuery =
-        !q ||
-        (p.name || "").toLowerCase().includes(q) ||
-        (p.brand || "").toLowerCase().includes(q) ||
-        (p.id || "").toLowerCase().includes(q);
-      return matchesCat && matchesQuery;
-    });
+    let filtered = products.filter((p) => !cat || p.category === cat);
+    if (q) {
+      filtered = filtered
+        .map((p) => ({
+          p,
+          score: fuzzyScoreFields(q, [p.name, p.brand, getCategoryLabel(p.category), p.id, (p.sizes || []).join(" "), p.summary])
+        }))
+        .filter((x) => x.score > 0)
+        .sort((a, b) => b.score - a.score)
+        .map((x) => x.p);
+    }
 
     productCount.textContent = `${filtered.length} product${filtered.length === 1 ? "" : "s"}`;
     emptyState.hidden = filtered.length > 0;
@@ -705,19 +792,24 @@
   }
 
   function renderInventory() {
-    const q = inventorySearch.value.trim().toLowerCase();
+    const q = inventorySearch.value.trim();
     const statusFilter = stockFilter.value;
 
-    const filtered = products.filter((p) => {
+    let filtered = products.filter((p) => {
       const qty = Number(p.stock ?? 0);
       const st = getStockStatus(qty).key;
-      const matchesStatus = !statusFilter || st === statusFilter;
-      const matchesQuery =
-        !q ||
-        (p.name || "").toLowerCase().includes(q) ||
-        (p.id || "").toLowerCase().includes(q);
-      return matchesStatus && matchesQuery;
+      return !statusFilter || st === statusFilter;
     });
+    if (q) {
+      filtered = filtered
+        .map((p) => ({
+          p,
+          score: fuzzyScoreFields(q, [p.name, p.brand, getCategoryLabel(p.category), p.id])
+        }))
+        .filter((x) => x.score > 0)
+        .sort((a, b) => b.score - a.score)
+        .map((x) => x.p);
+    }
 
     inventoryEmpty.hidden = filtered.length > 0;
     inventoryGrid.innerHTML = filtered
@@ -758,7 +850,7 @@
 
   function renderLowStock() {
     if (!lowStockGrid) return;
-    const q = (lowStockSearch ? lowStockSearch.value : "").trim().toLowerCase();
+    const q = (lowStockSearch ? lowStockSearch.value : "").trim();
     const mode = lowStockFilter ? lowStockFilter.value : "all";
 
     const filtered = products
@@ -767,12 +859,7 @@
         if (qty > 5) return false;
         if (mode === "out" && qty !== 0) return false;
         if (mode === "low" && (qty < 1 || qty > 5)) return false;
-        return (
-          !q ||
-          (p.name || "").toLowerCase().includes(q) ||
-          (p.brand || "").toLowerCase().includes(q) ||
-          (p.id || "").toLowerCase().includes(q)
-        );
+        return !q || fuzzyScoreFields(q, [p.name, p.brand, getCategoryLabel(p.category), p.id]) > 0;
       })
       .sort((a, b) => Number(a.stock ?? 0) - Number(b.stock ?? 0));
 
@@ -833,13 +920,7 @@
 
     const filtered = ranked.filter((item) => {
       if (!q) return true;
-      const catLabel = getCategoryLabel(item.category).toLowerCase();
-      return (
-        (item.name || "").toLowerCase().includes(q) ||
-        (item.brand || "").toLowerCase().includes(q) ||
-        (item.id || "").toLowerCase().includes(q) ||
-        catLabel.includes(q)
-      );
+      return fuzzyScoreFields(q, [item.name, item.brand, getCategoryLabel(item.category), item.id]) > 0;
     });
 
     if (highSellingEmpty) {
@@ -888,16 +969,12 @@
   }
 
   function renderOrders() {
-    const q = orderSearch.value.trim().toLowerCase();
+    const q = orderSearch.value.trim();
     const statusVal = orderStatusFilter.value.toLowerCase();
 
     const filtered = orders.filter((o) => {
       const cust = o.customer || {};
-      const matchesQuery =
-        !q ||
-        String(o.orderId || "").toLowerCase().includes(q) ||
-        String(cust.name || "").toLowerCase().includes(q) ||
-        String(cust.phone || "").toLowerCase().includes(q);
+      const matchesQuery = !q || fuzzyScoreFields(q, [o.orderId, cust.name, cust.phone, cust.email]) > 0;
       const matchesStatus = !statusVal || String(o.status || "").toLowerCase().includes(statusVal);
       return matchesQuery && matchesStatus;
     });
@@ -946,15 +1023,8 @@
   }
 
   function renderCustomers() {
-    const q = customerSearch.value.trim().toLowerCase();
-    const filtered = customers.filter((c) => {
-      return (
-        !q ||
-        (c.name || "").toLowerCase().includes(q) ||
-        (c.email || "").toLowerCase().includes(q) ||
-        (c.phone || "").toLowerCase().includes(q)
-      );
-    });
+    const q = customerSearch.value.trim();
+    const filtered = customers.filter((c) => !q || fuzzyScoreFields(q, [c.name, c.email, c.phone, String(c.id || "")]) > 0);
 
     customerEmpty.hidden = filtered.length > 0;
     customerGrid.innerHTML = filtered
@@ -976,15 +1046,10 @@
 
   function renderEnquiries() {
     if (!enquiryGrid) return;
-    const q = (enquirySearch ? enquirySearch.value : "").trim().toLowerCase();
+    const q = (enquirySearch ? enquirySearch.value : "").trim();
     const stFilter = enquiryStatusFilter ? enquiryStatusFilter.value : "";
     const filtered = enquiries.filter((en) => {
-      const okQ =
-        !q ||
-        (en.name || "").toLowerCase().includes(q) ||
-        (en.phone || "").toLowerCase().includes(q) ||
-        (en.product || "").toLowerCase().includes(q) ||
-        (en.message || "").toLowerCase().includes(q);
+      const okQ = !q || fuzzyScoreFields(q, [en.name, en.phone, en.product, en.message]) > 0;
       const okS = !stFilter || (en.status || "New") === stFilter;
       return okQ && okS;
     });

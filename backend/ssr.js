@@ -62,6 +62,159 @@ const CATEGORIES = [
 const HEART_SVG =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><path d="M12 20.5s-7.5-4.7-9.3-9A5.4 5.4 0 0 1 12 6a5.4 5.4 0 0 1 9.3 5.5c-1.8 4.3-9.3 9-9.3 9z"/></svg>';
 
+const SEARCH_SYNONYMS = {
+  almirah: ["wardrobe", "cupboard"],
+  almira: ["almirah", "wardrobe"],
+  cupboard: ["wardrobe", "almirah"],
+  bureau: ["almirah", "wardrobe"],
+  buro: ["almirah", "wardrobe"],
+  safe: ["locker", "vault", "security"],
+  vault: ["locker", "safe"],
+  tijori: ["locker", "safe"],
+  couch: ["sofa", "recliner", "seating"],
+  settee: ["sofa", "seating"],
+  cot: ["bed", "beds"],
+  bed: ["cot", "beds"],
+  gadda: ["mattress", "mattresses"],
+  suitcase: ["luggage", "trolley", "bag", "travel"],
+  trolley: ["luggage", "suitcase", "bag", "travel"],
+  cushion: ["pillow", "pillows"],
+  desk: ["table", "study", "office"]
+};
+
+function normSearchText(s) {
+  return String(s == null ? "" : s).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
+
+function damerauDist(a, b, maxDist) {
+  const la = a.length;
+  const lb = b.length;
+  if (Math.abs(la - lb) > maxDist) return maxDist + 1;
+  if (!la) return lb;
+  if (!lb) return la;
+  let prev2 = new Array(lb + 1);
+  let prev1 = new Array(lb + 1);
+  let curr = new Array(lb + 1);
+  for (let j = 0; j <= lb; j++) prev1[j] = j;
+  for (let i = 1; i <= la; i++) {
+    curr[0] = i;
+    let rowMin = i;
+    const ca = a.charCodeAt(i - 1);
+    for (let j = 1; j <= lb; j++) {
+      const cost = ca === b.charCodeAt(j - 1) ? 0 : 1;
+      let val = Math.min(prev1[j] + 1, curr[j - 1] + 1, prev1[j - 1] + cost);
+      if (i > 1 && j > 1 && ca === b.charCodeAt(j - 2) && a.charCodeAt(i - 2) === b.charCodeAt(j - 1)) {
+        val = Math.min(val, prev2[j - 2] + 1);
+      }
+      curr[j] = val;
+      if (val < rowMin) rowMin = val;
+    }
+    if (rowMin > maxDist) return maxDist + 1;
+    const tmp = prev2;
+    prev2 = prev1;
+    prev1 = curr;
+    curr = tmp;
+  }
+  return prev1[lb];
+}
+
+function scoreRawToken(token, text, words, compact) {
+  if (!token || !text) return 0;
+  let best = 0;
+  for (let i = 0; i < words.length; i++) {
+    const w = words[i];
+    if (w === token) return 100;
+    if (w.startsWith(token)) {
+      const sc = 86 + Math.min(10, Math.round((token.length / w.length) * 10));
+      if (sc > best) best = sc;
+    } else if (token.length >= 3 && w.includes(token)) {
+      if (72 > best) best = 72;
+    }
+  }
+  if (best >= 86) return best;
+  if (token.length >= 3 && compact.includes(token)) {
+    best = Math.max(best, 74);
+  }
+  if (token.length >= 4) {
+    const maxD = token.length >= 7 ? 2 : 1;
+    for (let i = 0; i < words.length; i++) {
+      const w = words[i];
+      if (w.length < 3) continue;
+      const d = damerauDist(token, w, maxD);
+      if (d <= maxD) {
+        const sc = d === 1 ? 66 : 52;
+        if (sc > best) best = sc;
+        continue;
+      }
+      if (w.length > token.length + maxD && (token.length >= 5 || token[0] === w[0])) {
+        const sliceLen = Math.min(w.length, token.length + 1);
+        const dPref = Math.min(
+          damerauDist(token, w.slice(0, token.length), 1),
+          damerauDist(token, w.slice(0, sliceLen), 1)
+        );
+        if (dPref <= 1 && 60 > best) best = 60;
+      }
+    }
+  }
+  return best;
+}
+
+function prepField(raw, weight) {
+  const norm = normSearchText(raw);
+  return { norm, words: norm ? norm.split(" ") : [], compact: norm.replace(/\s+/g, ""), weight };
+}
+
+function fuzzyScoreProduct(product, query) {
+  const qNorm = normSearchText(query);
+  if (!qNorm) return 1;
+  const tokens = qNorm.split(" ").filter(Boolean);
+  if (!tokens.length) return 1;
+
+  const cat = CATEGORIES.find((c) => c.id === product.category);
+  const specVals = product.specs && typeof product.specs === "object" ? Object.values(product.specs).join(" ") : "";
+  const sizesStr = Array.isArray(product.sizes) ? product.sizes.join(" ") : "";
+  const fields = [
+    prepField(product.name, 4.0),
+    prepField(product.brand, 3.0),
+    prepField(`${cat ? cat.label : ""} ${product.category || ""}`, 2.5),
+    prepField(`${sizesStr} ${product.type || ""} ${product.firmness || ""}`, 2.0),
+    prepField(`${product.summary || ""} ${specVals} ${product.id || ""}`, 1.2)
+  ];
+
+  let total = 0;
+  for (let t = 0; t < tokens.length; t++) {
+    const tok = tokens[t];
+    const aliases = SEARCH_SYNONYMS[tok];
+    let tokBest = 0;
+    for (let f = 0; f < fields.length; f++) {
+      let sc = scoreRawToken(tok, fields[f].norm, fields[f].words, fields[f].compact);
+      if (aliases && sc < 80) {
+        for (let a = 0; a < aliases.length; a++) {
+          const asc = Math.round(scoreRawToken(aliases[a], fields[f].norm, fields[f].words, fields[f].compact) * 0.85);
+          if (asc > sc) sc = asc;
+        }
+      }
+      if (sc > 0) {
+        const weighted = sc * fields[f].weight;
+        if (weighted > tokBest) tokBest = weighted;
+      }
+    }
+    if (tokBest === 0) {
+      const fullCompact = fields[1].compact + fields[0].compact + fields[2].compact;
+      if (tokens.length === 1 && tok.length >= 6 && fullCompact.includes(tok)) {
+        tokBest = 140;
+      } else {
+        return 0;
+      }
+    }
+    total += tokBest;
+  }
+
+  if (fields[0].norm.includes(qNorm)) total += 160;
+  else if ((fields[1].norm + " " + fields[0].norm).includes(qNorm)) total += 90;
+  return total;
+}
+
 let fallbackProductsCache = null;
 let productsCache = { items: null, expiresAt: 0 };
 const templateCache = new Map();
@@ -475,8 +628,11 @@ async function renderPage(req, res, fileName) {
       if (cat && cat !== "all") filtered = filtered.filter((p) => p.category === cat);
       if (brand && brand !== "all") filtered = filtered.filter((p) => p.brand === brand);
       if (q) {
-        const low = q.toLowerCase();
-        filtered = filtered.filter((p) => `${p.name} ${p.brand} ${p.summary || ""}`.toLowerCase().includes(low));
+        filtered = filtered
+          .map((p) => ({ p, score: fuzzyScoreProduct(p, q) }))
+          .filter((x) => x.score > 0)
+          .sort((a, b) => b.score - a.score || (a.p.featured || 99) - (b.p.featured || 99))
+          .map((x) => x.p);
       }
 
       // Render category chips server-side (only categories with live products or the active category)
