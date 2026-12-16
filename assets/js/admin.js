@@ -1144,6 +1144,13 @@
     const codEl = document.getElementById("prodCodEnabled");
     const prodNameVal = document.getElementById("prodName").value.trim();
     const prodBrandVal = document.getElementById("prodBrand").value.trim();
+    const imageVal = prodImageInput.value.trim();
+    if (!imageVal) {
+      showToast("Please upload a product image");
+      const fileInp = document.getElementById("prodImageFile");
+      if (fileInp) fileInp.focus();
+      return;
+    }
     const resolvedId = originalId || generateUniqueProductId(prodNameVal, prodBrandVal);
 
     const payload = {
@@ -1152,7 +1159,7 @@
       brand: prodBrandVal,
       category: document.getElementById("prodCategory").value,
       price: Number(document.getElementById("prodPrice").value) || 0,
-      image: prodImageInput.value.trim(),
+      image: imageVal,
       badge: document.getElementById("prodBadge").value.trim() || null,
       featured: featuredRaw ? Number(featuredRaw) : null,
       stock: Number(document.getElementById("prodStock").value) || 0,

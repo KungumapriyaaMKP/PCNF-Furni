@@ -265,16 +265,16 @@
 
         <div class="admin-grid-2">
           <div class="admin-field">
-            <label for="prodImageFile">Upload Image</label>
+            <label for="prodImageFile">Product Image *</label>
             <input type="file" id="prodImageFile" accept="image/*">
-            <input type="text" id="prodImage" required placeholder="assets/img/store/store-bedroom-blue.webp">
+            <input type="hidden" id="prodImage">
+            <div id="prodImagePreviewWrap" class="admin-img-preview" hidden>
+              <img id="prodImagePreview" src="" alt="Product preview" width="320" height="240">
+            </div>
           </div>
           <div class="admin-field">
             <label for="prodBadge">Badge</label>
             <input type="text" id="prodBadge" placeholder="Bestseller, Premium, New...">
-            <div id="prodImagePreviewWrap" class="admin-img-preview" hidden>
-              <img id="prodImagePreview" src="" alt="Product preview" width="320" height="240">
-            </div>
           </div>
         </div>
 
@@ -397,6 +397,6 @@
   <div id="adminToast" class="admin-toast" role="status" aria-live="polite"></div>
 
   <script src="assets/js/data.js?v=67" defer></script>
-  <script src="assets/js/admin.js?v=71" defer></script>
+  <script src="assets/js/admin.js?v=72" defer></script>
 </body>
 </html>
