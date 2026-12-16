@@ -681,7 +681,7 @@
         <div class="admin-card-media">
           <img src="${esc(normalizeProductImage(p.image))}" alt="${esc(p.name)}" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">
           ${p.badge ? `<span class="admin-card-badge">${esc(p.badge)}</span>` : ""}
-          ${p.featured ? `<span class="admin-card-featured">#${esc(p.featured)}</span>` : ""}
+          ${p.featured ? `<span class="admin-card-featured">Home</span>` : ""}
         </div>
         <div class="admin-card-body">
           <div class="admin-card-meta">${esc(p.brand)} . ${esc(getCategoryLabel(p.category))}</div>
@@ -1076,7 +1076,8 @@
       document.getElementById("prodPrice").value = product.price != null ? product.price : "";
       prodImageInput.value = product.image || "";
       document.getElementById("prodBadge").value = product.badge || "";
-      document.getElementById("prodFeatured").value = product.featured != null ? product.featured : "";
+      const homeEl = document.getElementById("prodShowOnHome");
+      if (homeEl) homeEl.checked = Boolean(product.featured != null && Number(product.featured) > 0);
       document.getElementById("prodStock").value = product.stock != null ? product.stock : 10;
       selectedSizes = Array.isArray(product.sizes) ? product.sizes.map((s) => String(s).trim()).filter(Boolean) : [];
       renderCategoryFormControls(product.category || (prodCategorySelect ? prodCategorySelect.value : "mattresses"), product.specs || {}, product);
@@ -1088,6 +1089,8 @@
       selectedSizes = [];
       const defaultCat = prodCategorySelect ? prodCategorySelect.value : "mattresses";
       renderCategoryFormControls(defaultCat, {}, null);
+      const homeEl = document.getElementById("prodShowOnHome");
+      if (homeEl) homeEl.checked = false;
       const codEl = document.getElementById("prodCodEnabled");
       if (codEl) codEl.checked = false;
       syncImagePreview("");
@@ -1376,8 +1379,18 @@
   productForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     const originalId = document.getElementById("editOriginalId").value;
-    const featuredRaw = document.getElementById("prodFeatured").value;
+    const homeEl = document.getElementById("prodShowOnHome");
     const codEl = document.getElementById("prodCodEnabled");
+    const existingProd = originalId ? products.find((p) => p.id === originalId) : null;
+    let featuredVal = null;
+    if (homeEl && homeEl.checked) {
+      if (existingProd && existingProd.featured != null && Number(existingProd.featured) > 0) {
+        featuredVal = Number(existingProd.featured);
+      } else {
+        const maxFeat = products.reduce((m, p) => Math.max(m, Number(p.featured || 0)), 0);
+        featuredVal = Math.min(99, maxFeat + 1);
+      }
+    }
     const prodNameVal = document.getElementById("prodName").value.trim();
     const prodBrandVal = document.getElementById("prodBrand").value.trim();
     const imageVal = prodImageInput.value.trim();
@@ -1399,7 +1412,7 @@
       price: Number(document.getElementById("prodPrice").value) || 0,
       image: imageVal,
       badge: document.getElementById("prodBadge").value.trim() || null,
-      featured: featuredRaw ? Number(featuredRaw) : null,
+      featured: featuredVal,
       stock: Number(document.getElementById("prodStock").value) || 0,
       sizes: selectedSizes.slice(),
       summary: document.getElementById("prodSummary").value.trim(),
