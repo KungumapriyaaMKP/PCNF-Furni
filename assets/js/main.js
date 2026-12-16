@@ -382,7 +382,6 @@
         <div class="drawer-body" data-cart-body></div>
         <div class="drawer-foot" data-cart-foot>
           <div class="drawer-total"><span>Subtotal</span><strong data-cart-total>\u20B90</strong></div>
-          <p>Delivery and installation charges are separate and charged at delivery.</p>
           <button class="btn solid block" type="button" data-open-checkout>Proceed to Checkout ${ICON.arrow}</button>
           <a class="btn block" data-send-cart href="#" target="_blank" rel="noopener">Order via WhatsApp</a>
         </div>
