@@ -3324,21 +3324,40 @@
       return checked && !checked.disabled ? checked.value : "UPI";
     };
 
-    const isCartCodEligible = () =>
-      items.length > 0 &&
-      items.every(it => {
-        const p = PRODUCTS.find(x => x.id === it.id);
-        return Boolean(p && p.cod_enabled === true);
-      });
+    const getNonCodItems = () =>
+      items
+        .map(it => {
+          const p = PRODUCTS.find(x => x.id === it.id);
+          return p && p.cod_enabled === true ? null : (p ? p.name : it.id);
+        })
+        .filter(Boolean);
+
+    const isCartCodEligible = () => items.length > 0 && getNonCodItems().length === 0;
+
+    const getCodUnavailableMsg = () => {
+      const blocked = getNonCodItems();
+      if (items.length <= 1 || blocked.length === 0) return "COD is not available for this product";
+      if (blocked.length === items.length) return "COD is not available for these products";
+      if (blocked.length === 1) return `COD is not available for ${blocked[0]}`;
+      return `COD is not available for ${blocked[0]} and ${blocked.length - 1} more`;
+    };
 
     const syncCodAvailability = () => {
       const codTab = $("[data-cod-option]", form);
+      const codStatus = $("[data-cod-status]", form);
       const codPanel = $('[data-pay-panel="Pay on Delivery"]', form);
       const codRadio = codTab ? $("input[name=paymentMethod]", codTab) : null;
       const upiRadio = $('input[name=paymentMethod][value="UPI"]', form);
       const allowed = isCartCodEligible();
 
-      if (codTab) codTab.hidden = !allowed;
+      if (codTab) {
+        codTab.hidden = false;
+        codTab.classList.toggle("is-disabled", !allowed);
+        codTab.setAttribute("aria-disabled", String(!allowed));
+      }
+      if (codStatus) {
+        codStatus.textContent = allowed ? "Cash or UPI on delivery" : getCodUnavailableMsg();
+      }
       if (codPanel) codPanel.hidden = !allowed;
       if (codRadio) codRadio.disabled = !allowed;
 
@@ -3493,6 +3512,15 @@
       $$("[data-pay-panel]", form).forEach(p => p.classList.toggle("is-active", p.dataset.payPanel === val));
       syncTotals();
     }));
+    const codOptionEl = $("[data-cod-option]", form);
+    if (codOptionEl) {
+      codOptionEl.addEventListener("click", e => {
+        if (codOptionEl.classList.contains("is-disabled")) {
+          e.preventDefault();
+          toast(getCodUnavailableMsg());
+        }
+      });
+    }
 
     /* Card formatting */
     const cardNum = $("[data-card-num]", form);
