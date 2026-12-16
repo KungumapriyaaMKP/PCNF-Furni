@@ -125,7 +125,7 @@ const productSchema = z
     image: safeImagePath,
     badge: z.string().trim().max(60).nullable().optional(),
     featured: z.number().int().min(1).max(99).nullable().optional(),
-    sizes: z.array(z.string().trim().max(60)).max(20).default([]),
+    sizes: z.array(z.string().trim().max(60)).max(30).default([]),
     summary: z.string().trim().max(1000).default(""),
     stock: z.number().int().min(0).max(10000).default(10),
     cod_enabled: z.boolean().optional().default(false)

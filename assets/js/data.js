@@ -55,7 +55,7 @@ window.PRODUCTS = [
     firmness: "firm", type: "spring",
     summary: "An orthopaedic spring mattress engineered for firm, even support that keeps the spine naturally aligned through the night.",
     specs: { Comfort: "Firm", Construction: "Bonnell spring with high density foam", "Ideal for": "Back sleepers, back care", Warranty: "As per Sleepwell brand terms" },
-    sizes: ["Single", "Double", "Queen", "King"]
+    sizes: ["Single (75x36)", "Single (72x30)", "Double (75x48)", "Queen (75x60)", "Queen (78x60)", "King (75x72)", "King (78x72)"]
   },
   {
     id: "nexa-pocket-spring", name: "Nexa Pocket Spring", brand: "Sleepwell", category: "mattresses",
@@ -63,7 +63,7 @@ window.PRODUCTS = [
     firmness: "medium", type: "spring",
     summary: "Individually wrapped pocket springs respond to every curve and isolate motion, so partners rest undisturbed.",
     specs: { Comfort: "Medium", Construction: "Pocket spring with comfort layers", "Ideal for": "Couples, side and back sleepers", Warranty: "As per Sleepwell brand terms" },
-    sizes: ["Queen", "King", "Custom"]
+    sizes: ["Queen (75x60)", "Queen (78x60)", "King (75x72)", "King (78x72)"]
   },
   {
     id: "impressions-memory", name: "Impressions Memory Foam", brand: "Sleepwell", category: "mattresses",
@@ -71,7 +71,7 @@ window.PRODUCTS = [
     firmness: "soft", type: "foam",
     summary: "Slow recovery memory foam that cradles pressure points and settles into a gentle, enveloping softness.",
     specs: { Comfort: "Soft to plush", Construction: "Memory foam over support foam", "Ideal for": "Side sleepers, pressure relief", Warranty: "As per Sleepwell brand terms" },
-    sizes: ["Single", "Double", "Queen", "King"]
+    sizes: ["Single (75x36)", "Single (72x30)", "Double (75x48)", "Queen (75x60)", "Queen (78x60)", "King (75x72)", "King (78x72)"]
   },
   {
     id: "spinekare", name: "Spinekare", brand: "Sleepwell", category: "mattresses",
@@ -79,7 +79,7 @@ window.PRODUCTS = [
     firmness: "firm", type: "foam",
     summary: "A layered support system designed around the spine, pairing firm foundation foam with a responsive comfort top.",
     specs: { Comfort: "Medium firm", Construction: "Multi layer foam", "Ideal for": "Back support, daily recovery", Warranty: "As per Sleepwell brand terms" },
-    sizes: ["Single", "Double", "Queen", "King"]
+    sizes: ["Single (75x36)", "Single (72x30)", "Double (75x48)", "Queen (75x60)", "Queen (78x60)", "King (75x72)", "King (78x72)"]
   },
   {
     id: "dignity-duo", name: "Dignity Duo", brand: "Sleepwell", category: "mattresses",
@@ -87,7 +87,7 @@ window.PRODUCTS = [
     firmness: "medium", type: "foam",
     summary: "A dual comfort mattress with two distinct feels, one on each side. Flip it to choose the sleep that suits the season.",
     specs: { Comfort: "Dual: soft and firm", Construction: "Reversible foam", "Ideal for": "Changing preferences", Warranty: "As per Sleepwell brand terms" },
-    sizes: ["Single", "Double", "Queen", "King"]
+    sizes: ["Single (75x36)", "Single (72x30)", "Double (75x48)", "Queen (75x60)", "Queen (78x60)", "King (75x72)", "King (78x72)"]
   },
   {
     id: "starlite-profiled", name: "Starlite Profiled Foam", brand: "Sleepwell", category: "mattresses",
@@ -95,7 +95,7 @@ window.PRODUCTS = [
     firmness: "medium", type: "foam",
     summary: "Profiled foam with a gentle egg crate surface that improves airflow and delivers dependable everyday comfort.",
     specs: { Comfort: "Medium", Construction: "Profiled PU foam", "Ideal for": "Everyday value, guest rooms", Warranty: "As per Sleepwell brand terms" },
-    sizes: ["Single", "Double", "Queen", "King"]
+    sizes: ["Single (75x36)", "Single (72x30)", "Double (75x48)", "Queen (75x60)", "Queen (78x60)", "King (75x72)", "King (78x72)"]
   },
 
   /* ---------------- Sofas ---------------- */
@@ -134,21 +134,21 @@ window.PRODUCTS = [
     image: "assets/img/catalogue/cat-bed-float.webp", badge: "Signature", featured: 6, price: 42500,
     summary: "A tall padded headboard and tailored frame bring hotel calm to the bedroom.",
     specs: { Size: "King and queen", Headboard: "Padded fabric", Frame: "Engineered wood", Storage: "Optional" },
-    sizes: ["Queen", "King"]
+    sizes: ["Queen (75x60)", "Queen (78x60)", "King (75x72)", "King (78x72)"]
   },
   {
     id: "carved-wooden-cot", name: "Heritage Carved Cot", brand: "Showroom Collection", category: "beds",
     image: "assets/img/store/store-cot-medallion.webp", badge: "Heritage", price: 46000,
     summary: "A solid wood cot with a hand carved medallion headboard. Traditional craftsmanship made to last generations.",
     specs: { Size: "Double, queen and king", Material: "Solid wood", Headboard: "Carved medallion", Finish: "Natural polish" },
-    sizes: ["Double", "Queen", "King"]
+    sizes: ["Double (75x48)", "Queen (75x60)", "Queen (78x60)", "King (75x72)", "King (78x72)"]
   },
   {
     id: "upmods-storage-bed", name: "Upmods NX Storage Bed", brand: "Godrej Interio", category: "beds",
     image: "assets/img/catalogue/cat-bed-upmods.webp", badge: "Storage", price: 39500,
     summary: "A thoughtful engineered wood bed with under-bed storage and warm dual-tone headboard built for modern bedrooms.",
     specs: { Size: "Queen and king", Storage: "Hydraulic / box storage", Frame: "Engineered wood", Finish: "Walnut and ivory" },
-    sizes: ["Queen", "King"]
+    sizes: ["Queen (75x60)", "Queen (78x60)", "King (75x72)", "King (78x72)"]
   },
 
   /* ---------------- Storage ---------------- */

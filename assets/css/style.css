@@ -945,7 +945,8 @@ h1, h2, h3, h4, h5, p, figure, blockquote { margin: 0; }
 .qv-actions { display: grid; gap: 10px; margin-top: auto; }
 .option-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .option-label { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
-.size-opt { height: 40px; padding: 0 16px; border: 1px solid var(--line); font-size: 13px; transition: all .3s; }
+.size-opt { min-height: 40px; padding: 6px 14px; border: 1px solid var(--line); font-size: 13px; display: inline-flex; align-items: center; gap: 6px; transition: all .3s; }
+.size-opt small { font-size: 11px; opacity: .72; font-weight: 500; }
 .size-opt:hover { border-color: var(--ink); }
 .size-opt.is-active { background: var(--ink); color: var(--ivory); border-color: var(--ink); }
 

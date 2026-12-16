@@ -85,6 +85,15 @@
   const prodImageInput = document.getElementById("prodImage");
   const prodImagePreviewWrap = document.getElementById("prodImagePreviewWrap");
   const prodImagePreview = document.getElementById("prodImagePreview");
+  const sizePresetGroups = document.getElementById("sizePresetGroups");
+  const selectedSizesList = document.getElementById("selectedSizesList");
+  const customSizeLabel = document.getElementById("customSizeLabel");
+  const customSizeWidth = document.getElementById("customSizeWidth");
+  const customSizeHeight = document.getElementById("customSizeHeight");
+  const addCustomDimBtn = document.getElementById("addCustomDimBtn");
+  const customSizeText = document.getElementById("customSizeText");
+  const addCustomTextBtn = document.getElementById("addCustomTextBtn");
+  const prodSizesHidden = document.getElementById("prodSizes");
 
   const inventorySearch = document.getElementById("inventorySearch");
   const stockFilter = document.getElementById("stockFilter");
@@ -127,6 +136,46 @@
   let enquiries = [];
   let pendingDeleteId = null;
   let toastTimer = null;
+  let selectedSizes = [];
+
+  function renderSelectedSizes() {
+    if (prodSizesHidden) prodSizesHidden.value = selectedSizes.join(", ");
+    if (sizePresetGroups) {
+      sizePresetGroups.querySelectorAll("[data-size-preset]").forEach((btn) => {
+        const val = btn.getAttribute("data-size-preset");
+        const active = selectedSizes.includes(val);
+        btn.classList.toggle("is-selected", active);
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+    }
+    if (!selectedSizesList) return;
+    if (!selectedSizes.length) {
+      selectedSizesList.innerHTML = '<span class="admin-selected-empty">No sizes selected yet (defaults to Standard).</span>';
+      return;
+    }
+    selectedSizesList.innerHTML = selectedSizes
+      .map(
+        (s, idx) =>
+          `<span class="admin-selected-size-chip">${esc(s)} <button type="button" data-remove-size="${idx}" aria-label="Remove ${esc(s)}">&times;</button></span>`
+      )
+      .join("");
+  }
+
+  function addSizeValue(val) {
+    const clean = String(val || "").trim();
+    if (!clean) return false;
+    if (selectedSizes.some((x) => x.toLowerCase() === clean.toLowerCase())) {
+      showToast(`Size "${clean}" is already added`);
+      return false;
+    }
+    if (selectedSizes.length >= 30) {
+      showToast("Maximum 30 sizes per product");
+      return false;
+    }
+    selectedSizes.push(clean);
+    renderSelectedSizes();
+    return true;
+  }
 
   function showToast(msg) {
     if (!toastEl) return;
@@ -404,6 +453,7 @@
           <h3 class="admin-card-title">${esc(p.name)}</h3>
           <div class="admin-card-id">${esc(p.id)}</div>
           <div class="admin-card-price">${formatPrice(p.price)}</div>
+          ${Array.isArray(p.sizes) && p.sizes.length ? `<div class="admin-card-sizes">${p.sizes.slice(0, 4).map((s) => `<span class="admin-card-size-tag">${esc(s)}</span>`).join("")}${p.sizes.length > 4 ? `<span class="admin-card-size-tag">+${p.sizes.length - 4} more</span>` : ""}</div>` : ""}
           <label class="admin-cod-toggle">
             <input type="checkbox" data-cod-toggle="${esc(p.id)}"${p.cod_enabled ? " checked" : ""}>
             <span>Pay on Delivery (COD)</span>
@@ -794,16 +844,22 @@
       document.getElementById("prodBadge").value = product.badge || "";
       document.getElementById("prodFeatured").value = product.featured != null ? product.featured : "";
       document.getElementById("prodStock").value = product.stock != null ? product.stock : 10;
-      document.getElementById("prodSizes").value = Array.isArray(product.sizes) ? product.sizes.join(", ") : "";
+      selectedSizes = Array.isArray(product.sizes) ? product.sizes.map((s) => String(s).trim()).filter(Boolean) : [];
+      renderSelectedSizes();
       document.getElementById("prodSummary").value = product.summary || "";
       const codEl = document.getElementById("prodCodEnabled");
       if (codEl) codEl.checked = Boolean(product.cod_enabled);
       syncImagePreview(product.image || "");
     } else {
+      selectedSizes = [];
+      renderSelectedSizes();
       const codEl = document.getElementById("prodCodEnabled");
       if (codEl) codEl.checked = false;
       syncImagePreview("");
     }
+    if (customSizeWidth) customSizeWidth.value = "";
+    if (customSizeHeight) customSizeHeight.value = "";
+    if (customSizeText) customSizeText.value = "";
 
     productModal.hidden = false;
   }
@@ -1003,10 +1059,66 @@
     }
   });
 
+  if (sizePresetGroups) {
+    sizePresetGroups.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-size-preset]");
+      if (!btn) return;
+      const val = btn.getAttribute("data-size-preset");
+      const idx = selectedSizes.indexOf(val);
+      if (idx === -1) {
+        addSizeValue(val);
+      } else {
+        selectedSizes.splice(idx, 1);
+        renderSelectedSizes();
+      }
+    });
+  }
+
+  if (selectedSizesList) {
+    selectedSizesList.addEventListener("click", (e) => {
+      const rm = e.target.closest("[data-remove-size]");
+      if (!rm) return;
+      const idx = Number(rm.getAttribute("data-remove-size"));
+      if (idx >= 0 && idx < selectedSizes.length) {
+        selectedSizes.splice(idx, 1);
+        renderSelectedSizes();
+      }
+    });
+  }
+
+  if (addCustomDimBtn) {
+    addCustomDimBtn.addEventListener("click", () => {
+      const w = customSizeWidth ? customSizeWidth.value.trim() : "";
+      const h = customSizeHeight ? customSizeHeight.value.trim() : "";
+      if (!w || !h || Number(w) <= 0 || Number(h) <= 0) {
+        showToast("Enter valid Width and Height values");
+        return;
+      }
+      const lbl = customSizeLabel ? customSizeLabel.value.trim() : "Custom";
+      const formatted = lbl ? `${lbl} (${w}x${h})` : `${w}x${h}`;
+      if (addSizeValue(formatted)) {
+        if (customSizeWidth) customSizeWidth.value = "";
+        if (customSizeHeight) customSizeHeight.value = "";
+      }
+    });
+  }
+
+  if (addCustomTextBtn) {
+    addCustomTextBtn.addEventListener("click", () => {
+      const txt = customSizeText ? customSizeText.value.trim() : "";
+      if (!txt) {
+        showToast("Enter a size or variant name");
+        return;
+      }
+      if (addSizeValue(txt) && customSizeText) {
+        customSizeText.value = "";
+      }
+    });
+  }
+
   productForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     const originalId = document.getElementById("editOriginalId").value;
-    const sizesRaw = document.getElementById("prodSizes").value;
     const featuredRaw = document.getElementById("prodFeatured").value;
     const codEl = document.getElementById("prodCodEnabled");
 
@@ -1020,7 +1132,7 @@
       badge: document.getElementById("prodBadge").value.trim() || null,
       featured: featuredRaw ? Number(featuredRaw) : null,
       stock: Number(document.getElementById("prodStock").value) || 0,
-      sizes: sizesRaw ? sizesRaw.split(",").map((s) => s.trim()).filter(Boolean) : [],
+      sizes: selectedSizes.slice(),
       summary: document.getElementById("prodSummary").value.trim(),
       cod_enabled: Boolean(codEl && codEl.checked)
     };

@@ -1989,10 +1989,16 @@
     $("[data-qv-price]", m).innerHTML = `${fmtPrice(p.price)} <span class="stock-tag ${stock === 0 ? "is-out" : stock <= 3 ? "is-low" : "is-in"}" style="margin-left:10px;vertical-align:middle">${stockNote}</span>`;
     $("[data-qv-summary]", m).textContent = p.summary;
     $("[data-qv-specs]", m).innerHTML = Object.entries(p.specs || {}).map(([k, v]) => `<li><span>${k}</span><span>${v}</span></li>`).join("");
-    const sizes = p.sizes || ["Standard"];
+    const sizes = Array.isArray(p.sizes) && p.sizes.length ? p.sizes : ["Standard"];
     let chosen = sizes[0];
     const sWrap = $("[data-qv-sizes]", m);
-    sWrap.innerHTML = sizes.map((s, k) => `<button type="button" class="size-opt${k === 0 ? " is-active" : ""}" data-size="${s}">${s}</button>`).join("");
+    const escAttr = (v) => String(v || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+    const formatSizeBtn = (s) => {
+      const match = String(s).match(/^(.+?)\s*\(([^)]+)\)$/);
+      if (match) return `<span>${escAttr(match[1])}</span><small>${escAttr(match[2])}</small>`;
+      return escAttr(s);
+    };
+    sWrap.innerHTML = sizes.map((s, k) => `<button type="button" class="size-opt${k === 0 ? " is-active" : ""}" data-size="${escAttr(s)}">${formatSizeBtn(s)}</button>`).join("");
     sWrap.onclick = e => {
       const b = e.target.closest(".size-opt"); if (!b) return;
       $$(".size-opt", sWrap).forEach(x => x.classList.remove("is-active"));
