@@ -11,10 +11,17 @@
     PRODUCTS.splice(0, PRODUCTS.length, ...SSR.products);
   } else {
     try {
-      const adminSaved = JSON.parse(localStorage.getItem("pcn-admin-products") || "null");
-      if (Array.isArray(adminSaved) && adminSaved.length) {
-        const catFix = { dining: "office", "sleep-essentials": "home-essentials" };
-        PRODUCTS.splice(0, PRODUCTS.length, ...adminSaved.map(p => (catFix[p.category] ? { ...p, category: catFix[p.category] } : p)));
+      const ver = window.CATALOG_VERSION || "2026-pdf-v1";
+      const savedVer = localStorage.getItem("pcn-catalog-version");
+      if (savedVer !== ver) {
+        localStorage.removeItem("pcn-admin-products");
+        localStorage.setItem("pcn-catalog-version", ver);
+      } else {
+        const adminSaved = JSON.parse(localStorage.getItem("pcn-admin-products") || "null");
+        if (Array.isArray(adminSaved) && adminSaved.length) {
+          const catFix = { dining: "office", "sleep-essentials": "home-essentials" };
+          PRODUCTS.splice(0, PRODUCTS.length, ...adminSaved.map(p => (catFix[p.category] ? { ...p, category: catFix[p.category] } : p)));
+        }
       }
     } catch (_) {}
   }

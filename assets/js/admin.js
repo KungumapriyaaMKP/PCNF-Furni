@@ -252,10 +252,17 @@
   }
 
   function loadLocalProducts() {
+    const ver = window.CATALOG_VERSION || "2026-pdf-v1";
     try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_PRODUCTS) || "null");
-      if (Array.isArray(saved) && saved.length) {
-        return saved.map((p) => ({ ...p, cod_enabled: Boolean(p.cod_enabled) }));
+      const savedVer = localStorage.getItem("pcn-catalog-version");
+      if (savedVer !== ver) {
+        localStorage.removeItem(STORAGE_PRODUCTS);
+        localStorage.setItem("pcn-catalog-version", ver);
+      } else {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_PRODUCTS) || "null");
+        if (Array.isArray(saved) && saved.length) {
+          return saved.map((p) => ({ ...p, cod_enabled: Boolean(p.cod_enabled) }));
+        }
       }
     } catch (_) {}
     return (window.PRODUCTS || []).map((p, idx) => ({
@@ -267,6 +274,7 @@
 
   function saveLocalProducts() {
     try {
+      localStorage.setItem("pcn-catalog-version", window.CATALOG_VERSION || "2026-pdf-v1");
       localStorage.setItem(STORAGE_PRODUCTS, JSON.stringify(products));
     } catch (_) {}
   }

@@ -170,7 +170,7 @@ function buildItemListJsonLd(products, siteBase = "https://kungumapriyaamkp.gith
     "@context": "https://schema.org",
     "@type": "ItemList",
     numberOfItems: products.length,
-    itemListElement: products.slice(0, 27).map((p, idx) => {
+    itemListElement: products.slice(0, 70).map((p, idx) => {
       const img = p.image && /^https?:\/\//i.test(p.image) ? p.image : `${base}/${String(p.image || "").replace(/^\/+/, "")}`;
       return {
         "@type": "ListItem",

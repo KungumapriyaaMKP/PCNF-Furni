@@ -67,26 +67,29 @@ NOTIFY pgrst, 'reload schema';
   await client.query(MIGRATION_SQL);
   console.log("Schema migration applied and PostgREST schema reload triggered.");
 
-  // Remove old dummy test product if present
-  await client.query("DELETE FROM products WHERE id = $1", ["matress-sleepwell"]);
+  // Clear all legacy demo products not present in the official 2026 PDF catalogue
+  const validIds = products.map((p) => p.id);
+  const delRes = await client.query("DELETE FROM products WHERE NOT (id = ANY($1::text[]))", [validIds]);
+  console.log("Cleared legacy demo products from Supabase:", delRes.rowCount);
 
-  // Upsert all 27 official products with realistic inventory levels
+  // Upsert all official 2026 PDF catalogue products
   for (let i = 0; i < products.length; i++) {
     const p = products[i];
-    const defaultStock = p.price >= 40000 ? 5 : p.price >= 20000 ? 8 : 14;
+    const defaultStock = p.stock != null ? Number(p.stock) : (p.price >= 40000 ? 5 : p.price >= 20000 ? 8 : 12);
     await client.query(
-      `INSERT INTO products (id, name, brand, category, price, image, badge, featured, sizes, summary, specs, firmness, type, stock, updated_at)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,NOW())
+      `INSERT INTO products (id, name, brand, category, price, image, badge, featured, sizes, summary, specs, firmness, type, stock, cod_enabled, updated_at)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,NOW())
        ON CONFLICT (id) DO UPDATE SET
          name=EXCLUDED.name, brand=EXCLUDED.brand, category=EXCLUDED.category,
          price=EXCLUDED.price, image=EXCLUDED.image, badge=EXCLUDED.badge,
          featured=EXCLUDED.featured, sizes=EXCLUDED.sizes, summary=EXCLUDED.summary,
          specs=EXCLUDED.specs, firmness=EXCLUDED.firmness, type=EXCLUDED.type,
+         stock=EXCLUDED.stock, cod_enabled=EXCLUDED.cod_enabled,
          updated_at=NOW()`,
       [
         p.id, p.name, p.brand, p.category, Number(p.price), p.image,
         p.badge || null, p.featured || null, p.sizes || [], p.summary || "",
-        JSON.stringify(p.specs || {}), p.firmness || null, p.type || null, defaultStock
+        JSON.stringify(p.specs || {}), p.firmness || null, p.type || null, defaultStock, Boolean(p.cod_enabled)
       ]
     );
   }
