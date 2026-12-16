@@ -85,3 +85,16 @@ CREATE TABLE IF NOT EXISTS password_resets (
 );
 
 CREATE INDEX IF NOT EXISTS idx_password_resets_email ON password_resets(email);
+
+CREATE TABLE IF NOT EXISTS coupons (
+  code VARCHAR(40) PRIMARY KEY,
+  title VARCHAR(160) NOT NULL DEFAULT '',
+  description TEXT NOT NULL DEFAULT '',
+  type VARCHAR(20) NOT NULL DEFAULT 'flat' CHECK (type IN ('flat', 'percent')),
+  value INTEGER NOT NULL CHECK (value > 0),
+  min_order INTEGER NOT NULL DEFAULT 0 CHECK (min_order >= 0),
+  max_discount INTEGER CHECK (max_discount IS NULL OR max_discount >= 0),
+  active BOOLEAN NOT NULL DEFAULT TRUE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);

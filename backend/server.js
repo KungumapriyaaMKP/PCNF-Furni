@@ -12,6 +12,7 @@ const { productsRouter } = require("./products");
 const { customersRouter } = require("./customers");
 const { ordersRouter } = require("./orders");
 const { enquiriesRouter } = require("./enquiries");
+const { couponsRouter } = require("./coupons");
 const { ssrMiddleware, warmCache } = require("./ssr");
 const { supabase } = require("./db");
 
@@ -234,6 +235,7 @@ app.use("/api/products", productsRouter);
 app.use("/api/customers", customersRouter);
 app.use("/api/orders", ordersRouter);
 app.use("/api/enquiries", enquiriesRouter);
+app.use("/api/coupons", couponsRouter);
 
 // Server-Side Rendered Storefront Pages (SEO + Live Supabase Data)
 app.use(ssrMiddleware);

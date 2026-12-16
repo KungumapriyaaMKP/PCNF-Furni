@@ -99,6 +99,7 @@
         <button type="button" class="admin-tab" data-tab="lowstock">Low Stock <span class="admin-tab-badge" id="lowStockTabBadge" hidden>0</span></button>
         <button type="button" class="admin-tab" data-tab="highselling">High Selling <span class="admin-tab-badge is-sales" id="highSellingTabBadge" hidden>0</span></button>
         <button type="button" class="admin-tab" data-tab="orders">Orders</button>
+        <button type="button" class="admin-tab" data-tab="coupons">Coupons <span class="admin-tab-badge is-sales" id="couponsTabBadge" hidden>0</span></button>
         <button type="button" class="admin-tab" data-tab="customers">Customers</button>
         <button type="button" class="admin-tab" data-tab="enquiries">Enquiries</button>
       </nav>
@@ -198,6 +199,20 @@
         </div>
         <div id="orderGrid" class="admin-card-grid"></div>
         <div id="orderEmpty" class="admin-empty" hidden>No orders recorded yet. Orders placed via checkout will appear here.</div>
+      </section>
+
+      <!-- Coupons Tab -->
+      <section id="tabCoupons" class="admin-tab-panel" hidden>
+        <div class="admin-toolbar">
+          <div class="admin-search-wrap">
+            <input type="search" id="couponSearch" placeholder="Search coupons by code or offer title...">
+          </div>
+          <div class="admin-filter-wrap">
+            <button type="button" id="addCouponBtn" class="btn btn-primary">+ Add Coupon</button>
+          </div>
+        </div>
+        <div id="couponGrid" class="admin-card-grid"></div>
+        <div id="couponEmpty" class="admin-empty" hidden>No coupons added yet. Click "+ Add Coupon" to create an offer that appears at checkout.</div>
       </section>
 
       <!-- Customers Tab -->
@@ -356,6 +371,68 @@
     </div>
   </div>
 
+  <!-- Add / Edit Coupon Modal -->
+  <div id="couponModal" class="admin-modal" hidden role="dialog" aria-modal="true" aria-labelledby="couponModalTitle">
+    <div class="admin-modal-backdrop" data-close-coupon-modal></div>
+    <div class="admin-modal-panel">
+      <div class="admin-modal-header">
+        <h3 id="couponModalTitle">Add Coupon</h3>
+        <button type="button" class="admin-icon-btn" data-close-coupon-modal aria-label="Close">&times;</button>
+      </div>
+      <form id="couponForm" class="admin-form admin-modal-body">
+        <input type="hidden" id="editCouponOriginalCode">
+        <div class="admin-field">
+          <label for="couponCode">Coupon Code *</label>
+          <input type="text" id="couponCode" required placeholder="e.g. FESTIVE500" maxlength="32" style="text-transform:uppercase">
+        </div>
+        <div class="admin-field">
+          <label for="couponTitle">Offer Title</label>
+          <input type="text" id="couponTitle" placeholder="e.g. Flat Rs. 500 Off" maxlength="160">
+        </div>
+        <div class="admin-grid-2">
+          <div class="admin-field">
+            <label for="couponType">Discount Type *</label>
+            <select id="couponType" required>
+              <option value="flat">Flat Amount (Rs.)</option>
+              <option value="percent">Percentage (%)</option>
+            </select>
+          </div>
+          <div class="admin-field">
+            <label for="couponValue" id="couponValueLabel">Discount Amount (Rs.) *</label>
+            <input type="number" id="couponValue" required min="1" step="1" placeholder="500">
+          </div>
+        </div>
+        <div class="admin-grid-2">
+          <div class="admin-field">
+            <label for="couponMin">Minimum Order (Rs.)</label>
+            <input type="number" id="couponMin" min="0" step="1" value="0" placeholder="0">
+          </div>
+          <div class="admin-field" id="couponMaxWrap" hidden>
+            <label for="couponMax">Max Discount Cap (Rs.)</label>
+            <input type="number" id="couponMax" min="0" step="1" placeholder="Optional">
+          </div>
+        </div>
+        <div class="admin-field">
+          <label for="couponDesc">Short Note (optional)</label>
+          <input type="text" id="couponDesc" placeholder="e.g. Valid on mattresses and beds above Rs. 15,000" maxlength="240">
+        </div>
+        <div class="admin-field">
+          <label class="admin-check-field" for="couponActive">
+            <input type="checkbox" id="couponActive" checked>
+            <span>
+              <strong>Active at Checkout</strong>
+              <small>Show and allow customers to apply this coupon on the checkout page.</small>
+            </span>
+          </label>
+        </div>
+        <div class="admin-modal-footer">
+          <button type="button" class="btn btn-ghost" data-close-coupon-modal>Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveCouponBtn">Save Coupon</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Delete Confirmation Modal -->
   <div id="deleteModal" class="admin-modal" hidden role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
     <div class="admin-modal-backdrop" data-close-delete></div>
@@ -376,7 +453,7 @@
 
   <div id="adminToast" class="admin-toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/data.js?v=68" defer></script>
-  <script src="assets/js/admin.js?v=75" defer></script>
+  <script src="assets/js/data.js?v=69" defer></script>
+  <script src="assets/js/admin.js?v=76" defer></script>
 </body>
 </html>

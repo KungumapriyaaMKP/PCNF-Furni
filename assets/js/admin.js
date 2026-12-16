@@ -6,6 +6,7 @@
   "use strict";
 
   const STORAGE_PRODUCTS = "pcn-admin-products";
+  const STORAGE_COUPONS = "pcn-admin-coupons";
   const STORAGE_SESSION = "pcn-admin-session";
   const STORAGE_ORDERS = "pcn-orders";
   const STORAGE_USERS = "pcn-users";
@@ -131,6 +132,18 @@
   const enquiryGrid = document.getElementById("enquiryGrid");
   const enquiryEmpty = document.getElementById("enquiryEmpty");
 
+  const couponsTabBadge = document.getElementById("couponsTabBadge");
+  const couponSearch = document.getElementById("couponSearch");
+  const addCouponBtn = document.getElementById("addCouponBtn");
+  const couponGrid = document.getElementById("couponGrid");
+  const couponEmpty = document.getElementById("couponEmpty");
+  const couponModal = document.getElementById("couponModal");
+  const couponModalTitle = document.getElementById("couponModalTitle");
+  const couponForm = document.getElementById("couponForm");
+  const couponTypeEl = document.getElementById("couponType");
+  const couponValueLabel = document.getElementById("couponValueLabel");
+  const couponMaxWrap = document.getElementById("couponMaxWrap");
+
   const deleteModal = document.getElementById("deleteModal");
   const deleteProductName = document.getElementById("deleteProductName");
   const confirmDeleteBtn = document.getElementById("confirmDeleteBtn");
@@ -138,6 +151,7 @@
 
   let useApi = false;
   let products = [];
+  let coupons = [];
   let customers = [];
   let orders = [];
   let enquiries = [];
@@ -591,6 +605,20 @@
     } catch (_) {}
   }
 
+  function loadLocalCoupons() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_COUPONS) || "null");
+      if (Array.isArray(saved)) return saved;
+    } catch (_) {}
+    return [];
+  }
+
+  function saveLocalCoupons() {
+    try {
+      localStorage.setItem(STORAGE_COUPONS, JSON.stringify(coupons));
+    } catch (_) {}
+  }
+
   function loadLocalOrders() {
     try {
       const list = JSON.parse(localStorage.getItem(STORAGE_ORDERS) || "[]");
@@ -739,6 +767,11 @@
     if (highSellingTabBadge) {
       highSellingTabBadge.textContent = highSellingCount;
       highSellingTabBadge.hidden = highSellingCount === 0;
+    }
+    if (couponsTabBadge) {
+      const activeCouponsCount = coupons.filter((c) => c.active !== false).length;
+      couponsTabBadge.textContent = activeCouponsCount;
+      couponsTabBadge.hidden = activeCouponsCount === 0;
     }
   }
 
@@ -1081,23 +1114,118 @@
       .join("");
   }
 
+  function renderCoupons() {
+    if (!couponGrid) return;
+    const q = (couponSearch ? couponSearch.value : "").trim();
+    const filtered = coupons.filter((c) => !q || fuzzyScoreFields(q, [c.code, c.title, c.desc]) > 0);
+
+    if (couponEmpty) {
+      couponEmpty.hidden = filtered.length > 0;
+      couponEmpty.textContent = coupons.length
+        ? "No coupons match your search."
+        : 'No coupons added yet. Click "+ Add Coupon" to create an offer that appears at checkout.';
+    }
+
+    couponGrid.innerHTML = filtered
+      .map((c) => {
+        const isActive = c.active !== false;
+        const ruleText =
+          c.type === "percent"
+            ? `${c.value}% Off${c.max ? ` (up to ${formatPrice(c.max)})` : ""}`
+            : `Flat ${formatPrice(c.value)} Off`;
+        const minText = Number(c.min || 0) > 0 ? `Min order ${formatPrice(c.min)}` : "No minimum order";
+        return `
+      <article class="admin-card">
+        <div class="admin-card-body">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span class="admin-card-meta">${esc(c.type === "percent" ? "PERCENTAGE" : "FLAT DISCOUNT")}</span>
+            <span class="admin-stock-pill ${isActive ? "in" : "out"}">${isActive ? "Active" : "Paused"}</span>
+          </div>
+          <h3 class="admin-card-title" style="letter-spacing:.04em">${esc(c.code)}</h3>
+          ${c.title ? `<div class="admin-card-id">${esc(c.title)}</div>` : ""}
+          <div class="admin-customer-row" style="margin-top:10px;"><span>Discount</span><strong>${esc(ruleText)}</strong></div>
+          <div class="admin-customer-row"><span>Condition</span><strong>${esc(minText)}</strong></div>
+          ${c.desc ? `<p style="font-size:12.5px;color:#5a5248;margin-top:8px;line-height:1.45">${esc(c.desc)}</p>` : ""}
+          <label class="admin-cod-toggle" style="margin-top:10px;">
+            <input type="checkbox" data-coupon-toggle="${esc(c.code)}"${isActive ? " checked" : ""}>
+            <span>Show at Checkout</span>
+          </label>
+        </div>
+        <div class="admin-card-footer">
+          <button type="button" class="admin-action-btn" data-edit-coupon="${esc(c.code)}">Edit</button>
+          <button type="button" class="admin-action-btn danger" data-delete-coupon="${esc(c.code)}">Delete</button>
+        </div>
+      </article>`;
+      })
+      .join("");
+    updateKPIs();
+  }
+
+  function syncCouponTypeUI() {
+    if (!couponTypeEl) return;
+    const isPct = couponTypeEl.value === "percent";
+    if (couponValueLabel) couponValueLabel.textContent = isPct ? "Discount Percentage (%) *" : "Discount Amount (Rs.) *";
+    const valInput = document.getElementById("couponValue");
+    if (valInput) {
+      valInput.max = isPct ? "95" : "1000000";
+      valInput.placeholder = isPct ? "10" : "500";
+    }
+    if (couponMaxWrap) couponMaxWrap.hidden = !isPct;
+  }
+
+  function openCouponModal(coupon = null) {
+    if (!couponModal || !couponForm) return;
+    couponForm.reset();
+    document.getElementById("editCouponOriginalCode").value = coupon ? coupon.code : "";
+    if (couponModalTitle) couponModalTitle.textContent = coupon ? `Edit Coupon (${coupon.code})` : "Add Coupon";
+    const codeInput = document.getElementById("couponCode");
+    if (coupon) {
+      codeInput.value = coupon.code;
+      codeInput.readOnly = true;
+      document.getElementById("couponTitle").value = coupon.title || "";
+      couponTypeEl.value = coupon.type === "percent" ? "percent" : "flat";
+      document.getElementById("couponValue").value = coupon.value != null ? coupon.value : "";
+      document.getElementById("couponMin").value = coupon.min != null ? coupon.min : 0;
+      document.getElementById("couponMax").value = coupon.max != null ? coupon.max : "";
+      document.getElementById("couponDesc").value = coupon.desc || "";
+      document.getElementById("couponActive").checked = coupon.active !== false;
+    } else {
+      codeInput.readOnly = false;
+      couponTypeEl.value = "flat";
+      document.getElementById("couponMin").value = 0;
+      document.getElementById("couponMax").value = "";
+      document.getElementById("couponActive").checked = true;
+    }
+    syncCouponTypeUI();
+    couponModal.hidden = false;
+    setTimeout(() => (coupon ? document.getElementById("couponTitle") : codeInput).focus(), 30);
+  }
+
+  function closeCouponModal() {
+    if (couponModal) couponModal.hidden = true;
+  }
+
   async function loadDashboardData() {
     if (useApi) {
-      const [prodRes, custRes, ordRes, enqRes] = await Promise.all([
+      const [prodRes, custRes, ordRes, enqRes, coupRes] = await Promise.all([
         api("/api/products"),
         api("/api/customers"),
         api("/api/orders").catch(() => ({ orders: [] })),
-        api("/api/enquiries").catch(() => ({ enquiries: [] }))
+        api("/api/enquiries").catch(() => ({ enquiries: [] })),
+        api("/api/coupons/all").catch(() => ({ coupons: loadLocalCoupons() }))
       ]);
       products = prodRes.products || [];
       customers = custRes.customers || [];
       orders = ordRes.orders || [];
       enquiries = enqRes.enquiries || [];
+      coupons = Array.isArray(coupRes.coupons) ? coupRes.coupons : [];
+      saveLocalCoupons();
       modeBadge.textContent = "Live DB";
       modeBadge.classList.remove("is-local");
       modeBadge.hidden = false;
     } else {
       products = loadLocalProducts();
+      coupons = loadLocalCoupons();
       customers = loadLocalCustomers();
       orders = loadLocalOrders();
       enquiries = loadLocalEnquiries();
@@ -1110,6 +1238,7 @@
     renderLowStock();
     renderHighSelling();
     renderOrders();
+    renderCoupons();
     renderCustomers();
     renderEnquiries();
   }
@@ -1561,6 +1690,8 @@
     const hsTab = document.getElementById("tabHighSelling");
     if (hsTab) hsTab.hidden = target !== "highselling";
     document.getElementById("tabOrders").hidden = target !== "orders";
+    const coupTab = document.getElementById("tabCoupons");
+    if (coupTab) coupTab.hidden = target !== "coupons";
     document.getElementById("tabCustomers").hidden = target !== "customers";
     const enqTab = document.getElementById("tabEnquiries");
     if (enqTab) enqTab.hidden = target !== "enquiries";
@@ -1584,6 +1715,141 @@
   customerSearch.addEventListener("input", renderCustomers);
   if (enquirySearch) enquirySearch.addEventListener("input", renderEnquiries);
   if (enquiryStatusFilter) enquiryStatusFilter.addEventListener("change", renderEnquiries);
+  if (couponSearch) couponSearch.addEventListener("input", renderCoupons);
+  if (addCouponBtn) addCouponBtn.addEventListener("click", () => openCouponModal(null));
+  if (couponTypeEl) couponTypeEl.addEventListener("change", syncCouponTypeUI);
+  document.querySelectorAll("[data-close-coupon-modal]").forEach((el) => {
+    el.addEventListener("click", closeCouponModal);
+  });
+
+  if (couponForm) {
+    couponForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const origCode = document.getElementById("editCouponOriginalCode").value.trim().toUpperCase();
+      const code = document.getElementById("couponCode").value.trim().toUpperCase().replace(/\s+/g, "");
+      const type = couponTypeEl.value === "percent" ? "percent" : "flat";
+      const value = Number(document.getElementById("couponValue").value);
+      const min = Math.max(0, Number(document.getElementById("couponMin").value) || 0);
+      const rawMax = document.getElementById("couponMax").value.trim();
+      const max = type === "percent" && rawMax !== "" && Number(rawMax) > 0 ? Number(rawMax) : null;
+      const titleInput = document.getElementById("couponTitle").value.trim();
+      const desc = document.getElementById("couponDesc").value.trim();
+      const active = document.getElementById("couponActive").checked;
+
+      if (!/^[A-Z0-9_-]{3,32}$/.test(code)) {
+        showToast("Coupon code must be 3 to 32 letters or numbers");
+        return;
+      }
+      if (!Number.isFinite(value) || value < 1) {
+        showToast("Enter a valid discount value");
+        return;
+      }
+      if (type === "percent" && value > 95) {
+        showToast("Percentage discount cannot exceed 95%");
+        return;
+      }
+
+      const payload = {
+        code,
+        title: titleInput || (type === "percent" ? `${value}% Off` : `Flat Rs. ${value.toLocaleString("en-IN")} Off`),
+        desc,
+        type,
+        value: Math.round(value),
+        min: Math.round(min),
+        max: max != null ? Math.round(max) : null,
+        active
+      };
+
+      try {
+        if (useApi) {
+          if (origCode) {
+            const { coupon } = await api(`/api/coupons/${encodeURIComponent(origCode)}`, {
+              method: "PUT",
+              body: JSON.stringify(payload)
+            });
+            coupons = coupons.map((c) => (c.code === origCode ? coupon : c));
+          } else {
+            const { coupon } = await api("/api/coupons", {
+              method: "POST",
+              body: JSON.stringify(payload)
+            });
+            coupons.unshift(coupon);
+          }
+          saveLocalCoupons();
+        } else {
+          if (origCode) {
+            coupons = coupons.map((c) => (c.code === origCode ? payload : c));
+          } else {
+            if (coupons.some((c) => c.code === code)) {
+              throw new Error("A coupon with this code already exists");
+            }
+            coupons.unshift(payload);
+          }
+          saveLocalCoupons();
+        }
+        renderCoupons();
+        closeCouponModal();
+        showToast(origCode ? `Coupon ${code} updated` : `Coupon ${code} added to checkout`);
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+  }
+
+  if (couponGrid) {
+    couponGrid.addEventListener("click", async (e) => {
+      const editBtn = e.target.closest("[data-edit-coupon]");
+      if (editBtn) {
+        const code = editBtn.getAttribute("data-edit-coupon");
+        const found = coupons.find((c) => c.code === code);
+        if (found) openCouponModal(found);
+        return;
+      }
+      const delBtn = e.target.closest("[data-delete-coupon]");
+      if (delBtn) {
+        const code = delBtn.getAttribute("data-delete-coupon");
+        if (!window.confirm(`Delete coupon ${code}? Customers will no longer be able to use it.`)) return;
+        try {
+          if (useApi) {
+            await api(`/api/coupons/${encodeURIComponent(code)}`, { method: "DELETE" });
+          }
+          coupons = coupons.filter((c) => c.code !== code);
+          saveLocalCoupons();
+          renderCoupons();
+          showToast(`Coupon ${code} deleted`);
+        } catch (err) {
+          showToast(err.message);
+        }
+      }
+    });
+
+    couponGrid.addEventListener("change", async (e) => {
+      const chk = e.target.closest("[data-coupon-toggle]");
+      if (!chk) return;
+      const code = chk.getAttribute("data-coupon-toggle");
+      const item = coupons.find((c) => c.code === code);
+      if (!item) return;
+      const nextActive = Boolean(chk.checked);
+      const prev = item.active;
+      try {
+        item.active = nextActive;
+        if (useApi) {
+          const { coupon } = await api(`/api/coupons/${encodeURIComponent(code)}`, {
+            method: "PUT",
+            body: JSON.stringify({ ...item, active: nextActive })
+          });
+          Object.assign(item, coupon);
+        }
+        saveLocalCoupons();
+        renderCoupons();
+        showToast(nextActive ? `Coupon ${code} is now live at checkout` : `Coupon ${code} paused`);
+      } catch (err) {
+        item.active = prev;
+        chk.checked = prev !== false;
+        showToast(err.message);
+      }
+    });
+  }
 
   async function handleStockButtonClick(e) {
     const incBtn = e.target.closest("[data-stock-inc]");
@@ -1699,6 +1965,7 @@
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       if (!productModal.hidden) closeProductModal();
+      if (couponModal && !couponModal.hidden) closeCouponModal();
       if (!deleteModal.hidden) closeDeleteModal();
     }
   });

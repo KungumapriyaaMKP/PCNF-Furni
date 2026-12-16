@@ -4,15 +4,9 @@ const { z } = require("zod");
 const { supabase } = require("./db");
 const { requireAuth, requireAdmin, optionalAuth } = require("./auth");
 const { invalidateProductCache } = require("./ssr");
+const { loadActiveCoupons } = require("./coupons");
 
 const router = express.Router();
-
-const COUPONS = [
-  { code: "WELCOME1947", title: "Flat Rs. 1,500 Off", type: "flat", value: 1500, min: 15000 },
-  { code: "INTERIO10", title: "10% Showroom Privilege", type: "percent", value: 10, max: 5000, min: 25000 },
-  { code: "FESTIVE500", title: "Flat Rs. 500 Off", type: "flat", value: 500, min: 3000 },
-  { code: "HERITAGE79", title: "79th Year Anniversary Offer", type: "flat", value: 3000, min: 40000 }
-];
 
 const ORDER_STATUSES = ["Confirmed", "Packed", "Out for Delivery", "Delivered", "Cancelled"];
 
@@ -24,17 +18,18 @@ const orderLimiter = rateLimit({
   message: { error: "Too many order requests. Please wait a few minutes and try again." }
 });
 
-function evaluateCoupon(code, subtotal) {
+async function evaluateCoupon(code, subtotal) {
   const clean = String(code || "").trim().toUpperCase();
   if (!clean) return { valid: false, code: "", discount: 0, msg: "" };
-  const c = COUPONS.find((x) => x.code === clean);
+  const activeCoupons = await loadActiveCoupons();
+  const c = activeCoupons.find((x) => x.code === clean);
   if (!c) return { valid: false, code: "", discount: 0, msg: "Coupon code not recognised." };
-  if (subtotal < c.min) {
+  if (subtotal < (c.min || 0)) {
     return {
       valid: false,
       code: "",
       discount: 0,
-      msg: `Minimum order of Rs. ${c.min.toLocaleString("en-IN")} required for ${c.code}.`
+      msg: `Minimum order of Rs. ${Number(c.min).toLocaleString("en-IN")} required for ${c.code}.`
     };
   }
   let discount = c.type === "percent" ? Math.round((subtotal * c.value) / 100) : c.value;
@@ -132,7 +127,7 @@ router.post("/validate-coupon", async (req, res) => {
         subtotal = items.reduce((s, it) => s + (priceMap.get(it.id) || 0) * Math.max(1, Number(it.qty) || 1), 0);
       }
     }
-    const result = evaluateCoupon(code, subtotal);
+    const result = await evaluateCoupon(code, subtotal);
     return res.json({ ...result, subtotal, total: Math.max(0, subtotal - result.discount) });
   } catch (err) {
     console.error("POST /api/orders/validate-coupon error:", err.message);
@@ -200,7 +195,7 @@ router.post("/", orderLimiter, optionalAuth, async (req, res) => {
       });
     }
 
-    const couponRes = evaluateCoupon(coupon, subtotal);
+    const couponRes = await evaluateCoupon(coupon, subtotal);
     const discount = couponRes.valid ? couponRes.discount : 0;
     const total = Math.max(1, subtotal - discount);
     const gstAmount = Math.round(total - total / 1.18);

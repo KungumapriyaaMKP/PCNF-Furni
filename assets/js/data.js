@@ -1060,9 +1060,4 @@ window.TESTIMONIALS = [
   { quote: "Budget friendly shop with a wide variety of items and reasonable pricing.", name: "Latha Ram", meta: "Google Review . 6 years ago" }
 ];
 
-window.COUPONS = [
-  { code: "WELCOME1947", title: "Flat Rs. 1,500 Off", desc: "Valid on Sleepwell mattresses and furniture orders above Rs. 15,000.", type: "flat", value: 1500, min: 15000 },
-  { code: "INTERIO10", title: "10% Showroom Privilege", desc: "10% off on orders above Rs. 25,000, up to Rs. 5,000 instant savings.", type: "percent", value: 10, max: 5000, min: 25000 },
-  { code: "FESTIVE500", title: "Flat Rs. 500 Off", desc: "Valid on sleep essentials, pillows, bedding and travel orders above Rs. 3,000.", type: "flat", value: 500, min: 3000 },
-  { code: "HERITAGE79", title: "79th Year Anniversary Offer", desc: "Flat Rs. 3,000 off on complete bedroom or living orders above Rs. 40,000.", type: "flat", value: 3000, min: 40000 }
-];
+window.COUPONS = [];

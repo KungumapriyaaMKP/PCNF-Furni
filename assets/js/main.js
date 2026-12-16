@@ -1163,7 +1163,51 @@
     body.classList.add("is-locked");
   }
 
-  const COUPONS = window.COUPONS || [];
+  const COUPONS = [];
+  function setActiveCoupons(list) {
+    const clean = Array.isArray(list)
+      ? list
+          .filter(c => c && c.code && c.active !== false && Number(c.value) > 0)
+          .map(c => ({
+            code: String(c.code).trim().toUpperCase(),
+            title: String(c.title || ""),
+            desc: String(c.desc || ""),
+            type: c.type === "percent" ? "percent" : "flat",
+            value: Number(c.value) || 0,
+            min: Number(c.min) || 0,
+            max: c.max != null && Number(c.max) > 0 ? Number(c.max) : null,
+            active: true
+          }))
+      : [];
+    COUPONS.splice(0, COUPONS.length, ...clean);
+    window.COUPONS = COUPONS;
+    window.dispatchEvent(new CustomEvent("pcn-coupons-change"));
+  }
+  (function loadInitialCoupons() {
+    try {
+      const saved = JSON.parse(localStorage.getItem("pcn-admin-coupons") || "null");
+      if (Array.isArray(saved)) {
+        setActiveCoupons(saved);
+        return;
+      }
+    } catch (_) {}
+    setActiveCoupons(window.COUPONS || []);
+  })();
+  window.addEventListener("storage", e => {
+    if (e.key === "pcn-admin-coupons") {
+      try { setActiveCoupons(JSON.parse(e.newValue || "[]")); } catch (_) {}
+    }
+  });
+  if (/^https?:$/i.test(location.protocol)) {
+    fetch("/api/coupons", { credentials: "same-origin" })
+      .then(r => (r.ok && (r.headers.get("content-type") || "").includes("application/json") ? r.json() : null))
+      .then(d => {
+        if (d && Array.isArray(d.coupons)) {
+          setActiveCoupons(d.coupons);
+        }
+      })
+      .catch(() => {});
+  }
   let activeCouponCode = "";
 
   const Recent = {
@@ -3437,9 +3481,24 @@
       return { sum, discount: disc, total, coupon: res.valid ? res.code : "" };
     };
 
-    if (chipsWrap && COUPONS.length) {
-      chipsWrap.innerHTML = COUPONS.map(c => `<button type="button" data-cp-chip="${c.code}">${c.code}</button>`).join("");
-    }
+    const couponBox = $("[data-cp-coupon-box]", root);
+    const renderCouponBox = () => {
+      if (couponBox) couponBox.hidden = COUPONS.length === 0;
+      if (chipsWrap) {
+        chipsWrap.innerHTML = COUPONS.length
+          ? COUPONS.map(c => `<button type="button" data-cp-chip="${esc(c.code)}" title="${esc(c.title || c.code)}">${esc(c.code)}</button>`).join("")
+          : "";
+      }
+      if (!COUPONS.length && couponCode) {
+        couponCode = "";
+        if (couponInput) couponInput.value = "";
+      }
+    };
+    renderCouponBox();
+    window.addEventListener("pcn-coupons-change", () => {
+      renderCouponBox();
+      syncTotals();
+    });
     if (couponInput && couponCode) couponInput.value = couponCode;
 
     document.addEventListener("click", e => {
