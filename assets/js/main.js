@@ -3322,8 +3322,16 @@
       return ok;
     };
 
+    let pendingStep2 = false;
+
     const goToStep = step => {
       if (step === 2) {
+        if (!Account.user) {
+          pendingStep2 = true;
+          toast("Please sign in to proceed to payment");
+          openAuthModal("login");
+          return;
+        }
         if (!validateStep1()) return;
         const d = Object.fromEntries(new FormData(form).entries());
         const addr = d.deliveryMode.startsWith("Showroom Pickup")
@@ -3347,20 +3355,30 @@
 
     const prefillBtn = $("[data-co-patron-btn]", root);
     const prefillLabel = $("[data-co-patron-label]", root);
+    const authBanner = $("[data-co-auth-banner]", root);
     const prefillUser = () => {
       if (prefillBtn && prefillLabel) {
         prefillBtn.classList.toggle("is-signed", !!Account.user);
         prefillLabel.textContent = Account.user
           ? `Signed in as ${Account.user.name.split(" ")[0]}`
-          : "Sign in to auto fill";
+          : "Sign in to continue";
       }
-      if (!Account.user || !form) return;
+      if (authBanner) authBanner.hidden = !!Account.user;
+      if (!Account.user) {
+        if (sec2 && !sec2.hidden) goToStep(1);
+        return;
+      }
+      if (!form) return;
       if (!form.name.value) form.name.value = Account.user.name || "";
       if (!form.phone.value) form.phone.value = Account.user.phone || "";
       if (!form.email.value) form.email.value = Account.user.email || "";
       if (!form.address.value && Account.user.address) form.address.value = Account.user.address;
       if (Account.user.city) form.city.value = Account.user.city;
       if (Account.user.pin) form.pin.value = Account.user.pin;
+      if (pendingStep2) {
+        pendingStep2 = false;
+        if (validateStep1()) goToStep(2);
+      }
     };
 
     const getPaymentMethod = () => {
@@ -3613,6 +3631,13 @@
     form.addEventListener("submit", async e => {
       e.preventDefault();
       setCoErr("");
+      if (!Account.user) {
+        pendingStep2 = true;
+        setCoErr("Please sign in to complete your payment.");
+        toast("Please sign in to make payment");
+        openAuthModal("login");
+        return;
+      }
       if (!validateStep1()) { goToStep(1); return; }
 
       const method = getPaymentMethod();
@@ -3691,6 +3716,14 @@
           if (!res.ok) {
             submitBtn.disabled = false;
             syncTotals();
+            if (res.status === 401) {
+              Account.save(null);
+              pendingStep2 = true;
+              setCoErr("Please sign in to complete your payment.");
+              toast("Please sign in to make payment");
+              openAuthModal("login");
+              return;
+            }
             setCoErr(payload.error || "Unable to complete order. Please check your details.");
             return;
           }

@@ -36,7 +36,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600;700&display=swap">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="assets/css/style.css?v=70">
+  <link rel="stylesheet" href="assets/css/style.css?v=71">
   <script type="application/ld+json" data-breadcrumb-schema>
   {
     "@context": "https://schema.org",
@@ -126,8 +126,19 @@
                   </div>
                   <button class="co-patron-btn" type="button" data-open-profile data-co-patron-btn>
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="15" height="15"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
-                    <span data-co-patron-label>Sign in to auto fill</span>
+                    <span data-co-patron-label>Sign in to continue</span>
                   </button>
+                </div>
+
+                <div class="co-auth-banner" data-co-auth-banner>
+                  <div class="co-auth-banner-copy">
+                    <strong>Sign in required to make payment</strong>
+                    <span>Log in or create an account to proceed to payment and save your order history.</span>
+                  </div>
+                  <div class="co-auth-banner-actions">
+                    <button type="button" class="co-auth-btn-solid" data-pf-open-auth="login">Log In</button>
+                    <button type="button" class="co-auth-btn-ghost" data-pf-open-auth="signup">Sign Up</button>
+                  </div>
                 </div>
 
                 <div class="co-fulfil-row" role="radiogroup" aria-label="Delivery mode">
@@ -410,6 +421,6 @@
   </main>
 
   <script src="assets/js/data.js?v=69" defer></script>
-  <script src="assets/js/main.js?v=77" defer></script>
+  <script src="assets/js/main.js?v=78" defer></script>
 </body>
 </html>

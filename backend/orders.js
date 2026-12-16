@@ -135,8 +135,8 @@ router.post("/validate-coupon", async (req, res) => {
   }
 });
 
-// Public / Authenticated: place order with authoritative DB pricing and stock check
-router.post("/", orderLimiter, optionalAuth, async (req, res) => {
+// Authenticated only: place order / complete payment with authoritative DB pricing and stock check
+router.post("/", orderLimiter, requireAuth, async (req, res) => {
   const parsed = createOrderSchema.safeParse(req.body);
   if (!parsed.success) {
     return res.status(400).json({ error: parsed.error.issues[0].message });
