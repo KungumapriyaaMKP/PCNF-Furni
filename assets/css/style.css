@@ -1912,7 +1912,7 @@ h1, h2, h3, h4, h5, p, figure, blockquote { margin: 0; }
 }
 .co-num { font-variant-numeric: tabular-nums; font-weight: 500; color: var(--ink); }
 .co-total-row.is-discount .co-num { color: #2f6b48; }
-.co-complimentary { color: var(--brass-3); font-weight: 600; font-size: 12px; letter-spacing: .04em; }
+.co-complimentary, .co-delivery-charge { color: var(--brass-3); font-weight: 600; font-size: 12px; letter-spacing: .02em; text-align: right; }
 
 /* Dark Obsidian Total Footer */
 .co-summary-grand {

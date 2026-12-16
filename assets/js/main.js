@@ -382,7 +382,7 @@
         <div class="drawer-body" data-cart-body></div>
         <div class="drawer-foot" data-cart-foot>
           <div class="drawer-total"><span>Subtotal</span><strong data-cart-total>\u20B90</strong></div>
-          <p>Complimentary showroom delivery and setup across Thoothukudi.</p>
+          <p>Delivery and installation charges are separate and charged at delivery.</p>
           <button class="btn solid block" type="button" data-open-checkout>Proceed to Checkout ${ICON.arrow}</button>
           <a class="btn block" data-send-cart href="#" target="_blank" rel="noopener">Order via WhatsApp</a>
         </div>
@@ -1390,7 +1390,7 @@
           </div>
           <div class="order-items">${rows}</div>
           <div class="order-foot">
-            <span>${o.coupon ? `Coupon ${o.coupon} applied` : "Complimentary showroom delivery"}</span>
+            <span>${o.coupon ? `Coupon ${o.coupon} applied` : "Delivery &amp; installation charged separately at delivery"}</span>
             <div style="display:flex;align-items:center;gap:12px">
               <b>Total: ${fmtPrice(o.total)}</b>
               <a class="mini-btn" href="checkout.html?order=${encodeURIComponent(o.orderId)}">Invoice &amp; Receipt</a>
@@ -2807,7 +2807,7 @@
               <p class="rp-dash" aria-hidden="true">${dashes}</p>
               <p class="rp-row rp-muted"><span>Subtotal</span><span class="rp-num">&#8377;${money(subtotal)}</span></p>
               ${discount > 0 ? `<p class="rp-row rp-muted"><span>Coupon (${esc(coupon)})</span><span class="rp-num">-&#8377;${money(discount)}</span></p>` : ""}
-              <p class="rp-row rp-muted"><span>Delivery</span><span>Complimentary</span></p>
+              <p class="rp-row rp-muted"><span>Delivery &amp; Setup</span><span>Charged at delivery</span></p>
               <p class="rp-row rp-muted"><span>Payment</span><span class="rp-row-name" style="max-width:130px;text-align:right">${esc(payment)}</span></p>
               <p class="rp-total"><span>Total</span><span class="rp-num">&#8377;${money(total)}</span></p>
               <div class="rp-barcode" aria-hidden="true">${barsHtml}</div>
