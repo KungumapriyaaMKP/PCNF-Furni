@@ -57,6 +57,7 @@
   };
   window.ICON = ICON;
   const fmtPrice = n => "\u20B9" + Number(n || 0).toLocaleString("en-IN");
+  const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   const NAV = [
     { href: "index.html", label: "Home", id: "home" },
@@ -2174,10 +2175,34 @@
     const params = new URLSearchParams(location.search);
     let state = { cat: params.get("cat") || "all", brand: params.get("brand") || "all", q: (params.get("q") || "").trim(), sort: "featured" };
     const chips = $("[data-cat-chips]");
+    const brandSel = $("[data-brand-select]");
+    const activeCats = CATEGORIES.filter(c => c.id === state.cat || PRODUCTS.some(p => p.category === c.id));
     chips.innerHTML = [`<button class="chip" type="button" data-cat="all">All</button>`]
-      .concat(CATEGORIES.map(c => `<button class="chip" type="button" data-cat="${c.id}">${c.label}</button>`)).join("");
+      .concat(activeCats.map(c => `<button class="chip" type="button" data-cat="${c.id}">${c.label}</button>`)).join("");
+
+    const syncBrandOptions = () => {
+      if (!brandSel) return;
+      const pool = state.cat === "all" ? PRODUCTS : PRODUCTS.filter(p => p.category === state.cat);
+      const brands = [];
+      pool.forEach(p => {
+        const b = String(p.brand || "").trim();
+        if (b && !brands.includes(b)) brands.push(b);
+      });
+      if (state.brand !== "all" && !brands.includes(state.brand)) {
+        state.brand = "all";
+        const u = new URL(location.href);
+        if (u.searchParams.has("brand")) {
+          u.searchParams.delete("brand");
+          history.replaceState(null, "", u);
+        }
+      }
+      brandSel.innerHTML = `<option value="all">All brands</option>` +
+        brands.map(b => `<option value="${esc(b)}">${esc(b)}</option>`).join("");
+      brandSel.value = state.brand;
+    };
 
     const draw = () => {
+      syncBrandOptions();
       let list = PRODUCTS.slice();
       if (state.cat !== "all") list = list.filter(p => p.category === state.cat);
       if (state.brand !== "all") list = list.filter(p => p.brand === state.brand);
@@ -2217,8 +2242,10 @@
       history.replaceState(null, "", u);
       draw();
     });
-    const brandSel = $("[data-brand-select]");
-    if (brandSel) { brandSel.value = state.brand; brandSel.addEventListener("change", () => { state.brand = brandSel.value; draw(); }); }
+    if (brandSel) {
+      syncBrandOptions();
+      brandSel.addEventListener("change", () => { state.brand = brandSel.value; draw(); });
+    }
     $("[data-sort]").addEventListener("change", e => { state.sort = e.target.value; draw(); });
     let deb;
     const searchEl = $("[data-search]");
@@ -2228,6 +2255,7 @@
     }
     if (grid.dataset.ssr === "1" && grid.children.length) {
       delete grid.dataset.ssr;
+      syncBrandOptions();
       $$(".chip", chips).forEach(c => c.classList.toggle("is-active", c.dataset.cat === state.cat));
       Cart.render();
       Wishlist.render();

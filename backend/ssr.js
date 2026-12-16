@@ -479,12 +479,13 @@ async function renderPage(req, res, fileName) {
         filtered = filtered.filter((p) => `${p.name} ${p.brand} ${p.summary || ""}`.toLowerCase().includes(low));
       }
 
-      // Render category chips server-side
+      // Render category chips server-side (only categories with live products or the active category)
+      const visibleCats = CATEGORIES.filter((c) => c.id === cat || products.some((p) => p.category === c.id));
       const chipsHtml = [
         `<button class="chip${cat === "all" ? " is-active" : ""}" type="button" data-cat="all">All</button>`
       ]
         .concat(
-          CATEGORIES.map(
+          visibleCats.map(
             (c) => `<button class="chip${cat === c.id ? " is-active" : ""}" type="button" data-cat="${esc(c.id)}">${esc(c.label)}</button>`
           )
         )
@@ -493,6 +494,21 @@ async function renderPage(req, res, fileName) {
       html = html.replace(
         '<div class="filter-bar" data-cat-chips role="tablist" aria-label="Filter by category"></div>',
         `<div class="filter-bar" data-cat-chips role="tablist" aria-label="Filter by category">${chipsHtml}</div>`
+      );
+
+      // Render category-filtered brand options server-side
+      const catPool = cat && cat !== "all" ? products.filter((p) => p.category === cat) : products;
+      const catBrands = [];
+      catPool.forEach((p) => {
+        const b = String(p.brand || "").trim();
+        if (b && !catBrands.includes(b)) catBrands.push(b);
+      });
+      const brandOptsHtml =
+        `<option value="all">All brands</option>` +
+        catBrands.map((b) => `<option value="${esc(b)}"${brand === b ? " selected" : ""}>${esc(b)}</option>`).join("");
+      html = html.replace(
+        /<select id="brand" data-brand-select>[\s\S]*?<\/select>/,
+        `<select id="brand" data-brand-select>${brandOptsHtml}</select>`
       );
 
       const gridHtml = filtered.length
