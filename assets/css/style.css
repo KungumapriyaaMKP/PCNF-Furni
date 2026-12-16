@@ -253,7 +253,7 @@ h1, h2, h3, h4, h5, p, figure, blockquote { margin: 0; }
   box-shadow: 0 2px 14px rgba(15, 12, 10, .06);
   height: 70px;
 }
-.site-header.is-hidden { transform: translateY(-100%); }
+.site-header.is-hidden { transform: none; }
 .header-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 
 .brand { display: inline-flex; align-items: center; gap: 14px; line-height: 1; }

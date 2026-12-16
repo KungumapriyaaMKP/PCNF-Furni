@@ -672,13 +672,12 @@
   function headerBehaviour() {
     const h = $("#siteHeader");
     const toTop = $(".float-btn.to-top");
-    let last = 0, ticking = false;
+    let ticking = false;
     const onScroll = () => {
       const y = window.scrollY;
       h.classList.toggle("is-scrolled", y > 40);
-      if (!body.classList.contains("menu-open")) h.classList.toggle("is-hidden", y > last && y > 500);
+      h.classList.remove("is-hidden");
       toTop.classList.toggle("is-visible", y > 900);
-      last = y;
       ticking = false;
     };
     window.addEventListener("scroll", () => {
