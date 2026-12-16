@@ -550,6 +550,59 @@
   gap: 2px;
 }
 
+.admin-cod-toggle {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid rgba(21, 18, 15, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+  cursor: pointer;
+  user-select: none;
+}
+.admin-cod-toggle input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--brass-3);
+  cursor: pointer;
+  flex: none;
+}
+
+.admin-check-field {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid rgba(21, 18, 15, 0.14);
+  border-radius: 10px;
+  background: #fcfaf6;
+  cursor: pointer;
+}
+.admin-check-field input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: var(--brass-3);
+  cursor: pointer;
+  flex: none;
+}
+.admin-check-field strong {
+  display: block;
+  font-size: 13px;
+  color: var(--ink);
+}
+.admin-check-field small {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
 .admin-card-body {
   padding: 16px;
   display: flex;

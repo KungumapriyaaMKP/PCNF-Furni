@@ -14,8 +14,8 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600;700&display=swap">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="assets/css/style.css?v=65">
-  <link rel="stylesheet" href="assets/css/admin.css?v=66">
+  <link rel="stylesheet" href="assets/css/style.css?v=67">
+  <link rel="stylesheet" href="assets/css/admin.css?v=67">
 </head>
 <body class="admin-body" data-page="admin">
 
@@ -303,6 +303,14 @@
           <textarea id="prodSummary" rows="3" required placeholder="Short product description..."></textarea>
         </div>
 
+        <label class="admin-check-field" for="prodCodEnabled">
+          <input type="checkbox" id="prodCodEnabled">
+          <span>
+            <strong>Allow Pay on Delivery (COD)</strong>
+            <small>When checked, customers can choose Pay on Delivery at checkout for this product.</small>
+          </span>
+        </label>
+
         <div class="admin-modal-footer">
           <button type="button" class="btn btn-ghost" data-close-modal>Cancel</button>
           <button type="submit" class="btn btn-primary" id="saveProductBtn">Save Product</button>
@@ -332,6 +340,6 @@
   <div id="adminToast" class="admin-toast" role="status" aria-live="polite"></div>
 
   <script src="assets/js/data.js?v=65" defer></script>
-  <script src="assets/js/admin.js?v=67" defer></script>
+  <script src="assets/js/admin.js?v=68" defer></script>
 </body>
 </html>

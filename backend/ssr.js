@@ -94,8 +94,13 @@ async function getLiveProducts() {
       .order("featured", { ascending: true, nullsFirst: false })
       .order("created_at", { ascending: false });
     if (!error && Array.isArray(data) && data.length) {
-      productsCache = { items: data, expiresAt: now + CACHE_TTL_MS };
-      return data;
+      const normalized = data.map((row) => {
+        const specs = row.specs && typeof row.specs === "object" ? row.specs : {};
+        const codEnabled = typeof row.cod_enabled === "boolean" ? row.cod_enabled : Boolean(specs.cod_enabled);
+        return { ...row, cod_enabled: codEnabled };
+      });
+      productsCache = { items: normalized, expiresAt: now + CACHE_TTL_MS };
+      return normalized;
     }
   } catch (_) {}
   return getFallbackProducts();

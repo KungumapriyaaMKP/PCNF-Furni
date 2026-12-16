@@ -205,11 +205,14 @@
   function loadLocalProducts() {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_PRODUCTS) || "null");
-      if (Array.isArray(saved) && saved.length) return saved;
+      if (Array.isArray(saved) && saved.length) {
+        return saved.map((p) => ({ ...p, cod_enabled: Boolean(p.cod_enabled) }));
+      }
     } catch (_) {}
     return (window.PRODUCTS || []).map((p, idx) => ({
       ...p,
-      stock: p.stock != null ? p.stock : (idx % 6 === 0 ? 4 : 12)
+      stock: p.stock != null ? p.stock : (idx % 6 === 0 ? 4 : 12),
+      cod_enabled: Boolean(p.cod_enabled)
     }));
   }
 
@@ -392,7 +395,7 @@
         (p) => `
       <article class="admin-card">
         <div class="admin-card-media">
-          <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">
+          <img src="${esc(normalizeProductImage(p.image))}" alt="${esc(p.name)}" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">
           ${p.badge ? `<span class="admin-card-badge">${esc(p.badge)}</span>` : ""}
           ${p.featured ? `<span class="admin-card-featured">#${esc(p.featured)}</span>` : ""}
         </div>
@@ -401,6 +404,10 @@
           <h3 class="admin-card-title">${esc(p.name)}</h3>
           <div class="admin-card-id">${esc(p.id)}</div>
           <div class="admin-card-price">${formatPrice(p.price)}</div>
+          <label class="admin-cod-toggle">
+            <input type="checkbox" data-cod-toggle="${esc(p.id)}"${p.cod_enabled ? " checked" : ""}>
+            <span>Pay on Delivery (COD)</span>
+          </label>
         </div>
         <div class="admin-card-footer">
           <button type="button" class="admin-action-btn" data-edit="${esc(p.id)}">Edit</button>
@@ -789,8 +796,12 @@
       document.getElementById("prodStock").value = product.stock != null ? product.stock : 10;
       document.getElementById("prodSizes").value = Array.isArray(product.sizes) ? product.sizes.join(", ") : "";
       document.getElementById("prodSummary").value = product.summary || "";
+      const codEl = document.getElementById("prodCodEnabled");
+      if (codEl) codEl.checked = Boolean(product.cod_enabled);
       syncImagePreview(product.image || "");
     } else {
+      const codEl = document.getElementById("prodCodEnabled");
+      if (codEl) codEl.checked = false;
       syncImagePreview("");
     }
 
@@ -964,11 +975,40 @@
     }
   });
 
+  productGrid.addEventListener("change", async (e) => {
+    const codCb = e.target.closest("[data-cod-toggle]");
+    if (!codCb) return;
+    const id = codCb.getAttribute("data-cod-toggle");
+    const item = products.find((p) => p.id === id);
+    if (!item) return;
+    const nextVal = Boolean(codCb.checked);
+    codCb.disabled = true;
+    try {
+      if (useApi) {
+        const { product } = await api(`/api/products/${encodeURIComponent(id)}/cod`, {
+          method: "PATCH",
+          body: JSON.stringify({ cod_enabled: nextVal })
+        });
+        item.cod_enabled = Boolean(product && product.cod_enabled);
+      } else {
+        item.cod_enabled = nextVal;
+        saveLocalProducts();
+      }
+      showToast(`${item.name}: Pay on Delivery ${item.cod_enabled ? "enabled" : "disabled"}`);
+    } catch (err) {
+      codCb.checked = !nextVal;
+      showToast(err.message);
+    } finally {
+      codCb.disabled = false;
+    }
+  });
+
   productForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     const originalId = document.getElementById("editOriginalId").value;
     const sizesRaw = document.getElementById("prodSizes").value;
     const featuredRaw = document.getElementById("prodFeatured").value;
+    const codEl = document.getElementById("prodCodEnabled");
 
     const payload = {
       id: document.getElementById("prodId").value.trim(),
@@ -981,7 +1021,8 @@
       featured: featuredRaw ? Number(featuredRaw) : null,
       stock: Number(document.getElementById("prodStock").value) || 0,
       sizes: sizesRaw ? sizesRaw.split(",").map((s) => s.trim()).filter(Boolean) : [],
-      summary: document.getElementById("prodSummary").value.trim()
+      summary: document.getElementById("prodSummary").value.trim(),
+      cod_enabled: Boolean(codEl && codEl.checked)
     };
 
     try {

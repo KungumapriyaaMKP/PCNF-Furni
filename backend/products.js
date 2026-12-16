@@ -127,7 +127,8 @@ const productSchema = z
     featured: z.number().int().min(1).max(99).nullable().optional(),
     sizes: z.array(z.string().trim().max(60)).max(20).default([]),
     summary: z.string().trim().max(1000).default(""),
-    stock: z.number().int().min(0).max(10000).default(10)
+    stock: z.number().int().min(0).max(10000).default(10),
+    cod_enabled: z.boolean().optional().default(false)
   })
   .strict();
 
@@ -136,6 +137,24 @@ const stockSchema = z
     stock: z.number().int().min(0, "Stock cannot be negative").max(10000)
   })
   .strict();
+
+const codSchema = z
+  .object({
+    cod_enabled: z.boolean()
+  })
+  .strict();
+
+function normalizeProductRow(row) {
+  if (!row) return row;
+  const specs = row.specs && typeof row.specs === "object" ? row.specs : {};
+  const codEnabled = typeof row.cod_enabled === "boolean" ? row.cod_enabled : Boolean(specs.cod_enabled);
+  return { ...row, cod_enabled: codEnabled };
+}
+
+function isMissingCodColumn(err) {
+  const msg = String((err && (err.message || err.details || err.hint)) || "").toLowerCase();
+  return msg.includes("cod_enabled");
+}
 
 // Public: list products (strict query allowlists prevent injection/WAF abuse)
 router.get("/", async (req, res) => {
@@ -159,7 +178,7 @@ router.get("/", async (req, res) => {
 
     const { data, error } = await query;
     if (error) throw error;
-    return res.json({ products: data || [] });
+    return res.json({ products: (data || []).map(normalizeProductRow) });
   } catch (err) {
     console.error("GET /api/products error:", err.message);
     return res.status(500).json({ error: "Failed to load products" });
@@ -174,11 +193,22 @@ router.post("/", requireAdmin, async (req, res) => {
   }
 
   try {
-    const { data, error } = await supabase
+    let { data, error } = await supabase
       .from("products")
       .insert(parsed.data)
       .select("*")
       .single();
+
+    if (error && isMissingCodColumn(error)) {
+      const { cod_enabled, ...rest } = parsed.data;
+      const fallback = await supabase
+        .from("products")
+        .insert({ ...rest, specs: { cod_enabled: Boolean(cod_enabled) } })
+        .select("*")
+        .single();
+      data = fallback.data;
+      error = fallback.error;
+    }
 
     if (error) {
       if (error.code === "23505") {
@@ -187,7 +217,7 @@ router.post("/", requireAdmin, async (req, res) => {
       throw error;
     }
     invalidateProductCache();
-    return res.status(201).json({ product: data });
+    return res.status(201).json({ product: normalizeProductRow(data) });
   } catch (err) {
     console.error("POST /api/products error:", err.message);
     return res.status(500).json({ error: "Failed to create product" });
@@ -202,20 +232,88 @@ router.put("/:id", requireAdmin, async (req, res) => {
   }
 
   try {
-    const { data, error } = await supabase
+    let { data, error } = await supabase
       .from("products")
       .update({ ...parsed.data, updated_at: new Date().toISOString() })
       .eq("id", req.params.id)
       .select("*")
       .maybeSingle();
 
+    if (error && isMissingCodColumn(error)) {
+      const { cod_enabled, ...rest } = parsed.data;
+      const { data: existing } = await supabase
+        .from("products")
+        .select("specs")
+        .eq("id", req.params.id)
+        .maybeSingle();
+      const nextSpecs = {
+        ...(existing && existing.specs && typeof existing.specs === "object" ? existing.specs : {}),
+        ...(typeof cod_enabled === "boolean" ? { cod_enabled } : {})
+      };
+      const fallback = await supabase
+        .from("products")
+        .update({ ...rest, specs: nextSpecs, updated_at: new Date().toISOString() })
+        .eq("id", req.params.id)
+        .select("*")
+        .maybeSingle();
+      data = fallback.data;
+      error = fallback.error;
+    }
+
     if (error) throw error;
     if (!data) return res.status(404).json({ error: "Product not found" });
     invalidateProductCache();
-    return res.json({ product: data });
+    return res.json({ product: normalizeProductRow(data) });
   } catch (err) {
     console.error("PUT /api/products error:", err.message);
     return res.status(500).json({ error: "Failed to update product" });
+  }
+});
+
+// Admin: toggle Pay on Delivery (COD) for a product
+router.patch("/:id/cod", requireAdmin, async (req, res) => {
+  const parsed = codSchema.safeParse(req.body);
+  if (!parsed.success) {
+    return res.status(400).json({ error: parsed.error.issues[0].message });
+  }
+
+  try {
+    let { data, error } = await supabase
+      .from("products")
+      .update({ cod_enabled: parsed.data.cod_enabled, updated_at: new Date().toISOString() })
+      .eq("id", req.params.id)
+      .select("*")
+      .maybeSingle();
+
+    if (error && isMissingCodColumn(error)) {
+      const { data: existing, error: exErr } = await supabase
+        .from("products")
+        .select("specs")
+        .eq("id", req.params.id)
+        .maybeSingle();
+      if (exErr) throw exErr;
+      if (!existing) return res.status(404).json({ error: "Product not found" });
+      const nextSpecs = {
+        ...(existing.specs && typeof existing.specs === "object" ? existing.specs : {}),
+        cod_enabled: parsed.data.cod_enabled
+      };
+      const fallback = await supabase
+        .from("products")
+        .update({ specs: nextSpecs, updated_at: new Date().toISOString() })
+        .eq("id", req.params.id)
+        .select("*")
+        .maybeSingle();
+      data = fallback.data;
+      error = fallback.error;
+    }
+
+    if (error) throw error;
+    if (!data) return res.status(404).json({ error: "Product not found" });
+    invalidateProductCache();
+    return res.json({ product: normalizeProductRow(data) });
+  } catch (err) {
+    console.error("PATCH /api/products/cod error:", err.message);
+    return res.status(500).json({ error: "Failed to update Pay on Delivery setting" });
   }
 });
 

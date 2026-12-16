@@ -3109,7 +3109,34 @@
 
     const getPaymentMethod = () => {
       const checked = $("input[name=paymentMethod]:checked", form);
-      return checked ? checked.value : "UPI";
+      return checked && !checked.disabled ? checked.value : "UPI";
+    };
+
+    const isCartCodEligible = () =>
+      items.length > 0 &&
+      items.every(it => {
+        const p = PRODUCTS.find(x => x.id === it.id);
+        return Boolean(p && p.cod_enabled === true);
+      });
+
+    const syncCodAvailability = () => {
+      const codTab = $("[data-cod-option]", form);
+      const codPanel = $('[data-pay-panel="Pay on Delivery"]', form);
+      const codRadio = codTab ? $("input[name=paymentMethod]", codTab) : null;
+      const upiRadio = $('input[name=paymentMethod][value="UPI"]', form);
+      const allowed = isCartCodEligible();
+
+      if (codTab) codTab.hidden = !allowed;
+      if (codPanel) codPanel.hidden = !allowed;
+      if (codRadio) codRadio.disabled = !allowed;
+
+      if (!allowed && codRadio && codRadio.checked && upiRadio) {
+        codRadio.checked = false;
+        upiRadio.checked = true;
+        $$(".co-pay-tab", form).forEach(t => t.classList.toggle("is-active", $("input", t).checked));
+        $$("[data-pay-panel]", form).forEach(p => p.classList.toggle("is-active", p.dataset.payPanel === "UPI"));
+      }
+      return allowed;
     };
 
     const syncTotals = () => {
@@ -3120,6 +3147,7 @@
       }
       workspace.hidden = false;
       emptyEl.hidden = true;
+      syncCodAvailability();
 
       let sum = 0;
       let qtyTotal = 0;
@@ -3289,6 +3317,11 @@
       if (!validateStep1()) { goToStep(1); return; }
 
       const method = getPaymentMethod();
+      if (method === "Pay on Delivery" && !isCartCodEligible()) {
+        syncCodAvailability();
+        setCoErr("Pay on Delivery is not available for the selected products. Please choose UPI, Card, or Net Banking.");
+        return;
+      }
       let paymentDetail = method;
       if (method === "UPI") {
         const upiInp = $("#pay-upi", form);
@@ -3440,7 +3473,19 @@
     syncTotals();
     setStep(1);
     window.addEventListener("pcn-account-change", prefillUser);
-    window.addEventListener("storage", e => { if (e.key === Account.key) { Account.load(); prefillUser(); } });
+    window.addEventListener("pcn-products-synced", syncTotals);
+    window.addEventListener("storage", e => {
+      if (e.key === Account.key) { Account.load(); prefillUser(); }
+      if (e.key === "pcn-admin-products") {
+        try {
+          const saved = JSON.parse(localStorage.getItem("pcn-admin-products") || "null");
+          if (Array.isArray(saved) && saved.length) {
+            PRODUCTS.splice(0, PRODUCTS.length, ...saved);
+            syncTotals();
+          }
+        } catch (_) {}
+      }
+    });
   }
 
   /* ------------------------------------------------------------------
@@ -3505,6 +3550,7 @@
           if ($("[data-profile-page]")) renderProfile();
           Cart.render();
           Wishlist.render();
+          window.dispatchEvent(new CustomEvent("pcn-products-synced"));
           reveals();
         }
       }

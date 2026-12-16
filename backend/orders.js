@@ -104,7 +104,7 @@ const createOrderSchema = z
         city: z.string().trim().min(2, "City is required").max(80),
         pin: z.string().trim().regex(/^[1-9]\d{5}$/, "Enter a valid 6-digit Indian pincode"),
         notes: z.string().trim().max(400).optional().default(""),
-        payment: z.string().trim().min(2).max(80).default("Pay on Delivery")
+        payment: z.string().trim().min(2).max(80).default("UPI")
       })
       .strict()
   })
@@ -153,13 +153,15 @@ router.post("/", orderLimiter, optionalAuth, async (req, res) => {
     const ids = [...new Set(items.map((x) => x.id))];
     const { data: dbProducts, error: prodErr } = await supabase
       .from("products")
-      .select("id, name, brand, price, stock, image")
+      .select("*")
       .in("id", ids);
 
     if (prodErr) throw prodErr;
     const prodMap = new Map((dbProducts || []).map((p) => [p.id, p]));
 
-    // Aggregate requested qty per product to verify stock accurately
+    const isCodPayment = /delivery|cod|cash/i.test(customer.payment);
+
+    // Aggregate requested qty per product to verify stock and COD eligibility accurately
     const neededById = new Map();
     const resolvedItems = [];
     let subtotal = 0;
@@ -168,6 +170,14 @@ router.post("/", orderLimiter, optionalAuth, async (req, res) => {
       const p = prodMap.get(it.id);
       if (!p) {
         return res.status(400).json({ error: `Product "${it.id}" is no longer available.` });
+      }
+      const codAllowed = typeof p.cod_enabled === "boolean"
+        ? p.cod_enabled
+        : Boolean(p.specs && typeof p.specs === "object" && p.specs.cod_enabled);
+      if (isCodPayment && !codAllowed) {
+        return res.status(400).json({
+          error: `Pay on Delivery is not available for ${p.name}. Please complete payment via UPI, Card, or Net Banking.`
+        });
       }
       const nextNeed = (neededById.get(it.id) || 0) + it.qty;
       if (Number(p.stock) < nextNeed) {
