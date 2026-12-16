@@ -521,6 +521,7 @@ h1, h2, h3, h4, h5, p, figure, blockquote { margin: 0; }
 
 /* Page hero for inner pages */
 .page-hero { position: relative; padding: calc(var(--header-h) + clamp(22px, 2.8vw, 36px)) 0 clamp(20px, 2.6vw, 32px); overflow: hidden; }
+.page-hero.page-hero-compact { padding: calc(var(--header-h) + 18px) 0 14px; }
 .page-hero.has-media { color: var(--ivory); min-height: 56vh; padding: calc(var(--header-h) + 36px) 0 clamp(36px, 4.5vw, 56px); display: flex; align-items: flex-end; background: var(--ink); }
 .page-hero.has-media .page-hero-media { position: absolute; inset: 0; }
 .page-hero.has-media .page-hero-media img { width: 100%; height: 115%; object-fit: cover; }
