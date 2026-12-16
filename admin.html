@@ -242,15 +242,10 @@
       </div>
       <form id="productForm" class="admin-form admin-modal-body">
         <input type="hidden" id="editOriginalId">
-        <div class="admin-grid-2">
-          <div class="admin-field">
-            <label for="prodName">Product Name *</label>
-            <input type="text" id="prodName" required placeholder="e.g. Ortho Pro Spring">
-          </div>
-          <div class="admin-field">
-            <label for="prodId">Product ID / Slug *</label>
-            <input type="text" id="prodId" required placeholder="e.g. ortho-pro-spring">
-          </div>
+        <input type="hidden" id="prodId">
+        <div class="admin-field">
+          <label for="prodName">Product Name *</label>
+          <input type="text" id="prodName" required placeholder="e.g. Pro Spinetech Luxury">
         </div>
 
         <div class="admin-grid-3">
@@ -402,6 +397,6 @@
   <div id="adminToast" class="admin-toast" role="status" aria-live="polite"></div>
 
   <script src="assets/js/data.js?v=67" defer></script>
-  <script src="assets/js/admin.js?v=70" defer></script>
+  <script src="assets/js/admin.js?v=71" defer></script>
 </body>
 </html>

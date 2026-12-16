@@ -839,7 +839,6 @@
   function openProductModal(product = null) {
     productForm.reset();
     document.getElementById("editOriginalId").value = product ? product.id : "";
-    document.getElementById("prodId").readOnly = Boolean(product);
     modalTitle.textContent = product ? "Edit Product" : "Add Product";
 
     if (product) {
@@ -1124,16 +1123,33 @@
     });
   }
 
+  function generateUniqueProductId(name, brand) {
+    const base = `${brand || ""} ${name || ""}`
+      .toLowerCase()
+      .trim()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "") || `product-${Date.now()}`;
+    let candidate = base.slice(0, 100);
+    let n = 2;
+    while (products.some((p) => p.id === candidate)) {
+      candidate = `${base.slice(0, 94)}-${n++}`;
+    }
+    return candidate;
+  }
+
   productForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     const originalId = document.getElementById("editOriginalId").value;
     const featuredRaw = document.getElementById("prodFeatured").value;
     const codEl = document.getElementById("prodCodEnabled");
+    const prodNameVal = document.getElementById("prodName").value.trim();
+    const prodBrandVal = document.getElementById("prodBrand").value.trim();
+    const resolvedId = originalId || generateUniqueProductId(prodNameVal, prodBrandVal);
 
     const payload = {
-      id: document.getElementById("prodId").value.trim(),
-      name: document.getElementById("prodName").value.trim(),
-      brand: document.getElementById("prodBrand").value.trim(),
+      id: resolvedId,
+      name: prodNameVal,
+      brand: prodBrandVal,
       category: document.getElementById("prodCategory").value,
       price: Number(document.getElementById("prodPrice").value) || 0,
       image: prodImageInput.value.trim(),
