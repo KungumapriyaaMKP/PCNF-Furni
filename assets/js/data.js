@@ -4,7 +4,7 @@
    Godrej Security Solutions Home Lockers, Godrej Interio)
    ========================================================================== */
 
-window.CATALOG_VERSION = "2026-pdf-peps-clean-v8";
+window.CATALOG_VERSION = "2026-pdf-cirrus-v9";
 
 window.SITE = {
   name: "P Chinnakannu Nadar Firm",
@@ -754,7 +754,7 @@ window.PRODUCTS = [
     "name": "Cirrus Bond Plus",
     "brand": "Cirrus",
     "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-cirrus-cirrus-bond-plus-regular.webp",
+    "image": "assets/img/catalogue/cat-cirrus-bond-plus.webp",
     "badge": "Patented",
     "price": 12697,
     "stock": 10,
@@ -783,7 +783,7 @@ window.PRODUCTS = [
       {
         "label": "Regular",
         "price": 12697,
-        "image": "assets/img/catalogue/cat-full-cirrus-cirrus-bond-plus-regular.webp",
+        "image": "assets/img/catalogue/cat-cirrus-bond-plus.webp",
         "summary": "Natural rubberised coir Cirrus mattress that gives firm back support and stays cool and breathable in warm weather. Comes with 5-year Cirrus warranty.",
         "specs": {
           "Construction": "Rubberised Coir",
@@ -807,7 +807,7 @@ window.PRODUCTS = [
       {
         "label": "Memory",
         "price": 24039,
-        "image": "assets/img/catalogue/cat-full-cirrus-cirrus-bond-plus-memory.webp",
+        "image": "assets/img/catalogue/cat-cirrus-bond-plus.webp",
         "summary": "Soft memory foam Cirrus mattress with firm back support that gently takes the shape of your body and eases shoulder and back strain. Comes with 5-year Cirrus warranty.",
         "specs": {
           "Construction": "Rubberised Coir",
@@ -4286,22 +4286,61 @@ window.PRODUCTS = [
     "brand": "Cirrus",
     "category": "mattresses",
     "image": "assets/img/catalogue/cat-full-cirrus-cirrus-tender-plush-foldable-travel-bed.webp",
-    "price": 0,
+    "price": 3370,
     "stock": 8,
     "firmness": "medium",
     "type": "foam",
     "summary": "Soft foldable mattress that is easy to carry, spread out for guests, and fold away neatly when not in use. Backed by official Cirrus warranty.",
     "specs": {
-      "Construction": "Premium Foam / Latex",
-      "Comfort": "Medium",
-      "Thickness": "Tri-fold Travel Bed",
-      "Warranty": "Brand Warranty"
+      "Size": "72 x 36 inch (Single)",
+      "Thickness Options": "2, 3, and 4 inch",
+      "Type": "3-Fold Travel & Guest Mattress",
+      "Brand": "Cirrus (House of Peps)"
     },
     "sizes": [
-      "Single Travel Fold"
+      "2\" (72x36)",
+      "3\" (72x36)",
+      "4\" (72x36)"
     ],
     "id": "cirrus-cirrus-tender-plush-foldable-travel-bed",
-    "cod_enabled": false
+    "cod_enabled": false,
+    "variantLabel": "Select Thickness (72x36)",
+    "singleDimension": true,
+    "variants": [
+      {
+        "label": "2\" (72x36)",
+        "price": 3370,
+        "image": "assets/img/catalogue/cat-full-cirrus-cirrus-tender-plush-foldable-travel-bed.webp",
+        "summary": "Soft 2-inch foldable Cirrus travel mattress (72 x 36 inch) that is light to carry, opens in seconds for guests, and folds away neatly.",
+        "specs": {
+          "Size": "72 x 36 inch",
+          "Thickness": "2 inch",
+          "Type": "3-Fold Travel Mattress"
+        }
+      },
+      {
+        "label": "3\" (72x36)",
+        "price": 4493,
+        "image": "assets/img/catalogue/cat-full-cirrus-cirrus-tender-plush-foldable-travel-bed.webp",
+        "summary": "Comfortable 3-inch foldable Cirrus mattress (72 x 36 inch) with extra cushioning for guests, hostels, and family trips.",
+        "specs": {
+          "Size": "72 x 36 inch",
+          "Thickness": "3 inch",
+          "Type": "3-Fold Travel Mattress"
+        }
+      },
+      {
+        "label": "4\" (72x36)",
+        "price": 5617,
+        "image": "assets/img/catalogue/cat-full-cirrus-cirrus-tender-plush-foldable-travel-bed.webp",
+        "summary": "Thick 4-inch foldable Cirrus mattress (72 x 36 inch) offering plush bed-like comfort while folding neatly away when not in use.",
+        "specs": {
+          "Size": "72 x 36 inch",
+          "Thickness": "4 inch",
+          "Type": "3-Fold Travel Mattress"
+        }
+      }
+    ]
   },
   {
     "name": "Kurlon Activ 5 Zone",

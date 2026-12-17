@@ -2396,13 +2396,16 @@
     const priceRange = hasPriceRange(p);
     const badgeLabel = oos ? "Out of Stock" : (stock <= 3 ? `Only ${stock} Left` : p.badge);
     let actionHtml;
-    if (variants) {
-      actionHtml = `<button type="button" class="buy-btn" style="flex:1" data-quickview="${esc(p.id)}">Select Options (${variants.length})</button>`;
+    if (priced && variants) {
+      actionHtml = `<button type="button" data-quickview="${esc(p.id)}"${oos ? " disabled" : ""}>${oos ? "Out of Stock" : "Add to Cart"}</button>
+          <button type="button" class="buy-btn" data-quickview="${esc(p.id)}"${oos ? " disabled" : ""}>Buy Now</button>`;
     } else if (priced) {
       actionHtml = `<button type="button" data-add="${esc(p.id)}"${oos ? " disabled" : ""}>${oos ? "Out of Stock" : "Add to Cart"}</button>
           <button type="button" class="buy-btn" data-buy="${esc(p.id)}"${oos ? " disabled" : ""}>Buy Now</button>`;
+    } else if (variants) {
+      actionHtml = `<button type="button" class="buy-btn" data-quickview="${esc(p.id)}">Select Options (${variants.length})</button>`;
     } else {
-      actionHtml = `<a class="buy-btn" style="flex:1;display:grid;place-items:center;text-decoration:none" href="${enquirePriceLink(p)}" target="_blank" rel="noopener">Enquire Price</a>`;
+      actionHtml = `<a class="buy-btn" style="display:grid;place-items:center;text-decoration:none" href="${enquirePriceLink(p)}" target="_blank" rel="noopener">Enquire Price</a>`;
     }
     const priceHtml = priced && priceRange ? `<small>From</small>${fmtPrice(p.price)}` : fmtProductPrice(p.price);
     const variantWords = variants ? " " + variants.map(v => v.label.toLowerCase()).join(" ") : "";
