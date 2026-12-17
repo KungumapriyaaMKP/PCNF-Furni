@@ -4,7 +4,7 @@
    Godrej Security Solutions Home Lockers, Godrej Interio)
    ========================================================================== */
 
-window.CATALOG_VERSION = "2026-pdf-simple-v5";
+window.CATALOG_VERSION = "2026-pdf-unique-imgs-v6";
 
 window.SITE = {
   name: "P Chinnakannu Nadar Firm",
@@ -2767,7 +2767,7 @@ window.PRODUCTS = [
     "name": "Sleepwell Mattress Protector",
     "brand": "Sleepwell",
     "category": "home-essentials",
-    "image": "assets/img/catalogue/cat-pillow-studio.webp",
+    "image": "assets/img/catalogue/cat-sw-protector.webp",
     "price": 1099,
     "stock": 18,
     "cod_enabled": false,
@@ -2786,7 +2786,7 @@ window.PRODUCTS = [
       {
         "label": "Shield",
         "price": 1099,
-        "image": "assets/img/catalogue/cat-pillow-studio.webp",
+        "image": "assets/img/catalogue/cat-sw-protector.webp",
         "summary": "Waterproof, breathable Sleepwell mattress protector that shields your mattress from spills, sweat, dust, and stains while keeping sleep cool.",
         "specs": {
           "Brand": "Sleepwell Home Comfort",
@@ -2796,7 +2796,7 @@ window.PRODUCTS = [
       {
         "label": "LuxeShield",
         "price": 1869,
-        "image": "assets/img/catalogue/cat-mattress-latex.webp",
+        "image": "assets/img/catalogue/cat-sw-protector.webp",
         "summary": "Waterproof, breathable Sleepwell mattress protector that shields your mattress from spills, sweat, dust, and stains while keeping sleep cool.",
         "specs": {
           "Type": "LuxeShield Waterproof Protector",
@@ -2812,7 +2812,7 @@ window.PRODUCTS = [
     "name": "Sleepwell Pro Nexa Pillow",
     "brand": "Sleepwell",
     "category": "home-essentials",
-    "image": "assets/img/catalogue/cat-pillow-studio.webp",
+    "image": "assets/img/catalogue/cat-sw-pro-nexa-pillow.webp",
     "price": 3549,
     "stock": 16,
     "cod_enabled": false,
@@ -2833,7 +2833,7 @@ window.PRODUCTS = [
       {
         "label": "Standard",
         "price": 3549,
-        "image": "assets/img/catalogue/cat-pillow-studio.webp",
+        "image": "assets/img/catalogue/cat-sw-pro-nexa-pillow.webp",
         "summary": "Responsive Sleepwell Nexa foam pillow that stays cool, keeps its shape, and gives smooth neck comfort every night.",
         "specs": {
           "Model": "Pro Nexa (27 x 17 in)",
@@ -2845,7 +2845,7 @@ window.PRODUCTS = [
       {
         "label": "Ortho Contour",
         "price": 3779,
-        "image": "assets/img/catalogue/cat-pillow-studio.webp",
+        "image": "assets/img/catalogue/cat-sw-pro-nexa-pillow.webp",
         "summary": "Shaped orthopedic Sleepwell pillow that supports your neck curve properly to help reduce morning neck stiffness.",
         "specs": {
           "Brand": "Sleepwell Home Comfort",
@@ -2859,7 +2859,7 @@ window.PRODUCTS = [
     "name": "Sleepwell Pro Impressions Pillow",
     "brand": "Sleepwell",
     "category": "home-essentials",
-    "image": "assets/img/catalogue/cat-pillow-studio.webp",
+    "image": "assets/img/catalogue/cat-sw-impressions-pillow.webp",
     "price": 3219,
     "stock": 16,
     "cod_enabled": false,
@@ -3370,25 +3370,7 @@ window.PRODUCTS = [
     ]
   },
   {
-    "name": "Sleepwell Pro Naturalle Pillow",
-    "brand": "Sleepwell",
-    "category": "home-essentials",
-    "image": "assets/img/catalogue/cat-pillow-studio.webp",
-    "price": 5249,
-    "stock": 14,
-    "summary": "Soft natural latex Sleepwell pillow with gentle bounce and air holes so your head and neck stay cool and comfortable all night.",
-    "specs": {
-      "Brand": "Sleepwell Home Comfort",
-      "Availability": "In-showroom & online"
-    },
-    "sizes": [
-      "Standard (27x17 in)"
-    ],
-    "id": "sleepwell-sleepwell-pro-naturalle-pillow",
-    "cod_enabled": false
-  },
-  {
-    "name": "Sleepwell Pro Latex Pillow",
+    "name": "Sleepwell Natural Latex Pillow",
     "brand": "Sleepwell",
     "category": "home-essentials",
     "image": "assets/img/catalogue/cat-pillow-studio.webp",
@@ -3400,16 +3382,17 @@ window.PRODUCTS = [
       "Availability": "In-showroom & online"
     },
     "sizes": [
-      "Standard",
-      "Ortho Contour"
+      "Pro Latex",
+      "Ortho Pro Latex",
+      "Pro Naturalle 100% Latex"
     ],
     "id": "sleepwell-sleepwell-pro-latex-pillow",
     "cod_enabled": false,
-    "variantLabel": "Select Style",
+    "variantLabel": "Select Model",
     "singleDimension": true,
     "variants": [
       {
-        "label": "Standard",
+        "label": "Pro Latex",
         "price": 2549,
         "image": "assets/img/catalogue/cat-pillow-studio.webp",
         "summary": "Soft natural latex Sleepwell pillow with gentle bounce and air holes so your head and neck stay cool and comfortable all night.",
@@ -3419,10 +3402,20 @@ window.PRODUCTS = [
         }
       },
       {
-        "label": "Ortho Contour",
+        "label": "Ortho Pro Latex",
         "price": 3069,
         "image": "assets/img/catalogue/cat-pillow-studio.webp",
         "summary": "Shaped orthopedic Sleepwell pillow that supports your neck curve properly to help reduce morning neck stiffness.",
+        "specs": {
+          "Brand": "Sleepwell Home Comfort",
+          "Availability": "In-showroom & online"
+        }
+      },
+      {
+        "label": "Pro Naturalle 100% Latex",
+        "price": 5249,
+        "image": "assets/img/catalogue/cat-pillow-studio.webp",
+        "summary": "Soft natural latex Sleepwell pillow with gentle bounce and air holes so your head and neck stay cool and comfortable all night.",
         "specs": {
           "Brand": "Sleepwell Home Comfort",
           "Availability": "In-showroom & online"
@@ -3431,28 +3424,10 @@ window.PRODUCTS = [
     ]
   },
   {
-    "name": "Sleepwell FitRest Pillow",
+    "name": "Sleepwell FitRest & Easy Rest Pillow",
     "brand": "Sleepwell",
     "category": "home-essentials",
-    "image": "assets/img/catalogue/cat-pillow-studio.webp",
-    "price": 1349,
-    "stock": 14,
-    "summary": "Soft, lightweight Sleepwell pillow that keeps its fluffiness and gives gentle head and neck comfort for daily sleep.",
-    "specs": {
-      "Brand": "Sleepwell Home Comfort",
-      "Availability": "In-showroom & online"
-    },
-    "sizes": [
-      "Standard (27x17 in)"
-    ],
-    "id": "sleepwell-sleepwell-fitrest-pillow",
-    "cod_enabled": false
-  },
-  {
-    "name": "Sleepwell Easy Rest Pillow",
-    "brand": "Sleepwell",
-    "category": "home-essentials",
-    "image": "assets/img/catalogue/cat-pillow-studio.webp",
+    "image": "assets/img/catalogue/cat-sw-fitrest-pillow.webp",
     "price": 1139,
     "stock": 14,
     "summary": "Soft, lightweight Sleepwell pillow that keeps its fluffiness and gives gentle head and neck comfort for daily sleep.",
@@ -3461,18 +3436,19 @@ window.PRODUCTS = [
       "Availability": "In-showroom & online"
     },
     "sizes": [
-      "Standard",
-      "Ortho Contour"
+      "Easy Rest",
+      "Ortho Easy Rest",
+      "FitRest"
     ],
     "id": "sleepwell-sleepwell-easy-rest-pillow",
     "cod_enabled": false,
-    "variantLabel": "Select Style",
+    "variantLabel": "Select Model",
     "singleDimension": true,
     "variants": [
       {
-        "label": "Standard",
+        "label": "Easy Rest",
         "price": 1139,
-        "image": "assets/img/catalogue/cat-pillow-studio.webp",
+        "image": "assets/img/catalogue/cat-sw-fitrest-pillow.webp",
         "summary": "Soft, lightweight Sleepwell pillow that keeps its fluffiness and gives gentle head and neck comfort for daily sleep.",
         "specs": {
           "Brand": "Sleepwell Home Comfort",
@@ -3480,10 +3456,20 @@ window.PRODUCTS = [
         }
       },
       {
-        "label": "Ortho Contour",
+        "label": "Ortho Easy Rest",
         "price": 1249,
-        "image": "assets/img/catalogue/cat-pillow-studio.webp",
+        "image": "assets/img/catalogue/cat-sw-fitrest-pillow.webp",
         "summary": "Shaped orthopedic Sleepwell pillow that supports your neck curve properly to help reduce morning neck stiffness.",
+        "specs": {
+          "Brand": "Sleepwell Home Comfort",
+          "Availability": "In-showroom & online"
+        }
+      },
+      {
+        "label": "FitRest",
+        "price": 1349,
+        "image": "assets/img/catalogue/cat-sw-fitrest-pillow.webp",
+        "summary": "Soft, lightweight Sleepwell pillow that keeps its fluffiness and gives gentle head and neck comfort for daily sleep.",
         "specs": {
           "Brand": "Sleepwell Home Comfort",
           "Availability": "In-showroom & online"
@@ -3492,10 +3478,10 @@ window.PRODUCTS = [
     ]
   },
   {
-    "name": "Sleepwell Utsav Pillow",
+    "name": "Sleepwell Utsav & Umang Pillows",
     "brand": "Sleepwell",
     "category": "home-essentials",
-    "image": "assets/img/catalogue/cat-pillow-studio.webp",
+    "image": "assets/img/catalogue/cat-sw-umang-set2.webp",
     "price": 759,
     "stock": 14,
     "summary": "Soft, lightweight Sleepwell pillow that keeps its fluffiness and gives gentle head and neck comfort for daily sleep.",
@@ -3504,18 +3490,20 @@ window.PRODUCTS = [
       "Availability": "In-showroom & online"
     },
     "sizes": [
-      "Standard",
-      "Premium"
+      "Utsav Standard",
+      "Utsav Premium",
+      "Umang L (Set of 2)",
+      "Umang XL (Set of 2)"
     ],
     "id": "sleepwell-sleepwell-utsav-pillow",
     "cod_enabled": false,
-    "variantLabel": "Select Variant",
+    "variantLabel": "Select Option",
     "singleDimension": true,
     "variants": [
       {
-        "label": "Standard",
+        "label": "Utsav Standard",
         "price": 759,
-        "image": "assets/img/catalogue/cat-pillow-studio.webp",
+        "image": "assets/img/catalogue/cat-sw-umang-set2.webp",
         "summary": "Soft, lightweight Sleepwell pillow that keeps its fluffiness and gives gentle head and neck comfort for daily sleep.",
         "specs": {
           "Brand": "Sleepwell Home Comfort",
@@ -3523,42 +3511,19 @@ window.PRODUCTS = [
         }
       },
       {
-        "label": "Premium",
+        "label": "Utsav Premium",
         "price": 969,
-        "image": "assets/img/catalogue/cat-pillow-studio.webp",
+        "image": "assets/img/catalogue/cat-sw-umang-set2.webp",
         "summary": "Soft, lightweight Sleepwell pillow that keeps its fluffiness and gives gentle head and neck comfort for daily sleep.",
         "specs": {
           "Brand": "Sleepwell Home Comfort",
           "Availability": "In-showroom & online"
         }
-      }
-    ]
-  },
-  {
-    "name": "Sleepwell Umang Pillow (Set of 2)",
-    "brand": "Sleepwell",
-    "category": "home-essentials",
-    "image": "assets/img/catalogue/cat-pillow-studio.webp",
-    "price": 929,
-    "stock": 14,
-    "summary": "Value pack of 2 soft comfortable Sleepwell pillows with fluffy fibre filling for cosy everyday family sleep.",
-    "specs": {
-      "Brand": "Sleepwell Home Comfort",
-      "Availability": "In-showroom & online"
-    },
-    "sizes": [
-      "L (Set of 2)",
-      "XL (Set of 2)"
-    ],
-    "id": "sleepwell-sleepwell-umang-pillow-set",
-    "cod_enabled": false,
-    "variantLabel": "Select Size",
-    "singleDimension": true,
-    "variants": [
+      },
       {
-        "label": "L (Set of 2)",
+        "label": "Umang L (Set of 2)",
         "price": 929,
-        "image": "assets/img/catalogue/cat-pillow-studio.webp",
+        "image": "assets/img/catalogue/cat-sw-umang-set2.webp",
         "summary": "Value pack of 2 soft large (L) Sleepwell pillows with fluffy fibre filling for cosy everyday family sleep.",
         "specs": {
           "Brand": "Sleepwell Home Comfort",
@@ -3566,9 +3531,9 @@ window.PRODUCTS = [
         }
       },
       {
-        "label": "XL (Set of 2)",
+        "label": "Umang XL (Set of 2)",
         "price": 1179,
-        "image": "assets/img/catalogue/cat-pillow-studio.webp",
+        "image": "assets/img/catalogue/cat-sw-umang-set2.webp",
         "summary": "Value pack of 2 soft extra-large (XL) Sleepwell pillows with fluffy fibre filling for cosy everyday family sleep.",
         "specs": {
           "Brand": "Sleepwell Home Comfort",
@@ -11515,27 +11480,4 @@ window.PRODUCTS = [
     "id": "godrej-interio-neon",
     "cod_enabled": false
   }
-];
-
-window.TESTIMONIALS = [
-  { quote: "I had a really pleasant experience here. The service was quite good, and the staff were friendly and attentive. The atmosphere was also pretty nice, making for a comfortable visit. I would definitely consider coming back.", name: "Robii", meta: "Local Guide . 4 months ago" },
-  { quote: "Mr. Kishore helped us choose the most comfortable mattress and gave us excellent suggestions. We really appreciate his helpful and friendly service!", name: "Roger Fdo", meta: "Google Review . 2 months ago" },
-  { quote: "Good products sold at best price. Felt personally this is a lucky shop for myself.", name: "Vignesh", meta: "Google Review . a year ago" },
-  { quote: "Best shop. I loved the way they treat the customers. I bought a travel suitcase which is totally worth it, good quality and worth shop in Tuticorin.", name: "Jerome Johnwin", meta: "Local Guide . 5 years ago" },
-  { quote: "Best wooden cot with storage and low price and good quality. I feel completely satisfied.", name: "Dopit", meta: "Google Review . 3 years ago" },
-  { quote: "All kinds of mattress, bags, table cloths, curtain clothes etc. are available.", name: "G Rathinaraj", meta: "Local Guide . 11 months ago" },
-  { quote: "I purchased a raincoat and a pair of pillows here for a reasonable price. Not an overpriced shop. You can go and visit this shop.", name: "Nivetha Silva", meta: "Local Guide . 6 years ago" },
-  { quote: "Very nice place, near Karur Vysya Bank, opposite of IDBI Bank, WGC Road Tuticorin.", name: "Sivaraman", meta: "Local Guide . 2 years ago" },
-  { quote: "Perfect shop to buy a variety of school bags, college bags and office laptop bags at an affordable price.", name: "Sam D", meta: "Local Guide . 7 years ago" },
-  { quote: "Suitcases, bags, mattress and pillows are available at reasonable prices.", name: "Rayashree Hari", meta: "Local Guide . 7 years ago" },
-  { quote: "You can purchase all kinds of household things at a reasonable price here.", name: "Jeyasingh David", meta: "Local Guide . 7 years ago" },
-  { quote: "Suitcases, school bags, college bags and mattresses available at reasonable prices.", name: "Nandha Kumar", meta: "Google Review . 6 years ago" },
-  { quote: "Customer care is so good.", name: "Arun Kumar", meta: "Google Review . a year ago" },
-  { quote: "My favourite bag purchase shop. Worth the money.", name: "M Maria Padma", meta: "Google Review . 7 years ago" },
-  { quote: "Valuable price. Best quality that fulfils your expectation.", name: "Sivagami B", meta: "Google Review . 4 years ago" },
-  { quote: "Good quality and service.", name: "Jesu Raja", meta: "Local Guide . 4 years ago" },
-  { quote: "Good place for furniture items.", name: "Muthuselvam Ramasamy", meta: "Local Guide . 7 years ago" },
-  { quote: "Budget friendly shop with a wide variety of items and reasonable pricing.", name: "Latha Ram", meta: "Google Review . 6 years ago" }
-];
-
-window.COUPONS = [];
+]
