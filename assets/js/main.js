@@ -2298,7 +2298,10 @@
       const activeSpecs = (activeVar && activeVar.specs && Object.keys(activeVar.specs).length) ? activeVar.specs : (p.specs || {});
 
       priceEl.innerHTML = `${fmtProductPrice(activePrice)} <span class="stock-tag ${stock === 0 ? "is-out" : stock <= 3 ? "is-low" : "is-in"}" style="margin-left:10px;vertical-align:middle">${stockNote}</span>`;
-      if (qvTax) qvTax.textContent = priced ? "Inclusive of all taxes" : "Contact showroom for latest price";
+      if (qvTax) {
+        qvTax.hidden = !priced;
+        if (priced) qvTax.textContent = "Inclusive of all taxes";
+      }
       summaryEl.textContent = activeSummary;
       specsEl.innerHTML = Object.entries(activeSpecs)
         .filter(([k]) => !String(k).startsWith("_") && k !== "cod_enabled")
