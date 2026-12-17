@@ -1102,10 +1102,23 @@ h1, h2, h3, h4, h5, p, figure, blockquote { margin: 0; }
 }
 .finder-aside-text { position: absolute; left: clamp(30px, 4vw, 60px); right: clamp(30px, 4vw, 60px); bottom: clamp(30px, 4vw, 60px); z-index: 2; text-shadow: 0 2px 14px rgba(0, 0, 0, .55); }
 .finder-main { padding: calc(var(--header-h) + 50px) clamp(30px, 6vw, 110px) 60px; display: flex; flex-direction: column; }
-.finder-progress { display: flex; gap: 6px; margin-bottom: 50px; }
-.finder-progress i { flex: 1; height: 2px; background: var(--line-light); position: relative; overflow: hidden; }
-.finder-progress i::after { content: ""; position: absolute; inset: 0; background: var(--brass-2); transform: scaleX(0); transform-origin: left; transition: transform .8s var(--ease); }
-.finder-progress i.is-done::after { transform: scaleX(1); }
+.finder-progress { display: flex; gap: 8px; margin-bottom: 44px; }
+.finder-prog-step {
+  flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 6px 0 8px;
+  text-align: left; color: rgba(247, 242, 234, .45); cursor: pointer;
+  transition: color .25s;
+}
+.finder-prog-step span { font-size: 10px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+.finder-prog-step i { display: block; width: 100%; height: 2px; background: var(--line-light); position: relative; overflow: hidden; }
+.finder-prog-step i::after { content: ""; position: absolute; inset: 0; background: var(--brass-2); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease); }
+.finder-prog-step:hover:not(:disabled) { color: var(--ivory); }
+.finder-prog-step:hover:not(:disabled) i { background: rgba(247, 242, 234, .35); }
+.finder-prog-step.is-done { color: rgba(247, 242, 234, .75); }
+.finder-prog-step.is-done i::after { transform: scaleX(1); }
+.finder-prog-step.is-current { color: var(--brass-2); }
+.finder-prog-step.is-current i { height: 3px; }
+.finder-prog-step.is-current i::after { transform: scaleX(1); background: var(--ivory); }
+.finder-prog-step.is-locked { opacity: .4; cursor: not-allowed; }
 .finder-step { display: none; }
 .finder-step.is-active { display: block; animation: stepIn .9s var(--ease); }
 @keyframes stepIn { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }

@@ -2728,24 +2728,59 @@
     const next = $("[data-finder-next]", root);
     const answers = {};
     let i = 0;
-    prog.innerHTML = steps.map(() => "<i></i>").join("");
-    const bars = $$("i", prog);
+    const questionSteps = steps.filter(s => s.dataset.q);
+    prog.innerHTML = steps.map((st, k) => {
+      const isRes = st.dataset.result !== undefined;
+      const label = isRes ? "Match" : String(k + 1).padStart(2, "0");
+      const aria = isRes ? "View recommendation" : `Go to Question ${k + 1}`;
+      return `<button type="button" class="finder-prog-step" data-finder-step="${k}" aria-label="${aria}"><span>${label}</span><i></i></button>`;
+    }).join("");
+    const progBtns = $$("[data-finder-step]", prog);
     const asideImgs = $$(".finder-aside img");
+
+    const allAnswered = () => questionSteps.every(st => Boolean(answers[st.dataset.q]));
+
+    const syncProgress = () => {
+      const readyForResult = allAnswered();
+      progBtns.forEach((btn, k) => {
+        const st = steps[k];
+        const isRes = st.dataset.result !== undefined;
+        const answered = isRes ? (readyForResult && i === k) : Boolean(answers[st.dataset.q]);
+        const locked = isRes && !readyForResult;
+        btn.classList.toggle("is-done", answered || k < i);
+        btn.classList.toggle("is-current", k === i);
+        btn.classList.toggle("is-locked", locked);
+        btn.disabled = locked;
+        btn.setAttribute("aria-current", k === i ? "step" : "false");
+      });
+    };
 
     const show = (n, scroll = true) => {
       steps[i].classList.remove("is-active");
       i = n;
       steps[i].classList.add("is-active");
-      bars.forEach((b, k) => b.classList.toggle("is-done", k < i || (k === i && steps[i].dataset.result !== undefined)));
-      back.disabled = i === 0 || steps[i].dataset.result !== undefined;
       const isResult = steps[i].dataset.result !== undefined;
+      back.disabled = i === 0;
       next.style.display = isResult ? "none" : "";
       next.disabled = !isResult && !answers[steps[i].dataset.q];
       next.innerHTML = i === steps.length - 2 ? `See my match ${ICON.arrow}` : `Next ${ICON.arrow}`;
+      syncProgress();
       asideImgs.forEach((im, k) => (im.style.opacity = k === Math.min(i, asideImgs.length - 1) ? ".75" : "0"));
       if (isResult) renderResult();
       if (scroll) root.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
     };
+
+    prog.addEventListener("click", e => {
+      const btn = e.target.closest("[data-finder-step]");
+      if (!btn || btn.disabled) return;
+      const target = Number(btn.dataset.finderStep);
+      if (Number.isNaN(target) || target === i) return;
+      if (steps[target].dataset.result !== undefined && !allAnswered()) {
+        toast("Please answer all 5 questions to see your match");
+        return;
+      }
+      show(target);
+    });
 
     root.addEventListener("click", e => {
       const o = e.target.closest(".option"); if (!o) return;
@@ -2754,12 +2789,25 @@
       o.classList.add("is-selected"); o.setAttribute("aria-pressed", "true");
       answers[step.dataset.q] = o.dataset.v;
       next.disabled = false;
+      syncProgress();
     });
-    next.addEventListener("click", () => { if (i < steps.length - 1) show(i + 1); });
+    next.addEventListener("click", () => {
+      if (i < steps.length - 1) {
+        if (steps[i + 1].dataset.result !== undefined && !allAnswered()) {
+          const missingIdx = steps.findIndex(st => st.dataset.q && !answers[st.dataset.q]);
+          if (missingIdx >= 0) {
+            toast(`Please answer Question ${missingIdx + 1} first`);
+            show(missingIdx);
+            return;
+          }
+        }
+        show(i + 1);
+      }
+    });
     back.addEventListener("click", () => { if (i > 0) show(i - 1); });
     $("[data-finder-restart]", root).addEventListener("click", () => {
       Object.keys(answers).forEach(k => delete answers[k]);
-      $$(".option", root).forEach(x => x.classList.remove("is-selected"));
+      $$(".option", root).forEach(x => { x.classList.remove("is-selected"); x.setAttribute("aria-pressed", "false"); });
       show(0);
     });
 
