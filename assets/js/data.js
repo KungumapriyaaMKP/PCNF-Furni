@@ -4,7 +4,7 @@
    Godrej Security Solutions Home Lockers, Godrej Interio)
    ========================================================================== */
 
-window.CATALOG_VERSION = "2026-pdf-variants-v3";
+window.CATALOG_VERSION = "2026-pdf-variants-v4";
 
 window.SITE = {
   name: "P Chinnakannu Nadar Firm",
@@ -989,7 +989,7 @@ window.PRODUCTS = [
         "label": "Premium",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-kurlon-kurlon-orthomagic-premium.webp",
-        "summary": "Enhanced natural latex delivers responsive comfort and adaptive support while helping relieve pressure points, improve body relaxation and create a naturally restorative sleep experience inspired by the.",
+        "summary": "Enhanced natural latex delivers responsive comfort and adaptive support while helping relieve pressure points, improve body relaxation and create a naturally restorative sleep experience inspired by the benefits of nature.",
         "specs": {
           "Feel": "Medium Soft",
           "Construction": "Coir",
@@ -1001,7 +1001,7 @@ window.PRODUCTS = [
         "label": "Essential",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-kurlon-kurlon-orthomagic-essential.webp",
-        "summary": "Crafted with natural latex comfort and responsive support layers, it helps promote healthier spinal alignment, ease pressure points and create a naturally restorative sleep environment that supports overall.",
+        "summary": "Crafted with natural latex comfort and responsive support layers, it helps promote healthier spinal alignment, ease pressure points and create a naturally restorative sleep environment that supports overall sleep wellness.",
         "specs": {
           "Feel": "Medium Firm",
           "Construction": "Coir",
@@ -1057,7 +1057,7 @@ window.PRODUCTS = [
         "label": "Premium",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-kurlon-kurlon-spinekare-premium.webp",
-        "summary": "Enhanced comfort layers and adaptive Body Zone support help distribute body weight evenly, reduce pressure points and promote balanced spinal alignment, helping you enjoy healthier posture and more.",
+        "summary": "Enhanced comfort layers and adaptive Body Zone support help distribute body weight evenly, reduce pressure points and promote balanced spinal alignment, helping you enjoy healthier posture and more comfortable sleep.",
         "specs": {
           "Feel": "Medium Soft",
           "Construction": "Foam",
@@ -1137,7 +1137,7 @@ window.PRODUCTS = [
         "label": "Bonnell Premium",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-kurlon-kurlon-springrest-bonnell-premium.webp",
-        "summary": "Bonnell springs and organic latex give ultimate, responsive bounce, while memory foam relieves pressure, sidewall support helps the matress retain its shape and high resilience foam prevents sinking, under.",
+        "summary": "Bonnell springs and organic latex give ultimate, responsive bounce, while memory foam relieves pressure, sidewall support helps the mattress retain its shape and high resilience foam prevents sinking, under.",
         "specs": {
           "Feel": "Medium Firm",
           "Construction": "Spring",
@@ -1149,7 +1149,7 @@ window.PRODUCTS = [
         "label": "Bonnell Essential",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-kurlon-kurlon-springrest-bonnell-essential.webp",
-        "summary": "Bonnell springs provide ultimate bounce, while sidewall support helps the matress retain its shape and high resilience foam prevents a sinking feeling, all beneath a soft cushioned top quilt.",
+        "summary": "Bonnell springs provide ultimate bounce, while sidewall support helps the mattress retain its shape and high resilience foam prevents a sinking feeling, all beneath a soft cushioned top quilt.",
         "specs": {
           "Feel": "Firm",
           "Construction": "Spring",
@@ -1341,7 +1341,7 @@ window.PRODUCTS = [
         "label": "DLX Nx",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-orthomatic-dlx-nx-mattress.webp",
-        "summary": "The Orthomatic Dlx NX Its high-density bonded",
+        "summary": "The Orthomatic Dlx NX mattress is designed to feel dependable from the first night. Its high-density bonded foam core offers firm, steady support that helps your body stay well aligned.",
         "specs": {
           "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
           "Warranty": "10 Years"
@@ -1351,7 +1351,7 @@ window.PRODUCTS = [
         "label": "Max",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-orthomatic-max-mattress.webp",
-        "summary": "The Orthomatic Max is more Convoluted foam top layer",
+        "summary": "The Orthomatic Max is more than just a mattress; it's an investment in your sleep and well-being. Convoluted foam top layer provides optimal airflow and pressure relief for a cool and comfortable sleep.",
         "specs": {
           "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
           "Warranty": "10 Years"
@@ -1361,7 +1361,7 @@ window.PRODUCTS = [
         "label": "Super",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-orthomatic-super-mattress.webp",
-        "summary": "The Orthomatic Super Convoluted foam enhances",
+        "summary": "The Orthomatic Super mattress is designed for ultimate comfort. Its breathable design and advanced technology provide a cool and restful sleep. Convoluted foam enhances airflow and pressure relief.",
         "specs": {
           "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
           "Warranty": "7 Years"
@@ -1371,7 +1371,7 @@ window.PRODUCTS = [
         "label": "Premium",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-orthomatic-premium-mattress.webp",
-        "summary": "The Orthomatic Premium High-density bonded foam",
+        "summary": "The Orthomatic Premium offers superior comfort for a restful night's sleep. High-density bonded foam core ensures long-lasting support and optimal body alignment.",
         "specs": {
           "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
           "Warranty": "5 Years"
@@ -1381,7 +1381,7 @@ window.PRODUCTS = [
         "label": "Care PT",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-orthomatic-care-pt-mattress.webp",
-        "summary": "The Orthomatic Care PT is Plush pillow top adds an extra",
+        "summary": "The Orthomatic Care PT is ideal for orthopedic support. Plush pillow top adds an extra layer of comfort for an inviting sleeping surface.",
         "specs": {
           "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
           "Warranty": "5 Years"
@@ -2291,7 +2291,7 @@ window.PRODUCTS = [
         "label": "Recliner Chair",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-tune-in-recliner-chair.webp",
-        "summary": "The single-seater Tune-In Integrated USB-A and C ports",
+        "summary": "The single-seater Tune-In Recliner Chair offers one-touch personalised comfort with easy reclining, lumbar, and headrest adjustments. Integrated USB-A and C ports keep your devices charged, while its sleek dual-tone design adds modern elegance.",
         "specs": {
           "Collection": "Godrej Interio Living Room Collection",
           "Warranty": "Official Godrej Interio Warranty"
@@ -2342,7 +2342,7 @@ window.PRODUCTS = [
         "label": "Auraline Standard",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-auraline-wardrobe.webp",
-        "summary": "Design Registration No.: 330987, 330988, 330986",
+        "summary": "Godrej Interio Auraline Standard. Designed for organised home storage with durable construction and sleek finishes, backed by official Godrej Interio manufacturer warranty and showroom support.",
         "specs": {
           "Collection": "Godrej Interio Home Storage Collection",
           "Warranty": "Official Godrej Interio Warranty"
@@ -2352,7 +2352,7 @@ window.PRODUCTS = [
         "label": "Auraline Ele",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-auraline-ele-wardrobe.webp",
-        "summary": "The Auraline Ele offers a Modular design with",
+        "summary": "The Auraline Ele offers a roomy hanging space with a lowered, easy-to-access rod. Modular design with double-walled doors and premium steel construction provides secure, durable, and expandable storage.",
         "specs": {
           "Collection": "Godrej Interio Home Storage Collection",
           "Warranty": "Official Godrej Interio Warranty"
@@ -2411,7 +2411,7 @@ window.PRODUCTS = [
         "label": "Centurion Plus",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-centurion-plus-wardrobe.webp",
-        "summary": "A modern version of the almirah Ample space for shirts, blazers",
+        "summary": "A modern version of the almirah, the Centurion Plus is masterfully crafted to meet today's needs. Ample space for shirts, blazers, and coats on the retractable, pull-out hanger. Adjustable shelves for custom setup.",
         "specs": {
           "Collection": "Godrej Interio Home Storage Collection",
           "Warranty": "Official Godrej Interio Warranty"
@@ -2421,7 +2421,7 @@ window.PRODUCTS = [
         "label": "Centurion Plus with Mirror",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-centurion-plus-with-mirror-wardrobe.webp",
-        "summary": "A modern version of the almirah Ample space for shirts, blazers",
+        "summary": "A modern version of the almirah, the Centurion Plus is masterfully crafted to meet today's needs. Ample space for shirts, blazers, and coats on the retractable, pull-out hanger. Adjustable shelves for custom setup.",
         "specs": {
           "Collection": "Godrej Interio Home Storage Collection",
           "Warranty": "Official Godrej Interio Warranty"
@@ -2538,7 +2538,7 @@ window.PRODUCTS = [
         "label": "Minor Locker",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-slimline-minor-locker.webp",
-        "summary": "A mini locker wardrobe Ideal for small offices",
+        "summary": "A mini locker wardrobe meant to store valuable items and accessories. Ideal for small offices and even homes where you can safely keep your important documents, files and jewellery.",
         "specs": {
           "Collection": "Godrej Interio Home Storage Collection",
           "Warranty": "Official Godrej Interio Warranty"
@@ -2548,7 +2548,7 @@ window.PRODUCTS = [
         "label": "2 Door",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-slimline-2-door-locker.webp",
-        "summary": "A steel wardrobe with a Comes with an internal locker",
+        "summary": "A steel wardrobe with a minimal design and ample storage space. Comes with an internal locker for safely storing valuables, and variety of colour options.",
         "specs": {
           "Collection": "Godrej Interio Home Storage Collection",
           "Warranty": "Official Godrej Interio Warranty"
@@ -2558,7 +2558,7 @@ window.PRODUCTS = [
         "label": "2 Door + Drawer",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-slimline-2-door-locker-drawer.webp",
-        "summary": "This wardrobe is a 2-door Fits easily into any corner of",
+        "summary": "This wardrobe is a 2-door compact variant of the Slimline family. Fits easily into any corner of a room, and is available in a wide range of colours.",
         "specs": {
           "Collection": "Godrej Interio Home Storage Collection",
           "Warranty": "Official Godrej Interio Warranty"
@@ -2568,7 +2568,7 @@ window.PRODUCTS = [
         "label": "3 Door + Drawer",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-slimline-3-door-locker-drawer.webp",
-        "summary": "Wardrobe with internal Comes equipped with",
+        "summary": "Wardrobe with internal double drawers to store important documents and accessories. Comes equipped with a locker to keep your valuables safe.",
         "specs": {
           "Collection": "Godrej Interio Home Storage Collection",
           "Warranty": "Official Godrej Interio Warranty"
@@ -2578,7 +2578,7 @@ window.PRODUCTS = [
         "label": "XL 3 Door",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-slimline-xl-3-door-locker.webp",
-        "summary": "With spacious shelves and Includes a locker for storing",
+        "summary": "With spacious shelves and different zones for hangers the Slimline XL - 3 Door has ample space for storing and categorising clothing and other items. Includes a locker for storing valuables safely.",
         "specs": {
           "Collection": "Godrej Interio Home Storage Collection",
           "Warranty": "Official Godrej Interio Warranty"
@@ -2588,7 +2588,7 @@ window.PRODUCTS = [
         "label": "XL 3 Door + Drawer",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-slimline-xl-3-door-locker-drawer.webp",
-        "summary": "The Slimline XL 3 Door has The sleek design and",
+        "summary": "The Slimline XL 3 Door has separate zones for His and Hers, with storage space, stacking space, a locker, a secret locker, a vanity drawer, and 2 drawers. The sleek design and streamlined aesthetics cater to the space constraints of urban households.",
         "specs": {
           "Collection": "Godrej Interio Home Storage Collection",
           "Warranty": "Official Godrej Interio Warranty"
@@ -4340,7 +4340,7 @@ window.PRODUCTS = [
     "stock": 8,
     "firmness": "medium",
     "type": "coir",
-    "summary": "A 5-zone body adaptive layer delivers targeted support and enhanced spine support, while memory foam relieves pressure and ultra-soft knited fabric stays naturally cool and breathable, for support that.",
+    "summary": "A 5-zone body adaptive layer delivers targeted support and enhanced spine support, while memory foam relieves pressure and ultra-soft knitted fabric stays naturally cool and breathable, for support that lasts night after night.",
     "specs": {
       "Feel": "Medium Firm",
       "Construction": "Coir",
@@ -4368,7 +4368,7 @@ window.PRODUCTS = [
     "stock": 8,
     "firmness": "soft",
     "type": "coir",
-    "summary": "Plush memory foam cushioning works together with Smart Grid Coir support to provide enhanced pressure relief, balanced comfort and dependable orthopedic support, delivering a sleep experience designed for.",
+    "summary": "Plush memory foam cushioning works together with Smart Grid Coir support to provide enhanced pressure relief, balanced comfort and dependable orthopedic support, delivering a sleep experience designed for everyday comfort and durability.",
     "specs": {
       "Feel": "Firm",
       "Construction": "Coir",
@@ -4393,7 +4393,7 @@ window.PRODUCTS = [
         "label": "Essential",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-kurlon-kurlon-kurlobond-essential.webp",
-        "summary": "Natural Smart Grid Coir delivers breathable comfort and dependable orthopedic support, while its durable construction helps maintain shape, stability and performance over time, making it an ideal choice for.",
+        "summary": "Natural Smart Grid Coir delivers breathable comfort and dependable orthopedic support, while its durable construction helps maintain shape, stability and performance over time, making it an ideal choice for everyday comfort and support.",
         "specs": {
           "Feel": "Firm",
           "Construction": "Coir",
@@ -4405,7 +4405,7 @@ window.PRODUCTS = [
         "label": "Premium",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-kurlon-kurlon-kurlobond-premium.webp",
-        "summary": "Plush memory foam cushioning works together with Smart Grid Coir support to provide enhanced pressure relief, balanced comfort and dependable orthopedic support, delivering a sleep experience designed for.",
+        "summary": "Plush memory foam cushioning works together with Smart Grid Coir support to provide enhanced pressure relief, balanced comfort and dependable orthopedic support, delivering a sleep experience designed for everyday comfort and durability.",
         "specs": {
           "Feel": "Medium Soft",
           "Construction": "Coir",
@@ -4517,7 +4517,7 @@ window.PRODUCTS = [
         "label": "Bonnell Spring",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-kurlon-kurlon-springo-bonnell.webp",
-        "summary": "Responsive Bonnell springs provide reliable support, lasting resilience and consistent comfort throughout the matress, helping maintain shape over time while delivering a comfortable and refreshing sleep.",
+        "summary": "Responsive Bonnell springs provide reliable support, lasting resilience and consistent comfort throughout the mattress, helping maintain shape over time while delivering a comfortable and refreshing sleep.",
         "specs": {
           "Feel": "Medium Soft",
           "Construction": "Spring",
@@ -4536,7 +4536,7 @@ window.PRODUCTS = [
     "stock": 8,
     "firmness": "firm",
     "type": "coir",
-    "summary": "Natural rubberised coir keeps the matress cool and breathable while providing balanced back support, topped with an ultra-soft quilt for long-lasting, anti-sagging comfort every night.",
+    "summary": "Natural rubberised coir keeps the mattress cool and breathable while providing balanced back support, topped with an ultra-soft quilt for long-lasting, anti-sagging comfort every night.",
     "specs": {
       "Feel": "Firm",
       "Construction": "Coir",
@@ -4564,7 +4564,7 @@ window.PRODUCTS = [
     "stock": 8,
     "firmness": "medium",
     "type": "foam",
-    "summary": "A premium gentle feel meets enhanced back support, as high resilience foam prevents a sinking feeling and breathable knited fabric keeps you comfortable, with anti-skid fabric on the base.",
+    "summary": "A premium gentle feel meets enhanced back support, as high resilience foam prevents a sinking feeling and breathable knitted fabric keeps you comfortable, with anti-skid fabric on the base.",
     "specs": {
       "Feel": "Medium Firm",
       "Construction": "Foam",
@@ -4676,7 +4676,7 @@ window.PRODUCTS = [
     "stock": 8,
     "firmness": "soft",
     "type": "foam",
-    "summary": "Designed with dual-side usability and balanced comfort layers, it oﬀers versatility, dependable support and lasting comfort, allowing you to enjoy a sleep surface that adapts to your changing preferences.",
+    "summary": "Designed with dual-side usability and balanced comfort layers, it offers versatility, dependable support and lasting comfort, allowing you to enjoy a sleep surface that adapts to your changing preferences.",
     "specs": {
       "Feel": "Medium Firm",
       "Construction": "Foam",
@@ -4701,7 +4701,7 @@ window.PRODUCTS = [
         "label": "Essential",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-kurlon-kurlon-easy-plus-essential.webp",
-        "summary": "Lightweight Comfort, Use Either Side A premium cushioning top and lightweight, durable construction make this matress easy to handle, oﬀering dual side usage along with anti-microbial and hypoallergenic.",
+        "summary": "A premium cushioning top and lightweight, durable construction make this mattress easy to handle, offering dual side usage along with anti-microbial and hypoallergenic protection.",
         "specs": {
           "Feel": "Medium Firm",
           "Construction": "Foam",
@@ -4713,7 +4713,7 @@ window.PRODUCTS = [
         "label": "Premium",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-kurlon-kurlon-easy-plus-premium.webp",
-        "summary": "Designed with dual-side usability and balanced comfort layers, it oﬀers versatility, dependable support and lasting comfort, allowing you to enjoy a sleep surface that adapts to your changing preferences.",
+        "summary": "Designed with dual-side usability and balanced comfort layers, it offers versatility, dependable support and lasting comfort, allowing you to enjoy a sleep surface that adapts to your changing preferences.",
         "specs": {
           "Feel": "Medium Soft",
           "Construction": "Foam",
@@ -4732,7 +4732,7 @@ window.PRODUCTS = [
     "stock": 8,
     "firmness": "medium",
     "type": "foam",
-    "summary": "Soft, Breathable, Hypoallergenic Comfort Soft, breathable fabric and a lightweight, durable build oﬀer dual side usage, while anti-microbial and hypoallergenic properties help keep your sleep space fresh.",
+    "summary": "Soft, breathable fabric and a lightweight, durable build offer dual side usage, while anti-microbial and hypoallergenic properties help keep your sleep space fresh.",
     "specs": {
       "Feel": "Medium Firm",
       "Construction": "Foam",
@@ -4816,7 +4816,7 @@ window.PRODUCTS = [
     "stock": 8,
     "firmness": "medium",
     "type": "foam",
-    "summary": "Smart Support, Lasting Comfort Polycoton Knited Fabric Body Zone Profiled High Resilience Foam High Resilience foam Airmesh botom fabric Natural & Breathable Fabric Long lasting support Body zone support.",
+    "summary": "Smart Support, Lasting Comfort Polycoton knitted Fabric Body Zone Profiled High Resilience Foam High Resilience foam Airmesh botom fabric Natural & Breathable Fabric Long lasting support Body zone support.",
     "specs": {
       "Feel": "Medium Firm",
       "Construction": "Foam",
@@ -4841,7 +4841,7 @@ window.PRODUCTS = [
         "label": "Standard",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-kurlon-kurlon-ortho-plus.webp",
-        "summary": "Smart Support, Lasting Comfort Polycoton Knited Fabric Body Zone Profiled High Resilience Foam High Resilience foam Airmesh botom fabric Natural & Breathable Fabric Long lasting support Body zone support.",
+        "summary": "Smart Support, Lasting Comfort Polycoton knitted Fabric Body Zone Profiled High Resilience Foam High Resilience foam Airmesh botom fabric Natural & Breathable Fabric Long lasting support Body zone support.",
         "specs": {
           "Feel": "Medium Firm",
           "Construction": "Foam",
@@ -4896,7 +4896,7 @@ window.PRODUCTS = [
     "stock": 8,
     "firmness": "medium",
     "type": "foam",
-    "summary": "Flip It, Sleep Your Way Polycoton Knited Fabric Soft PU Foam Body Zone Profiled High Resilience Foam High Resilience foam Polycoton Knited Fabric Natural & Breathable Fabric Be er Airflow Dual Side Usage.",
+    "summary": "Flip It, Sleep Your Way Polycoton knitted Fabric Soft PU Foam Body Zone Profiled High Resilience Foam High Resilience foam Polycoton knitted Fabric Natural & Breathable Fabric Be er Airflow Dual Side Usage.",
     "specs": {
       "Feel": "Medium Firm",
       "Construction": "Foam",
@@ -4924,7 +4924,7 @@ window.PRODUCTS = [
     "stock": 8,
     "firmness": "medium",
     "type": "foam",
-    "summary": "Balanced Comfort For Everyday Sleep Polycoton Knited Fabric Body Zone Profiled High Resilience Foam High Resilience foam Airmesh botom fabric Natural & Breathable Fabric Enhanced Airflow Perfect Spine.",
+    "summary": "Balanced Comfort For Everyday Sleep Polycoton knitted Fabric Body Zone Profiled High Resilience Foam High Resilience foam Airmesh botom fabric Natural & Breathable Fabric Enhanced Airflow Perfect Spine.",
     "specs": {
       "Feel": "Medium Firm",
       "Construction": "Foam",
@@ -4952,7 +4952,7 @@ window.PRODUCTS = [
     "stock": 8,
     "firmness": "medium",
     "type": "foam",
-    "summary": "Firm high resilience foam delivers lasting orthopedic support for proper spine alignment, while soft knited fabric keeps the surface fresh and airy, giving you a medium firm feel for restful sleep.",
+    "summary": "Firm high resilience foam delivers lasting orthopedic support for proper spine alignment, while soft knitted fabric keeps the surface fresh and airy, giving you a medium firm feel for restful sleep.",
     "specs": {
       "Feel": "medium firm",
       "Construction": "Foam",
@@ -4980,7 +4980,7 @@ window.PRODUCTS = [
     "stock": 8,
     "firmness": "medium",
     "type": "foam",
-    "summary": "One Matress, Two Comfort Levels Knited Fabric Soft PU Foam High Resilience foam Knited Fabric Soft Kni ed Fabric Dual Side Comfort Strong Core Support Soft PU Foam",
+    "summary": "One mattress, Two Comfort Levels knitted Fabric Soft PU Foam High Resilience foam knitted Fabric Soft Knitted Fabric Dual Side Comfort Strong Core Support Soft PU Foam.",
     "specs": {
       "Feel": "Medium Firm",
       "Construction": "Foam",
@@ -5046,7 +5046,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-grande-advance-bed.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Part of the Dura-wood The bed has a sturdy look with",
+    "summary": "Part of the Dura-wood (Sheesham) range series consisting of solid wood products. The bed has a sturdy look with classic vintage aesthetics, and a linear design wood cut that is the signature of this product family.",
     "specs": {
       "Collection": "Godrej Interio Bedroom Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -5067,7 +5067,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-zurina-bed-set.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The bed is well supported by The sturdy wood panels",
+    "summary": "The bed is well supported by a metal frame structure that makes this bed super strong and durable. The 2-drawer table offers enough storage for small daily-use items.",
     "specs": {
       "Collection": "Godrej Interio Bedroom Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -5088,7 +5088,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-arcadia-bed-set.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Stylishly designed headboard When paired with the",
+    "summary": "Stylishly designed headboard with a contrasting and curved white panel adds elegance to your bedroom setting. When paired with the Genesys Series wardrobes, it offers a variety of customizable options to perfectly suit your storage needs.",
     "specs": {
       "Collection": "Godrej Interio Bedroom Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -5109,7 +5109,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-eden-bedroom-set.webp",
     "price": 0,
     "stock": 6,
-    "summary": "A very simple design that The large storage underneath",
+    "summary": "A very simple design that also gives priority to comfort, thanks to a completely cushioned headboard. The large storage underneath is separated into a drawer with box compartments, for ease of storing things depending on their frequency of usage.",
     "specs": {
       "Collection": "Godrej Interio Bedroom Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -5130,7 +5130,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-utopia-bed-set.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The sturdy Sheesham wood The upholstered headboard",
+    "summary": "The sturdy Sheesham wood with its natural wood grain ensures durability and a warm, inviting look. The upholstered headboard (synthetic leather) with a sleek design provides a comfortable backrest.",
     "specs": {
       "Collection": "Godrej Interio Bedroom Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -5151,7 +5151,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-goldust-v2-bed-set.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Goldust V2 is an Comes with bedside",
+    "summary": "The Goldust V2 is an exciting mix of rustic charm and contemporary elegance. The set is crafted from high-quality Sheesham wood, ensuring durability and a natural, warm finish. Full pneumatic storage makes it easy to access the storage.",
     "specs": {
       "Collection": "Godrej Interio Bedroom Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -5172,7 +5172,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-apex-nx-bed-set.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Designed to grace The CNC pattern is an",
+    "summary": "Designed to grace contemporary interiors with clean, minimal aesthetics. The CNC pattern is an abstract representation of ripples dispersing from a triangle (apex) in the centre.",
     "specs": {
       "Collection": "Godrej Interio Bedroom Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -5193,7 +5193,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-adriana-bed-set.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The bed set comes in The understructure is made",
+    "summary": "The bed set comes in different variants of Queen and Single bed to cater to different needs. The understructure is made of steel channels that gives it strength and longevity.",
     "specs": {
       "Collection": "Godrej Interio Bedroom Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -5214,7 +5214,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-alina-nx-bed.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Great style and functionality The tufted V-shape headboard",
+    "summary": "Great style and functionality blend together in the Alina Nx bed with its warm, Walnut finish and spacious storage. The tufted V-shape headboard creates visual interest and is upholstered in synthetic leather for easy cleaning.",
     "specs": {
       "Collection": "Godrej Interio Bedroom Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -5235,7 +5235,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-doze-v3-bed.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Doze V3 bed makes a The cushions can be dropped",
+    "summary": "The Doze V3 bed makes a plush statement with its wide headboard accentuated by an open shelf nestled between two tufted cushions. The cushions can be dropped down revealing closed storage space. The wide ledge is handy for storing books, devices, or d\u00e9cor items.",
     "specs": {
       "Collection": "Godrej Interio Bedroom Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -5256,7 +5256,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-zion-bed.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The contemporary design The strikingly tall white",
+    "summary": "The contemporary design of the Zion bed, finished in Walnut, adds an indulgent warmth to any bedroom. Spacious storage compartments under the bed include hydraulic and manual type openings.",
     "specs": {
       "Collection": "Godrej Interio Bedroom Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -5277,7 +5277,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-adria-bed-set.webp",
     "price": 0,
     "stock": 6,
-    "summary": "An elegant bed that comes Bed structure consists of a",
+    "summary": "An elegant bed that comes with clean edges and a minimalistic headboard, which efficiently uses space without compromising on function. Bed structure consists of a metal frame that provides strength and stability.",
     "specs": {
       "Collection": "Godrej Interio Bedroom Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -5298,7 +5298,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-oaklyn-bed.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Oaklyn Bed brings a Rich wood tones create a restful",
+    "summary": "The Oaklyn Bed brings a sense of warmth and order to your bedroom. Rich wood tones create a restful setting, while the dual-tone headboard and clean lines keep the look fresh and uncluttered.",
     "specs": {
       "Collection": "Godrej Interio Bedroom Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -5319,7 +5319,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-cove-bed.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Cove Bed welcomes you Made from high-quality",
+    "summary": "The Cove Bed welcomes you with a feeling of comfort the moment you walk in. Made from high-quality rubberwood, it feels solid and reassuring, built for everyday living.",
     "specs": {
       "Collection": "Godrej Interio Bedroom Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -5340,7 +5340,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-sketch-bed.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Sketch bed is charming Made from solid rubber",
+    "summary": "The Sketch bed is charming and durable, with beautifully carved designs on the head and tailboards. Made from solid rubber wood, ensuring strength and resistance to fungus, moulding, and bacteria.",
     "specs": {
       "Collection": "Godrej Interio Bedroom Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -5361,7 +5361,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-zyne-series-bed.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Zyne series brings The dresser features clean",
+    "summary": "The Zyne series brings calm, minimalist elegance to any bedroom. The dresser features clean lines, a subtle finish, and generous storage that maintains visual openness.",
     "specs": {
       "Collection": "Godrej Interio Bedroom Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -5382,7 +5382,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-conflux-bed.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Conflux is a harmonious The stylish headboard with",
+    "summary": "The Conflux is a harmonious fusion of aesthetics and functionality. The stylish headboard with twin cushions makes sitting more comfortable while watching TV or reading.",
     "specs": {
       "Collection": "Godrej Interio Bedroom Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -5403,7 +5403,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-elys-bed.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The impressive design of the The headboard has convenient",
+    "summary": "The impressive design of the Elys bed with its warm wood- like finish adds warmth and style to the bedroom. The headboard has convenient storage with two shelves and a top ledge for organizing books, phones, and personal items.",
     "specs": {
       "Collection": "Godrej Interio Bedroom Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -5424,7 +5424,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-stud-bed.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Stud bed is an attention An ergonomically-designed",
+    "summary": "The Stud bed is an attention- grabbing design that adds a touch of sophistication to any bedroom setting. An ergonomically-designed headboard with a subtle incline and cushioning offers optimal comfort in a sitting position.",
     "specs": {
       "Collection": "Godrej Interio Bedroom Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -5445,7 +5445,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-chime-bed.webp",
     "price": 0,
     "stock": 6,
-    "summary": "With its sleek and modern The PVC foiled headboard in a",
+    "summary": "With its sleek and modern design, the Chime bed adds elegance to your bedroom. The PVC foiled headboard in a neutral shade features vertical lines resembling a flute wind chime.",
     "specs": {
       "Collection": "Godrej Interio Bedroom Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -5466,7 +5466,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-solara-nx-bed.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Experience comfort with the The headboard is elegantly",
+    "summary": "Experience comfort with the Solara Nx Bed's plush quilted headboard, thoughtfully inclined to support your back while sitting up. The headboard is elegantly upholstered in soft synthetic leather with piping details.",
     "specs": {
       "Collection": "Godrej Interio Bedroom Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -5487,7 +5487,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-zenith-bed.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Zenith Bed features a Its open headboard includes",
+    "summary": "The Zenith Bed features a robust low-profile, flat-panel design that fits seamlessly into compact spaces, studios, or guest rooms. Its open headboard includes two compartments ideal for books, d\u00e9cor, or everyday essentials.",
     "specs": {
       "Collection": "Godrej Interio Bedroom Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -5508,7 +5508,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-fiona-bed.webp",
     "price": 0,
     "stock": 6,
-    "summary": "A simple and minimal look Metal structure provides",
+    "summary": "A simple and minimal look for those who want their bedroom space to be more open and decluttered. Metal structure provides durability while making it super easy to maintain.",
     "specs": {
       "Collection": "Godrej Interio Bedroom Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -5529,7 +5529,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-lumin-bed.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Lumin is designed to brighten With wireless charging side",
+    "summary": "Lumin is designed to brighten your everyday living with light, comfort, and smart functionality. With wireless charging side tables, Lumin transforms your bedroom into a serene, intelligently designed retreat.",
     "specs": {
       "Collection": "Godrej Interio Bedroom Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -5550,7 +5550,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-kyro-bed.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Kyro bed combines It offers lift-up or pull-out storage",
+    "summary": "Godrej Interio Kyro Bed. Engineered for lasting bedroom comfort and sturdy structural support, backed by official Godrej Interio manufacturer warranty and showroom support.",
     "specs": {
       "Collection": "Godrej Interio Bedroom Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -5571,7 +5571,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-lush-bed.webp",
     "price": 0,
     "stock": 6,
-    "summary": "This bed combines comfort Featuring lift-up or pull-out",
+    "summary": "This bed combines comfort and elegance with fully upholstered panels and a petal-inspired silhouette on the headboard and tailboard. Complete the bedroom with matching wardrobe, dresser, and bedside table options.",
     "specs": {
       "Collection": "Godrej Interio Bedroom Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -5592,7 +5592,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-muse-bed.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Muse bed blends comfort It features lift-up or pull-out",
+    "summary": "The Muse bed blends comfort and style with a quilted upholstered headboard and tailboard, creating a cosy, inviting look. It features lift-up or pull-out storage for practical organisation, and distinctive rounded corners for a softer aesthetic.",
     "specs": {
       "Collection": "Godrej Interio Bedroom Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -5613,7 +5613,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-elio-bed.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Elio Bed brings together Its distinctive fully upholstered",
+    "summary": "The Elio Bed brings together lightness and comfort in a clean, modern design. Its distinctive fully upholstered form feels soft and cohesive, while the base with a 4-inch clearance creates a gentle floating effect that makes the room feel more spacious.",
     "specs": {
       "Collection": "Godrej Interio Bedroom Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -5634,7 +5634,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-summit-bed.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Summit bed combines Fully upholstered with a",
+    "summary": "The Summit bed combines contemporary design with practical functionality. Fully upholstered with a soft-touch finish, it features three storage compartments, rounded corners, and a unique quilted headboard with subtle peaks and valleys for a refined, textured look.",
     "specs": {
       "Collection": "Godrej Interio Bedroom Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -5655,7 +5655,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-rubik-bed.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Rubik bed blends style It features three storage",
+    "summary": "The Rubik bed blends style and practicality with a fully upholstered, soft-touch finish. It features three storage compartments, rounded corners, and a unique quilted headboard for a distinctive look.",
     "specs": {
       "Collection": "Godrej Interio Bedroom Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -5676,7 +5676,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-celestia-bed.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Celestia bed combines Featuring three storage",
+    "summary": "The Celestia bed combines elegance and functionality with a fully upholstered, soft-touch finish. Featuring three storage compartments, child-friendly rounded corners, and a subtle single-stitch detail on the headboard and tailboard, it offers a minimalist, refined look.",
     "specs": {
       "Collection": "Godrej Interio Bedroom Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -5697,7 +5697,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-electra-nx-bed.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Stylish and functional, the The headboard has a top",
+    "summary": "Stylish and functional, the Electra NX headboard seamlessly integrates with contemporary bedrooms, with its twin cushions that neatly conceal storage.",
     "specs": {
       "Collection": "Godrej Interio Bedroom Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -5718,7 +5718,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-stash-nx-bed.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The sleek design of the Stash",
+    "summary": "The sleek design of the Stash NX headboard is both stylish and functional. A high-gloss PU frame with soft microfibre cushion provides a comfortable backrest. Wooden accents on the side add warmth. Headboard is tilted and offers a clever pull-down storage option.",
     "specs": {
       "Collection": "Godrej Interio Bedroom Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -5739,7 +5739,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-willow-nx-bed.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Willow NX headboard The Willow NX headboard",
+    "summary": "The Willow NX headboard has angled soft-foam cushioning that provides a comfortable back support while leaning against it. The Willow NX headboard also has drop-down storage that is a clutter-free option to store items, within easy reach.",
     "specs": {
       "Collection": "Godrej Interio Bedroom Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -5760,7 +5760,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-lattice-nx-bed.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Stylish, clean lines of this The headboard is",
+    "summary": "Stylish, clean lines of this headboard can fit in any type of interior style. The headboard is upholstered providing cushioned support while leaning back. The open compartments provide storage space for mobiles and accessories.",
     "specs": {
       "Collection": "Godrej Interio Bedroom Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -5781,7 +5781,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-trove-nx-bed.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Trove NX headboard has The bed has a simple linear",
+    "summary": "The Trove NX headboard has grey sliding panels concealing a convenient storage space to store personal belongings as well as an open shelf to keep books and knick-knacks.",
     "specs": {
       "Collection": "Godrej Interio Bedroom Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -5802,7 +5802,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-verona-nx-bed.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The classic design of the The synthetic leatherette",
+    "summary": "The classic design of the Verona NX headboard blends well with contemporary bedroom interiors. The synthetic leatherette cushions in beige exude a sophisticated look, creating a striking contrast with the rich wooden backdrop.",
     "specs": {
       "Collection": "Godrej Interio Bedroom Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -5823,7 +5823,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-eudora-nx-bed.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The soothing finish and colour With a matching bedside",
+    "summary": "The soothing finish and colour of Sonoma Oak and Cinnamon gives the Eudora NX bed a warm and comfy look. With a matching bedside table and dresser, the set has a timeless appeal that never goes out of style and can go well with a variety of interiors.",
     "specs": {
       "Collection": "Godrej Interio Bedroom Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -5844,7 +5844,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-chocolate-nx-bed.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The complete set is not only Pair with a matching",
+    "summary": "The complete set is not only coloured like a chocolate, but the headboard and other pieces are moulded like one too. Pair with a matching wardrobe, dresser, study table, chest of drawers or side tables to give your room personality and to fulfil multiple functions.",
     "specs": {
       "Collection": "Godrej Interio Bedroom Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -5865,7 +5865,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-trio-nx-bed.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Trio NX headboard The cushions make a",
+    "summary": "The Trio NX headboard features three beautifully coordinated cushions in neutral hues and varying sizes, strategically arranged to create a harmonious blend. The cushions make a comfortable backrest when in sitting position.",
     "specs": {
       "Collection": "Godrej Interio Bedroom Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -5886,7 +5886,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-reve-bed.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Reve is a cosy, imaginative The Reve bed creates a",
+    "summary": "Reve is a cosy, imaginative space where children feel safe, confident, and endlessly curious. The Reve bed creates a snug, comforting nook where stories unfold. With rounded edges it offers safety for children to play and move around freely.",
     "specs": {
       "Collection": "Godrej Interio Bedroom Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -5907,7 +5907,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-pearl-bed.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The curved edges of the bed The smooth finish looks",
+    "summary": "The curved edges of the bed not only add to its aesthetics, but also enhance the safety of the bed. Now, your kids can play around without getting wounded on the sharp edges. The smooth finish looks exceedingly classy.",
     "specs": {
       "Collection": "Godrej Interio Bedroom Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -5928,7 +5928,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-opal-pro-bed.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The metallic structure and The Black colour of the bed",
+    "summary": "The metallic structure and thin legs come together to form a bed that gives the illusion of space. The Black colour of the bed makes it stand out.",
     "specs": {
       "Collection": "Godrej Interio Bedroom Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -5949,7 +5949,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-eq-bed.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The EQ range of products are These products are made",
+    "summary": "The EQ range of products are inspired from the concept of Emotional Quotient, hence the name 'EQ'. These products are made with a combination of tubular steel, particle board and sheet metal.",
     "specs": {
       "Collection": "Godrej Interio Bedroom Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -5970,7 +5970,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-esca-bed.webp",
     "price": 0,
     "stock": 6,
-    "summary": "A stylish metal bed with tall Thick and slender metal rods",
+    "summary": "A stylish metal bed with tall curving head and footboards. Thick and slender metal rods with curved shapes create a visually pleasing and safe design without sharp edges.",
     "specs": {
       "Collection": "Godrej Interio Bedroom Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -5991,7 +5991,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-diwan-v2-bed.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The traditional and evergreen Ideal for living spaces, guest",
+    "summary": "The traditional and evergreen piece of furniture that has been a part of Indian homes for long, now with a touch of minimal design. Ideal for living spaces, guest rooms or other compact spaces, with the option of using it for seating or as bed.",
     "specs": {
       "Collection": "Godrej Interio Bedroom Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -6012,7 +6012,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-orlando-plus-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Pure leather upholstery that Recron-filled high backrest that",
+    "summary": "Pure leather upholstery that stretches and moulds to the shape of the individual frame without sagging, losing form, cracking, or peeling. Recron-filled high backrest that supports the entire body along with the shoulder and head for enhanced comfort.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -6032,7 +6032,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-orleans-advance-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Elevated sofa upholstered Designed with special",
+    "summary": "Elevated sofa upholstered in pure leather in prominent touch points. Designed with special attention to ergonomics. Understructure made of a solid wood frame with a plywood cross-section.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -6052,7 +6052,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-fluffy-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Fluffy is a luxurious sofa Broad, rounded armrests with",
+    "summary": "The Fluffy is a luxurious sofa crafted with durable materials to ensure long-lasting quality. Broad, rounded armrests with soft foam seating provide ergonomic comfort, perfect for a quick nap.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -6072,7 +6072,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-cedar-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Distinct-looking mid-back sofa Crafted from long-lasting",
+    "summary": "Distinct-looking mid-back sofa with a curved backrest and angular wooden armrests. Crafted from long-lasting Sheesham wood, making it extremely sturdy and resilient to insects, fungus, and mold.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -6092,7 +6092,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-vesta-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Vesta Sofa is imagined Softly inward cushions",
+    "summary": "The Vesta Sofa is imagined as a contemporary hearth, bringing warmth, calm, and connection into modern living spaces. Softly inward cushions create an embracing form, balanced by slim metal legs for a light presence.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -6112,7 +6112,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-zenara-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Zenara sofa reimagines Its full backrest provides",
+    "summary": "The Zenara sofa reimagines the high-back design with a lighter, more open presence. Its full backrest provides steady, supportive comfort, while soft, breathable upholstery creates a welcoming feel for long seating sessions.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -6132,7 +6132,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-chubby-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The soft, enveloping form with Its high back offers plush comfort",
+    "summary": "The soft, enveloping form with generously curved arms gives the Chubby sofa a sculpted presence. Its high back offers plush comfort with reliable lumbar support, while deep cushioning creates a nest-like feel.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -6152,7 +6152,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-lavana-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Solid acacia wood and A lower backrest invites",
+    "summary": "Solid acacia wood and a lifted frame give the Lavana sofa a subtle yet distinctive presence, blending seamlessly into everyday life. A lower backrest invites relaxed, sideways conversations.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -6172,7 +6172,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-ristova-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Ristova sofa brings mid Crafted in solid acacia wood",
+    "summary": "The Ristova sofa brings mid- century modern charm into living spaces. Crafted in solid acacia wood with elegant cane detailing, it feels compact, airy, and visually light.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -6192,7 +6192,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-encardo-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Robust rubberwood frame Easy-to-maintain PVC",
+    "summary": "Robust rubberwood frame. Easy-to-maintain PVC upholstery. Demarcated seats with clean stitching lines. Soft foam for sinking feeling.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -6212,7 +6212,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-eminent-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Eminent sofa delivers Pocket springs and soft foam",
+    "summary": "The Eminent sofa delivers comfort with its high backrest, cushioned Recron fill, and angular lumbar support that gently engulfs the body. Pocket springs and soft foam create a bouncy yet sinking seating feel.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -6232,7 +6232,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-celestial-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Celestial sofa surrounds Pocket springs and plush",
+    "summary": "The Celestial sofa surrounds you in deep comfort with its high, Recron-filled backrest that supports the head and body effortlessly. Pocket springs and plush foam create a soft, relaxing sink-in feel.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -6252,7 +6252,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-adore-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Adore sofa offers a Smooth upholstery feels cool to",
+    "summary": "The Adore sofa offers a minimalistic design with a soft, sinking comfort that gently engulfs the body. Smooth upholstery feels cool to the touch, while demarcated cushions and clean stitching add sophistication.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -6272,7 +6272,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-zeftig-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Zeftig sofa stands out Designed for deep, sinking",
+    "summary": "The Zeftig sofa stands out instantly with its plump, generously cushioned seats and softly sculpted waterfall armrests that flow seamlessly into the frame. Designed for deep, sinking comfort with balanced mid- back support, it invites long hours of relaxation.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -6292,7 +6292,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-opulent-advance-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "High quality multi-step Contemporary two-tone PVC",
+    "summary": "High quality multi-step specially-treated plywood sofa frame that is termite and bug-resistant. Contemporary two-tone PVC upholstery that is cool to touch, abrasion resistant, and easy to maintain.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -6312,7 +6312,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-paradise-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Paradise sofa with its soft The high-backrest provides",
+    "summary": "The Paradise sofa with its soft foam cushions offer a plush and relaxing seating experience. The high-backrest provides ergonomic support for your back and body.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -6332,7 +6332,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-opulence-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Experience luxurious comfort in The high backrest provides",
+    "summary": "Experience luxurious comfort in the generously cushioned and wide-armed Opulence sofa. The high backrest provides good support for you to lean back and relax.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -6352,7 +6352,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-lift-up-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Lift Up's innovative design Portable, self-supporting",
+    "summary": "The Lift Up's innovative design with a lift-up mechanism that has storage space inside. An ideal space-saving solution. Portable, self-supporting back cushions allow custom sofa configuration.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -6372,7 +6372,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-ecstatic-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Ecstatic Sofa blends cool Smooth, soft upholstery feels",
+    "summary": "The Ecstatic Sofa blends cool comfort with stylish versatility. Smooth, soft upholstery feels refreshing against the skin.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -6392,7 +6392,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-pebby-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "A perfect blend of form and Wide armrests hold snacks",
+    "summary": "A perfect blend of form and function, the Pebby Sofa offers spacious seating. Wide armrests hold snacks, laptops, or offer extra seating for a kid.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -6432,7 +6432,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-canopy-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Canopy Sofa: Where Thick, plush cushions offer",
+    "summary": "The Canopy Sofa: Where style meets teddy bear comfort. Thick, plush cushions offer a sink-in, cloud-like comfort you'll never want to leave.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -6452,7 +6452,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-beaver-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Designed to be your favourite Ultra-soft upholstery in",
+    "summary": "Designed to be your favourite unwind spot, the Beaver Sofa's soft wrinkled backrest adds cosy charm to living spaces. Ultra-soft upholstery in soothing shades and versatile layouts, including a chaise, invites long lounging.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -6472,7 +6472,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-fleur-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Fleur Sofa is like a warm Rolled arms add a classic",
+    "summary": "The Fleur Sofa is like a warm welcome at the end of a long day. Rolled arms add a classic, elegant touch and extra arm support.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -6492,7 +6492,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-pinstripe-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Make room for more with Unique self-designed fabric",
+    "summary": "Make room for more with the spacious 5-seater Pinstripe Sofa. Unique self-designed fabric adds exclusive texture and personality.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -6512,7 +6512,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-bow-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Meet Bow: two roomy Soft backrests offer deep",
+    "summary": "Meet Bow: two roomy 2-seaters linked by a stylish corner table for flexible lounging and socialising. Soft backrests offer deep relaxation, while pocket springs ensure buoyant comfort in every seat.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -6532,7 +6532,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-metosa-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Metosa sofa combines Designed to pack compactly",
+    "summary": "The Metosa sofa combines clean, contemporary styling with thoughtful everyday functionality. Designed to pack compactly, it makes transportation, handling, and delivery remarkably easy.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -6552,7 +6552,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-sitnix-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Sitnix sofa blends plush Its compact flat-pack",
+    "summary": "The Sitnix sofa blends plush comfort with practical design for modern homes. Its compact flat-pack construction makes transportation, handling, and assembly simple and efficient.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -6572,7 +6572,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-rollista-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The dual-toned Rollista Designed to pack compactly",
+    "summary": "The dual-toned Rollista sofa balances a light, contemporary look with smart, space-saving functionality. Designed to pack compactly, it is easier to transport, move through tight spaces, and set up at home.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -6592,7 +6592,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-epic-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Epic sofa stands out A cushioned headrest and",
+    "summary": "The Epic sofa stands out with its vibrant two-tone blend of fabric and syn- leather, creating a stylish, attention-grabbing look. A cushioned headrest and mid-back design offer comforting support. Soft foam and rounded armrests provide a gentle sink-in feel.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -6612,7 +6612,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-solace-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Solace sofa brings Its mid-height backrest offers",
+    "summary": "The Solace sofa brings understated elegance to the living room, with neutral tones that complement a variety of interiors. Its mid-height backrest offers support up to the shoulders, while soft foam cushioning across the seat and back creates a comfortable place to unwind.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -6632,7 +6632,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-quadrate-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "With its clean lines and boxy Built on a solid wood frame",
+    "summary": "With its clean lines and boxy silhouette, the Quadrate sofa brings a crisp, contemporary character to the living room. Built on a solid wood frame, the sofa offers dependable sturdiness and durability.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -6652,7 +6652,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-jive-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Warm tones and a A mid-height backrest offers",
+    "summary": "Warm tones and a sophisticated silhouette give the Jive sofa an inviting, contemporary appeal. A mid-height backrest offers shoulder-level support, complemented by soft foam cushioning and flat ergonomic armrests for everyday comfort.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -6672,7 +6672,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-parto-plus-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Backrest with a horizontal Compact, contemporary",
+    "summary": "Backrest with a horizontal stitch line gives a comfortable cushioned look. Compact, contemporary design that leaves enough space for other furniture and is easy to maintain.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -6692,7 +6692,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-bobbin-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Crafted with Pinewood From cosy living rooms to large",
+    "summary": "Crafted with Pinewood obtained from the forests of New Zealand, the frame of the sofa is treated to be knot-free and termite-resistant, increasing its durability. From cosy living rooms to large spaces, the versatile design allows for unique styles and corner arrangements.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -6712,7 +6712,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-monarch-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Seasoned solid wood frame High quality synthetic leather",
+    "summary": "Seasoned solid wood frame having undergone multi-step treatment for protection against termites and bugs. High quality synthetic leather upholstery that can be easily cleaned using only a piece of cloth.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -6732,7 +6732,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-bevelark-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Minimal, angular backrest Sturdy understructure made",
+    "summary": "Minimal, angular backrest meets eye-catching plump seating with generous back that let you lounge with a bit of support. Sturdy understructure made of pinewood with plywood cross-section.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -6752,7 +6752,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-vertex-v2-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "High-back sofa offering Broad seating space plus",
+    "summary": "High-back sofa offering firm lumbar support for comfortable upright or casual seating. Broad seating space plus longer length of the 3-seater makes it ideal for napping or relaxed lounging.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -6772,7 +6772,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-highrolla-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "A perfect solution to all types of Console is deep enough to store",
+    "summary": "A perfect solution to all types of seating needs. Console is deep enough to store books, remotes, laptop bags etc. 100% polyester fabric with natural linen-like appearance.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -6792,7 +6792,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-rejoice-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Sturdy framework made of solid Generously cushioned backrest",
+    "summary": "Sturdy framework made of solid wood for greater longevity. Generously cushioned backrest with rounded armrests for comfort seating.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -6812,7 +6812,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-glee-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Comfortable and stylish, the Generously cushioned backrest",
+    "summary": "Comfortable and stylish, the Glee sofa's compact and contemporary design leaves enough space for other furniture in your living room. Generously cushioned backrest and rounded armrests create a relaxing and inviting experience.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -6832,7 +6832,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-aspire-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Aspire sofa's mid-back Rounded armrests and soft",
+    "summary": "The Aspire sofa's mid-back designer backrest with tufts and clean stitching creates a visually appealing and modern look. Rounded armrests and soft foam seating offer ultimate relaxation and ergonomic support for working on your laptop or chilling.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -6852,7 +6852,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-rewind-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Aesthetically pleasing Rounded armrests with",
+    "summary": "Aesthetically pleasing, mid-back designer backrest with tufts and clean stitching. Rounded armrests with soft foam seating provide ergonomic comfort.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -6872,7 +6872,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-zompy-advance-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Fine craftsmanship with Attractive form with sleek, soft",
+    "summary": "Fine craftsmanship with pinewood understructure. Attractive form with sleek, soft, waterfall edge armrests. Soft seat and back cushions with fabric upholstery that allows skin to breathe.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -6892,7 +6892,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-pangram-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Pangram features Multiple configurations allow",
+    "summary": "The Pangram features dual-toned sofas designed to become the focal point of your living space. Multiple configurations allow custom layouts.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -6912,7 +6912,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-vespera-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Vespera sofa's foam-filled Versatile design allows for",
+    "summary": "The Vespera sofa's foam-filled cushions provide a soft and plush seating experience. Versatile design allows for multiple configurations, making it easy to customise the sofa to fit your space and preferences.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -6932,7 +6932,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-supreme-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "A combination of Solid rounded armrest",
+    "summary": "A combination of geometrical yet curvilinear design, with excellent fit, finish, and aesthetics. Solid rounded armrest facilitating good body posture while sitting.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -6952,7 +6952,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-indulge-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Indulge sofa combines style Backrest and armrests adjust",
+    "summary": "The Indulge sofa combines style and functionality. Backrest and armrests adjust to preferred position for maximum comfort.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -6972,7 +6972,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-olan-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Olan sofa bed is a stylish By day, it's a chic 3-seater",
+    "summary": "The Olan sofa bed is a stylish, multi-functional solution for modern homes. By day, it's a chic 3-seater sofa with soft fabric comfort and fluted synthetic leather accents; by night, it unfolds easily into a cosy bed for two with mattress-like fabric.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -6992,7 +6992,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-windsor-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "An innovative solution with Transformation from sofa to",
+    "summary": "An innovative solution with storage for compact space, and living rooms. Transformation from sofa to bed or bed to sofa is smooth, safe, and requires only a light pull, making it kids- or elder-friendly.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -7012,7 +7012,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-twogether-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Modern, minimalistic diwan The system effortlessly pulls",
+    "summary": "Modern, minimalistic diwan- cum-bed suitable for evolving urban lifestyles. The system effortlessly pulls out rollers. Magnets keep a closed pull-out storage system in place.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -7032,7 +7032,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-denite-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Denite sofa bed is the By day, it's a sleek 3-seater",
+    "summary": "The Denite sofa bed is the ultimate solution for compact living, combining style, comfort, and versatility. By day, it's a sleek 3-seater sofa with cosy seating; by night, it transforms into a spacious bed for two with soft, breathable mattress fabric.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -7052,7 +7052,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-cubed-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "When every square foot Cube-shaped cushions offer",
+    "summary": "When every square foot counts, the Cubed Sofa Bed converts from a chic sofa to a comfy bed in seconds, no tools needed. Cube-shaped cushions offer plush, mattress-like softness with cloud-like sink-in comfort.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -7072,7 +7072,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-luster-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The L-shaped design of Easily adjust the motorized",
+    "summary": "The L-shaped design of the Luster recliner offers more seating than most recliners, creating an inviting social space. Easily adjust the motorized recliner with the touch of a button for maximum reclining comfort.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -7092,7 +7092,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-swing-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Swing recliner's Upholstered with superior",
+    "summary": "The Swing recliner's contemporary design with elegant lines and recliner functionality offers both comfort and style. Upholstered with superior finishing in a cool-to-touch polyester fabric with soft foam.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -7112,7 +7112,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-alantra-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Composite leather upholstery Smooth and noiseless reclining",
+    "summary": "Composite leather upholstery with pure leather at touchpoints and synthetic leather at non-touchpoints, making this sofa highly durable, breathable, and aesthetically appealing. The maximum reclining inclination is 140 degrees.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -7132,7 +7132,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-clermont-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Smooth and noiseless reclining Composite leather upholstery",
+    "summary": "Smooth and noiseless reclining mechanism which can be adjusted at any angle as per the requirement of the user. The maximum reclining inclination is 140 degrees. Rocking and swivel mechanism in one-seater adds to the functionality.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -7152,7 +7152,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-ebb-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Ebb recliner's sleek Power-controlled recliner",
+    "summary": "The Ebb recliner's sleek design and high-quality fabric upholstery provide a luxurious seating experience. Power-controlled recliner function allows you to find a comfortable position, watching TV, on your laptop, or reading.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -7172,7 +7172,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-ohio-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Built for those who take their Reclines smoothly from upright",
+    "summary": "Built for those who take their me-time seriously, the Ohio Recliner is your personal comfort zone. Reclines smoothly from upright to full-flat with a gentle rock for added relaxation.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -7192,7 +7192,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-omak-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Omak Recliner is ideal for Dual-tone elegance",
+    "summary": "The Omak Recliner is ideal for those seeking premium comfort. Dual-tone elegance: easy-clean leather headrest + soft velvet body.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -7212,7 +7212,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-nurest-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Nurest's stylish design The recline function adjusts to",
+    "summary": "The Nurest's stylish design and top-grain soft leather upholstery provide an indulgent seating experience. The recline function adjusts to preferred position, allowing you to relax and unwind after a long day.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -7230,7 +7230,7 @@ window.PRODUCTS = [
         "label": "Nurest Sofa",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-nurest-sofa.webp",
-        "summary": "The Nurest's stylish design The recline function adjusts to",
+        "summary": "The Nurest's stylish design and top-grain soft leather upholstery provide an indulgent seating experience. The recline function adjusts to preferred position, allowing you to relax and unwind after a long day.",
         "specs": {
           "Collection": "Godrej Interio Living Room Collection",
           "Warranty": "Official Godrej Interio Warranty"
@@ -7240,7 +7240,7 @@ window.PRODUCTS = [
         "label": "Nurest Rocker",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-nurest-rocker.webp",
-        "summary": "The Nurest Rocker is made for A smooth recline, gentle",
+        "summary": "The Nurest Rocker is made for slow moments, with a plush seat and a generous design that invites you to settle in and stay awhile. A smooth recline, gentle rocking motion and 360\u00b0 swivel let you move effortlessly between sitting, lounging and relaxing.",
         "specs": {
           "Collection": "Godrej Interio Living Room Collection",
           "Warranty": "Official Godrej Interio Warranty"
@@ -7255,7 +7255,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-glide-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Glide recliner combines Touch-controlled power",
+    "summary": "The Glide recliner combines effortless relaxation with contemporary styling and thoughtful ergonomics. Touch-controlled power reclining and a smooth, noiseless mechanism let you find your preferred lounging angle with ease.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -7275,7 +7275,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-slow-sofa.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Slow recliner brings everyday Breathable, twill-textured",
+    "summary": "The Slow recliner brings everyday comfort to the forefront with a deep, sink-in seat designed for relaxed lounging. Breathable, twill-textured upholstery adds a soft, tactile finish.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -7295,7 +7295,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-raffin-desk-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Raffin Work Desk Circular top suits laptops",
+    "summary": "The Raffin Work Desk transforms from a stylish coffee table to an elevated desk, perfect for working from home or casual meals. Circular top suits laptops, coffee, or snacks during breaks.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -7313,7 +7313,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-raffin-coffee-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Raffin Coffee Table's Sliding circular panel offers",
+    "summary": "The Raffin Coffee Table's curves create harmony, making any room feel inviting and relaxed. Sliding circular panel offers versatile surfaces for laptops, drinks, or d\u00e9cor.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -7331,7 +7331,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-alice-coffee-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Simple yet sleek design that Easy access shelf neatly tucks",
+    "summary": "Simple yet sleek design that can complement the existing d\u00e9cor of your living space, and blend well with your choice of sofas and couches. Easy access shelf neatly tucks away all your essential titbits like magazines and board games, and maintains the aesthetic of your room.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -7349,7 +7349,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-acura-coffee-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Ultra-modern combination of The Wenge finish of the coffee",
+    "summary": "Ultra-modern combination of wood and glass, specifically shaped and engineered to give it stability. Now, your drinks won't spill as easily in case of accidental tugs and yanks. Good ground clearance enables easy cleaning.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -7367,7 +7367,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-bloom-coffee-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Rubberwood understructure MS sheet at the base, with a",
+    "summary": "Rubberwood understructure with a 12mm tempered glass top. MS sheet at the base, with a laser-cut floral design, can be used as a display shelf.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -7385,7 +7385,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-dual-coffee-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Modern enough to give an Crafted with a notch for",
+    "summary": "Modern enough to give an edge, and subtle enough to blend in seamlessly with modern or traditional d\u00e9cor styles. Crafted with a notch for opening, the drawer is free of protruding handles giving clearance for other furniture.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -7403,7 +7403,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-meraki-coffee-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Rectangular contemporary Added storage with two open",
+    "summary": "Rectangular contemporary unit in a solid finish that can pair well with the rest of your furniture, regardless of the style of your home. Added storage with two open shelves, a closed wide shelf with a white cover, and a big closed shelf.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -7421,7 +7421,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-opulent-v2-coffee-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Sturdy Sheesham wood frame Luxurious aesthetic that is neatly",
+    "summary": "Sturdy Sheesham wood frame, solid wooden legs, and tempered glass top. Luxurious aesthetic that is neatly lined with the form and shape of the table.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -7439,7 +7439,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-splenda-pro-coffee-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Simple is better. It is especially There is nothing more fitting",
+    "summary": "Simple is better. It is especially true for this table which stands out due to its simplicity, making for a pleasant addition. There is nothing more fitting than a coffee table in a cappuccino colour. It catches the eye in any space.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -7457,7 +7457,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-victoria-coffee-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Sophisticated walnut finish Sturdy durable rubberwood",
+    "summary": "Sophisticated walnut finish, neat corners, and curved legs add an ethnic charm to spaces. Sturdy durable rubberwood understructure with HDHMR tabletop.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -7475,7 +7475,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-skyline-coffee-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Made of durable toughened Inspired by a love for",
+    "summary": "Made of durable toughened glass, it flaunts a robust structure with a load-bearing capacity of 40 kgs. Inspired by a love for simplicity and the orient, this beautiful piece comes with a side display niche as well as with open storage.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -7493,7 +7493,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-harmony-coffee-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "High load-bearing capacity Minimalistic design with a",
+    "summary": "High load-bearing capacity of 40 kgs without compromise on design aesthetics. Minimalistic design with a combination of closed and open storage.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -7511,7 +7511,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-accord-coffee-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Accord can up the style The modern, clean design",
+    "summary": "Accord can up the style quotient of any living space. The modern, clean design exudes a fresh and airy ambiance. Versatile large span design in a neutral colour that can be styled with ease.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -7529,7 +7529,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-davy-coffee-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "A sleek table with generous Storage shelves on each",
+    "summary": "A sleek table with generous storage space suitable for various storage needs. Storage shelves on each end complement the central display space with toughened glass on top.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -7547,7 +7547,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-diante-coffee-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Concealed, spacious dual Tabletop and drawer",
+    "summary": "Concealed, spacious dual drawer that slides both ways for easy access on either side. Tabletop and drawer panel have similar marble finishes creating a near-monolithic look.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -7565,7 +7565,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-nefer-coffee-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Inspired by the beauty The bold use of curves",
+    "summary": "Inspired by the beauty of marble vases, this black-tinted tabletop harmoniously binds with the understructure in a marble finish. The bold use of curves creates interesting spaces for display and storage.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -7583,7 +7583,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-silv-coffee-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The brown-tinted tabletop The bottom structure",
+    "summary": "The brown-tinted tabletop made of toughened glass aesthetically overhangs a niche shelf creating a tiered look. The bottom structure flaunts ample storage with concealed drawers and display spaces on both sides.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -7601,7 +7601,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-travit-coffee-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "A unique blend of The minimalistic design",
+    "summary": "A unique blend of geometrically-split shelves contrasted with warm, wood-grain and ivory finishes. The minimalistic design inserts into any context and is built with quality craftsmanship to last long.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -7619,7 +7619,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-reson-coffee-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Using the design principle of Generous open storage space",
+    "summary": "Using the design principle of repetition, Reson combines the elements of wood and metal and the playful use of curves. Generous open storage space with an asymmetrical bottom shelf adds to the aesthetics.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -7637,7 +7637,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-garcia-coffee-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Garcia beautifully blends the The design is sleek and",
+    "summary": "Garcia beautifully blends the grace of black marble with captivating wood patterns, in a striking high-gloss finish that is easy to maintain. The design is sleek and linear with plenty of shelf storage space. A shelf each is accessible on three sides.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -7655,7 +7655,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-transpose-v2-coffee-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "A coffee table that can The top panel mounted with",
+    "summary": "A coffee table that can transform into a dining/ study table. The top panel mounted with table lift-up mechanism allows it to convert into a multi-purpose table.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -7673,7 +7673,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-vesta-coffee-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The tabletop of tinted The curved wooden edges",
+    "summary": "The tabletop of tinted, toughened glass lends elegance and sophistication to any living setting. The curved wooden edges softly define both ends and act as a safeguard for kids.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -7691,7 +7691,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-jaxon-compact-coffee-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Innovative in design, the Keep a clutter-free workspace",
+    "summary": "Innovative in design, the Jaxon corner table features a removable panel and compartments for cable organization. Keep a clutter-free workspace with all your cords neatly hidden while still easily accessible.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -7710,7 +7710,7 @@ window.PRODUCTS = [
         "label": "Compact",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-jaxon-compact-coffee-table.webp",
-        "summary": "The Jaxon Compact coffee The walnut finish adds a",
+        "summary": "The Jaxon Compact coffee table features a unique extendable tabletop that can be lifted. The walnut finish adds a warm and natural touch to the table, complementing various interior styles.",
         "specs": {
           "Collection": "Godrej Interio Living Room Collection",
           "Warranty": "Official Godrej Interio Warranty"
@@ -7720,7 +7720,7 @@ window.PRODUCTS = [
         "label": "Standard",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-jaxon-coffee-table.webp",
-        "summary": "Innovative in design, the Keep a clutter-free workspace",
+        "summary": "Innovative in design, the Jaxon corner table features a removable panel and compartments for cable organization. Keep a clutter-free workspace with all your cords neatly hidden while still easily accessible.",
         "specs": {
           "Collection": "Godrej Interio Living Room Collection",
           "Warranty": "Official Godrej Interio Warranty"
@@ -7730,7 +7730,7 @@ window.PRODUCTS = [
         "label": "Large",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-jaxon-large-coffee-table.webp",
-        "summary": "The Jaxon Large coffee table Dual tabletops can be easily",
+        "summary": "The Jaxon Large coffee table features an innovative lift-top design. Dual tabletops can be easily lifted, providing a versatile surface for two people, whether working, dining, or studying.",
         "specs": {
           "Collection": "Godrej Interio Living Room Collection",
           "Warranty": "Official Godrej Interio Warranty"
@@ -7745,7 +7745,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-milee-coffee-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Milee coffee table is Easily transform the table",
+    "summary": "The Milee coffee table is a stylish addition to any living room, designed for two users with an extendable lift-up feature. Easily transform the table to a functional surface for dining, working, or studying.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -7763,7 +7763,7 @@ window.PRODUCTS = [
         "label": "Standard",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-milee-coffee-table.webp",
-        "summary": "The Milee coffee table is Easily transform the table",
+        "summary": "The Milee coffee table is a stylish addition to any living room, designed for two users with an extendable lift-up feature. Easily transform the table to a functional surface for dining, working, or studying.",
         "specs": {
           "Collection": "Godrej Interio Living Room Collection",
           "Warranty": "Official Godrej Interio Warranty"
@@ -7773,7 +7773,7 @@ window.PRODUCTS = [
         "label": "Coffee & Dining",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-milee-coffee-dining-coffee-table.webp",
-        "summary": "The Milee Gazibo Whether you need a surface",
+        "summary": "The Milee Gazibo convertible coffee table transforms from a sleek coffee table into a spacious four-seater dining table with ease. Whether you need a surface for working, dining, or socializing, this table offers versatility.",
         "specs": {
           "Collection": "Godrej Interio Living Room Collection",
           "Warranty": "Official Godrej Interio Warranty"
@@ -7788,7 +7788,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-axil-coffee-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Axil Coffee Table makes a Sculptural yet versatile, it",
+    "summary": "The Axil Coffee Table makes a bold statement with its striking circular form, crafted in solid wood and finished in a deep black stain. Sculptural yet versatile, it anchors any room with quiet confidence.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -7806,7 +7806,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-elo-coffee-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Elo Coffee Table is crafted Its bold triangular tabletop",
+    "summary": "The Elo Coffee Table is crafted from solid mango wood and designed to feel stable, reliable, and visually distinctive. Its bold triangular tabletop adds contemporary character, while the warm brown finish enhances everyday living spaces.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -7824,7 +7824,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-aira-coffee-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Aira Coffee Table blends Its sculptural curves create",
+    "summary": "The Aira Coffee Table blends cloud-like lightness with grounded strength. Its sculptural curves create an airy silhouette, while the solid wood base adds warmth and stability.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -7842,7 +7842,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-kiva-coffee-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Kiva Coffee Table Its spacious top, framed",
+    "summary": "The Kiva Coffee Table blends modern simplicity with classic ease. Its spacious top, framed by a subtle raised edge, keeps essentials neatly in place, while the lower shelf offers convenient everyday storage.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -7860,7 +7860,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-nura-coffee-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Nura Coffee Table is crafted Its sculptural panel-style base",
+    "summary": "The Nura Coffee Table is crafted from solid mango wood and finished in a warm, natural shade that feels calm and timeless. Its sculptural panel-style base replaces traditional legs, offering a bold architectural look with stable support.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -7878,7 +7878,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-ruvo-coffee-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Ruvo Coffee Table is Its distinctive base combines",
+    "summary": "The Ruvo Coffee Table is crafted from solid mango wood and finished in a deep brown shade that feels refined and contemporary. Its distinctive base combines sculpted wooden panels with slim vertical supports, creating a balanced, architectural look.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -7896,7 +7896,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-ember-coffee-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Ember Coffee Table is Its rounded tabletop and",
+    "summary": "The Ember Coffee Table is crafted from solid mango wood and finished in a warm brown tone that feels inviting. Its rounded tabletop and gently curved panel base create a soft, sculptural presence with stable support.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -7914,7 +7914,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-eira-coffee-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Eira Coffee Table features Highly durable, it handles",
+    "summary": "The Eira Coffee Table features a travertine stone top with a refined surface and natural texture that feels timeless. Highly durable, it handles everyday use and spills with ease while remaining naturally cool and heat resistant.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -7932,7 +7932,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-liora-coffee-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Liora Coffee Table is Its sculptural conical base",
+    "summary": "The Liora Coffee Table is crafted to evoke a warm, earthy feel, bringing natural richness into the living space. Its sculptural conical base creates a strong architectural presence while providing stable, dependable support.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -7950,7 +7950,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-nami-coffee-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Nami Coffee Table is Its asymmetrical base",
+    "summary": "The Nami Coffee Table is crafted from solid mango wood with a warm, natural finish. Its asymmetrical base pairs a solid cylindrical support with a slim vertical leg, creating a sculptural yet balanced structure.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -7968,7 +7968,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-orrin-coffee-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Orrin Coffee Table pairs a Its low-height design with short",
+    "summary": "The Orrin Coffee Table pairs a dark Emperador marble top with solid mango wood legs. Its low-height design with short, sturdy legs keeps the table close to the seating, making it comfortable for relaxed lounging and easy reach.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -7986,7 +7986,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-tessel-coffee-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Tessel Coffee Table is a Two offset squares support",
+    "summary": "The Tessel Coffee Table is a quiet sculpture of balance and connection. Two offset squares support angled lines that rise like woven geometry beneath a clear circular glass top.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -8004,7 +8004,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-aspen-coffee-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Aspen Coffee table's From coffee cups to casual",
+    "summary": "The Aspen Coffee table's white porcelain tile top with a soft marble pattern offers a refined look while letting you enjoy everyday moments without worry. From coffee cups to casual snacks, the porcelain surface handles it all, making small spills quick and easy to clean.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -8022,7 +8022,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-lumi-coffee-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Lumi Coffee Table A sculptural mango wood",
+    "summary": "The Lumi Coffee Table features a smooth white marble top that offers generous space for books, drinks, and casual hosting. A sculptural mango wood base with curved panels echoes the round silhouette.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -8040,7 +8040,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-good-charms-coffee-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Crafted from acacia wood A subtle marble pattern",
+    "summary": "Crafted from acacia wood, the rich, deep finish brings warmth and character to the living room. A subtle marble pattern top is complemented by an embedded wooden panel and gold-plated decorative inlays add a refined accent to the table's understated design.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -8058,7 +8058,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-tova-coffee-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Tova Corner table is one Made from solid acacia",
+    "summary": "The Tova Corner table is one of those pieces that quietly fits in everywhere. Made from solid acacia wood, it is sturdy and dependable, with a warm, earthy presence.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -8076,7 +8076,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-edward-coffee-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Sophisticated walnut finish Sturdy durable rubberwood",
+    "summary": "Sophisticated walnut finish, neat corners, and curved legs add an ethnic charm to spaces. Sturdy durable rubberwood understructure with HDHMR tabletop.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -8094,7 +8094,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-allan-coffee-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Tall, dark, and handsome Ideal beside a sofa for easy",
+    "summary": "Tall, dark, and handsome- looking corner table with sleek tripod metal legs and a disc-shaped metal top. Ideal beside a sofa for easy access and less ground space, making it a good fit for corners as well.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -8112,7 +8112,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-troika-coffee-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Troika, which means a team of 3 Available in two heights and",
+    "summary": "Troika, which means a team of 3 working together, was the name inspired by the functionality of the tripod legs that join together to support the top. Available in two heights and tabletop widths, that can be used individually or nestled together.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -8130,7 +8130,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-opulent-v2-display-unit.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Luxurious aesthetic with Sturdy Sheesham wood",
+    "summary": "Luxurious aesthetic with clean lines, form, and shape. Versatile glass top in a neutral colour, contrasted with darker legs in Walnut shade.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -8148,7 +8148,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-octane-display-unit.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Octane Display Unit is Its open, grid-like geometry feels",
+    "summary": "The Octane Display Unit is designed as a framework for personal expression, where structure meets creativity. Its open, grid-like geometry feels light yet stable, creating visual order without feeling rigid.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -8166,7 +8166,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-cinq-display-unit.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Cinq is a modern storage Its sleek modules, set on airy",
+    "summary": "Cinq is a modern storage system that shapes your living room with quiet confidence. Its sleek modules, set on airy tubular steel frames, blend function and style effortlessly.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -8184,7 +8184,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-meraki-series-display-unit.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Perfect home for media Cleverly designed with a curved",
+    "summary": "Perfect home for media essentials in the PLT make of the Meraki Display Unit. Cleverly designed with a curved detail at the lower rear side to account for wall skirting.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -8202,7 +8202,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-good-charms-display-unit.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Good Charms units feature Gently rounded sides soften",
+    "summary": "The Good Charms units feature a marble-patterned top that adds a polished finish, and deep rich wood tones that are beautifully complemented by gold-plated decorative inlays. Gently rounded sides soften the unit's silhouette, lending it a sculptural, contemporary appeal.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -8220,7 +8220,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-reve-display-unit.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Reve display unit turns Open shelves help children",
+    "summary": "The Reve display unit turns everyday essentials into a cheerful, easy-to-reach showcase. Open shelves help children neatly store books, toys, and tiny treasures while encouraging independence.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -8238,7 +8238,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-display-expo-small.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Durable media unit made Perfect solution for compact",
+    "summary": "Durable media unit made from quality materials with excellent fit and finish, in a classic design with contemporary aesthetics. Economical solution for compact as well as large living rooms.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -8256,7 +8256,7 @@ window.PRODUCTS = [
         "label": "Small",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-display-expo-small.webp",
-        "summary": "Durable media unit made Perfect solution for compact",
+        "summary": "Durable media unit made from quality materials with excellent fit and finish, in a classic design with contemporary aesthetics. Economical solution for compact as well as large living rooms.",
         "specs": {
           "Collection": "Godrej Interio Living Room Collection",
           "Warranty": "Official Godrej Interio Warranty"
@@ -8266,7 +8266,7 @@ window.PRODUCTS = [
         "label": "Large",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-display-expo-large.webp",
-        "summary": "Durable media unit made Economical solution for",
+        "summary": "Durable media unit made from quality materials with excellent fit and finish, in a classic design with contemporary aesthetics. Economical solution for compact as well as large living rooms.",
         "specs": {
           "Collection": "Godrej Interio Living Room Collection",
           "Warranty": "Official Godrej Interio Warranty"
@@ -8281,7 +8281,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-display-media-unit-1.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Classic design media Durable and economical",
+    "summary": "Classic design media unit with contemporary aesthetics made from quality materials, and with excellent fit and finish. Durable and economical solution for compact as well as large living rooms.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -8299,7 +8299,7 @@ window.PRODUCTS = [
         "label": "Unit 1",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-display-media-unit-1.webp",
-        "summary": "Classic design media Durable and economical",
+        "summary": "Classic design media unit with contemporary aesthetics made from quality materials, and with excellent fit and finish. Durable and economical solution for compact as well as large living rooms.",
         "specs": {
           "Collection": "Godrej Interio Living Room Collection",
           "Warranty": "Official Godrej Interio Warranty"
@@ -8309,7 +8309,7 @@ window.PRODUCTS = [
         "label": "Unit 2",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-display-media-unit-2.webp",
-        "summary": "Contemporary media unit Value-for-money solution",
+        "summary": "Contemporary media unit in a classic design, made from durable materials with excellent fit and finish. Value-for-money solution for compact as well as large living rooms.",
         "specs": {
           "Collection": "Godrej Interio Living Room Collection",
           "Warranty": "Official Godrej Interio Warranty"
@@ -8324,7 +8324,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-sienna-display-unit.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Value for money without Minimal design with",
+    "summary": "Value for money without compromising on design and build quality. Minimal design with contemporary aesthetics. Thoughtfully-designed proportions, a compact solution for urban homes.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -8342,7 +8342,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-alessa-display-unit.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Home entertainment centre A neo-modernistic product",
+    "summary": "Home entertainment centre ideal for urban homes with a taste for finer things in life, with the promise of Godrej quality and durability. A neo-modernistic product range that truly stands apart, and breaks the modernism trend of straight edges and sharp lines.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -8360,7 +8360,7 @@ window.PRODUCTS = [
         "label": "Standard",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-alessa-display-unit.webp",
-        "summary": "Home entertainment centre A neo-modernistic product",
+        "summary": "Home entertainment centre ideal for urban homes with a taste for finer things in life, with the promise of Godrej quality and durability. A neo-modernistic product range that truly stands apart, and breaks the modernism trend of straight edges and sharp lines.",
         "specs": {
           "Collection": "Godrej Interio Living Room Collection",
           "Warranty": "Official Godrej Interio Warranty"
@@ -8385,7 +8385,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-osiris-display-unit.webp",
     "price": 0,
     "stock": 6,
-    "summary": "All-in-one solution, as a Minimal design and",
+    "summary": "All-in-one solution, as a media unit plus display unit with concealed and open storage. Minimal design and details that are timeless, adaptable, and elegant.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -8403,7 +8403,7 @@ window.PRODUCTS = [
         "label": "Standard",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-osiris-display-unit.webp",
-        "summary": "All-in-one solution, as a Minimal design and",
+        "summary": "All-in-one solution, as a media unit plus display unit with concealed and open storage. Minimal design and details that are timeless, adaptable, and elegant.",
         "specs": {
           "Collection": "Godrej Interio Living Room Collection",
           "Warranty": "Official Godrej Interio Warranty"
@@ -8428,7 +8428,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-senate-display-unit.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Contemporary home The wooden finish and warm",
+    "summary": "Contemporary home entertainment range in a symmetric design, balanced well with material finishes and thoughtfully-placed warm lights. The sturdy TV unit offers concealed wire management that can fit up to a 65-inch TV.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -8446,7 +8446,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-europa-display-unit.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Home entertainment centre Add minimal, contemporary",
+    "summary": "Home entertainment centre designed to cater to the refined aesthetics of urban homes, with the promise of Godrej quality and durability. Add minimal, contemporary aesthetics that combine simple forms that blend into both modern and traditional homes.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -8464,7 +8464,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-celestine-v2-display-unit.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Celestine V2 with its Beautify the unit with your",
+    "summary": "The Celestine V2 with its sleek, geometric design and dual-toned wooden finish easily captures visual interest. Beautify the unit with your favourite d\u00e9cor items and tuck knick-knacks away behind closed storage.",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -8482,7 +8482,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-wardrobe-h1.webp",
     "price": 0,
     "stock": 6,
-    "summary": "This almirah comes with a The locker also includes",
+    "summary": "This almirah comes with a locker for your important documents, valuables, and things you don't want your kids to stumble upon. The locker also includes a secret compartment for additional safekeeping.",
     "specs": {
       "Collection": "Godrej Interio Home Storage Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -8501,7 +8501,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-aceline-wardrobe.webp",
     "price": 0,
     "stock": 6,
-    "summary": "2-door steel wardrobe The product stands out",
+    "summary": "2-door steel wardrobe that has been updated for contemporary homes and needs. The product stands out with its vibrant colours, changing the perception towards steel wardrobes.",
     "specs": {
       "Collection": "Godrej Interio Home Storage Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -8520,7 +8520,7 @@ window.PRODUCTS = [
         "label": "Standard",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-aceline-wardrobe.webp",
-        "summary": "2-door steel wardrobe The product stands out",
+        "summary": "2-door steel wardrobe that has been updated for contemporary homes and needs. The product stands out with its vibrant colours, changing the perception towards steel wardrobes.",
         "specs": {
           "Collection": "Godrej Interio Home Storage Collection",
           "Warranty": "Official Godrej Interio Warranty"
@@ -8530,7 +8530,7 @@ window.PRODUCTS = [
         "label": "Premium",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-aceline-premium-wardrobe.webp",
-        "summary": "A striking addtion to any Slam-shut locking system for",
+        "summary": "A striking addtion to any space, this classic 2 door steel wardrobe is crafted in premium steel and available in vibrant colours. Slam-shut locking system for convenience and security.",
         "specs": {
           "Collection": "Godrej Interio Home Storage Collection",
           "Warranty": "Official Godrej Interio Warranty"
@@ -8540,7 +8540,7 @@ window.PRODUCTS = [
         "label": "Digital Printed",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-digital-printed-range-aceline-wardrobe.webp",
-        "summary": "The Aceline wardrobe brings Superior quality digital prints",
+        "summary": "The Aceline wardrobe brings nature into your bedroom, combining tropical prints with modern aesthetics. Superior quality digital prints for bright colours and a clear and sharp finish.",
         "specs": {
           "Collection": "Godrej Interio Home Storage Collection",
           "Warranty": "Official Godrej Interio Warranty"
@@ -8555,7 +8555,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-neolite-wardrobe.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Sleek design with It has a flushed handle with a",
+    "summary": "Sleek design with knock-down construction, Neolite is easy to assemble. It has a flushed handle with a slam-shut locking mechanism and comes with the added benefit of a locker.",
     "specs": {
       "Collection": "Godrej Interio Home Storage Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -8574,7 +8574,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-storwel-ace.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The almirah with a clever Seamless integration of",
+    "summary": "The almirah with a clever, slim design that maximises storage using minimum floor space. Seamless integration of extra adjacent units at par with the aesthetics of wooden cabinet carpentry.",
     "specs": {
       "Collection": "Godrej Interio Home Storage Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -8593,7 +8593,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-storease-wardrobe.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The versatile StorEase range Shelving system allows you to",
+    "summary": "The versatile StorEase range of home storage units add style and function to any room. Shelving system allows you to tailor storage to your needs, including hanging rods.",
     "specs": {
       "Collection": "Godrej Interio Home Storage Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -8612,7 +8612,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-orane-wardrobe.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Orane Wardrobe is a Designed with multiple",
+    "summary": "The Orane Wardrobe is a modern storage solution crafted from premium steel for lasting strength and everyday reliability. Designed with multiple shelves, hanging space, and a secure internal locker, it keeps clothing and valuables neatly organised.",
     "specs": {
       "Collection": "Godrej Interio Home Storage Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -8631,7 +8631,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-ultraline-nx-wardrobe.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Ultraline Wardrobes blend Secure valuables with an",
+    "summary": "Ultraline Wardrobes blend sleek modular design with CRCA steel durability. Secure valuables with an integrated locker. Fixed shelves and hanging space organise essentials.",
     "specs": {
       "Collection": "Godrej Interio Home Storage Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -8650,7 +8650,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-kidmax-nx-wardrobe.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Sturdy steel children's Kid-friendly, low-height",
+    "summary": "Sturdy steel children's wardrobe with an enchanting illustrated front. Kid-friendly, low-height hanging rod for easy access and independence.",
     "specs": {
       "Collection": "Godrej Interio Home Storage Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -8669,7 +8669,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-slidease-wardrobe.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Slidease wardrobe has Smooth sliding shutters save",
+    "summary": "The Slidease wardrobe has clean lines, streamlined handles, and a modern design making it a stylish addition to any bedroom. Smooth sliding shutters save space while offering easy, hassle-free access.",
     "specs": {
       "Collection": "Godrej Interio Home Storage Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -8688,7 +8688,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-slimline-2sh.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Steel wardrobe with Ideal for youngsters",
+    "summary": "Steel wardrobe with a contemporary look and feel. Ideal for youngsters who don't need a locker, and only require minimal shelves to organize their belongings.",
     "specs": {
       "Collection": "Godrej Interio Home Storage Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -8712,7 +8712,7 @@ window.PRODUCTS = [
         "label": "2SH (2-Door)",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-slimline-2sh.webp",
-        "summary": "Steel wardrobe with Ideal for youngsters",
+        "summary": "Steel wardrobe with a contemporary look and feel. Ideal for youngsters who don't need a locker, and only require minimal shelves to organize their belongings.",
         "specs": {
           "Collection": "Godrej Interio Home Storage Collection",
           "Warranty": "Official Godrej Interio Warranty"
@@ -8722,7 +8722,7 @@ window.PRODUCTS = [
         "label": "4SH (4-Shelf)",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-slimline-4sh.webp",
-        "summary": "Four shelves offer more Comes in dual colour",
+        "summary": "Godrej Interio Slimline Steel Wardrobe 4SH (4-Shelf). Designed for organised home storage with durable construction and sleek finishes, backed by official Godrej Interio manufacturer warranty and showroom support.",
         "specs": {
           "Collection": "Godrej Interio Home Storage Collection",
           "Warranty": "Official Godrej Interio Warranty"
@@ -8732,7 +8732,7 @@ window.PRODUCTS = [
         "label": "Blend",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-slimline-blend.webp",
-        "summary": "A 3-door wardrobe with an Designed for efficiency, it",
+        "summary": "A 3-door wardrobe with an integrated dresser, offering a complete storage and dressing solution for modern homes. Designed for efficiency, it features an all-in-one storage configuration with a locker, removable baskets, and hidden skirting storage.",
         "specs": {
           "Collection": "Godrej Interio Home Storage Collection",
           "Warranty": "Official Godrej Interio Warranty"
@@ -8742,7 +8742,7 @@ window.PRODUCTS = [
         "label": "Dual",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-slimline-dual.webp",
-        "summary": "This 2‑door wardrobe with an It includes drawers, a full",
+        "summary": "This 2\u2011door wardrobe with an integrated dresser provides a complete storage and dressing solution for modern homes. It includes drawers, a full- length mirror, and a well- planned interior with shelves, hanging space, and a locker.",
         "specs": {
           "Collection": "Godrej Interio Home Storage Collection",
           "Warranty": "Official Godrej Interio Warranty"
@@ -8752,7 +8752,7 @@ window.PRODUCTS = [
         "label": "Minor 2S",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-slimline-minor-2s.webp",
-        "summary": "This variant of Slimline Minor Has a compact design that fits",
+        "summary": "This variant of Slimline Minor locker keeps your large valuables, items, and boxes safe and secure. Has a compact design that fits into any corner of a room.",
         "specs": {
           "Collection": "Godrej Interio Home Storage Collection",
           "Warranty": "Official Godrej Interio Warranty"
@@ -8762,7 +8762,7 @@ window.PRODUCTS = [
         "label": "XL 2-Door",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-slimline-xl-2-door.webp",
-        "summary": "Maximise storage space with Aesthetically appealing and",
+        "summary": "Maximise storage space with the Slimline XL 2 Door welded wardrobe, designed to optimise every inch. Aesthetically appealing and built to last with a locker, ample storage for hanging and stacking.",
         "specs": {
           "Collection": "Godrej Interio Home Storage Collection",
           "Warranty": "Official Godrej Interio Warranty"
@@ -8772,7 +8772,7 @@ window.PRODUCTS = [
         "label": "Digital Printed",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-digital-printed-range-slimline.webp",
-        "summary": "The sleek Slimline wardrobe Superior quality digital prints",
+        "summary": "The sleek Slimline wardrobe gets a refreshing update with vibrant prints to brighten your bedroom. Superior quality digital prints for bright colours and a clear and sharp finish.",
         "specs": {
           "Collection": "Godrej Interio Home Storage Collection",
           "Warranty": "Official Godrej Interio Warranty"
@@ -8782,7 +8782,7 @@ window.PRODUCTS = [
         "label": "With Dresser",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-slimline-dresser.webp",
-        "summary": "A compact storage solution Wide dresser top, closed",
+        "summary": "A compact storage solution with intelligent design, the Slimline Dresser fits elegantly into any bedroom setting. Wide dresser top, closed cabinet, and two lockable drawers for organised storage.",
         "specs": {
           "Collection": "Godrej Interio Home Storage Collection",
           "Warranty": "Official Godrej Interio Warranty"
@@ -8797,7 +8797,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-slideo-wardrobe.webp",
     "price": 0,
     "stock": 6,
-    "summary": "A sturdy welded steel Thoughtfully planned interiors",
+    "summary": "A sturdy welded steel construction with smooth-sliding shutters and sleek handles lend a clean, contemporary feel while ensuring effortless access. Thoughtfully planned interiors pair a hanging section with multiple shelves to keep clothing and essentials neatly organised.",
     "specs": {
       "Collection": "Godrej Interio Home Storage Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -8816,7 +8816,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-looper-dining-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Looper dining table is built The rounded rectangular glass",
+    "summary": "The Looper dining table is built with a seamless looped base of curved steel tubes that creates a clean, sculptural form, while providing generous legroom. The rounded rectangular glass top and generously spaced frame make it a practical fit for everyday dining.",
     "specs": {
       "Collection": "Godrej Interio Dining Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -8835,7 +8835,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-atlas-dining-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Modern 6-seater dining table with Transparent glass adds light",
+    "summary": "Modern 6-seater dining table with sleek tempered glass top and chrome-plated steel frame. Transparent glass adds light, making spaces feel open and airy.",
     "specs": {
       "Collection": "Godrej Interio Dining Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -8854,7 +8854,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-quenie-dining-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Quenie Dining Table's Minimalist lines keep the room",
+    "summary": "The Quenie Dining Table's striking black glass top reflects light, adds depth and drama to dining spaces. Minimalist lines keep the room feeling airy and uncluttered.",
     "specs": {
       "Collection": "Godrej Interio Dining Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -8873,7 +8873,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-classy-dining-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Classy Dining Table's Understructure of thick rubber",
+    "summary": "The Classy Dining Table's sleek black, tempered glass top enhances light flow, creating a sense of openness in the dining area. Understructure of thick rubber wood ensures durability for daily dining and special occasions.",
     "specs": {
       "Collection": "Godrej Interio Dining Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -8892,7 +8892,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-trento-46-dining-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The sleek Trento 46 Dining Auto Twist extension",
+    "summary": "The sleek Trento 46 Dining Table has a sanded grey tempered glass top and striking criss-cross black powder-coated metal frame. Auto Twist extension mechanism expands both ends smoothly, extending seating from 4 to 6.",
     "specs": {
       "Collection": "Godrej Interio Dining Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -8911,7 +8911,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-angelica-dining-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Angelica dining table Pop-up auto extension at",
+    "summary": "The Angelica dining table features a grey sintered stone top that is scratch-, heat-, stain-, and UV-resistant for lasting elegance. Pop-up auto extension at the centre adds instant dining space.",
     "specs": {
       "Collection": "Godrej Interio Dining Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -8930,7 +8930,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-balm-dining-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Balm dining table features Manual twist extension at the",
+    "summary": "The Balm dining table features a glacier grey sintered stone top that is durable, elegant, and resistant to scratches, heat, stains, and UV rays. Manual twist extension at the centre offers smooth, space- expanding functionality with a secure locking mechanism.",
     "specs": {
       "Collection": "Godrej Interio Dining Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -8949,7 +8949,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-leaf-dining-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Leaf dining table features The black glass-and-sintered",
+    "summary": "The Leaf dining table features a striking understructure with intersecting angular legs, creating a bold silhouette. The black glass-and-sintered- stone top offers a natural stone look with lasting durability, resisting scratches, heat, stains, and UV rays.",
     "specs": {
       "Collection": "Godrej Interio Dining Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -8968,7 +8968,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-leon-dining-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Leon dining table The table features a",
+    "summary": "The Leon dining table blends functionality with contemporary aesthetics, offering both comfort and visual appeal. The table features a tempered glass top with a durable wooden understructure.",
     "specs": {
       "Collection": "Godrej Interio Dining Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -8987,7 +8987,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-flint-dining-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Flint dining table pairs A sturdy black rubberwood",
+    "summary": "The Flint dining table pairs a sleek grey sintered-stone top that is highly resistant to scratches, heat, stains, and UV rays. A sturdy black rubberwood understructure and rounded corners add safety. End- placed legs provide generous leg space.",
     "specs": {
       "Collection": "Godrej Interio Dining Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -9006,7 +9006,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-aline-dining-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Aline dining set has a A practical storage space",
+    "summary": "The Aline dining set has a sleek tempered glass top with a walnut-finished rubberwood base, creating a modern, inviting centrepiece. A practical storage space beneath the glass can be used for everyday items.",
     "specs": {
       "Collection": "Godrej Interio Dining Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -9025,7 +9025,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-silica-dining-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Silica is an elegant design with a The stainless-steel disc holds the",
+    "summary": "Silica is an elegant design with a clear toughened-glass tabletop known to be impact- and heat- resistant. The stainless-steel disc holds the table together in form and shape.",
     "specs": {
       "Collection": "Godrej Interio Dining Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -9044,7 +9044,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-mod-knight-dining-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Break away from typical designs The sleek silver, chrome-plated",
+    "summary": "Break away from typical designs. Make way for this modish dining table in your dining space. The sleek silver, chrome-plated legs of the table add elegance to the structure, making it a stylish addition to your interiors.",
     "specs": {
       "Collection": "Godrej Interio Dining Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -9063,7 +9063,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-lyon-dining-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Warm walnut-finished Curved edges and end",
+    "summary": "Warm walnut-finished rubber wood brings natural elegance to daily meals. Curved edges and end- positioned tapered legs give guests more legroom and a relaxed dining feel.",
     "specs": {
       "Collection": "Godrej Interio Dining Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -9082,7 +9082,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-atlanta-excel-dining-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Atlanta Excel dining set The design features an",
+    "summary": "The Atlanta Excel dining set gives a calm, inviting aesthetic, blending a light natural wood tone with its solid rubberwood table and chairs. The design features an understructure with a central beam and curved pedestal legs, offering easy movement.",
     "specs": {
       "Collection": "Godrej Interio Dining Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -9100,7 +9100,7 @@ window.PRODUCTS = [
         "label": "Atlanta Excel",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-atlanta-excel-dining-table.webp",
-        "summary": "The Atlanta Excel dining set The design features an",
+        "summary": "The Atlanta Excel dining set gives a calm, inviting aesthetic, blending a light natural wood tone with its solid rubberwood table and chairs. The design features an understructure with a central beam and curved pedestal legs, offering easy movement.",
         "specs": {
           "Collection": "Godrej Interio Dining Room Collection",
           "Warranty": "Official Godrej Interio Warranty"
@@ -9110,7 +9110,7 @@ window.PRODUCTS = [
         "label": "Atlanta Plus",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-atlanta-plus-dining-table.webp",
-        "summary": "The Atlanta Plus dining This table has a sleek",
+        "summary": "The Atlanta Plus dining table blends unique traditional aesthetics with modern techniques. This table has a sleek and compact look, and is available in dark brown wood.",
         "specs": {
           "Collection": "Godrej Interio Dining Room Collection",
           "Warranty": "Official Godrej Interio Warranty"
@@ -9125,7 +9125,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-cilantro-dining-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Cilantro dining table Manual butterfly extension in",
+    "summary": "The Cilantro dining table features a sandy white top with a melamine finish for a clean, modern look and everyday durability. Manual butterfly extension in the middle adds convenient extra space.",
     "specs": {
       "Collection": "Godrej Interio Dining Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -9144,7 +9144,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-relish-dining-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Relish dining table in Curved design elements",
+    "summary": "The Relish dining table in opulent black exudes a warm and inviting elegance. Curved design elements contribute to the visual allure. Sturdy pedestal legs offer ample legroom.",
     "specs": {
       "Collection": "Godrej Interio Dining Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -9163,7 +9163,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-bliss-v2-dining-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The 8-seater Sheesham wood Part of the solid wood",
+    "summary": "The 8-seater Sheesham wood table with a bench and 4 chairs is a fantastic addition to your dining space. Ideal for big family get-togethers. Part of the solid wood furniture collection and hence sturdy and durable.",
     "specs": {
       "Collection": "Godrej Interio Dining Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -9182,7 +9182,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-leo-v2-dining-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Leo V2 table is made of The Lisa V2 chair has clean",
+    "summary": "The Leo V2 table is made of sturdy rubberwood in a rich mahogany finish and includes two glass accents on the top for an added aesthetic flair. The Lisa V2 chair has clean lines with high backrests and comfortable cushioned seats upholstered in brown polyester fabric.",
     "specs": {
       "Collection": "Godrej Interio Dining Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -9201,7 +9201,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-atlantis-dining-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Atlantis dining table Meticulous craftsmanship",
+    "summary": "The Atlantis dining table and chairs, exude a refined, timeless appeal. Meticulous craftsmanship, with curved-in tabletop edges and beautifully tapered, geometrically carved legs.",
     "specs": {
       "Collection": "Godrej Interio Dining Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -9220,7 +9220,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-mangum-dining-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Mangum dining table The MDF tabletop features a",
+    "summary": "The Mangum dining table combines quality, style, and functionality. The MDF tabletop features a dark brown wood finish on a high-gloss decorative paper with UV curing.",
     "specs": {
       "Collection": "Godrej Interio Dining Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -9239,7 +9239,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-dinex-68-dining-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The space-saving design HDMR top in a high-gloss",
+    "summary": "The space-saving design of the Dinex 68 with easy extension mechanism is ideal for modern homes and flats. HDMR top in a high-gloss patterned finish is scratch- and moisture-resistant.",
     "specs": {
       "Collection": "Godrej Interio Dining Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -9258,7 +9258,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-latina-dining-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Latina 6-seater dining set The tabletop's visible wood",
+    "summary": "The Latina 6-seater dining set brings a warm, natural look with its solid rubberwood table and chairs. The tabletop's visible wood grains add an earthy charm, while end-placed legs offer generous leg space.",
     "specs": {
       "Collection": "Godrej Interio Dining Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -9277,7 +9277,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-adonis-dining-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The black veneered top and Soft-foam chairs in vibrant",
+    "summary": "The black veneered top and sturdy rubberwood frame of the Adonis dining set bring a sense of richness and stability to your dining space. Soft-foam chairs in vibrant pink upholstery and a walnut frame complete this inviting, easy-to-assemble set.",
     "specs": {
       "Collection": "Godrej Interio Dining Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -9296,7 +9296,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-auguste-dining-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Auguste dining set brings A sturdy rubberwood",
+    "summary": "The Auguste dining set brings a sense of warmth and understated elegance with its rich walnut-veneered tabletop and softly curved edges. A sturdy rubberwood understructure with end- placed legs offers generous leg space.",
     "specs": {
       "Collection": "Godrej Interio Dining Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -9315,7 +9315,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-marcelli-dining-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Marcelli dining table The table's design and",
+    "summary": "The Marcelli dining table will enhance your dining space with a clean and contemporary look. The table's design and size makes it suitable for large gatherings.",
     "specs": {
       "Collection": "Godrej Interio Dining Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -9334,7 +9334,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-ingrid-v2-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Dining set with classic Combination of table",
+    "summary": "Dining set with classic natural Walnut tones that is cosy and inviting. Combination of table, chair, and bench provides enough space for all family members, young or old.",
     "specs": {
       "Collection": "Godrej Interio Dining Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -9353,7 +9353,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-onyx-dining-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Lending earthiness to this The table is durable",
+    "summary": "Lending earthiness to this quintessential-patterned wood tabletop design, are its cappuccino-coloured table legs. Together, they make a potent combination that enhances your d\u00e9cor. The table is durable, sturdy and works well in compact spaces.",
     "specs": {
       "Collection": "Godrej Interio Dining Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -9372,7 +9372,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-grande-adv-dining-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Grande Advance dining table The table boasts visible wooden",
+    "summary": "The Grande Advance dining table is from our Dura-wood series dedicated to those who love the rustic charm and the warmth of solid wood furniture. The open space below the table facilitates easier cleaning. Chairs are well-cushioned for comfort seating.",
     "specs": {
       "Collection": "Godrej Interio Dining Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -9391,7 +9391,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-diner-dining-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Diner table features a sleek The MDF tabletop with",
+    "summary": "The Diner table features a sleek espresso finish and a minimalist design that complements a variety of interior styles. The MDF tabletop with lacquer finish and rubberwood understructure ensures both low maintenance and durability.",
     "specs": {
       "Collection": "Godrej Interio Dining Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -9410,7 +9410,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-garnet-dining-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Garnet Dining Set Shelf under tabletop offers",
+    "summary": "The Garnet Dining Set combines warm walnut rubber wood with sleek, modern design. Shelf under tabletop offers a convenient place to stow daily table items.",
     "specs": {
       "Collection": "Godrej Interio Dining Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -9429,7 +9429,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-terrano-024-dining-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "3-in-1 transformable design Smooth leaf-drop design lets",
+    "summary": "3-in-1 transformable design shifts from compact sideboard to seating for 2 or 4. Perfect for weekday breakfasts and weekend dinners. Smooth leaf-drop design lets you extend one or both sides with ease.",
     "specs": {
       "Collection": "Godrej Interio Dining Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -9448,7 +9448,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-regent-dining-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Regent dining set pairs Both table and chairs have a",
+    "summary": "The Regent dining set pairs a graceful walnut-veneered tabletop with softly curved edges. Both table and chairs have a matching sturdy rubberwood understructure for lasting stability.",
     "specs": {
       "Collection": "Godrej Interio Dining Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -9467,7 +9467,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-franky-dining-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Franky offers dining tables Tabletops with marble finishes",
+    "summary": "Franky offers dining tables in various sizes for compact spaces without compromising on table space needed for Indian meals. Tabletops with marble finishes exude strong character and enhance the simplistic beauty of these tables. They are also easy to clean.",
     "specs": {
       "Collection": "Godrej Interio Dining Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -9485,7 +9485,7 @@ window.PRODUCTS = [
         "label": "Standard",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-franky-dining-table.webp",
-        "summary": "Franky offers dining tables Tabletops with marble finishes",
+        "summary": "Franky offers dining tables in various sizes for compact spaces without compromising on table space needed for Indian meals. Tabletops with marble finishes exude strong character and enhance the simplistic beauty of these tables. They are also easy to clean.",
         "specs": {
           "Collection": "Godrej Interio Dining Room Collection",
           "Warranty": "Official Godrej Interio Warranty"
@@ -9495,7 +9495,7 @@ window.PRODUCTS = [
         "label": "Franky 24",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-franky-24-dining-table.webp",
-        "summary": "The uniquely designed Easily shift from a 2- to 3- to",
+        "summary": "The uniquely designed Franky24 Extendable dining table combines style and functionality. Easily shift from a 2- to 3- to a 4-seater while maintaining a compact footprint.",
         "specs": {
           "Collection": "Godrej Interio Dining Room Collection",
           "Warranty": "Official Godrej Interio Warranty"
@@ -9510,7 +9510,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-upmods-dining-balance-style-with-functionality.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Offering a variety of table sizes, styles, and functions for you to choose from,",
+    "summary": "Offering a variety of table sizes, styles, and functions for you to choose from, the Upmods Dining Range is incredibly versatile. It can complement many decor styles and can fit into your home and lifestyle with ease.",
     "specs": {
       "Collection": "Godrej Interio Dining Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -9529,7 +9529,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-aclectic-dining-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Simple, stylish design with The 4-, 6- and 8-seater",
+    "summary": "Simple, stylish design with tapering metal legs. Attractive high-quality tabletop choices and table patterns. The 4-, 6- and 8-seater configurations can be customised to create your dining ambience by mixing and matching from a variety of seating.",
     "specs": {
       "Collection": "Godrej Interio Dining Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -9547,7 +9547,7 @@ window.PRODUCTS = [
         "label": "Rectangular",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-aclectic-dining-table.webp",
-        "summary": "Simple, stylish design with The 4-, 6- and 8-seater",
+        "summary": "Simple, stylish design with tapering metal legs. Attractive high-quality tabletop choices and table patterns. The 4-, 6- and 8-seater configurations can be customised to create your dining ambience by mixing and matching from a variety of seating.",
         "specs": {
           "Collection": "Godrej Interio Dining Room Collection",
           "Warranty": "Official Godrej Interio Warranty"
@@ -9557,7 +9557,7 @@ window.PRODUCTS = [
         "label": "Circular",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-aclectic-circular-dining-table.webp",
-        "summary": "The Aclectic table is available With attractive options for",
+        "summary": "The Aclectic table is available in a circular variant that is perfect for compact spaces, creating a cosy and comfortable ambience. With attractive options for tabletop patterns and finishes, the table would fit in easily with any interior style.",
         "specs": {
           "Collection": "Godrej Interio Dining Room Collection",
           "Warranty": "Official Godrej Interio Warranty"
@@ -9572,7 +9572,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-pedestal-dining-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "High-gloss tabletop is The pedestal table can",
+    "summary": "High-gloss tabletop is supported by a bold, wood-grained column aesthetically combining the different finishes. The pedestal table can seat 6 comfortably but can accommodate more for large gatherings.",
     "specs": {
       "Collection": "Godrej Interio Dining Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -9591,7 +9591,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-bezel-dining-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Geometrics and simplicity Display storage seamlessly",
+    "summary": "Geometrics and simplicity come together in this glossy, coloured glass table with a central transparent display storage. Display storage seamlessly serves as functional table space and storage for table knick-knacks.",
     "specs": {
       "Collection": "Godrej Interio Dining Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -9610,7 +9610,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-mysterio-dining-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "An eclectic blend of high quality Value-for-space runner-inspired",
+    "summary": "An eclectic blend of high quality HDMR finishes in warm wood and stone patterns. Value-for-space runner-inspired detail accommodates a spacious storage niche operated from the top with soft hinges.",
     "specs": {
       "Collection": "Godrej Interio Dining Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -9629,7 +9629,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-aspen-dining-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Aspen Dining table A glossy marble-patterned",
+    "summary": "The Aspen Dining table blends refined elegance with everyday strength. A glossy marble-patterned porcelain tile top brings a clean, elegant look.",
     "specs": {
       "Collection": "Godrej Interio Dining Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -9648,7 +9648,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-opulent-v2-dining-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Luxurious aesthetic with clean Versatile glass top in a neutral",
+    "summary": "Luxurious aesthetic with clean lines, form, and shape. Versatile glass top in a neutral colour, contrasted with darker legs in Walnut shade.",
     "specs": {
       "Collection": "Godrej Interio Dining Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -9667,7 +9667,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-bliss-v2-dining-chair.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The elegant Bliss V2 bench The foam cushioning is thick",
+    "summary": "The elegant Bliss V2 bench enhances the look of your dining space and adds to the seating capacity. The foam cushioning is thick and upholstered in a neutral tone. It integrates well with interiors and has tufted accents that add to the design.",
     "specs": {
       "Collection": "Godrej Interio Dining Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -9686,7 +9686,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-ingrid-v2-dining-chair.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Ingrid V2 dining bench The legs are made of solid",
+    "summary": "The Ingrid V2 dining bench brings style to your diningspace with a clean, neutral tone that suits any interior. The legs are made of solid Sheesham wood with a rich walnut finish. The well-cushioned seat is upholstered in light brown fabric, giving it a warm feel.",
     "specs": {
       "Collection": "Godrej Interio Dining Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -9705,7 +9705,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-kalyx-dining-chair.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Kalyx dining bench is a The bench has a gentle and",
+    "summary": "The Kalyx dining bench is a versatile addition to your dining table, adding extra seating without the clutter of extra chairs. The dark brown fabric goes well with any interior. It can be used in living rooms, foyers, and dining areas.",
     "specs": {
       "Collection": "Godrej Interio Dining Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -9724,7 +9724,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-terra-dining-chair.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Terra bench is a versatile Generously sized for two, with a",
+    "summary": "The Terra bench is a versatile addition to entryways, dressing areas, balconies and cosy seating corners. Generously sized for two, with a comfortable 46 cm seat height.",
     "specs": {
       "Collection": "Godrej Interio Dining Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -9743,7 +9743,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-meraki-shoe-cabinet.webp",
     "price": 0,
     "stock": 6,
-    "summary": "This shoe cabinet is big Part of the Meraki furniture",
+    "summary": "This shoe cabinet is big on functionality, and comes with a clean design and minimal details. It also provides ample space for footwear. Part of the Meraki furniture family, it can be used in living spaces to complement other Meraki pieces.",
     "specs": {
       "Collection": "Godrej Interio Occasional & Office Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -9761,7 +9761,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-step-in-tier-shoe-cabinet.webp",
     "price": 0,
     "stock": 6,
-    "summary": "A compact and durable Made of CRCA steel, it can",
+    "summary": "A compact and durable solution for modern homes with little space for a free-standing shoe rack. Made of CRCA steel, it can be wall-mounted using the teardrop holes present in the back. This shoe cabinet is apt for corridors inside a home or places outside like balconies.",
     "specs": {
       "Collection": "Godrej Interio Occasional & Office Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -9779,7 +9779,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-shoe-cabinet-202m-advance.webp",
     "price": 0,
     "stock": 6,
-    "summary": "A smaller variant of 203M This warm wood-finished",
+    "summary": "A smaller variant of 203M Ind cabinet series, that's perfect for compact rooms and foyer areas. This warm wood-finished product can also be used as a small seating unit in living space, as it comes with a soft cushion on top.",
     "specs": {
       "Collection": "Godrej Interio Occasional & Office Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -9797,7 +9797,7 @@ window.PRODUCTS = [
         "label": "202M Advance",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-shoe-cabinet-202m-advance.webp",
-        "summary": "A smaller variant of 203M This warm wood-finished",
+        "summary": "A smaller variant of 203M Ind cabinet series, that's perfect for compact rooms and foyer areas. This warm wood-finished product can also be used as a small seating unit in living space, as it comes with a soft cushion on top.",
         "specs": {
           "Collection": "Godrej Interio Occasional & Office Collection",
           "Warranty": "Official Godrej Interio Warranty"
@@ -9807,7 +9807,7 @@ window.PRODUCTS = [
         "label": "203M",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-shoe-cabinet-203m.webp",
-        "summary": "Compact shoe cabinet Built with a special",
+        "summary": "Compact shoe cabinet with a soft cushion top to sit on while wearing or removing shoes. Built with a special Melamine Faced Chipboard that adds to the product's durability.",
         "specs": {
           "Collection": "Godrej Interio Occasional & Office Collection",
           "Warranty": "Official Godrej Interio Warranty"
@@ -9822,7 +9822,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-cinq-shoe-cabinet.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Cinq Shoe Rack is Its compact form and",
+    "summary": "The Cinq Shoe Rack is designed to keep everyday clutter neatly out of sight while maintaining a clean, modern look. Its compact form and perforated metal shelves allow for breathable storage, while closed compartments discreetly tuck away the not- so-pretty.",
     "specs": {
       "Collection": "Godrej Interio Occasional & Office Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -9840,7 +9840,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-sienna-shoe-cabinet.webp",
     "price": 0,
     "stock": 6,
-    "summary": "A tall, attractive shoe rack The storage cabinet at",
+    "summary": "A tall, attractive shoe rack that fits into corners or ends of hallways. The storage cabinet at the the top tucks away parcels, umbrellas, and shopping bags.",
     "specs": {
       "Collection": "Godrej Interio Occasional & Office Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -9858,7 +9858,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-adria-workdesk-study-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "With an ultra-sleek design Its large tabletop can easily",
+    "summary": "With an ultra-sleek design, this table can be placed in any corner of the house, be it in your study, bedroom, or home office. Its large tabletop can easily accommodate laptops and accessories, making it an ideal workstation.",
     "specs": {
       "Collection": "Godrej Interio Occasional & Office Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -9876,7 +9876,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-reve-study-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Reve Study Table creates Its soft dual-tone finish feels",
+    "summary": "The Reve Study Table creates a gentle space where little ideas take flight. Its soft dual-tone finish feels light and comforting, while rounded corners keep it safe and inviting.",
     "specs": {
       "Collection": "Godrej Interio Occasional & Office Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -9894,7 +9894,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-octane-gaming-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Octane Gaming Table is A spacious surface supports",
+    "summary": "The Octane Gaming Table is built for speed, focus, and long sessions. A spacious surface supports multi-monitor setups, while the chamfered front edge offers natural wrist comfort.",
     "specs": {
       "Collection": "Godrej Interio Occasional & Office Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -9912,7 +9912,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-raffin-swivel-chair.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Smooth, 360° swivel lets you Seamless curved design offers",
+    "summary": "Smooth, 360\u00b0 swivel lets you turn effortlessly between work and relaxation. Seamless curved design offers ergonomic mid-back support and plush comfort.",
     "specs": {
       "Collection": "Godrej Interio Occasional & Office Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -9930,7 +9930,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-raffin-swivel-pouf.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Soft, rounded design offers Lightweight with an integrated",
+    "summary": "Soft, rounded design offers subtle lumbar support at dining height for comfy meals. Lightweight with an integrated leash, easy to move from dining table to living room for extra seating.",
     "specs": {
       "Collection": "Godrej Interio Occasional & Office Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -9948,7 +9948,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-darto-accent-chair.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Darto blends bold style Slim back and angular lines",
+    "summary": "The Darto blends bold style, comfort, and lasting quality. Slim back and angular lines create a modern silhouette, while lean-back ergonomics provide gentle support.",
     "specs": {
       "Collection": "Godrej Interio Occasional & Office Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -9966,7 +9966,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-squarelinq-accent-chair.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Squarelinq features a bold Mid-Walnut-stained acacia",
+    "summary": "The Squarelinq features a bold, cuboidal design that makes a sophisticated statement. Mid-Walnut-stained acacia wood paired with plush, neutral fabric upholstery creates a warm, inviting appeal.",
     "specs": {
       "Collection": "Godrej Interio Occasional & Office Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -9984,7 +9984,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-norso-accent-chair.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Graceful curves define the Wrapped in striking green",
+    "summary": "Graceful curves define the Norso Sofa, from its rounded arms to a gently arched back and plush, curvaceous seat. Wrapped in striking green upholstery, the soft, flowing form creates an inviting silhouette.",
     "specs": {
       "Collection": "Godrej Interio Occasional & Office Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -10002,7 +10002,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-belbo-accent-chair.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Belbo pairs the natural A high, tufted backrest and",
+    "summary": "The Belbo pairs the natural warmth of acacia wood with soft khaki fabric for a modern yet organic touch. A high, tufted backrest and ergonomic design ensure soothing seating comfort.",
     "specs": {
       "Collection": "Godrej Interio Occasional & Office Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -10020,7 +10020,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-poddy-accent-chair.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Poddy sofa pairs Its bold silhouette and fully",
+    "summary": "The Poddy sofa pairs sculptural character with comfort-focused lounging. Its bold silhouette and fully upholstered form create a plush, seamless aesthetic, perfect for a kid's room.",
     "specs": {
       "Collection": "Godrej Interio Occasional & Office Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -10038,7 +10038,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-colly-accent-chair.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Colly sofa blends Its enveloping form",
+    "summary": "The Colly sofa blends striking design with ergonomic comfort. Its enveloping form, accented with tucked seam details, invites relaxation.",
     "specs": {
       "Collection": "Godrej Interio Occasional & Office Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -10056,7 +10056,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-arkoz-accent-chair.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Arkoz single-seat chair Ergonomically crafted for",
+    "summary": "The Arkoz single-seat chair combines sleek, modern design with exceptional comfort. Ergonomically crafted for relaxed lounging, it features dual-tone leatherette upholstery and premium acacia wood armrests with a mid-walnut finish.",
     "specs": {
       "Collection": "Godrej Interio Occasional & Office Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -10074,7 +10074,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-parkcity-accent-chair.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Parkcity single-seat sofa Inspired by park benches",
+    "summary": "The Parkcity single-seat sofa blends minimalist elegance with practical comfort. Inspired by park benches, its wide seating and relaxed design make unwinding effortless.",
     "specs": {
       "Collection": "Godrej Interio Occasional & Office Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -10092,7 +10092,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-moon-accent-chair.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Moon Chair is inspired by Its softly curved shell offers",
+    "summary": "The Moon Chair is inspired by the crescent moon, creating a calm, enveloping form that gently wraps around the body. Its softly curved shell offers a sense of personal space without confinement, while generous cushioning and integrated lumbar support ensure lasting comfort.",
     "specs": {
       "Collection": "Godrej Interio Occasional & Office Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -10110,7 +10110,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-figton-accent-chair.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Figton chair is available Dual-tone synthetic leather",
+    "summary": "The Figton chair is available in mid-back and high-back variants to suit different seating needs and preferences. Dual-tone synthetic leather upholstery offers a refined look and is easy to maintain.",
     "specs": {
       "Collection": "Godrej Interio Occasional & Office Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -10128,7 +10128,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-aircon-accent-chair.webp",
     "price": 0,
     "stock": 6,
-    "summary": "With thick cushioning in the The back is designed in a dual",
+    "summary": "With thick cushioning in the seat, this chair gives sofa-like comfort in an ergonomic chair design. Designed specially for WFH environments. The back is designed in a dual finish that not only enhances its aesthetics, but also keeps it breezy.",
     "specs": {
       "Collection": "Godrej Interio Occasional & Office Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -10146,7 +10146,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-poise-v2-work-chair.webp",
     "price": 0,
     "stock": 6,
-    "summary": "An adjustable work chair with The deep seat provides",
+    "summary": "An adjustable work chair with a tilt mechanism for maximum comfort while being seated. The deep seat provides generous space to sit and work for long hours, while the premium net back gives a snug feel and helps maintain correct posture.",
     "specs": {
       "Collection": "Godrej Interio Occasional & Office Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -10164,7 +10164,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-tufty-chair.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Plush with cushioning on the Contoured back offers extra",
+    "summary": "Plush with cushioning on the seat and back, this chair provides the executive office experience at home. Contoured back offers extra lumbar support for long working hours.",
     "specs": {
       "Collection": "Godrej Interio Occasional & Office Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -10182,7 +10182,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-tecno-work-chair.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Tecno gaming chair Its bucket seat adapts to",
+    "summary": "The Tecno gaming chair combines ergonomic design with high-performance functionality. Its bucket seat adapts to every movement, keeping you cool during long gaming or study sessions.",
     "specs": {
       "Collection": "Godrej Interio Occasional & Office Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -10200,7 +10200,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-camo-work-chair.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Camo gaming chair Its adaptive seat keeps you",
+    "summary": "The Camo gaming chair delivers ultimate comfort and support for gaming, study, or WFH. Its adaptive seat keeps you cool, while a 108\u00b0 reclining angle and CTS multi-locked mechanism ensure ergonomic alignment.",
     "specs": {
       "Collection": "Godrej Interio Occasional & Office Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -10218,7 +10218,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-venox-work-chair.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Venox gaming chair Its bucket seat and back",
+    "summary": "The Venox gaming chair features a distinctive silhouette that stands out in any space. Its bucket seat and back provide an enveloping, comfortable feel, while magnetic lumbar and head cushions offer personalised support.",
     "specs": {
       "Collection": "Godrej Interio Occasional & Office Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -10236,7 +10236,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-companion-c2-advance-work-chair.webp",
     "price": 0,
     "stock": 6,
-    "summary": "A simple and minimal The table comes with wheels",
+    "summary": "A simple and minimal look for those who want their bedroom space to be more open and decluttered. Metal structure provides durability while making it super easy to maintain.",
     "specs": {
       "Collection": "Godrej Interio Occasional & Office Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -10257,7 +10257,7 @@ window.PRODUCTS = [
         "label": "C2 Advance",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-companion-c2-advance-work-chair.webp",
-        "summary": "A simple and minimal The table comes with wheels",
+        "summary": "A simple and minimal look for those who want their bedroom space to be more open and decluttered. Metal structure provides durability while making it super easy to maintain.",
         "specs": {
           "Collection": "Godrej Interio Occasional & Office Collection",
           "Warranty": "Official Godrej Interio Warranty"
@@ -10267,7 +10267,7 @@ window.PRODUCTS = [
         "label": "C9 Advance",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-companion-c9-advance-work-chair.webp",
-        "summary": "A more open variant of the The table comes with a",
+        "summary": "A more open variant of the Companion product family. The table comes with a keyboard or writing shelf on slides, making it ideal for reading and writing.",
         "specs": {
           "Collection": "Godrej Interio Occasional & Office Collection",
           "Warranty": "Official Godrej Interio Warranty"
@@ -10277,7 +10277,7 @@ window.PRODUCTS = [
         "label": "C10 Advance",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-companion-c10-advance-work-chair.webp",
-        "summary": "This sleek table is part of A space-saving computer",
+        "summary": "This sleek table is part of the Companion product line, a collection of compact, sophisticated and practical workstations. A space-saving computer table with a built-in keyboard tray and a compact pull-out tray for the mouse.",
         "specs": {
           "Collection": "Godrej Interio Occasional & Office Collection",
           "Warranty": "Official Godrej Interio Warranty"
@@ -10287,7 +10287,7 @@ window.PRODUCTS = [
         "label": "C11 Advance",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-companion-c11-advance-work-chair.webp",
-        "summary": "This computer table provides The tabletop is designed to",
+        "summary": "This computer table provides ample workspace, generous storage, and a convenient built-in keyboard tray. The tabletop is designed to accommodate a laptop or monitor, with space for books and papers. The CPU easily fits on the bottom shelf.",
         "specs": {
           "Collection": "Godrej Interio Occasional & Office Collection",
           "Warranty": "Official Godrej Interio Warranty"
@@ -10297,7 +10297,7 @@ window.PRODUCTS = [
         "label": "C13",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-companion-c13-work-chair.webp",
-        "summary": "Compact work table with a Available in a Wenge finish",
+        "summary": "Compact work table with a full side cabinet for maximum storage and tidiness. Available in a Wenge finish, this product can blend with any type of interior style.",
         "specs": {
           "Collection": "Godrej Interio Occasional & Office Collection",
           "Warranty": "Official Godrej Interio Warranty"
@@ -10312,7 +10312,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-buddy-work-chair.webp",
     "price": 0,
     "stock": 6,
-    "summary": "A lightweight and compact Open leg space and a",
+    "summary": "A lightweight and compact solution for youngsters and elders alike. Open leg space and a metal understructure makes the table sturdy and comfortable.",
     "specs": {
       "Collection": "Godrej Interio Occasional & Office Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -10330,7 +10330,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-bay-work-chair.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Ideal for those who prefer to Designed to offer flexibility",
+    "summary": "Ideal for those who prefer to work/study in the bedroom, and want to have the option of sitting on the bed and working too. Overhead storage with sliding shutter allows you to stow away objects and also display your collection of books, uniquely.",
     "specs": {
       "Collection": "Godrej Interio Occasional & Office Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -10348,7 +10348,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-d-plus-dual-magic-plus-mattress.webp",
     "price": 0,
     "stock": 6,
-    "summary": "PU Foam Quilt: Adds soft cushioning Hard Foam: The hard base ensures",
+    "summary": "Combination of support foam and comfort foam built for the best sleep. Flexibility of being usable on both sides. The lighter side fabric indicates softer surface while darker side fabric indicates firm surface.",
     "specs": {
       "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
       "Warranty": "3 Years"
@@ -10374,7 +10374,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-elegenza-mattress.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The softer and conforming The breathable knitted fabric",
+    "summary": "The softer and conforming foam hugs your body while you sleep. The breathable knitted fabric provides better airflow. The unique construction will enable the mattress to stay comfortable for a longer period of time.",
     "specs": {
       "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
       "Warranty": "3 Years"
@@ -10400,7 +10400,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-spinefine-mattress.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Designed to completely The combination of memory",
+    "summary": "Designed to completely offload stress on the back. Body-hugging memory foam cradles the spine and provides customised support and pressure relief. The combination of memory foam on top and bonded foam at the bottom provides the perfect blend of comfort and support.",
     "specs": {
       "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
       "Warranty": "5 Years"
@@ -10426,7 +10426,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-ultima-plus-mattress.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Premium memory foam top The combination of memory",
+    "summary": "Premium memory foam top layer which takes the user's body shape and contours itself accordingly. The combination of memory foam on top and bonded foam at the bottom provides the perfect blend of comfort and support.",
     "specs": {
       "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
       "Warranty": "7 Years"
@@ -10452,7 +10452,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-melody-mattress.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Supports all sleeping Featuring a combination",
+    "summary": "Supports all sleeping postures by minimising pressure points and allowing you to maintain a suitable posture. Featuring a combination of different types of foam layers to provide the best cushioning.",
     "specs": {
       "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
       "Warranty": "5 Years"
@@ -10478,7 +10478,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-innergize-mattress.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Innergize mattresses Enhanced restfulness",
+    "summary": "Innergize mattresses are designed to provide a revitalising sleep experience, ensuring you wake up refreshed and energized. Enhanced restfulness through a blend of superior foam layers.",
     "specs": {
       "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
       "Warranty": "4 Years"
@@ -10504,7 +10504,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-aventura-mattress.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Aventura mattress has a Wrapped in premium",
+    "summary": "The Aventura mattress has a plush Euro-top surface with extra cushioning for a truly lavish sleep experience. Wrapped in premium pre-quilted fabric, the Aventura mattress offers superior comfort and lends an opulent aura to the bedroom.",
     "specs": {
       "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
       "Warranty": "3 Years"
@@ -10530,7 +10530,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-mist-pro-mattress.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Mist Pro mattress features Premium fabric quilted with foam",
+    "summary": "The Mist Pro mattress features a Euro-top design in dual turquoise and grey tones, adding aesthetics and luxurious comfort to your bedroom. Premium fabric quilted with foam and fibre padding in a tag- and-jump style provides a soft, comfortable surface.",
     "specs": {
       "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
       "Warranty": "7 Years"
@@ -10556,7 +10556,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-springomatic-pocket-spring-mattress.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Springomatic mattress The plush PU foam quilting",
+    "summary": "The Springomatic mattress offers a deeply satisfying sleep experience, balancing comfort and support. The plush PU foam quilting is a cosy embrace, while the supportive foam layers gently contour to your body.",
     "specs": {
       "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
       "Warranty": "5 Years"
@@ -10581,7 +10581,7 @@ window.PRODUCTS = [
         "label": "Pocket Spring",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-springomatic-pocket-spring-mattress.webp",
-        "summary": "The Springomatic mattress The plush PU foam quilting",
+        "summary": "The Springomatic mattress offers a deeply satisfying sleep experience, balancing comfort and support. The plush PU foam quilting is a cosy embrace, while the supportive foam layers gently contour to your body.",
         "specs": {
           "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
           "Warranty": "5 Years"
@@ -10591,7 +10591,7 @@ window.PRODUCTS = [
         "label": "Bonnell Spring",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-springomatic-bonnell-spring-mattress.webp",
-        "summary": "The Springomatic mattress The plush PU foam quilting",
+        "summary": "The Springomatic mattress offers a deeply satisfying sleep experience, balancing comfort and support. The plush PU foam quilting is a cosy embrace, while the supportive foam layers gently contour to your body.",
         "specs": {
           "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
           "Warranty": "5 Years"
@@ -10606,7 +10606,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-expressiv-mattress.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Expressiv mattress with As you lay down, the",
+    "summary": "The Expressiv mattress with its innovative design provides superior support, cushioning, and durability. As you lay down, the high-density memory foam molds to your body's shape, easing pressure points with personalised comfort.",
     "specs": {
       "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
       "Warranty": "10 Years"
@@ -10632,7 +10632,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-superlatx-mattress.webp",
     "price": 0,
     "stock": 6,
-    "summary": "A luxurious sleeping solution The Supermax support foam base",
+    "summary": "A luxurious sleeping solution, the Superlatx has four premium layers that work together for a truly restorative sleep experience. The Supermax support foam base provides a firm and supportive foundation for your body.",
     "specs": {
       "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
       "Warranty": "5 Years"
@@ -10658,7 +10658,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-vertebro-coir-mattress.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Vertebro Coir mattress is Natural rubberised coir layers",
+    "summary": "The Vertebro Coir mattress is made for those who feel best on a firmer surface. Natural rubberised coir layers provide steady support and airflow, helping maintain a cooler surface and proper spinal alignment.",
     "specs": {
       "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
       "Warranty": "5 Years"
@@ -10684,7 +10684,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-superb-coir-mattress.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Superb Coir mattress is Soft PU foam quilting on both",
+    "summary": "The Superb Coir mattress is designed for those who prefer a firmer, more supportive feel. Soft PU foam quilting on both sides adds a touch of comfort while helping the mattress stay breathable.",
     "specs": {
       "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
       "Warranty": "4 Years"
@@ -10710,7 +10710,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-freshca-dual-mattress.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Freshca Dual mattress Softy foam creates a cosy",
+    "summary": "The Freshca Dual mattress is made for those who like to choose their comfort, with a softer side and a firmer side in one mattress. Softy foam creates a cosy, cushioned surface, while high- density support foam provides a firmer feel and a stable, durable base.",
     "specs": {
       "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
       "Warranty": "5 Years"
@@ -10735,7 +10735,7 @@ window.PRODUCTS = [
         "label": "Dual",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-freshca-dual-mattress.webp",
-        "summary": "The Freshca Dual mattress Softy foam creates a cosy",
+        "summary": "The Freshca Dual mattress is made for those who like to choose their comfort, with a softer side and a firmer side in one mattress. Softy foam creates a cosy, cushioned surface, while high- density support foam provides a firmer feel and a stable, durable base.",
         "specs": {
           "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
           "Warranty": "5 Years"
@@ -10745,7 +10745,7 @@ window.PRODUCTS = [
         "label": "Memory",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-freshca-memory-mattress.webp",
-        "summary": "The Freshca Memory mattress A layer of memory foam gently",
+        "summary": "The Freshca Memory mattress is designed for those who like a soft, cushioned sleep surface with balanced support. A layer of memory foam gently adapts to the body, while softy foam and a high-density PU foam core create a comfortable yet supportive feel.",
         "specs": {
           "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
           "Warranty": "5 Years"
@@ -10755,7 +10755,7 @@ window.PRODUCTS = [
         "label": "Lux",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-freshca-lux-mattress.webp",
-        "summary": "Designed for those who like A layer of latex foam gently",
+        "summary": "Designed for those who like a comfortable, responsive sleep surface with supportive cushioning. A layer of latex foam gently contours to the body, helping distribute weight evenly and relieve pressure points, while softy foam and high-density PU foam provide a balanced feel.",
         "specs": {
           "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
           "Warranty": "5 Years"
@@ -10770,7 +10770,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-accupadic-mattress.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The combination of different The mattress is built with",
+    "summary": "The combination of different foam layers improves weight distribution, corrects sleeping posture, and lessens pressure points. The mattress is built with an airflow feature.",
     "specs": {
       "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
       "Warranty": "10 Years"
@@ -10796,7 +10796,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-aqmatic-pocket-spring-mattress.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Comes with a combination These convolutions in the",
+    "summary": "Comes with a combination of convoluted profile foam with different types of cores to best suit your individual body type. These convolutions in the foam also help improve blood circulation, and its varying pressure points help in faster recovery of muscle strain.",
     "specs": {
       "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
       "Warranty": "5 Years"
@@ -10821,7 +10821,7 @@ window.PRODUCTS = [
         "label": "Pocket Spring",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-aqmatic-pocket-spring-mattress.webp",
-        "summary": "Comes with a combination These convolutions in the",
+        "summary": "Comes with a combination of convoluted profile foam with different types of cores to best suit your individual body type. These convolutions in the foam also help improve blood circulation, and its varying pressure points help in faster recovery of muscle strain.",
         "specs": {
           "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
           "Warranty": "5 Years"
@@ -10831,7 +10831,7 @@ window.PRODUCTS = [
         "label": "Bonnell Spring",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-aqmatic-bonnell-spring-mattress.webp",
-        "summary": "Quilted Top Cover: Quilted top cover Convoluted Foam: Convoluted foam",
+        "summary": "Comes with a combination of convoluted profile foam with different types of cores to best suit your individual body type. These convolutions in the foam also help improve blood circulation, and its varying pressure points help in faster recovery of muscle strain.",
         "specs": {
           "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
           "Warranty": "5 Years"
@@ -10846,7 +10846,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-neofeel-mattress.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Comes with a memory foam layer The mattress provides good",
+    "summary": "Comes with a memory foam layer that contours to the body and supports all sleeping positions, ensuring a good night's sleep. The mattress provides good support and offers relief to pressure points by distributing body weight evenly.",
     "specs": {
       "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
       "Warranty": "5 Years"
@@ -10872,7 +10872,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-ortho-plus-mattress.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Comes with a combination of Premium double Jacquard",
+    "summary": "Comes with a combination of convoluted profile foam with different types of cores to best suit your individual body type. These convolutions in the foam also help improve blood circulation, and its varying pressure points help in faster recovery of muscle strain.",
     "specs": {
       "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
       "Warranty": "10 Years"
@@ -10897,7 +10897,7 @@ window.PRODUCTS = [
         "label": "Standard",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-ortho-plus-mattress.webp",
-        "summary": "Comes with a combination of Premium double Jacquard",
+        "summary": "Comes with a combination of convoluted profile foam with different types of cores to best suit your individual body type. These convolutions in the foam also help improve blood circulation, and its varying pressure points help in faster recovery of muscle strain.",
         "specs": {
           "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
           "Warranty": "10 Years"
@@ -10907,7 +10907,7 @@ window.PRODUCTS = [
         "label": "Nx",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-ortho-plus-nx-mattress.webp",
-        "summary": "The Ortho Plus NX mattress is The convoluted foam top layer",
+        "summary": "The Ortho Plus NX mattress is designed to help your body truly rest and recover. The convoluted foam top layer improves airflow and eases pressure, helping you sleep cooler and more comfortably.",
         "specs": {
           "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
           "Warranty": "10 Years"
@@ -10922,7 +10922,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-dr-jogy-mattress.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Crafted for optimal body Crafted with luxurious quilt",
+    "summary": "Crafted for optimal body support, prioritising your well-being and spinal health. Crafted with luxurious quilt PU foam on both sides, providing firm support and added plushness.",
     "specs": {
       "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
       "Warranty": "7 Years"
@@ -10948,7 +10948,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-sleepsy-mattress.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Sleepsy mattress is Its bonded foam core",
+    "summary": "The Sleepsy mattress is comfortable and supportive for a restful night's sleep. Its bonded foam core provides a firm foundation for proper spinal support.",
     "specs": {
       "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
       "Warranty": "4 Years"
@@ -10974,7 +10974,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-snugly-lux-mattress.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Snugly Lux mattress is Soft PU foam quilting creates a",
+    "summary": "The Snugly Lux mattress is made to feel comforting the moment you lie down with latex foam that responds gently to your movements, easing pressure and helping you sleep cooler. Soft PU foam quilting creates a welcoming surface.",
     "specs": {
       "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
       "Warranty": "5 Years"
@@ -11000,7 +11000,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-spinemax-memory-mattress.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Spinemax Memory From the first touch, the",
+    "summary": "The Spinemax Memory mattress is designed to help your body truly unwind. From the first touch, the soft pre-quilted fabric feels comforting and inviting.",
     "specs": {
       "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
       "Warranty": "5 Years"
@@ -11026,7 +11026,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-superbond-nx-mattress.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Knitted Fabric with PU Foam Quilting Bonded Foam: High-density bonded",
+    "summary": "High-density bonded foam core delivers robust orthopedic support and lasting durability. Dual-side PU foam quilting provides consistent comfort, whichever side you choose.",
     "specs": {
       "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
       "Warranty": "5 Years"
@@ -11052,7 +11052,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-ogma-mattress.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The core is constructed with Comes with a removable top",
+    "summary": "The core is constructed with cylindrical-shaped springs that makes the mattress softer. Comes with a removable top cover that can be machine washed and dried.",
     "specs": {
       "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
       "Warranty": "5 Years"
@@ -11078,7 +11078,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-sleepcot-et-mattress.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The SleepCot ET mattress offers The Euro-top style adds an extra",
+    "summary": "The SleepCot ET mattress offers a superior and cutting-edge sleep solution backed by its solid reputation and popularity. The Euro-top style adds an extra layer of cushioning for enhanced comfort.",
     "specs": {
       "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
       "Warranty": "3 Years"
@@ -11104,7 +11104,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-napster-et-mattress.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Napster ET mattress The Euro-top design",
+    "summary": "The Napster ET mattress combines both comfort and firm support for a rejuvenating sleep. The Euro-top design enhances bedroom aesthetics with an extra layer of plush, luxurious cushioning.",
     "specs": {
       "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
       "Warranty": "3 Years"
@@ -11130,7 +11130,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-bravo-soft-mattress.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Crafted with a core of Cradles your body with a soft",
+    "summary": "Crafted with a core of high-density soft PU foam and thick quilting on the top, the Bravo Soft delivers a gentle and comfortable sleeping experience. Cradles your body with a soft and cosy surface, while still offering adequate structure and support.",
     "specs": {
       "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
       "Warranty": "4 Years"
@@ -11155,7 +11155,7 @@ window.PRODUCTS = [
         "label": "Soft",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-bravo-soft-mattress.webp",
-        "summary": "Crafted with a core of Cradles your body with a soft",
+        "summary": "Crafted with a core of high-density soft PU foam and thick quilting on the top, the Bravo Soft delivers a gentle and comfortable sleeping experience. Cradles your body with a soft and cosy surface, while still offering adequate structure and support.",
         "specs": {
           "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
           "Warranty": "4 Years"
@@ -11165,7 +11165,7 @@ window.PRODUCTS = [
         "label": "Firm",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-bravo-firm-mattress.webp",
-        "summary": "High-density PU foam Top layer of PU foam quilting",
+        "summary": "High-density PU foam core provides a firm foundation for proper body support, contributing to a more rejuvenating sleep experience. Top layer of PU foam quilting offers a luxurious sleeping surface for a plush, cushioned feel.",
         "specs": {
           "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
           "Warranty": "4 Years"
@@ -11175,7 +11175,7 @@ window.PRODUCTS = [
         "label": "Hard",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-bravo-hard-mattress.webp",
-        "summary": "The Bravo Hard mattress The high-density PU foam",
+        "summary": "The Bravo Hard mattress provides a firm and supportive sleep surface. The high-density PU foam core provides a stable foundation and proper body support while relieving pressure points.",
         "specs": {
           "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
           "Warranty": "4 Years"
@@ -11190,7 +11190,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-dual-delite-mattress.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Dual Delite mattress Flip it over for firmer support",
+    "summary": "The Dual Delite mattress adapts to how you like to sleep. One side feels soft and welcoming, with plush PU foam quilting that gently supports your body. Flip it over for firmer support, where Impala PU foam helps maintain proper alignment.",
     "specs": {
       "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
       "Warranty": "5 Years"
@@ -11216,7 +11216,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-hyrise-mattress.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Hyrise mattress is made for Soft quilting on both sides",
+    "summary": "The Hyrise mattress is made for comfortable, everyday sleep that feels supportive without being rigid. Soft quilting on both sides creates a welcoming surface, while a high-resilience foam core responds to your body and helps maintain proper alignment.",
     "specs": {
       "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
       "Warranty": "5 Years"
@@ -11241,7 +11241,7 @@ window.PRODUCTS = [
         "label": "Standard",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-hyrise-mattress.webp",
-        "summary": "The Hyrise mattress is made for Soft quilting on both sides",
+        "summary": "The Hyrise mattress is made for comfortable, everyday sleep that feels supportive without being rigid. Soft quilting on both sides creates a welcoming surface, while a high-resilience foam core responds to your body and helps maintain proper alignment.",
         "specs": {
           "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
           "Warranty": "5 Years"
@@ -11251,7 +11251,7 @@ window.PRODUCTS = [
         "label": "Memory",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-hyrise-memory-mattress.webp",
-        "summary": "The Hyrise Memory mattress is The smooth, breathable high",
+        "summary": "The Hyrise Memory mattress is designed to help you settle in comfortably each night. The smooth, breathable high- GSM fabric feels pleasant against the skin, while memory foam gently adapts to your body and eases pressure.",
         "specs": {
           "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
           "Warranty": "5 Years"
@@ -11261,7 +11261,7 @@ window.PRODUCTS = [
         "label": "Fusion",
         "price": 0,
         "image": "assets/img/catalogue/cat-full-gi-hyrise-fusion-mattress.webp",
-        "summary": "The Hyrise Fusion mattress is A plush quilted top and softy",
+        "summary": "The Hyrise Fusion mattress is made for sleepers who like having options. A plush quilted top and softy foam create a welcoming, cushioned feel, while HR foam adds responsive support to help maintain posture.",
         "specs": {
           "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
           "Warranty": "5 Years"
@@ -11276,7 +11276,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-ace-pro-mattress.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Firm support foam core Soft, breathable knitted fabric",
+    "summary": "Firm support foam core offers lasting comfort and dependable support. Soft, breathable knitted fabric with dual-side foam quilting that lets you switch between two comfort feels based on your sleeping preference.",
     "specs": {
       "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
       "Warranty": "2 Years"
@@ -11302,7 +11302,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-posture-support-mattress.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Posture Support Mattress is built using a pressure-neutralising logic - developed",
+    "summary": "The Posture Support Mattress is built using a pressure-neutralising logic - developed through our research - that strategically layers materials to reduce pressure points caused by body contours. Removable top cover made of knitted fabric.",
     "specs": {
       "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -11328,7 +11328,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-sleep-comfort-mattress.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Suited to each body type Lean The white top-cover of the",
+    "summary": "Suited to each body type Lean built (LB), Moderate built (MB) and High built (HB). The white top-cover of the mattress is made of polyester knitted fabric for a tender feel to the body, which can be removed for washing to keep the freshness longer.",
     "specs": {
       "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
       "Warranty": "10 Years"
@@ -11354,7 +11354,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-sleep-essential-mattress.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Suited to each body type: Lean The core of the mattress is built",
+    "summary": "Suited to each body type Lean built (LB), Moderate built (MB) and High built (HB). The white top-cover of the mattress is made of polyester knitted fabric for a tender feel to the body, which can be removed for washing to keep the freshness longer.",
     "specs": {
       "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
       "Warranty": "10 Years"
@@ -11380,7 +11380,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-sleep-renew-mattress.webp",
     "price": 0,
     "stock": 6,
-    "summary": "A 3-zone ergonomic support Pressure Neutralising Zones",
+    "summary": "A 3-zone ergonomic support system provides dedicated support for the head and shoulders, core and legs, helping keep your body comfortably supported through the night. Pressure Neutralising Zones distribute body weight evenly, reducing pressure build-up.",
     "specs": {
       "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
       "Warranty": "5 Years"
@@ -11406,7 +11406,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-breeze-neo-mattress.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Breeze Neo is a High-density PU foam",
+    "summary": "The Breeze Neo is a versatile sofa cum bed designed to maximise functionality in compact living spaces. High-density PU foam offers durable, flexible support that retains its shape over time.",
     "specs": {
       "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
       "Warranty": "3 Years"
@@ -11432,7 +11432,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-pillow-candyfloss.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The range is designed for those who It is made of virgin polyester fibre",
+    "summary": "The range is designed for those who prefer softer pillows. It is made of virgin polyester fibre. The inside of it demonstrates clear segmentation of three zones, defined for side and back sleeping.",
     "specs": {
       "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -11450,7 +11450,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-marshmallow-wedge.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Sink your head into the Neckfine The Marshmellow Wedge is a",
+    "summary": "The Marshmellow Wedge is a versatile pillow for multipurpose use, designed to be effective for work- from-home comfort. Comes with a removable, washable cover.",
     "specs": {
       "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -11468,7 +11468,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-apollo.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Box-shaped pillow with side The fibre filling is soft",
+    "summary": "Box-shaped pillow with side walls and extra filling for premium support. The fibre filling is soft and comfortable. It offers the right amount of support for your head and neck, to ensure a good night's sleep.",
     "specs": {
       "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -11486,7 +11486,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-comfylife-cushion.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Made from fine anti-allergic Elegant white polyester fabric",
+    "summary": "Made from fine anti-allergic siliconised microfibres for more softness and low rebound for support. Elegant white polyester fabric to give plush look and feel.",
     "specs": {
       "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -11504,7 +11504,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-neon.webp",
     "price": 0,
     "stock": 6,
-    "summary": "100% polyester fabric keeps Sentinel Mattress protector provides",
+    "summary": "100% polyester fabric keeps the pillow durable, light weight and wrinkle resistant, while also adding a soft, comfortable feel. Sentinel Mattress protector provides the perfect physical layer to protect against bed bugs, dust mites, and allergens.",
     "specs": {
       "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
       "Warranty": "Official Godrej Interio Warranty"

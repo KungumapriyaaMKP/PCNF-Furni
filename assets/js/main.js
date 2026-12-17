@@ -2306,6 +2306,8 @@
         .join("");
 
       const selection = getSelectionLabel();
+      const qvGrid = qvAdd ? qvAdd.closest(".qv-actions-grid") : null;
+      if (qvGrid) qvGrid.classList.toggle("is-single", !priced);
       if (!priced) {
         qvAdd.hidden = true;
         qvBuy.disabled = false;
