@@ -486,6 +486,76 @@
     return total;
   }
 
+  const CATEGORY_KEYWORDS = [
+    { id: "mattresses", words: ["mattress", "mattresses", "matress", "matres", "methai", "metha", "gadda"] },
+    { id: "lockers-locks", words: ["locker", "lockers", "lock", "locks", "safe", "safes", "tijori", "vault", "lokar"] },
+    { id: "travel", words: ["bag", "bags", "luggage", "luggages", "travel", "trolley", "suitcase", "suitcases", "backpack", "backpacks", "strolley"] },
+    { id: "beds", words: ["bed", "beds", "cot", "cots", "kattil", "katil", "palang"] },
+    { id: "storage", words: ["wardrobe", "wardrobes", "almirah", "almirahs", "almira", "almari", "almarah", "beero", "beeru", "biro", "buro", "bureau", "cupboard", "cupboards", "storage"] },
+    { id: "sofas", words: ["sofa", "sofas", "recliner", "recliners", "couch", "seating", "settee"] },
+    { id: "office", words: ["office", "furniture", "furnitures", "dining", "dinning", "desk", "study", "workstation"] },
+    { id: "home-essentials", words: ["essentials", "essential", "decor", "decors", "pillow", "pillows", "bolster", "cushion", "cushions", "thalaianai", "takiya", "protector"] }
+  ];
+
+  function matchSingleCategoryWord(tok) {
+    if (!tok || tok.length < 3) return null;
+    const tPh = phoneticKey(tok);
+    for (let i = 0; i < CATEGORY_KEYWORDS.length; i++) {
+      const entry = CATEGORY_KEYWORDS[i];
+      for (let j = 0; j < entry.words.length; j++) {
+        const w = entry.words[j];
+        if (tok === w) return entry.id;
+        if (tok.length >= 4 && tPh && phoneticKey(w) === tPh) return entry.id;
+        if (tok.length >= 5 && Math.abs(tok.length - w.length) <= 1 && damerauDist(tok, w, 1) <= 1) return entry.id;
+      }
+    }
+    return null;
+  }
+
+  function resolveCategorySearch(query) {
+    const qNorm = normSearchText(query);
+    if (!qNorm) return { cat: null, q: "" };
+    const tokens = qNorm.split(" ").filter(Boolean);
+    // Exact full category label match (e.g. "Bags and Luggage", "Lockers & Locks", "Cot / Beds")
+    for (let i = 0; i < CATEGORIES.length; i++) {
+      if (normSearchText(CATEGORIES[i].label) === qNorm) {
+        return { cat: CATEGORIES[i].id, q: "" };
+      }
+    }
+    const meaningful = tokens.filter(t => !SEARCH_STOPWORDS.has(t));
+    if (!meaningful.length) return { cat: null, q: query.trim() };
+
+    let matchedCat = null;
+    const leftover = [];
+    for (let i = 0; i < meaningful.length; i++) {
+      const cid = matchSingleCategoryWord(meaningful[i]);
+      if (cid && (!matchedCat || matchedCat === cid)) {
+        matchedCat = cid;
+      } else {
+        leftover.push(meaningful[i]);
+      }
+    }
+    if (!matchedCat) return { cat: null, q: query.trim() };
+    // Avoid hijacking compound names like "sofa cum bed" or "mattress protector" when leftover is another category
+    if (leftover.some(w => matchSingleCategoryWord(w) && matchSingleCategoryWord(w) !== matchedCat)) {
+      return { cat: null, q: query.trim() };
+    }
+    return { cat: matchedCat, q: leftover.join(" ") };
+  }
+
+  function buildSearchUrl(query) {
+    const q = String(query || "").trim();
+    if (!q) return "collections.html";
+    const resolved = resolveCategorySearch(q);
+    if (resolved.cat) {
+      const sp = new URLSearchParams();
+      sp.set("cat", resolved.cat);
+      if (resolved.q) sp.set("q", resolved.q);
+      return `collections.html?${sp.toString()}`;
+    }
+    return `collections.html?q=${encodeURIComponent(q)}`;
+  }
+
   const NAV = [
     { href: "index.html", label: "Home", id: "home" },
     { href: "collections.html", label: "Collections", id: "collections" },
@@ -2728,7 +2798,7 @@
             </div>
           </div>`;
           }).join("") +
-          `<a class="hs-all" href="collections.html?q=${encodeURIComponent(q)}">View all ${matches.length} results in Collections <span>&rarr;</span></a>`;
+          `<a class="hs-all" href="${buildSearchUrl(q)}">View all ${matches.length} results in Collections <span>&rarr;</span></a>`;
       }
       panel.hidden = false;
     };
@@ -2751,7 +2821,7 @@
     form.addEventListener("submit", e => {
       e.preventDefault();
       const q = input.value.trim();
-      location.href = q ? `collections.html?q=${encodeURIComponent(q)}` : "collections.html";
+      location.href = buildSearchUrl(q);
     });
     document.addEventListener("keydown", e => {
       if (e.key === "Escape" && sheet.classList.contains("is-open")) close();
@@ -2767,7 +2837,21 @@
     const grid = $("[data-products]");
     if (!grid) return;
     const params = new URLSearchParams(location.search);
-    let state = { cat: params.get("cat") || "all", brand: params.get("brand") || "all", q: (params.get("q") || "").trim(), sort: "featured" };
+    let initCat = params.get("cat") || "all";
+    let initQ = (params.get("q") || "").trim();
+    if (initCat === "all" && initQ) {
+      const resolved = resolveCategorySearch(initQ);
+      if (resolved.cat) {
+        initCat = resolved.cat;
+        initQ = resolved.q;
+        const u = new URL(location.href);
+        u.searchParams.set("cat", initCat);
+        if (initQ) u.searchParams.set("q", initQ);
+        else u.searchParams.delete("q");
+        history.replaceState(null, "", u);
+      }
+    }
+    let state = { cat: initCat, brand: params.get("brand") || "all", q: initQ, sort: "featured" };
     const chips = $("[data-cat-chips]");
     const brandSel = $("[data-brand-select]");
     chips.innerHTML = [`<button class="chip" type="button" data-cat="all">All</button>`]

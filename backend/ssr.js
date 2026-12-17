@@ -414,6 +414,57 @@ function fuzzyScoreProduct(product, query) {
   return total;
 }
 
+const CATEGORY_KEYWORDS = [
+  { id: "mattresses", words: ["mattress", "mattresses", "matress", "matres", "methai", "metha", "gadda"] },
+  { id: "lockers-locks", words: ["locker", "lockers", "lock", "locks", "safe", "safes", "tijori", "vault", "lokar"] },
+  { id: "travel", words: ["bag", "bags", "luggage", "luggages", "travel", "trolley", "suitcase", "suitcases", "backpack", "backpacks", "strolley"] },
+  { id: "beds", words: ["bed", "beds", "cot", "cots", "kattil", "katil", "palang"] },
+  { id: "storage", words: ["wardrobe", "wardrobes", "almirah", "almirahs", "almira", "almari", "almarah", "beero", "beeru", "biro", "buro", "bureau", "cupboard", "cupboards", "storage"] },
+  { id: "sofas", words: ["sofa", "sofas", "recliner", "recliners", "couch", "seating", "settee"] },
+  { id: "office", words: ["office", "furniture", "furnitures", "dining", "dinning", "desk", "study", "workstation"] },
+  { id: "home-essentials", words: ["essentials", "essential", "decor", "decors", "pillow", "pillows", "bolster", "cushion", "cushions", "thalaianai", "takiya", "protector"] }
+];
+
+function matchSingleCategoryWord(tok) {
+  if (!tok || tok.length < 3) return null;
+  const tPh = phoneticKey(tok);
+  for (let i = 0; i < CATEGORY_KEYWORDS.length; i++) {
+    const entry = CATEGORY_KEYWORDS[i];
+    for (let j = 0; j < entry.words.length; j++) {
+      const w = entry.words[j];
+      if (tok === w) return entry.id;
+      if (tok.length >= 4 && tPh && phoneticKey(w) === tPh) return entry.id;
+      if (tok.length >= 5 && Math.abs(tok.length - w.length) <= 1 && damerauDist(tok, w, 1) <= 1) return entry.id;
+    }
+  }
+  return null;
+}
+
+function resolveCategorySearch(query) {
+  const qNorm = normSearchText(query);
+  if (!qNorm) return { cat: null, q: "" };
+  const tokens = qNorm.split(" ").filter(Boolean);
+  for (let i = 0; i < CATEGORIES.length; i++) {
+    if (normSearchText(CATEGORIES[i].label) === qNorm) {
+      return { cat: CATEGORIES[i].id, q: "" };
+    }
+  }
+  const meaningful = tokens.filter((t) => !SEARCH_STOPWORDS.has(t));
+  if (!meaningful.length) return { cat: null, q: String(query || "").trim() };
+  let matchedCat = null;
+  const leftover = [];
+  for (let i = 0; i < meaningful.length; i++) {
+    const cid = matchSingleCategoryWord(meaningful[i]);
+    if (cid && (!matchedCat || matchedCat === cid)) matchedCat = cid;
+    else leftover.push(meaningful[i]);
+  }
+  if (!matchedCat) return { cat: null, q: String(query || "").trim() };
+  if (leftover.some((w) => matchSingleCategoryWord(w) && matchSingleCategoryWord(w) !== matchedCat)) {
+    return { cat: null, q: String(query || "").trim() };
+  }
+  return { cat: matchedCat, q: leftover.join(" ") };
+}
+
 let fallbackProductsCache = null;
 let productsCache = { items: null, expiresAt: 0 };
 const templateCache = new Map();
@@ -836,9 +887,16 @@ async function renderPage(req, res, fileName) {
     }
 
     if (fileName === "collections.html") {
-      const cat = String(req.query.cat || "all").trim();
+      let cat = String(req.query.cat || "all").trim();
       const brand = String(req.query.brand || "all").trim();
-      const q = String(req.query.q || "").trim();
+      let q = String(req.query.q || "").trim();
+      if (cat === "all" && q) {
+        const resolved = resolveCategorySearch(q);
+        if (resolved.cat) {
+          cat = resolved.cat;
+          q = resolved.q;
+        }
+      }
 
       let filtered = products.slice();
       if (cat && cat !== "all") filtered = filtered.filter((p) => p.category === cat);
@@ -851,13 +909,11 @@ async function renderPage(req, res, fileName) {
           .map((x) => x.p);
       }
 
-      // Render category chips server-side (only categories with live products or the active category)
-      const visibleCats = CATEGORIES.filter((c) => c.id === cat || products.some((p) => p.category === c.id));
       const chipsHtml = [
         `<button class="chip${cat === "all" ? " is-active" : ""}" type="button" data-cat="all">All</button>`
       ]
         .concat(
-          visibleCats.map(
+          CATEGORIES.map(
             (c) => `<button class="chip${cat === c.id ? " is-active" : ""}" type="button" data-cat="${esc(c.id)}">${esc(c.label)}</button>`
           )
         )
