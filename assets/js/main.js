@@ -93,30 +93,137 @@
   const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   /* ------------------------------------------------------------------
-     Fuzzy search & relevance ranking (typo-tolerant, zero dependencies)
+     Fuzzy search & relevance ranking (phonetic + typo + Indian synonyms)
      ------------------------------------------------------------------ */
+  const SEARCH_STOPWORDS = new Set([
+    "a", "an", "the", "for", "with", "and", "or", "in", "on", "of", "to", "at", "by", "from",
+    "my", "our", "your", "best", "good", "top", "new", "latest", "buy", "price", "cost", "rate",
+    "online", "shop", "store", "showroom", "near", "me", "thoothukudi", "tuticorin"
+  ]);
+
   const SEARCH_SYNONYMS = {
-    almirah: ["wardrobe", "cupboard"],
-    almira: ["almirah", "wardrobe"],
-    cupboard: ["wardrobe", "almirah"],
+    almirah: ["wardrobe", "almirah", "cupboard"],
+    almira: ["almirah", "wardrobe", "cupboard"],
+    almari: ["almirah", "wardrobe", "cupboard"],
+    almarah: ["almirah", "wardrobe", "cupboard"],
+    cupboard: ["wardrobe", "almirah", "cabinet"],
+    closet: ["wardrobe", "almirah"],
     bureau: ["almirah", "wardrobe"],
+    beero: ["almirah", "wardrobe"],
+    beeru: ["almirah", "wardrobe"],
+    biro: ["almirah", "wardrobe"],
     buro: ["almirah", "wardrobe"],
-    safe: ["locker", "vault", "security"],
-    vault: ["locker", "safe"],
-    tijori: ["locker", "safe"],
-    couch: ["sofa", "recliner", "seating"],
-    settee: ["sofa", "seating"],
-    cot: ["bed", "beds"],
-    bed: ["cot", "beds"],
+    safe: ["safe", "locker", "security"],
+    locker: ["locker", "safe", "security"],
+    lokar: ["locker", "safe", "security"],
+    vault: ["safe", "locker", "security"],
+    tijori: ["safe", "locker"],
+    cashbox: ["safe", "locker"],
+    couch: ["sofa", "recliner"],
+    settee: ["sofa"],
+    divan: ["sofa", "bed"],
+    diwan: ["sofa", "bed", "cot"],
+    lounger: ["recliner", "sofa"],
+    cot: ["bed", "beds", "cot"],
+    bed: ["bed", "cot", "beds"],
+    kattil: ["bed", "cot", "beds"],
+    katil: ["bed", "cot", "beds"],
+    palang: ["bed", "cot", "beds"],
     gadda: ["mattress", "mattresses"],
-    suitcase: ["luggage", "trolley", "bag", "travel"],
-    trolley: ["luggage", "suitcase", "bag", "travel"],
-    cushion: ["pillow", "pillows"],
-    desk: ["table", "study", "office"]
+    methai: ["mattress", "mattresses"],
+    metha: ["mattress", "mattresses"],
+    bedding: ["mattress", "pillow", "protector"],
+    suitcase: ["luggage", "trolley", "bag"],
+    trolley: ["luggage", "suitcase", "bag"],
+    strolley: ["luggage", "suitcase", "bag"],
+    duffel: ["luggage", "bag"],
+    backpack: ["bag", "luggage"],
+    bag: ["luggage", "suitcase", "trolley", "bag"],
+    cushion: ["pillow", "pillows", "cushion"],
+    thalaianai: ["pillow", "pillows"],
+    takiya: ["pillow", "pillows"],
+    bolster: ["bolster", "pillow", "cushion"],
+    desk: ["table", "study", "office", "work"],
+    dinning: ["dining"],
+    daining: ["dining"],
+    ortho: ["ortho", "orthopedic", "spine"],
+    backpain: ["ortho", "orthopedic", "spine"],
+    spine: ["spine", "spinetech", "ortho"],
+    teak: ["sheesham", "wood", "solid"],
+    wooden: ["wood", "sheesham"],
+    steel: ["steel", "almirah", "wardrobe", "locker"],
+    iron: ["steel", "almirah", "locker"],
+    dresser: ["dresser", "dressing", "mirror"],
+    tv: ["media", "entertainment", "tv"],
+    shoe: ["shoe", "rack"]
   };
 
   function normSearchText(s) {
     return String(s == null ? "" : s).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  }
+
+  function phoneticKey(word) {
+    if (!word) return "";
+    let s = String(word).toLowerCase().replace(/[^a-z0-9]/g, "");
+    if (!s) return "";
+    s = s
+      .replace(/ph/g, "f")
+      .replace(/ck/g, "k")
+      .replace(/gh/g, "g")
+      .replace(/kn/g, "n")
+      .replace(/wr/g, "r")
+      .replace(/sh/g, "s")
+      .replace(/ch/g, "c")
+      .replace(/q/g, "k")
+      .replace(/c(?=[eiy])/g, "s")
+      .replace(/c/g, "k")
+      .replace(/z/g, "s")
+      .replace(/w/g, "v")
+      .replace(/x/g, "ks")
+      .replace(/y/g, "i")
+      .replace(/(ee|ea|ei|ie)/g, "i")
+      .replace(/(oo|ou)/g, "u")
+      .replace(/(ai|ay)/g, "e")
+      .replace(/(.)\1+/g, "$1");
+    return s;
+  }
+
+  function bigramSet(s) {
+    const out = new Set();
+    if (!s || s.length < 2) return out;
+    for (let i = 0; i < s.length - 1; i++) out.add(s.slice(i, i + 2));
+    return out;
+  }
+
+  function bigramDice(a, b) {
+    if (!a || !b || a.length < 2 || b.length < 2) return 0;
+    const sa = bigramSet(a);
+    const sb = bigramSet(b);
+    let hit = 0;
+    sa.forEach(g => { if (sb.has(g)) hit++; });
+    return (2 * hit) / (sa.size + sb.size);
+  }
+
+  function subseqScore(needle, hay) {
+    if (!needle || !hay || needle.length < 3 || needle.length >= hay.length) return 0;
+    let ni = 0;
+    let firstIdx = -1;
+    let lastIdx = -1;
+    let gaps = 0;
+    for (let hi = 0; hi < hay.length && ni < needle.length; hi++) {
+      if (hay.charCodeAt(hi) === needle.charCodeAt(ni)) {
+        if (firstIdx === -1) firstIdx = hi;
+        else if (hi > lastIdx + 1) gaps += (hi - lastIdx - 1);
+        lastIdx = hi;
+        ni++;
+      }
+    }
+    if (ni !== needle.length) return 0;
+    const span = lastIdx - firstIdx + 1;
+    const density = needle.length / span;
+    if (density < 0.48 || gaps > needle.length + 2) return 0;
+    const startBonus = firstIdx === 0 ? 12 : 0;
+    return Math.round(42 + density * 24 + startBonus);
   }
 
   function damerauDist(a, b, maxDist) {
@@ -151,56 +258,120 @@
     return prev1[lb];
   }
 
-  function scoreRawToken(token, text, words, compact) {
-    if (!token || !text) return 0;
+  const SYNONYM_ENTRIES = Object.keys(SEARCH_SYNONYMS).map(k => ({
+    key: k,
+    ph: phoneticKey(k),
+    aliases: SEARCH_SYNONYMS[k]
+  }));
+
+  function getFuzzyAliases(token, tokPh) {
+    if (SEARCH_SYNONYMS[token]) return SEARCH_SYNONYMS[token];
+    if (token.length < 3) return null;
+    for (let i = 0; i < SYNONYM_ENTRIES.length; i++) {
+      const e = SYNONYM_ENTRIES[i];
+      if (e.ph && tokPh && e.ph === tokPh) return e.aliases;
+      if (token.length >= 4 && Math.abs(e.key.length - token.length) <= 1 && damerauDist(token, e.key, 1) <= 1) {
+        return e.aliases;
+      }
+    }
+    return null;
+  }
+
+  function scoreRawToken(token, field, tokPh) {
+    if (!token || !field.norm) return 0;
+    const words = field.words;
+    const phWords = field.phWords;
+    const compact = field.compact;
+    const tPh = tokPh || phoneticKey(token);
     let best = 0;
+
     for (let i = 0; i < words.length; i++) {
       const w = words[i];
       if (w === token) return 100;
       if (w.startsWith(token)) {
-        const sc = 86 + Math.min(10, Math.round((token.length / w.length) * 10));
+        const sc = 88 + Math.min(10, Math.round((token.length / w.length) * 10));
         if (sc > best) best = sc;
       } else if (token.length >= 3 && w.includes(token)) {
-        if (72 > best) best = 72;
+        if (76 > best) best = 76;
       }
     }
-    if (best >= 86) return best;
+    if (best >= 88) return best;
+
     if (token.length >= 3 && compact.includes(token)) {
+      best = Math.max(best, 78);
+    }
+    if (tPh.length >= 3 && field.phCompact.includes(tPh)) {
       best = Math.max(best, 74);
     }
-    if (token.length >= 4) {
-      const maxD = token.length >= 7 ? 2 : 1;
-      for (let i = 0; i < words.length; i++) {
-        const w = words[i];
-        if (w.length < 3) continue;
-        const d = damerauDist(token, w, maxD);
-        if (d <= maxD) {
-          const sc = d === 1 ? 66 : 52;
+
+    const maxD = token.length >= 8 ? 3 : token.length >= 5 ? 2 : 1;
+    for (let i = 0; i < words.length; i++) {
+      const w = words[i];
+      if (w.length < 2) continue;
+      const pw = phWords[i];
+
+      if (tPh.length >= 3 && pw) {
+        if (pw === tPh) {
+          if (84 > best) best = 84;
+          continue;
+        }
+        if (pw.startsWith(tPh)) {
+          const sc = 76 + Math.min(6, Math.round((tPh.length / pw.length) * 6));
+          if (sc > best) best = sc;
+        }
+      }
+
+      if (token.length >= 3 && w.length >= 3) {
+        const allowDist = (token.length === 3 && w.length === 3 && token[0] !== w[0]) ? 0 : maxD;
+        const d = allowDist > 0 ? damerauDist(token, w, allowDist) : 99;
+        if (d <= allowDist) {
+          const sc = d === 1 ? 72 : d === 2 ? 58 : 46;
           if (sc > best) best = sc;
           continue;
         }
-        if (w.length > token.length + maxD && (token.length >= 5 || token[0] === w[0])) {
+        if (tPh.length >= 4 && pw.length >= 4) {
+          const phMax = tPh.length >= 6 ? 2 : 1;
+          const dp = damerauDist(tPh, pw, phMax);
+          if (dp <= phMax) {
+            const sc = dp === 1 ? 68 : 54;
+            if (sc > best) best = sc;
+            continue;
+          }
+        }
+        if (w.length > token.length && (token.length >= 4 || token[0] === w[0])) {
           const sliceLen = Math.min(w.length, token.length + 1);
           const dPref = Math.min(
             damerauDist(token, w.slice(0, token.length), 1),
             damerauDist(token, w.slice(0, sliceLen), 1)
           );
-          if (dPref <= 1) {
-            if (60 > best) best = 60;
+          if (dPref <= 1 && 64 > best) best = 64;
+        }
+        if (token.length >= 5 && best < 62 && Math.abs(token.length - w.length) <= 3) {
+          const dice = bigramDice(tPh || token, pw || w);
+          if (dice >= 0.62) {
+            const sc = Math.round(44 + dice * 24);
+            if (sc > best) best = sc;
           }
+        }
+        if (token.length >= 4 && best < 60 && token[0] === w[0]) {
+          const sub = subseqScore(token, w);
+          if (sub > best) best = sub;
         }
       }
     }
     return best;
   }
 
-  function scoreTokenInField(token, field) {
-    let best = scoreRawToken(token, field.norm, field.words, field.compact);
-    const aliases = SEARCH_SYNONYMS[token];
-    if (aliases && best < 80) {
-      for (let i = 0; i < aliases.length; i++) {
-        const sc = Math.round(scoreRawToken(aliases[i], field.norm, field.words, field.compact) * 0.85);
-        if (sc > best) best = sc;
+  function scoreTokenInField(token, field, tokPh) {
+    let best = scoreRawToken(token, field, tokPh);
+    if (best < 82) {
+      const aliases = getFuzzyAliases(token, tokPh);
+      if (aliases) {
+        for (let i = 0; i < aliases.length; i++) {
+          const a = aliases[i];
+          const sc = Math.round(scoreRawToken(a, field, phoneticKey(a)) * 0.88);
+          if (sc > best) best = sc;
+        }
       }
     }
     return best;
@@ -208,51 +379,110 @@
 
   function prepField(raw, weight) {
     const norm = normSearchText(raw);
-    return { norm, words: norm ? norm.split(" ") : [], compact: norm.replace(/\s+/g, ""), weight };
+    const words = norm ? norm.split(" ") : [];
+    const phWords = words.map(phoneticKey);
+    const compact = norm.replace(/\s+/g, "");
+    const phCompact = phoneticKey(compact);
+    return { norm, words, phWords, compact, phCompact, weight };
+  }
+
+  const SEARCH_INDEX_CACHE = new WeakMap();
+  function getProductSearchFields(product) {
+    const cached = SEARCH_INDEX_CACHE.get(product);
+    if (cached && cached.name === product.name && cached.brand === product.brand && cached.category === product.category) {
+      return cached.fields;
+    }
+    const cat = CATEGORIES.find(c => c.id === product.category);
+    const specVals = product.specs && typeof product.specs === "object"
+      ? Object.entries(product.specs).filter(([k]) => !String(k).startsWith("_")).map(([, v]) => v).join(" ")
+      : "";
+    const sizesStr = Array.isArray(product.sizes) ? product.sizes.join(" ") : "";
+    const variantsStr = Array.isArray(product.variants) ? product.variants.map(v => v.label).join(" ") : "";
+    const fields = [
+      prepField(product.name, 4.2),
+      prepField(product.brand, 3.2),
+      prepField(`${cat ? cat.label : ""} ${product.category || ""}`, 2.6),
+      prepField(`${variantsStr} ${sizesStr} ${product.type || ""} ${product.firmness || ""}`, 2.2),
+      prepField(`${product.summary || ""} ${specVals} ${product.id || ""}`, 1.2)
+    ];
+    SEARCH_INDEX_CACHE.set(product, { name: product.name, brand: product.brand, category: product.category, fields });
+    return fields;
   }
 
   function fuzzyScoreProduct(product, query) {
     const qNorm = normSearchText(query);
     if (!qNorm) return 1;
-    const tokens = qNorm.split(" ").filter(Boolean);
-    if (!tokens.length) return 1;
+    const rawTokens = qNorm.split(" ").filter(Boolean);
+    if (!rawTokens.length) return 1;
+    const meaningful = rawTokens.filter(t => !SEARCH_STOPWORDS.has(t));
+    const tokens = meaningful.length ? meaningful : rawTokens;
 
-    const cat = CATEGORIES.find(c => c.id === product.category);
-    const specVals = product.specs && typeof product.specs === "object" ? Object.values(product.specs).join(" ") : "";
-    const sizesStr = Array.isArray(product.sizes) ? product.sizes.join(" ") : "";
-    const variantsStr = Array.isArray(product.variants) ? product.variants.map(v => v.label).join(" ") : "";
-    const fields = [
-      prepField(product.name, 4.0),
-      prepField(product.brand, 3.0),
-      prepField(`${cat ? cat.label : ""} ${product.category || ""}`, 2.5),
-      prepField(`${variantsStr} ${sizesStr} ${product.type || ""} ${product.firmness || ""}`, 2.2),
-      prepField(`${product.summary || ""} ${specVals} ${product.id || ""}`, 1.2)
-    ];
+    const fields = getProductSearchFields(product);
+    const fullCompact = fields[1].compact + fields[0].compact + fields[2].compact;
+    const fullPhCompact = fields[1].phCompact + fields[0].phCompact + fields[2].phCompact;
 
     let total = 0;
+    let matchedCount = 0;
     for (let t = 0; t < tokens.length; t++) {
       const tok = tokens[t];
+      const tokPh = phoneticKey(tok);
       let tokBest = 0;
       for (let f = 0; f < fields.length; f++) {
-        const sc = scoreTokenInField(tok, fields[f]);
+        const sc = scoreTokenInField(tok, fields[f], tokPh);
         if (sc > 0) {
           const weighted = sc * fields[f].weight;
           if (weighted > tokBest) tokBest = weighted;
         }
       }
-      if (tokBest === 0) {
-        const fullCompact = (fields[1].compact + fields[0].compact + fields[2].compact);
-        if (tokens.length === 1 && tok.length >= 6 && fullCompact.includes(tok)) {
-          tokBest = 140;
-        } else {
-          return 0;
-        }
+      if (tokBest === 0 && tok.length >= 4) {
+        if (fullCompact.includes(tok)) tokBest = 175;
+        else if (tokPh.length >= 4 && fullPhCompact.includes(tokPh)) tokBest = 150;
       }
-      total += tokBest;
+      if (tokBest > 0) {
+        matchedCount++;
+        total += tokBest;
+      }
     }
 
-    if (fields[0].norm.includes(qNorm)) total += 160;
-    else if ((fields[1].norm + " " + fields[0].norm).includes(qNorm)) total += 90;
+    // Compound word check (e.g. "sleep well" -> "sleepwell", "kurl on" -> "kurlon", "sofa bed" -> "sofabed")
+    const joined = tokens.join("");
+    if (tokens.length >= 2 && joined.length >= 5) {
+      const joinedPh = phoneticKey(joined);
+      if (fullCompact.includes(joined)) {
+        total += 260;
+        matchedCount = Math.max(matchedCount, tokens.length);
+      } else if (joinedPh.length >= 5 && fullPhCompact.includes(joinedPh)) {
+        total += 210;
+        matchedCount = Math.max(matchedCount, tokens.length);
+      } else {
+        const dName = damerauDist(joined, fields[0].compact, 2);
+        const dBrand = damerauDist(joined, fields[1].compact, 2);
+        if (dName <= 2) {
+          total += 220 - dName * 35;
+          matchedCount = Math.max(matchedCount, tokens.length);
+        } else if (dBrand <= 2) {
+          total += 190 - dBrand * 35;
+          matchedCount = Math.max(matchedCount, tokens.length);
+        }
+      }
+    }
+
+    if (matchedCount === 0) return 0;
+
+    // Require strong coverage for multi-word queries while still tolerating 1 unmatched extra word
+    const coverage = matchedCount / tokens.length;
+    if (tokens.length === 2 && matchedCount < 2) {
+      // Allow single-token match only if it's a very strong name/brand hit
+      if (total < 240) return 0;
+      total = Math.round(total * 0.42);
+    } else if (tokens.length >= 3) {
+      if (coverage < 0.5) return 0;
+      total = Math.round(total * (0.45 + 0.55 * coverage));
+    }
+
+    if (matchedCount === tokens.length) total += 110;
+    if (fields[0].norm.includes(qNorm)) total += 180;
+    else if ((fields[1].norm + " " + fields[0].norm).includes(qNorm)) total += 110;
     return total;
   }
 
