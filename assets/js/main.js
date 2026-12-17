@@ -2566,17 +2566,40 @@
     };
 
     const PAGE_SIZE = 36;
-    let visibleLimit = PAGE_SIZE;
-    let loadMoreWrap = $("[data-load-more-wrap]");
-    if (!loadMoreWrap) {
-      loadMoreWrap = document.createElement("div");
-      loadMoreWrap.setAttribute("data-load-more-wrap", "");
-      loadMoreWrap.style.cssText = "display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:36px;";
-      grid.parentNode.appendChild(loadMoreWrap);
+    let currentPage = Math.max(1, parseInt(params.get("page") || "1", 10) || 1);
+    let paginationWrap = $("[data-load-more-wrap]");
+    if (!paginationWrap) {
+      paginationWrap = document.createElement("nav");
+      paginationWrap.setAttribute("data-load-more-wrap", "");
+      paginationWrap.setAttribute("aria-label", "Product pages");
+      paginationWrap.className = "catalog-pagination";
+      grid.parentNode.appendChild(paginationWrap);
     }
 
-    const draw = (resetLimit = true) => {
-      if (resetLimit) visibleLimit = PAGE_SIZE;
+    const syncPageUrl = () => {
+      const u = new URL(location.href);
+      if (currentPage <= 1) u.searchParams.delete("page");
+      else u.searchParams.set("page", String(currentPage));
+      history.replaceState(null, "", u);
+    };
+
+    const buildPageList = (curr, total) => {
+      if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+      const pages = [1];
+      const left = Math.max(2, curr - 1);
+      const right = Math.min(total - 1, curr + 1);
+      if (left > 2) pages.push("...");
+      for (let p = left; p <= right; p++) pages.push(p);
+      if (right < total - 1) pages.push("...");
+      pages.push(total);
+      return pages;
+    };
+
+    const draw = (resetPage = true) => {
+      if (resetPage) {
+        currentPage = 1;
+        syncPageUrl();
+      }
       syncBrandOptions();
       let list = PRODUCTS.slice();
       if (state.cat !== "all") list = list.filter(p => p.category === state.cat);
@@ -2608,19 +2631,32 @@
       } else {
         list.sort((a, b) => (a.featured || 99) - (b.featured || 99) || (Number(b.price) > 0 ? 1 : 0) - (Number(a.price) > 0 ? 1 : 0));
       }
-      const shown = list.slice(0, visibleLimit);
+      const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+      if (currentPage > totalPages) currentPage = totalPages;
+      const startIdx = (currentPage - 1) * PAGE_SIZE;
+      const shown = list.slice(startIdx, startIdx + PAGE_SIZE);
       grid.innerHTML = shown.length ? shown.map(productCard).join("") :
         `<div class="no-results"><p class="serif">Nothing matches that search yet.</p><p class="muted mt-1">Our showroom holds far more than we can show online. Ask us directly.</p><a class="btn mt-3" href="${waLink("Hello, I am looking for a specific product. Can you help?")}" target="_blank" rel="noopener">Ask on WhatsApp ${ICON.arrow}</a></div>`;
-      if (list.length > shown.length) {
-        const rem = list.length - shown.length;
-        loadMoreWrap.hidden = false;
-        loadMoreWrap.innerHTML = `<p class="small muted">Showing ${shown.length} of ${list.length} products</p><button type="button" class="btn" data-load-more-btn>Show More Products (${rem} more) ${ICON.arrow}</button>`;
-      } else if (list.length > PAGE_SIZE) {
-        loadMoreWrap.hidden = false;
-        loadMoreWrap.innerHTML = `<p class="small muted">Showing all ${list.length} products</p>`;
+      if (totalPages > 1) {
+        const pagesHtml = buildPageList(currentPage, totalPages).map(item => {
+          if (item === "...") return `<span class="page-ellipsis" aria-hidden="true">...</span>`;
+          const active = item === currentPage;
+          return `<button type="button" class="page-btn${active ? " is-active" : ""}" data-page="${item}"${active ? ' aria-current="page"' : ""}>${item}</button>`;
+        }).join("");
+        paginationWrap.hidden = false;
+        paginationWrap.innerHTML = `
+          <p class="small muted">Showing ${startIdx + 1}-${startIdx + shown.length} of ${list.length} products (Page ${currentPage} of ${totalPages})</p>
+          <div class="pagination-bar">
+            <button type="button" class="page-btn is-nav" data-page="${currentPage - 1}"${currentPage <= 1 ? " disabled" : ""} aria-label="Previous page">&larr; Back</button>
+            ${pagesHtml}
+            <button type="button" class="page-btn is-nav" data-page="${currentPage + 1}"${currentPage >= totalPages ? " disabled" : ""} aria-label="Next page">Next &rarr;</button>
+          </div>`;
+      } else if (list.length > 0) {
+        paginationWrap.hidden = false;
+        paginationWrap.innerHTML = `<p class="small muted">Showing all ${list.length} products</p>`;
       } else {
-        loadMoreWrap.hidden = true;
-        loadMoreWrap.innerHTML = "";
+        paginationWrap.hidden = true;
+        paginationWrap.innerHTML = "";
       }
       $$(".chip", chips).forEach(c => c.classList.toggle("is-active", c.dataset.cat === state.cat));
       Cart.render();
@@ -2639,11 +2675,16 @@
           : `<a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Collections</span>`;
       }
     };
-    loadMoreWrap.addEventListener("click", e => {
-      if (e.target.closest("[data-load-more-btn]")) {
-        visibleLimit += PAGE_SIZE;
-        draw(false);
-      }
+    paginationWrap.addEventListener("click", e => {
+      const btn = e.target.closest("[data-page]");
+      if (!btn || btn.disabled) return;
+      const target = parseInt(btn.dataset.page, 10);
+      if (!target || target === currentPage) return;
+      currentPage = target;
+      syncPageUrl();
+      draw(false);
+      const anchor = $(".shop-toolbar") || grid;
+      if (anchor) anchor.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
     });
     chips.addEventListener("click", e => {
       const c = e.target.closest(".chip"); if (!c) return;
@@ -2651,24 +2692,24 @@
       const u = new URL(location.href);
       if (state.cat === "all") u.searchParams.delete("cat"); else u.searchParams.set("cat", state.cat);
       history.replaceState(null, "", u);
-      draw();
+      draw(true);
     });
     if (brandSel) {
       syncBrandOptions();
-      brandSel.addEventListener("change", () => { state.brand = brandSel.value; draw(); });
+      brandSel.addEventListener("change", () => { state.brand = brandSel.value; draw(true); });
     }
-    $("[data-sort]").addEventListener("change", e => { state.sort = e.target.value; draw(); });
+    $("[data-sort]").addEventListener("change", e => { state.sort = e.target.value; draw(true); });
     let deb;
     const searchEl = $("[data-search]");
     if (searchEl) {
       if (state.q) searchEl.value = state.q;
-      searchEl.addEventListener("input", e => { clearTimeout(deb); deb = setTimeout(() => { state.q = e.target.value.trim(); draw(); }, 180); });
+      searchEl.addEventListener("input", e => { clearTimeout(deb); deb = setTimeout(() => { state.q = e.target.value.trim(); draw(true); }, 180); });
     }
     if (grid.dataset.ssr === "1" && grid.children.length) {
       delete grid.dataset.ssr;
-      draw(true);
+      draw(false);
     } else {
-      draw(true);
+      draw(false);
     }
     grid.addEventListener("keydown", e => {
       if ((e.key === "Enter" || e.key === " ") && e.target.matches(".product-media")) { e.preventDefault(); openQuickView(e.target.dataset.quickview); }
