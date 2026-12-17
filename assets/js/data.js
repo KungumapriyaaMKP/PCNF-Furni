@@ -4,7 +4,7 @@
    Godrej Security Solutions Home Lockers, Godrej Interio)
    ========================================================================== */
 
-window.CATALOG_VERSION = "2026-pdf-unique-imgs-v6";
+window.CATALOG_VERSION = "2026-pdf-lockers-v7";
 
 window.SITE = {
   name: "P Chinnakannu Nadar Firm",
@@ -1731,7 +1731,7 @@ window.PRODUCTS = [
     "name": "NX Pro Home Safe",
     "brand": "Godrej",
     "category": "lockers-locks",
-    "image": "assets/img/catalogue/cat-full-hl-nx-pro-15l-kl.webp",
+    "image": "assets/img/catalogue/cat-hl-nx-pro-15l.webp",
     "price": 10049,
     "stock": 12,
     "cod_enabled": false,
@@ -1759,7 +1759,7 @@ window.PRODUCTS = [
       {
         "label": "15L (Key Lock)",
         "price": 10049,
-        "image": "assets/img/catalogue/cat-full-hl-nx-pro-15l-kl.webp",
+        "image": "assets/img/catalogue/cat-hl-nx-pro-15l.webp",
         "summary": "Smart 15-litre Godrej home locker with Godrej key lock. Fits neatly inside wardrobes to keep jewellery, cash, passports, and laptops safe.",
         "specs": {
           "Strength": "10X Standard Strength",
@@ -1799,7 +1799,7 @@ window.PRODUCTS = [
       {
         "label": "33L (Key Lock)",
         "price": 19799,
-        "image": "assets/img/catalogue/cat-full-hl-nx-pro-33l-kl.webp",
+        "image": "assets/img/catalogue/cat-hl-nx-pro-15l.webp",
         "summary": "Smart 33-litre Godrej home locker with Godrej key lock. Fits neatly inside wardrobes to keep jewellery, cash, passports, and laptops safe.",
         "specs": {
           "Strength": "10X Standard Strength",
@@ -1827,7 +1827,7 @@ window.PRODUCTS = [
       {
         "label": "30L (Digital)",
         "price": 23449,
-        "image": "assets/img/catalogue/cat-hl-nx-pro-30l.webp",
+        "image": "assets/img/catalogue/cat-hl-nx-pro-15l.webp",
         "summary": "Smart 30-litre Godrej home locker with digital keypad and key lock. Fits neatly inside wardrobes to keep jewellery, cash, passports, and laptops safe.",
         "specs": {
           "Strength": "10X Standard Strength",
@@ -1839,7 +1839,7 @@ window.PRODUCTS = [
       {
         "label": "40L (Digital)",
         "price": 25999,
-        "image": "assets/img/catalogue/cat-hl-nx-pro-30l.webp",
+        "image": "assets/img/catalogue/cat-hl-nx-pro-15l.webp",
         "summary": "Smart 40-litre Godrej home locker with digital keypad and key lock. Fits neatly inside wardrobes to keep jewellery, cash, passports, and laptops safe.",
         "specs": {
           "Strength": "10X Standard Strength",
@@ -1857,7 +1857,7 @@ window.PRODUCTS = [
     "name": "Centiguard Fire Resistant Safe",
     "brand": "Godrej",
     "category": "lockers-locks",
-    "image": "assets/img/catalogue/cat-full-hl-centiguard-445-fire-resistant-kl.webp",
+    "image": "assets/img/catalogue/cat-hl-centiguard-560.webp",
     "badge": "120 Min Fire",
     "price": 55799,
     "stock": 5,
@@ -1882,7 +1882,7 @@ window.PRODUCTS = [
       {
         "label": "445 (Key Lock)",
         "price": 55799,
-        "image": "assets/img/catalogue/cat-full-hl-centiguard-445-fire-resistant-kl.webp",
+        "image": "assets/img/catalogue/cat-hl-centiguard-560.webp",
         "summary": "Fire-resistant 49-litre Godrej safe with 120-minute fire protection and Godrej key lock. Keeps property papers, cash, and gold safe from both fire and theft.",
         "specs": {
           "Strength": "120 Min Fire Resistant (ECB-S)",
@@ -1908,7 +1908,7 @@ window.PRODUCTS = [
       {
         "label": "1060 (Digi+KL)",
         "price": 104149,
-        "image": "assets/img/catalogue/cat-full-hl-centiguard-1060-fire-resistant.webp",
+        "image": "assets/img/catalogue/cat-hl-centiguard-560.webp",
         "summary": "Fire-resistant 169-litre Godrej safe with 60-minute fire protection and digital keypad and key lock. Keeps property papers, cash, and gold safe from both fire and theft.",
         "specs": {
           "Strength": "90 Min Fire Resistant (ECB-S)",
@@ -1947,7 +1947,7 @@ window.PRODUCTS = [
     "name": "Dreambox Personal Safe",
     "brand": "Godrej",
     "category": "lockers-locks",
-    "image": "assets/img/catalogue/cat-full-hl-dreambox-kl.webp",
+    "image": "assets/img/catalogue/cat-hl-dreambox.webp",
     "badge": "Gift Ready",
     "price": 3999,
     "stock": 14,
@@ -1971,7 +1971,7 @@ window.PRODUCTS = [
       {
         "label": "Key Lock",
         "price": 3999,
-        "image": "assets/img/catalogue/cat-full-hl-dreambox-kl.webp",
+        "image": "assets/img/catalogue/cat-hl-dreambox.webp",
         "summary": "Compact personal home safe with a Godrej key lock. Ideal for keeping daily cash, phones, documents, and small valuables safely locked.",
         "specs": {
           "Strength": "Personal Gift Safe",
@@ -2922,7 +2922,7 @@ window.PRODUCTS = [
     "name": "NX Pro Luxe (Digi+Bio)",
     "brand": "Godrej",
     "category": "lockers-locks",
-    "image": "assets/img/catalogue/cat-full-hl-nx-pro-luxe-30l-digi-bio.webp",
+    "image": "assets/img/catalogue/cat-hl-nx-pro-30l.webp",
     "price": 40549,
     "stock": 10,
     "summary": "Smart 30-litre Godrej home locker with fingerprint and digital keypad lock. Fits neatly inside wardrobes to keep jewellery, cash, passports, and laptops safe.",
@@ -2946,7 +2946,7 @@ window.PRODUCTS = [
       {
         "label": "30L",
         "price": 40549,
-        "image": "assets/img/catalogue/cat-full-hl-nx-pro-luxe-30l-digi-bio.webp",
+        "image": "assets/img/catalogue/cat-hl-nx-pro-30l.webp",
         "summary": "Smart 30-litre Godrej home locker with fingerprint and digital keypad lock. Fits neatly inside wardrobes to keep jewellery, cash, passports, and laptops safe.",
         "specs": {
           "Strength": "10X Standard Strength",
@@ -2960,7 +2960,7 @@ window.PRODUCTS = [
       {
         "label": "48L",
         "price": 51599,
-        "image": "assets/img/catalogue/cat-full-hl-nx-pro-luxe-48l-digi-bio.webp",
+        "image": "assets/img/catalogue/cat-hl-nx-pro-30l.webp",
         "summary": "Smart 48-litre Godrej home locker with fingerprint and digital keypad lock. Fits neatly inside wardrobes to keep jewellery, cash, passports, and laptops safe.",
         "specs": {
           "Strength": "10X Standard Strength",
@@ -11480,4 +11480,6 @@ window.PRODUCTS = [
     "id": "godrej-interio-neon",
     "cod_enabled": false
   }
-]
+];
+
+

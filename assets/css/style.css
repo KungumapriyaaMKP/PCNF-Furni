@@ -987,11 +987,12 @@ h1, h2, h3, h4, h5, p, figure, blockquote { margin: 0; }
 .wishlist-btn.is-active { background: var(--ink); color: var(--brass-2); }
 .wishlist-btn.is-active svg { fill: currentColor; }
 .product-actions { position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-.product-actions button { height: 44px; background: rgba(247, 242, 234, .96); color: var(--ink); border: 1px solid rgba(21, 18, 15, .14); box-shadow: 0 6px 18px rgba(21, 18, 15, .14); font-size: 10.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; transition: background .25s, color .25s, border-color .25s; }
+.product-actions > :only-child { grid-column: 1 / -1; }
+.product-actions button, .product-actions a.buy-btn { height: 44px; background: rgba(247, 242, 234, .96); color: var(--ink); border: 1px solid rgba(21, 18, 15, .14); box-shadow: 0 6px 18px rgba(21, 18, 15, .14); font-size: 10.5px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; transition: background .25s, color .25s, border-color .25s; }
 .product-actions button:hover { background: var(--ink); color: var(--ivory); border-color: var(--ink); }
 .product-actions button.is-added { background: var(--paper); color: var(--brass-3); border-color: var(--brass); }
-.product-actions button.buy-btn { background: var(--ink); color: var(--ivory); border-color: var(--ink); }
-.product-actions button.buy-btn:hover { background: var(--brass); color: var(--ivory); border-color: var(--brass); }
+.product-actions button.buy-btn, .product-actions a.buy-btn { background: var(--ink); color: var(--ivory); border-color: var(--ink); }
+.product-actions button.buy-btn:hover, .product-actions a.buy-btn:hover { background: var(--brass); color: var(--ivory); border-color: var(--brass); }
 .product-info { padding-top: 20px; display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
 .product-info h3 { font-family: var(--serif); font-weight: 400; font-size: 1.6rem; line-height: 1.15; cursor: pointer; }
 .product-info h3:hover { color: var(--brass-3); }
