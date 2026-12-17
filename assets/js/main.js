@@ -2741,7 +2741,7 @@
       const isResult = steps[i].dataset.result !== undefined;
       next.style.display = isResult ? "none" : "";
       next.disabled = !isResult && !answers[steps[i].dataset.q];
-      next.innerHTML = i === steps.length - 2 ? `See my match ${ICON.arrow}` : `Continue ${ICON.arrow}`;
+      next.innerHTML = i === steps.length - 2 ? `See my match ${ICON.arrow}` : `Next ${ICON.arrow}`;
       asideImgs.forEach((im, k) => (im.style.opacity = k === Math.min(i, asideImgs.length - 1) ? ".75" : "0"));
       if (isResult) renderResult();
       if (scroll) root.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
@@ -2754,7 +2754,6 @@
       o.classList.add("is-selected"); o.setAttribute("aria-pressed", "true");
       answers[step.dataset.q] = o.dataset.v;
       next.disabled = false;
-      setTimeout(() => { if (steps[i] === step && i < steps.length - 1) show(i + 1); }, 420);
     });
     next.addEventListener("click", () => { if (i < steps.length - 1) show(i + 1); });
     back.addEventListener("click", () => { if (i > 0) show(i - 1); });
@@ -2787,14 +2786,15 @@
       const list = PRODUCTS.filter(p => p.category === "mattresses").map(p => ({ p, s: score(p) })).sort((a, b) => b.s - a.s).slice(0, 3);
       const size = answers.size || "Queen";
       out.innerHTML = list.map(({ p, s }, k) => {
-        const chosenSize = p.sizes.includes(size) ? size : p.sizes[0];
+        const sizes = Array.isArray(p.sizes) && p.sizes.length ? p.sizes : ["Queen"];
+        const chosenSize = sizes.includes(size) ? size : sizes[0];
         return `
         <div class="result-card">
-          <img src="${p.image}" alt="${p.name}">
+          <img src="${esc(p.image)}" alt="${esc(p.name)}">
           <div>
-            <span class="match">${k === 0 ? "Your closest match" : "Also suited to you"} . ${s}% match . ${fmtPrice(p.price)}</span>
-            <h3>Sleepwell ${p.name}</h3>
-            <p>${p.summary}</p>
+            <span class="match">${k === 0 ? "Your closest match" : "Also suited to you"} . ${s}% match . ${fmtProductPrice(p.price)}</span>
+            <h3>${esc(p.name)}</h3>
+            <p>${esc(p.summary)}</p>
             <div class="meter"><i style="--w:${s / 100}"></i></div>
             <div class="option-row">
               <button class="btn sm light" type="button" data-add="${p.id}" data-size="${chosenSize}">Add to Cart</button>
