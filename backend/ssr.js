@@ -306,16 +306,12 @@ function renderProductCard(p, k) {
   const searchAttr = `${(p.name || "").toLowerCase()} ${(p.brand || "").toLowerCase()} ${(cat.label || "").toLowerCase()} ${variantWords}`.trim();
   const waMsg = encodeURIComponent(`Hello P Chinnakannu Nadar Firm, could you please share the showroom price and availability for ${p.name} (${p.brand})?`);
   let actionsHtml;
-  if (priced && variants) {
+  if (variants) {
     actionsHtml = `<button type="button" data-quickview="${esc(p.id)}"${oos ? " disabled" : ""}>${oos ? "Out of Stock" : "Add to Cart"}</button>
           <button type="button" class="buy-btn" data-quickview="${esc(p.id)}"${oos ? " disabled" : ""}>Buy Now</button>`;
-  } else if (priced) {
+  } else {
     actionsHtml = `<button type="button" data-add="${esc(p.id)}"${oos ? " disabled" : ""}>${oos ? "Out of Stock" : "Add to Cart"}</button>
           <button type="button" class="buy-btn" data-buy="${esc(p.id)}"${oos ? " disabled" : ""}>Buy Now</button>`;
-  } else if (variants) {
-    actionsHtml = `<button type="button" class="buy-btn" data-quickview="${esc(p.id)}">Select Options (${variants.length})</button>`;
-  } else {
-    actionsHtml = `<a class="buy-btn" style="display:grid;place-items:center;text-decoration:none" href="https://wa.me/918248893174?text=${waMsg}" target="_blank" rel="noopener">Enquire Price</a>`;
   }
   const priceHtml = priced && hasRange ? `<small>From</small>${fmtPrice(p.price)}` : fmtPrice(p.price);
 

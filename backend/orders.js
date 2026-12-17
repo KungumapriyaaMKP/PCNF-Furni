@@ -179,10 +179,7 @@ router.post("/", orderLimiter, requireAuth, async (req, res) => {
       if (!p) {
         return res.status(400).json({ error: `Product "${it.id}" is no longer available.` });
       }
-      const unitPrice = resolveVariantPrice(p, it.size);
-      if (unitPrice <= 0) {
-        return res.status(400).json({ error: `${p.name} (${it.size}) is priced on request. Please enquire on WhatsApp or call +91 82488 93174.` });
-      }
+      const unitPrice = Math.max(0, resolveVariantPrice(p, it.size));
       const codAllowed = typeof p.cod_enabled === "boolean"
         ? p.cod_enabled
         : Boolean(p.specs && typeof p.specs === "object" && p.specs.cod_enabled);
@@ -214,10 +211,10 @@ router.post("/", orderLimiter, requireAuth, async (req, res) => {
 
     const couponRes = await evaluateCoupon(coupon, subtotal);
     const discount = couponRes.valid ? couponRes.discount : 0;
-    const total = Math.max(1, subtotal - discount);
-    const gstAmount = Math.round(total - total / 1.18);
+    const total = subtotal > 0 ? Math.max(1, subtotal - discount) : 0;
+    const gstAmount = total > 0 ? Math.round(total - total / 1.18) : 0;
     const orderRef = `PCN-${Math.floor(100000 + Math.random() * 900000)}`;
-    const isOnlinePay = !/delivery|cod|cash/i.test(customer.payment);
+    const isOnlinePay = total > 0 && !/delivery|cod|cash/i.test(customer.payment);
 
     // Decrement stock in Supabase for each ordered product
     for (const [prodId, qtyUsed] of neededById.entries()) {
@@ -241,7 +238,7 @@ router.post("/", orderLimiter, requireAuth, async (req, res) => {
         discount,
         coupon_code: couponRes.valid ? couponRes.code : "",
         gst_amount: gstAmount,
-        amount_paise: total * 100,
+        amount_paise: total > 0 ? total * 100 : 1,
         payment_method: customer.payment,
         payment_status: isOnlinePay ? "paid" : "pending",
         customer_name: customer.name,

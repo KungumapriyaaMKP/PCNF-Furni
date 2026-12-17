@@ -1051,10 +1051,6 @@
       const p = PRODUCTS.find(x => x.id === id);
       if (!p) return;
       size = size || getDefaultCartSize(p);
-      if (!hasPrice(p, size)) {
-        if (!silent) toast("Price on request. Use Enquire Price on WhatsApp for a showroom quote.");
-        return;
-      }
       const stock = getStock(p);
       if (stock <= 0) { if (!silent) toast(`${p.name} is currently out of stock`); return; }
       const totalInCart = this.items.filter(x => x.id === id).reduce((s, x) => s + x.qty, 0);
@@ -1077,11 +1073,15 @@
     },
     clear() { this.items = []; this.save(); },
     message() {
+      const hasQuote = this.items.some(it => getUnitPrice(PRODUCTS.find(x => x.id === it.id), it.size) <= 0);
       const lines = this.items.map((it, k) => {
         const p = PRODUCTS.find(x => x.id === it.id) || { name: it.id, brand: "", price: 0 };
-        return `${k + 1}. ${p.name} (${p.brand}), Option: ${it.size}, Qty: ${it.qty} . ${fmtPrice(getUnitPrice(p, it.size) * it.qty)}`;
+        const lineAmt = getUnitPrice(p, it.size) * it.qty;
+        return `${k + 1}. ${p.name} (${p.brand}), Option: ${it.size}, Qty: ${it.qty} . ${lineAmt > 0 ? fmtPrice(lineAmt) : "Price on Request"}`;
       });
-      return `Hello ${SITE.name}, I would like to place an order:\n\n${lines.join("\n")}\n\nTotal: ${fmtPrice(this.total())}\nPlease confirm delivery details. Thank you.`;
+      const tot = this.total();
+      const totLabel = tot > 0 ? (hasQuote ? `${fmtPrice(tot)} + quote items` : fmtPrice(tot)) : "Price on Request";
+      return `Hello ${SITE.name}, I would like to place an order:\n\n${lines.join("\n")}\n\nTotal: ${totLabel}\nPlease confirm delivery details. Thank you.`;
     },
     render() {
       const n = this.count();
@@ -1093,21 +1093,24 @@
         bodyEl.innerHTML = `<div class="drawer-empty"><p class="serif">Your cart is empty</p><p>Explore our Sleepwell and Godrej Interio collections to add pieces to your cart.</p><a class="btn sm mt-3" href="collections.html">Shop Collections ${ICON.arrow}</a></div>`;
         foot.style.display = "none";
       } else {
+        let hasQuote = false;
         bodyEl.innerHTML = this.items.map((it, k) => {
           const p = PRODUCTS.find(x => x.id === it.id) || { price: 0 };
           const unit = getUnitPrice(p, it.size);
+          if (unit <= 0) hasQuote = true;
           const img = getItemImage(p, it.size);
           return `<div class="drawer-item">
             <img src="${img}" alt="${p.name}">
             <div><h4>${p.name}</h4><p>${p.brand} . ${it.size}</p>
-              <div class="drawer-item-price">${fmtPrice(unit * it.qty)}</div>
+              <div class="drawer-item-price">${unit > 0 ? fmtPrice(unit * it.qty) : "Price on Request"}</div>
               <div class="qty"><button type="button" data-qty="${k}" data-d="-1" aria-label="Decrease quantity">&minus;</button><span>${it.qty}</span><button type="button" data-qty="${k}" data-d="1" aria-label="Increase quantity">+</button></div>
             </div>
             <button class="remove-btn" type="button" data-remove="${k}" aria-label="Remove ${p.name}">${ICON.close}</button>
           </div>`;
         }).join("");
         foot.style.display = "";
-        $("[data-cart-total]").textContent = fmtPrice(this.total());
+        const tot = this.total();
+        $("[data-cart-total]").textContent = tot > 0 ? (hasQuote ? `${fmtPrice(tot)} + quote` : fmtPrice(tot)) : "Price on Request";
         $("[data-send-cart]").setAttribute("href", waLink(this.message()));
       }
       $$("[data-add]").forEach(b => {
@@ -1163,7 +1166,7 @@
               <div>
                 <h4>${p.name}</h4>
                 <p>${p.brand}</p>
-                <div class="drawer-item-price">${fmtPrice(p.price)}</div>
+                <div class="drawer-item-price">${fmtProductPrice(p.price)}</div>
                 <div class="wishlist-item-actions">
                   <button class="mini-btn" type="button" data-wish-to-cart="${p.id}">Add to Cart</button>
                   <button class="mini-btn solid" type="button" data-buy="${p.id}">Buy Now</button>
@@ -2310,21 +2313,14 @@
 
       const selection = getSelectionLabel();
       const qvGrid = qvAdd ? qvAdd.closest(".qv-actions-grid") : null;
-      if (qvGrid) qvGrid.classList.toggle("is-single", !priced);
-      if (!priced) {
-        qvAdd.hidden = true;
-        qvBuy.disabled = false;
-        qvBuy.textContent = "Enquire Price on WhatsApp";
-        qvBuy.onclick = () => { window.open(enquirePriceLink(p, activeVar ? activeVar.label : ""), "_blank", "noopener"); };
-      } else {
-        qvAdd.hidden = false;
-        qvAdd.disabled = stock === 0;
-        qvBuy.disabled = stock === 0;
-        qvAdd.textContent = stock === 0 ? "Out of Stock" : "Add to Cart";
-        qvBuy.textContent = "Buy Now";
-        qvAdd.onclick = () => { Cart.add(p.id, selection); closeQuickView(); };
-        qvBuy.onclick = () => { if (stock > 0) openCheckout([{ id: p.id, size: selection, qty: 1 }]); };
-      }
+      if (qvGrid) qvGrid.classList.remove("is-single");
+      qvAdd.hidden = false;
+      qvAdd.disabled = stock === 0;
+      qvBuy.disabled = stock === 0;
+      qvAdd.textContent = stock === 0 ? "Out of Stock" : "Add to Cart";
+      qvBuy.textContent = "Buy Now";
+      qvAdd.onclick = () => { Cart.add(p.id, selection); closeQuickView(); };
+      qvBuy.onclick = () => { if (stock > 0) openCheckout([{ id: p.id, size: selection, qty: 1 }]); };
     };
 
     if (variants && vBlock && vWrap) {
@@ -2396,16 +2392,12 @@
     const priceRange = hasPriceRange(p);
     const badgeLabel = oos ? "Out of Stock" : (stock <= 3 ? `Only ${stock} Left` : p.badge);
     let actionHtml;
-    if (priced && variants) {
+    if (variants) {
       actionHtml = `<button type="button" data-quickview="${esc(p.id)}"${oos ? " disabled" : ""}>${oos ? "Out of Stock" : "Add to Cart"}</button>
           <button type="button" class="buy-btn" data-quickview="${esc(p.id)}"${oos ? " disabled" : ""}>Buy Now</button>`;
-    } else if (priced) {
+    } else {
       actionHtml = `<button type="button" data-add="${esc(p.id)}"${oos ? " disabled" : ""}>${oos ? "Out of Stock" : "Add to Cart"}</button>
           <button type="button" class="buy-btn" data-buy="${esc(p.id)}"${oos ? " disabled" : ""}>Buy Now</button>`;
-    } else if (variants) {
-      actionHtml = `<button type="button" class="buy-btn" data-quickview="${esc(p.id)}">Select Options (${variants.length})</button>`;
-    } else {
-      actionHtml = `<a class="buy-btn" style="display:grid;place-items:center;text-decoration:none" href="${enquirePriceLink(p)}" target="_blank" rel="noopener">Enquire Price</a>`;
     }
     const priceHtml = priced && priceRange ? `<small>From</small>${fmtPrice(p.price)}` : fmtProductPrice(p.price);
     const variantWords = variants ? " " + variants.map(v => v.label.toLowerCase()).join(" ") : "";
@@ -2493,9 +2485,7 @@
             const priceLabel = Number(p.price) > 0 && hasPriceRange(p) ? `From ${fmtPrice(p.price)}` : fmtProductPrice(p.price);
             const cta = vars
               ? `<button type="button" class="hs-buy" data-quickview="${esc(p.id)}">Options</button>`
-              : hasPrice(p)
-                ? `<button type="button" class="hs-buy" data-buy="${esc(p.id)}">Buy</button>`
-                : `<a class="hs-buy" style="text-decoration:none;display:inline-grid;place-items:center" href="${enquirePriceLink(p)}" target="_blank" rel="noopener">Enquire</a>`;
+              : `<button type="button" class="hs-buy" data-buy="${esc(p.id)}">Buy</button>`;
             return `<div class="hs-item">
             <img src="${esc(p.image)}" alt="${esc(p.name)}" data-quickview="${esc(p.id)}" loading="lazy" decoding="async">
             <div class="hs-item-info" data-quickview="${esc(p.id)}">
@@ -3652,11 +3642,13 @@
 
       let sum = 0;
       let qtyTotal = 0;
+      let hasQuote = false;
       itemsEl.innerHTML = items.map((it, k) => {
         const p = PRODUCTS.find(x => x.id === it.id) || { name: it.id, brand: "", price: 0, image: "" };
         const unit = getUnitPrice(p, it.size);
         const img = getItemImage(p, it.size);
         const line = unit * it.qty;
+        if (unit <= 0) hasQuote = true;
         sum += line;
         qtyTotal += it.qty;
         return `<div class="co-sum-item">
@@ -3673,7 +3665,7 @@
               <button class="co-remove-text" type="button" data-cp-remove="${k}">Remove</button>
             </div>
           </div>
-          <div class="price">${fmtPrice(line)}</div>
+          <div class="price">${line > 0 ? fmtPrice(line) : "Price on Request"}</div>
         </div>`;
       }).join("");
 
@@ -3683,9 +3675,11 @@
       const res = calcCoupon(couponCode, sum);
       const disc = res.valid ? res.discount : 0;
       const total = Math.max(0, sum - disc);
-      $("[data-cp-sub]", root).textContent = fmtPrice(sum);
+      const subLabel = sum > 0 ? (hasQuote ? `${fmtPrice(sum)} + quote` : fmtPrice(sum)) : "Price on Request";
+      const totLabel = total > 0 ? (hasQuote ? `${fmtPrice(total)} + quote` : fmtPrice(total)) : "Price on Request";
+      $("[data-cp-sub]", root).textContent = subLabel;
       const gstEl = $("[data-cp-gst]", root);
-      if (gstEl) gstEl.textContent = fmtPrice(calcGst(total));
+      if (gstEl) gstEl.textContent = total > 0 ? fmtPrice(calcGst(total)) : "On quote";
       const discRow = $("[data-cp-disc-row]", root);
       if (res.valid) {
         discRow.hidden = false;
@@ -3696,12 +3690,14 @@
         couponMsg.textContent = couponCode ? res.msg : "";
       }
       $$("[data-cp-chip]", root).forEach(ch => ch.classList.toggle("is-applied", res.valid && ch.dataset.cpChip === res.code));
-      $("[data-cp-total]", root).textContent = fmtPrice(total);
+      $("[data-cp-total]", root).textContent = totLabel;
 
       const method = getPaymentMethod();
-      submitText.textContent = method === "Pay on Delivery"
-        ? `Confirm Order . ${fmtPrice(total)}`
-        : `Pay ${fmtPrice(total)} via ${method}`;
+      submitText.textContent = total <= 0
+        ? "Confirm Order Request"
+        : (method === "Pay on Delivery"
+          ? `Confirm Order . ${fmtPrice(total)}`
+          : `Pay ${fmtPrice(total)} via ${method}`);
 
       try {
         sessionStorage.setItem("pcn-checkout", JSON.stringify({ items, fromCart, coupon: couponCode }));

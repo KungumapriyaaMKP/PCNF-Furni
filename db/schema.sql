@@ -45,7 +45,7 @@ CREATE TABLE IF NOT EXISTS orders (
   discount INTEGER NOT NULL DEFAULT 0,
   coupon_code VARCHAR(40) NOT NULL DEFAULT '',
   gst_amount INTEGER NOT NULL DEFAULT 0,
-  amount_paise INTEGER NOT NULL CHECK (amount_paise > 0),
+  amount_paise INTEGER NOT NULL CHECK (amount_paise >= 0),
   payment_method VARCHAR(80) NOT NULL DEFAULT 'Pay on Delivery',
   payment_status VARCHAR(30) NOT NULL DEFAULT 'pending',
   customer_name VARCHAR(120) NOT NULL DEFAULT '',
