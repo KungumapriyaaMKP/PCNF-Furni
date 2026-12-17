@@ -1747,6 +1747,10 @@
               setAuthError(data.error || "Invalid email or password.");
               return;
             }
+            if (data.requiresOtp) {
+              window.location.href = `admin.html?otp=1&email=${encodeURIComponent(data.maskedEmail || "")}`;
+              return;
+            }
             if (data.user && data.user.role === "admin") {
               window.location.href = "admin.html";
               return;

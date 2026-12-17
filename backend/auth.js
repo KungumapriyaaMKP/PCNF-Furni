@@ -5,15 +5,83 @@ const jwt = require("jsonwebtoken");
 const rateLimit = require("express-rate-limit");
 const { z } = require("zod");
 const { supabase } = require("./db");
-const { isMailConfigured, sendPasswordResetEmail } = require("./mailer");
+const { isMailConfigured, sendPasswordResetEmail, sendAdminOtpEmail } = require("./mailer");
 
 const router = express.Router();
 
 const COOKIE_NAME = "pcnf_token";
+const ADMIN_OTP_COOKIE = "pcnf_admin_2fa";
 const JWT_EXPIRES_IN = "7d";
+const ADMIN_OTP_TTL_SEC = 5 * 60;
+const ADMIN_OTP_COOLDOWN_SEC = 60;
 const RESET_CODE_TTL_MS = 15 * 60 * 1000;
 const RESET_COOLDOWN_MS = 60 * 1000;
 const RESET_MAX_ATTEMPTS = 5;
+
+const adminOtpLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 10,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: "Too many admin OTP verification attempts. Please wait 15 minutes and try again." }
+});
+
+const adminVerifyOtpSchema = z
+  .object({
+    code: z
+      .string()
+      .trim()
+      .regex(/^\d{6}$/, "Enter the 6-digit verification code sent to your email.")
+  })
+  .strict();
+
+function maskEmail(email) {
+  const parts = String(email || "").split("@");
+  if (parts.length !== 2) return "your admin email";
+  const local = parts[0];
+  const vis = local.length <= 2 ? local[0] || "*" : local.slice(0, 2);
+  return `${vis}***@${parts[1]}`;
+}
+
+function hashAdminOtp(code, userId, nonce) {
+  return crypto
+    .createHmac("sha256", getJwtSecret())
+    .update(`admin-otp:${userId}:${nonce}:${code}`)
+    .digest("hex");
+}
+
+function setAdminOtpCookie(res, user, code) {
+  const nonce = crypto.randomBytes(16).toString("hex");
+  const otpHash = hashAdminOtp(code, user.id, nonce);
+  const challenge = jwt.sign(
+    {
+      purpose: "admin_2fa",
+      sub: user.id,
+      email: user.email,
+      name: user.name || "Admin",
+      tv: Number(user.token_version || 0),
+      nonce,
+      otpHash,
+      sentAt: Math.floor(Date.now() / 1000)
+    },
+    getJwtSecret(),
+    { expiresIn: ADMIN_OTP_TTL_SEC }
+  );
+  res.cookie(ADMIN_OTP_COOKIE, challenge, {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    maxAge: ADMIN_OTP_TTL_SEC * 1000
+  });
+}
+
+function clearAdminOtpCookie(res) {
+  res.clearCookie(ADMIN_OTP_COOKIE, {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production"
+  });
+}
 
 function getJwtSecret() {
   const secret = process.env.JWT_SECRET;
@@ -213,7 +281,27 @@ router.post("/login", authLimiter, async (req, res) => {
     }
 
     if (user.role === "admin") {
-      console.info(`[SECURITY] Admin login: ${user.email} from ${req.ip}`);
+      if (process.env.NODE_ENV === "production" && !isMailConfigured()) {
+        console.error("[SECURITY] Admin login blocked: Email OTP service not configured.");
+        return res.status(503).json({
+          error: "Admin email OTP verification is not configured on the server. Set RESEND_API_KEY or SMTP_USER/SMTP_PASS."
+        });
+      }
+      const otpCode = String(crypto.randomInt(100000, 1000000));
+      await sendAdminOtpEmail({
+        to: user.email,
+        name: user.name,
+        code: otpCode,
+        ip: req.ip
+      });
+      setAdminOtpCookie(res, user, otpCode);
+      console.info(`[SECURITY] Admin Step-1 password verified; email OTP sent to ${user.email} from ${req.ip}`);
+      return res.json({
+        requiresOtp: true,
+        maskedEmail: maskEmail(user.email),
+        expiresInMinutes: 5,
+        message: `A 6-digit verification code has been sent to ${maskEmail(user.email)}.`
+      });
     }
     setAuthCookie(res, user);
     const { password_hash: _omitted, token_version: _tv, ...safeUser } = user;
@@ -224,12 +312,129 @@ router.post("/login", authLimiter, async (req, res) => {
   }
 });
 
+router.post("/admin-verify-otp", adminOtpLimiter, async (req, res) => {
+  const parsed = adminVerifyOtpSchema.safeParse(req.body);
+  if (!parsed.success) {
+    return res.status(400).json({ error: parsed.error.issues[0].message });
+  }
+
+  const token = req.cookies && req.cookies[ADMIN_OTP_COOKIE];
+  if (!token) {
+    return res.status(401).json({ error: "Verification session expired. Please sign in with your email and password again." });
+  }
+
+  let challenge;
+  try {
+    challenge = jwt.verify(token, getJwtSecret());
+  } catch (_) {
+    clearAdminOtpCookie(res);
+    return res.status(401).json({ error: "Verification code expired. Please sign in again to request a new code." });
+  }
+
+  if (!challenge || challenge.purpose !== "admin_2fa" || !challenge.sub || !challenge.otpHash || !challenge.nonce) {
+    clearAdminOtpCookie(res);
+    return res.status(401).json({ error: "Invalid verification session. Please sign in again." });
+  }
+
+  try {
+    const expectedBuf = Buffer.from(challenge.otpHash, "hex");
+    const actualBuf = Buffer.from(hashAdminOtp(parsed.data.code, challenge.sub, challenge.nonce), "hex");
+    const matched = expectedBuf.length === actualBuf.length && crypto.timingSafeEqual(expectedBuf, actualBuf);
+
+    if (!matched) {
+      console.warn(`[SECURITY] Invalid admin 2FA OTP attempt for ${challenge.email} from ${req.ip}`);
+      return res.status(400).json({ error: "Incorrect verification code. Please check your email and try again." });
+    }
+
+    const { data: user, error } = await supabase
+      .from("users")
+      .select(`${USER_FIELDS}, token_version`)
+      .eq("id", challenge.sub)
+      .maybeSingle();
+
+    if (error) throw error;
+    if (!user || user.role !== "admin" || Number(user.token_version || 0) !== Number(challenge.tv || 0)) {
+      clearAdminOtpCookie(res);
+      return res.status(401).json({ error: "Admin session is no longer valid. Please sign in again." });
+    }
+
+    clearAdminOtpCookie(res);
+    setAuthCookie(res, user);
+    console.info(`[SECURITY] Admin 2FA OTP verified and logged in: ${user.email} from ${req.ip}`);
+    const { token_version: _tv, ...safeUser } = user;
+    return res.json({ user: safeUser });
+  } catch (err) {
+    console.error("Admin OTP verify error:", err.message);
+    return res.status(500).json({ error: "Unable to verify code right now. Please try again." });
+  }
+});
+
+router.post("/admin-resend-otp", adminOtpLimiter, async (req, res) => {
+  const token = req.cookies && req.cookies[ADMIN_OTP_COOKIE];
+  if (!token) {
+    return res.status(401).json({ error: "Verification session expired. Please sign in again." });
+  }
+
+  let challenge;
+  try {
+    challenge = jwt.verify(token, getJwtSecret());
+  } catch (_) {
+    clearAdminOtpCookie(res);
+    return res.status(401).json({ error: "Verification session expired. Please sign in again." });
+  }
+
+  if (!challenge || challenge.purpose !== "admin_2fa" || !challenge.sub) {
+    clearAdminOtpCookie(res);
+    return res.status(401).json({ error: "Invalid verification session. Please sign in again." });
+  }
+
+  try {
+    const nowSec = Math.floor(Date.now() / 1000);
+    const elapsed = nowSec - Number(challenge.sentAt || 0);
+    if (elapsed < ADMIN_OTP_COOLDOWN_SEC) {
+      const wait = ADMIN_OTP_COOLDOWN_SEC - elapsed;
+      return res.status(429).json({ error: `Please wait ${wait} seconds before requesting a new code.` });
+    }
+
+    const { data: user, error } = await supabase
+      .from("users")
+      .select("id, name, email, role, token_version")
+      .eq("id", challenge.sub)
+      .maybeSingle();
+
+    if (error) throw error;
+    if (!user || user.role !== "admin") {
+      clearAdminOtpCookie(res);
+      return res.status(401).json({ error: "Admin account not found." });
+    }
+
+    const otpCode = String(crypto.randomInt(100000, 1000000));
+    await sendAdminOtpEmail({
+      to: user.email,
+      name: user.name,
+      code: otpCode,
+      ip: req.ip
+    });
+    setAdminOtpCookie(res, user, otpCode);
+    console.info(`[SECURITY] Admin 2FA OTP resent to ${user.email} from ${req.ip}`);
+    return res.json({
+      ok: true,
+      maskedEmail: maskEmail(user.email),
+      message: `A new 6-digit code has been sent to ${maskEmail(user.email)}.`
+    });
+  } catch (err) {
+    console.error("Admin OTP resend error:", err.message);
+    return res.status(500).json({ error: "Unable to resend verification code. Please check email settings." });
+  }
+});
+
 router.post("/logout", (_req, res) => {
   res.clearCookie(COOKIE_NAME, {
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production"
   });
+  clearAdminOtpCookie(res);
   return res.json({ ok: true });
 });
 

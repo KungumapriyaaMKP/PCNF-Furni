@@ -70,6 +70,16 @@
   const dashboardView = document.getElementById("dashboardView");
   const loginForm = document.getElementById("adminLoginForm");
   const loginError = document.getElementById("loginError");
+  const loginSubmitBtn = document.getElementById("loginSubmitBtn");
+  const adminLoginSubtitle = document.getElementById("adminLoginSubtitle");
+  const otpForm = document.getElementById("adminOtpForm");
+  const otpInput = document.getElementById("adminOtpInput");
+  const otpNotice = document.getElementById("otpNotice");
+  const otpError = document.getElementById("otpError");
+  const otpVerifyBtn = document.getElementById("otpVerifyBtn");
+  const otpResendBtn = document.getElementById("otpResendBtn");
+  const otpBackBtn = document.getElementById("otpBackBtn");
+  let otpCooldownTimer = null;
   const modeBadge = document.getElementById("modeBadge");
   const logoutBtn = document.getElementById("logoutBtn");
 
@@ -1399,6 +1409,69 @@
     });
   }
 
+  function startOtpCooldown(seconds) {
+    if (!otpResendBtn) return;
+    if (otpCooldownTimer) clearInterval(otpCooldownTimer);
+    let remaining = Number(seconds) || 60;
+    otpResendBtn.disabled = true;
+    otpResendBtn.textContent = "Resend OTP (" + remaining + "s)";
+    otpCooldownTimer = setInterval(() => {
+      remaining -= 1;
+      if (remaining <= 0) {
+        clearInterval(otpCooldownTimer);
+        otpCooldownTimer = null;
+        otpResendBtn.disabled = false;
+        otpResendBtn.textContent = "Resend OTP";
+      } else {
+        otpResendBtn.textContent = "Resend OTP (" + remaining + "s)";
+      }
+    }, 1000);
+  }
+
+  function showOtpStep(maskedEmail, message) {
+    if (loginForm) loginForm.hidden = true;
+    if (otpForm) otpForm.hidden = false;
+    if (loginError) loginError.hidden = true;
+    if (otpError) otpError.hidden = true;
+    if (adminLoginSubtitle) {
+      adminLoginSubtitle.textContent = "Step 2 of 2: Enter the 6-digit verification code sent to your admin email.";
+    }
+    if (otpNotice) {
+      const fallback = maskedEmail
+        ? "A 6-digit verification code has been sent to " + maskedEmail + ". It expires in 5 minutes."
+        : "A 6-digit verification code has been sent to your admin email. It expires in 5 minutes.";
+      otpNotice.textContent = message || fallback;
+    }
+    if (otpInput) {
+      otpInput.value = "";
+      otpInput.focus();
+    }
+    startOtpCooldown(60);
+  }
+
+  function showPasswordStep() {
+    if (otpCooldownTimer) {
+      clearInterval(otpCooldownTimer);
+      otpCooldownTimer = null;
+    }
+    if (otpForm) otpForm.hidden = true;
+    if (loginForm) loginForm.hidden = false;
+    if (otpError) otpError.hidden = true;
+    if (loginError) loginError.hidden = true;
+    if (adminLoginSubtitle) {
+      adminLoginSubtitle.textContent = "Sign in with your showroom admin credentials to manage products and pricing.";
+    }
+    if (otpInput) otpInput.value = "";
+    try {
+      const url = new URL(window.location.href);
+      if (url.searchParams.has("otp") || url.searchParams.has("email")) {
+        url.searchParams.delete("otp");
+        url.searchParams.delete("email");
+        window.history.replaceState({}, "", url.pathname + url.search);
+      }
+    } catch (_) {}
+  }
+
   loginForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     loginError.hidden = true;
@@ -1416,34 +1489,124 @@
       return;
     }
 
-    if (useApi) {
-      try {
-        const { user } = await api("/api/auth/login", {
-          method: "POST",
-          body: JSON.stringify({ email, password })
-        });
-        if (!user || user.role !== "admin") {
-          loginError.textContent = "This account does not have admin privileges.";
-          loginError.hidden = false;
-          return;
-        }
-        setLoggedIn(true);
-        await loadDashboardData();
-      } catch (err) {
-        loginError.textContent = err.message;
-        loginError.hidden = false;
+    if (!useApi) {
+      loginError.textContent = "Admin email OTP verification requires the live server. Please open the Admin Panel on your live website or local Node server.";
+      loginError.hidden = false;
+      return;
+    }
+
+    const prevText = loginSubmitBtn ? loginSubmitBtn.textContent : "";
+    if (loginSubmitBtn) {
+      loginSubmitBtn.disabled = true;
+      loginSubmitBtn.textContent = "Sending OTP...";
+    }
+    try {
+      const res = await api("/api/auth/login", {
+        method: "POST",
+        body: JSON.stringify({ email, password })
+      });
+      if (res && res.requiresOtp) {
+        showOtpStep(res.maskedEmail || "", res.message || "");
+        return;
       }
-    } else {
-      if (await verifyStaticAdmin(email, password)) {
-        try { sessionStorage.setItem(STORAGE_SESSION, "1"); } catch (_) {}
-        setLoggedIn(true);
-        await loadDashboardData();
-      } else {
-        loginError.textContent = "Invalid admin email or password.";
+      if (!res || !res.user || res.user.role !== "admin") {
+        loginError.textContent = "This account does not have admin privileges.";
         loginError.hidden = false;
+        return;
+      }
+      setLoggedIn(true);
+      await loadDashboardData();
+    } catch (err) {
+      loginError.textContent = err.message;
+      loginError.hidden = false;
+    } finally {
+      if (loginSubmitBtn) {
+        loginSubmitBtn.disabled = false;
+        loginSubmitBtn.textContent = prevText || "Continue & Send OTP";
       }
     }
   });
+
+  if (otpInput) {
+    otpInput.addEventListener("input", () => {
+      otpInput.value = otpInput.value.replace(/\D/g, "").slice(0, 6);
+    });
+  }
+
+  if (otpForm) {
+    otpForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (otpError) otpError.hidden = true;
+      const code = otpInput ? otpInput.value.trim() : "";
+      if (!/^\d{6}$/.test(code)) {
+        if (otpError) {
+          otpError.textContent = "Please enter the 6-digit verification code sent to your email.";
+          otpError.hidden = false;
+        }
+        return;
+      }
+
+      const prevText = otpVerifyBtn ? otpVerifyBtn.textContent : "";
+      if (otpVerifyBtn) {
+        otpVerifyBtn.disabled = true;
+        otpVerifyBtn.textContent = "Verifying...";
+      }
+      try {
+        const res = await api("/api/auth/admin-verify-otp", {
+          method: "POST",
+          body: JSON.stringify({ code })
+        });
+        if (!res || !res.user || res.user.role !== "admin") {
+          if (otpError) {
+            otpError.textContent = "Admin verification failed. Please sign in again.";
+            otpError.hidden = false;
+          }
+          return;
+        }
+        showPasswordStep();
+        setLoggedIn(true);
+        await loadDashboardData();
+      } catch (err) {
+        if (otpError) {
+          otpError.textContent = err.message;
+          otpError.hidden = false;
+        }
+      } finally {
+        if (otpVerifyBtn) {
+          otpVerifyBtn.disabled = false;
+          otpVerifyBtn.textContent = prevText || "Verify & Sign In";
+        }
+      }
+    });
+  }
+
+  if (otpResendBtn) {
+    otpResendBtn.addEventListener("click", async () => {
+      if (otpError) otpError.hidden = true;
+      otpResendBtn.disabled = true;
+      otpResendBtn.textContent = "Sending...";
+      try {
+        const res = await api("/api/auth/admin-resend-otp", { method: "POST" });
+        if (otpNotice && res && res.message) {
+          otpNotice.textContent = res.message + " It expires in 5 minutes.";
+        }
+        startOtpCooldown(60);
+      } catch (err) {
+        if (otpError) {
+          otpError.textContent = err.message;
+          otpError.hidden = false;
+        }
+        otpResendBtn.disabled = false;
+        otpResendBtn.textContent = "Resend OTP";
+      }
+    });
+  }
+
+  if (otpBackBtn) {
+    otpBackBtn.addEventListener("click", () => {
+      showPasswordStep();
+    });
+  }
 
   logoutBtn.addEventListener("click", async () => {
     if (useApi) {
@@ -1995,19 +2158,19 @@
           }
         }
         setLoggedIn(false);
+        try {
+          const params = new URLSearchParams(window.location.search);
+          if (params.get("otp") === "1") {
+            showOtpStep(params.get("email") || "", "");
+          }
+        } catch (_) {}
         return;
       }
     } catch (_) {}
 
-    // Static / Local Storefront Mode (Vercel, GitHub Pages, or local static server)
+    // Offline / static file mode: block dashboard access because Admin Email OTP 2FA requires the live server
     useApi = false;
-    let hasSession = false;
-    try { hasSession = sessionStorage.getItem(STORAGE_SESSION) === "1"; } catch (_) {}
-    if (hasSession) {
-      setLoggedIn(true);
-      await loadDashboardData();
-    } else {
-      setLoggedIn(false);
-    }
+    try { sessionStorage.removeItem(STORAGE_SESSION); } catch (_) {}
+    setLoggedIn(false);
   })();
 })();

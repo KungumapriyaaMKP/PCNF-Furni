@@ -1057,3 +1057,42 @@
     white-space: nowrap;
   }
 }
+
+/* Admin 2FA Email OTP Step */
+.admin-otp-notice {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #f7f2ea;
+  border: 1px solid #e1d5c2;
+  color: #3d352c;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.admin-otp-input {
+  text-align: center;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 24px !important;
+  font-weight: 700;
+  letter-spacing: 0.45em;
+  padding-left: 0.45em !important;
+}
+.admin-otp-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+}
+.admin-link-btn {
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #8c6a38;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.admin-link-btn:hover { color: #15120f; }
+.admin-link-btn:disabled { opacity: 0.5; cursor: not-allowed; text-decoration: none; }

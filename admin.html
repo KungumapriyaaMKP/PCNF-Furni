@@ -15,7 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
   <link rel="stylesheet" href="assets/css/style.css?v=74">
-  <link rel="stylesheet" href="assets/css/admin.css?v=69">
+  <link rel="stylesheet" href="assets/css/admin.css?v=70">
 </head>
 <body class="admin-body" data-page="admin">
 
@@ -25,7 +25,7 @@
       <div class="admin-brand-mark">
         <span class="admin-eyebrow">P Chinnakannu Nadar Firm . Est. 1947</span>
         <h1>Admin Panel</h1>
-        <p>Manage products, stock levels, orders and showroom customers.</p>
+        <p id="adminLoginSubtitle">Manage products, stock levels, orders and showroom customers.</p>
       </div>
       <form id="adminLoginForm" class="admin-form" novalidate>
         <div class="admin-field">
@@ -42,7 +42,21 @@
           </div>
         </div>
         <p id="loginError" class="admin-error" hidden></p>
-        <button type="submit" id="loginSubmitBtn" class="btn btn-primary admin-btn-full">Sign In</button>
+        <button type="submit" id="loginSubmitBtn" class="btn btn-primary admin-btn-full">Continue to Email OTP</button>
+      </form>
+
+      <form id="adminOtpForm" class="admin-form" novalidate hidden>
+        <div class="admin-otp-notice" id="otpNotice">Enter the 6-digit verification code sent to your admin email.</div>
+        <div class="admin-field">
+          <label for="adminOtpInput">6-Digit Email OTP</label>
+          <input type="text" id="adminOtpInput" class="admin-otp-input" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" placeholder="000000" required>
+        </div>
+        <p id="otpError" class="admin-error" hidden></p>
+        <button type="submit" id="otpVerifyBtn" class="btn btn-primary admin-btn-full">Verify OTP &amp; Sign In</button>
+        <div class="admin-otp-actions">
+          <button type="button" id="otpResendBtn" class="admin-link-btn">Resend Code</button>
+          <button type="button" id="otpBackBtn" class="admin-link-btn">Back to Sign In</button>
+        </div>
       </form>
       <p class="admin-login-hint">
         <a href="index.html" class="admin-home-link">&larr; Back to Storefront</a>
@@ -454,6 +468,6 @@
   <div id="adminToast" class="admin-toast" role="status" aria-live="polite"></div>
 
   <script src="assets/js/data.js?v=70" defer></script>
-  <script src="assets/js/admin.js?v=77" defer></script>
+  <script src="assets/js/admin.js?v=78" defer></script>
 </body>
 </html>
