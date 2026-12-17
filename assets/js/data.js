@@ -4,7 +4,7 @@
    Godrej Security Solutions Home Lockers, Godrej Interio)
    ========================================================================== */
 
-window.CATALOG_VERSION = "2026-pdf-lockers-v7";
+window.CATALOG_VERSION = "2026-pdf-peps-clean-v8";
 
 window.SITE = {
   name: "P Chinnakannu Nadar Firm",
@@ -3947,40 +3947,47 @@ window.PRODUCTS = [
     "cod_enabled": false
   },
   {
-    "name": "Peps Car Neck Pillow (Memory Foam)",
+    "name": "Peps Car Comfort (Memory Foam)",
     "brand": "Peps",
     "category": "home-essentials",
     "image": "assets/img/catalogue/cat-full-peps-peps-car-neck-pillow-memory-foam.webp",
-    "price": 1759,
-    "stock": 10,
-    "summary": "Soft memory foam Peps car neck pillow that supports your neck comfortably during daily drives and long highway trips.",
-    "specs": {
-      "Brand": "Peps Dream Decor",
-      "Type": "Official 2026 South Zone MRP"
-    },
-    "sizes": [
-      "Standard (12x8 in)"
-    ],
-    "id": "peps-peps-car-neck-pillow-memory-foam",
-    "cod_enabled": false
-  },
-  {
-    "name": "Peps Car Cushion (Memory Foam)",
-    "brand": "Peps",
-    "category": "home-essentials",
-    "image": "assets/img/catalogue/cat-full-peps-peps-car-cushion-memory-foam.webp",
     "price": 1429,
     "stock": 10,
-    "summary": "Soft memory foam Peps car seat cushion that eases lower-back and hip tiredness on long drives.",
+    "summary": "Soft memory foam car neck pillow and seat cushion that support your neck and lower back comfortably during daily drives and highway trips.",
     "specs": {
       "Brand": "Peps Dream Decor",
       "Type": "Official 2026 South Zone MRP"
     },
     "sizes": [
-      "Standard (12x12 in)"
+      "Car Cushion (12x12)",
+      "Car Neck Pillow (12x8)"
     ],
-    "id": "peps-peps-car-cushion-memory-foam",
-    "cod_enabled": false
+    "id": "peps-peps-car-neck-pillow-memory-foam",
+    "cod_enabled": false,
+    "variantLabel": "Select Car Accessory",
+    "singleDimension": true,
+    "variants": [
+      {
+        "label": "Car Cushion (12x12)",
+        "price": 1429,
+        "image": "assets/img/catalogue/cat-full-peps-peps-car-neck-pillow-memory-foam.webp",
+        "summary": "Soft memory foam Peps car seat cushion that eases lower-back and hip tiredness on long drives.",
+        "specs": {
+          "Brand": "Peps Dream Decor",
+          "Type": "Official 2026 South Zone MRP"
+        }
+      },
+      {
+        "label": "Car Neck Pillow (12x8)",
+        "price": 1759,
+        "image": "assets/img/catalogue/cat-full-peps-peps-car-neck-pillow-memory-foam.webp",
+        "summary": "Soft memory foam Peps car neck pillow that supports your neck comfortably during daily drives and long highway trips.",
+        "specs": {
+          "Brand": "Peps Dream Decor",
+          "Type": "Official 2026 South Zone MRP"
+        }
+      }
+    ]
   },
   {
     "name": "Peps Sofa Cum Bed (PU Foam)",
