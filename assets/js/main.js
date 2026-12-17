@@ -279,7 +279,7 @@
       <header class="site-header${body.dataset.header === "light" ? " is-light" : ""}" id="siteHeader">
         <div class="container wide header-inner">
           <a class="brand" href="index.html" aria-label="${SITE.name} home">
-            <span class="brand-mark">Pc</span>
+            
             <span class="brand-text">
               <span class="brand-name">P Chinnakannu Nadar</span>
               <span class="brand-sub">Firm . Since ${SITE.founded}</span>
@@ -341,7 +341,7 @@
           <div class="footer-top">
             <div class="footer-brand">
               <a class="brand" href="index.html">
-                <span class="brand-mark">Pc</span>
+                
                 <span class="brand-text"><span class="brand-name">P Chinnakannu Nadar</span><span class="brand-sub">Firm . Since ${SITE.founded}</span></span>
               </a>
               <p>A Thoothukudi institution since ${SITE.founded}. Home of the Sleepwell Gallery and Godrej Interio, furnishing homes with quiet confidence for over seven decades.</p>
