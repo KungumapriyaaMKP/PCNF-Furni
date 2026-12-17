@@ -945,11 +945,15 @@ h1, h2, h3, h4, h5, p, figure, blockquote { margin: 0; }
 .spec-list li span:last-child { text-align: right; }
 .qv-actions { display: grid; gap: 10px; margin-top: auto; }
 .option-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.option-label { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
-.size-opt { min-height: 40px; padding: 6px 14px; border: 1px solid var(--line); font-size: 13px; display: inline-flex; align-items: center; gap: 6px; transition: all .3s; }
-.size-opt small { font-size: 11px; opacity: .72; font-weight: 500; }
+.option-label { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); margin-top: 14px; }
+.qv-variants-block { margin-bottom: 6px; }
+.size-opt { min-height: 40px; padding: 7px 14px; border: 1px solid var(--line); font-size: 13px; display: inline-flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; line-height: 1.2; transition: all .25s; text-align: left; }
+.size-opt small { font-size: 11px; opacity: .72; font-weight: 500; letter-spacing: .02em; }
 .size-opt:hover { border-color: var(--ink); }
 .size-opt.is-active { background: var(--ink); color: var(--ivory); border-color: var(--ink); }
+.size-opt.is-active small { opacity: .88; color: var(--brass-2, #d4b982); }
+.product-variants-hint { display: inline-block; margin-top: 6px; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--brass-3); font-weight: 600; }
+.product-info .price small { display: block; font-family: var(--sans); font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 500; text-align: right; margin-bottom: 1px; }
 
 /* --------------------------------------------------------------------------
    Products grid (Collections page)

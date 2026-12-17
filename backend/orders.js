@@ -112,6 +112,19 @@ const statusSchema = z
   })
   .strict();
 
+function resolveVariantPrice(product, sizeLabel) {
+  if (!product) return 0;
+  const variants = Array.isArray(product.variants)
+    ? product.variants
+    : (product.specs && Array.isArray(product.specs._variants) ? product.specs._variants : null);
+  if (variants && variants.length && sizeLabel) {
+    const clean = String(sizeLabel).trim();
+    const match = variants.find((v) => v.label === clean || clean.startsWith(`${v.label} - `));
+    if (match) return Number(match.price) || 0;
+  }
+  return Number(product.price) || 0;
+}
+
 // Public: validate coupon server-side against live product prices
 router.post("/validate-coupon", async (req, res) => {
   const code = String((req.body && req.body.code) || "").trim();
@@ -121,10 +134,10 @@ router.post("/validate-coupon", async (req, res) => {
   try {
     if (items.length) {
       const ids = [...new Set(items.map((x) => String(x.id)))];
-      const { data: prods } = await supabase.from("products").select("id, price").in("id", ids);
+      const { data: prods } = await supabase.from("products").select("id, price, specs").in("id", ids);
       if (prods && prods.length) {
-        const priceMap = new Map(prods.map((p) => [p.id, Number(p.price)]));
-        subtotal = items.reduce((s, it) => s + (priceMap.get(it.id) || 0) * Math.max(1, Number(it.qty) || 1), 0);
+        const prodMap = new Map(prods.map((p) => [p.id, p]));
+        subtotal = items.reduce((s, it) => s + resolveVariantPrice(prodMap.get(it.id), it.size) * Math.max(1, Number(it.qty) || 1), 0);
       }
     }
     const result = await evaluateCoupon(code, subtotal);
@@ -166,8 +179,9 @@ router.post("/", orderLimiter, requireAuth, async (req, res) => {
       if (!p) {
         return res.status(400).json({ error: `Product "${it.id}" is no longer available.` });
       }
-      if (Number(p.price) <= 0) {
-        return res.status(400).json({ error: `${p.name} is priced on request. Please enquire on WhatsApp or call +91 82488 93174.` });
+      const unitPrice = resolveVariantPrice(p, it.size);
+      if (unitPrice <= 0) {
+        return res.status(400).json({ error: `${p.name} (${it.size}) is priced on request. Please enquire on WhatsApp or call +91 82488 93174.` });
       }
       const codAllowed = typeof p.cod_enabled === "boolean"
         ? p.cod_enabled
@@ -187,12 +201,12 @@ router.post("/", orderLimiter, requireAuth, async (req, res) => {
         });
       }
       neededById.set(it.id, nextNeed);
-      subtotal += Number(p.price) * it.qty;
+      subtotal += unitPrice * it.qty;
       resolvedItems.push({
         id: p.id,
         name: p.name,
         brand: p.brand,
-        price: Number(p.price),
+        price: unitPrice,
         size: it.size,
         qty: it.qty
       });

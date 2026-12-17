@@ -89,6 +89,10 @@ NOTIFY pgrst, 'reload schema';
   for (let i = 0; i < products.length; i++) {
     const p = products[i];
     const defaultStock = p.stock != null ? Number(p.stock) : (p.price >= 40000 ? 5 : p.price >= 20000 ? 8 : 12);
+    const mergedSpecs = { ...(p.specs || {}) };
+    if (Array.isArray(p.variants) && p.variants.length) mergedSpecs._variants = p.variants;
+    if (p.variantLabel) mergedSpecs._variantLabel = p.variantLabel;
+    if (typeof p.singleDimension === "boolean") mergedSpecs._singleDimension = p.singleDimension;
     await client.query(
       `INSERT INTO products (id, name, brand, category, price, image, badge, featured, sizes, summary, specs, firmness, type, stock, cod_enabled, updated_at)
        VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,NOW())
@@ -102,7 +106,7 @@ NOTIFY pgrst, 'reload schema';
       [
         p.id, p.name, p.brand, p.category, Number(p.price), p.image,
         p.badge || null, p.featured || null, p.sizes || [], p.summary || "",
-        JSON.stringify(p.specs || {}), p.firmness || null, p.type || null, defaultStock, Boolean(p.cod_enabled)
+        JSON.stringify(mergedSpecs), p.firmness || null, p.type || null, defaultStock, Boolean(p.cod_enabled)
       ]
     );
   }

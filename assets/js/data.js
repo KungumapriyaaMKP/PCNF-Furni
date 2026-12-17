@@ -4,7 +4,7 @@
    Godrej Security Solutions Home Lockers, Godrej Interio)
    ========================================================================== */
 
-window.CATALOG_VERSION = "2026-pdf-full-v2";
+window.CATALOG_VERSION = "2026-pdf-variants-v3";
 
 window.SITE = {
   name: "P Chinnakannu Nadar Firm",
@@ -101,46 +101,17 @@ window.PRODUCTS = [
   },
   {
     "id": "sleepwell-pro-spinetech-luxury",
-    "name": "Pro Spinetech Luxury",
-    "brand": "Sleepwell",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-sw-spinetech-lux.webp",
-    "badge": "Ortho Flagship",
-    "price": 37283,
-    "stock": 8,
-    "cod_enabled": false,
-    "firmness": "firm",
-    "type": "foam",
-    "summary": "Recommended by the Indian Academy of Orthopaedic Surgeons (IAOS), combining purest natural latex with deep orthopedic spine support.",
-    "specs": {
-      "Comfort": "Orthopaedic Firm",
-      "Construction": "Natural Latex with Resitec foam",
-      "Thickness": "8, 9, and 10 inch",
-      "Certification": "IAOS Recommended"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ]
-  },
-  {
-    "id": "sleepwell-pro-spinetech-premium",
-    "name": "Pro Spinetech Premium",
+    "name": "Pro Spinetech",
     "brand": "Sleepwell",
     "category": "mattresses",
     "image": "assets/img/catalogue/cat-sw-spinetech-prem.webp",
-    "badge": "Bestseller",
+    "badge": "Ortho Flagship",
     "price": 28297,
     "stock": 10,
     "cod_enabled": false,
     "firmness": "firm",
     "type": "foam",
-    "summary": "Orthopaedic latex mattress designed for natural spine alignment, breathable coolness, and long-term pressure point relief.",
+    "summary": "Recommended by the Indian Academy of Orthopaedic Surgeons (IAOS), combining purest natural latex with deep orthopedic spine support.",
     "specs": {
       "Comfort": "Firm Ortho",
       "Construction": "Natural Latex with profiled foam",
@@ -155,6 +126,46 @@ window.PRODUCTS = [
       "Queen (78x60)",
       "King (75x72)",
       "King (78x72)"
+    ],
+    "variantLabel": "Select Comfort Edition",
+    "singleDimension": false,
+    "variants": [
+      {
+        "label": "Premium",
+        "price": 28297,
+        "image": "assets/img/catalogue/cat-sw-spinetech-prem.webp",
+        "summary": "Orthopaedic latex mattress designed for natural spine alignment, breathable coolness, and long-term pressure point relief.",
+        "specs": {
+          "Comfort": "Firm Ortho",
+          "Construction": "Natural Latex with profiled foam",
+          "Thickness": "7, 8, and 9 inch",
+          "Certification": "IAOS Recommended"
+        }
+      },
+      {
+        "label": "Luxury",
+        "price": 37283,
+        "image": "assets/img/catalogue/cat-sw-spinetech-lux.webp",
+        "summary": "Recommended by the Indian Academy of Orthopaedic Surgeons (IAOS), combining purest natural latex with deep orthopedic spine support.",
+        "specs": {
+          "Comfort": "Orthopaedic Firm",
+          "Construction": "Natural Latex with Resitec foam",
+          "Thickness": "8, 9, and 10 inch",
+          "Certification": "IAOS Recommended"
+        }
+      },
+      {
+        "label": "Classic SE",
+        "price": 46235,
+        "image": "assets/img/catalogue/cat-full-sw-pro-spinetech-classic-se.webp",
+        "summary": "Official 2026 Sleepwell Pro Spinetech Classic SE featuring Profiled Orthopedic Latex construction for restorative sleep, available in all standard and custom cot sizes.",
+        "specs": {
+          "Construction": "Profiled Orthopedic Latex",
+          "Comfort": "Firm",
+          "Thickness": "15.0 cm (6), 17.5 cm (7), 20.0 cm (8)",
+          "Warranty": "10 Years"
+        }
+      }
     ]
   },
   {
@@ -184,11 +195,39 @@ window.PRODUCTS = [
       "Queen (78x60)",
       "King (75x72)",
       "King (78x72)"
+    ],
+    "variantLabel": "Select Edition",
+    "singleDimension": false,
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 22359,
+        "image": "assets/img/catalogue/cat-sw-springfresh.webp",
+        "summary": "Hotel-style individually wrapped pocket spring mattress that isolates partner movement while delivering responsive bounce and airflow.",
+        "specs": {
+          "Comfort": "Medium Plush",
+          "Construction": "Pocket Spring with soft quilt",
+          "Thickness": "7 and 8 inch",
+          "Ideal for": "Couples and zero disturbance"
+        }
+      },
+      {
+        "label": "Classic",
+        "price": 37546,
+        "image": "assets/img/catalogue/cat-full-sw-springfresh-pocket-spring-classic.webp",
+        "summary": "Official 2026 Sleepwell Springfresh Pocket Spring Classic featuring Pocket Spring + Soft Quiltec construction for restorative sleep, available in all standard and custom cot sizes.",
+        "specs": {
+          "Construction": "Pocket Spring + Soft Quiltec",
+          "Comfort": "Medium",
+          "Thickness": "15.0 cm (6), 20.0 cm (8)",
+          "Warranty": "7 Years"
+        }
+      }
     ]
   },
   {
     "id": "sleepwell-nexa-plus-luxury",
-    "name": "Nexa Plus Luxury SE",
+    "name": "Nexa Plus",
     "brand": "Sleepwell",
     "category": "mattresses",
     "image": "assets/img/catalogue/cat-sw-nexa-plus.webp",
@@ -213,11 +252,39 @@ window.PRODUCTS = [
       "Queen (78x60)",
       "King (75x72)",
       "King (78x72)"
+    ],
+    "variantLabel": "Select Edition",
+    "singleDimension": false,
+    "variants": [
+      {
+        "label": "Luxury SE",
+        "price": 23720,
+        "image": "assets/img/catalogue/cat-sw-nexa-plus.webp",
+        "summary": "Engineered with Sleepwell Nexa responsive foam for effortless body contouring, rapid airflow, and deep uninterrupted sleep.",
+        "specs": {
+          "Comfort": "Medium Soft",
+          "Construction": "Nexa responsive foam layers",
+          "Thickness": "6, 7, and 8 inch",
+          "Feature": "Cool breathable quilt"
+        }
+      },
+      {
+        "label": "Premium",
+        "price": 34146,
+        "image": "assets/img/catalogue/cat-full-sw-nexa-plus-premium.webp",
+        "summary": "Official 2026 Sleepwell Nexa Plus Premium featuring Pro Nexa Responsive Foam construction for restorative sleep, available in all standard and custom cot sizes.",
+        "specs": {
+          "Construction": "Pro Nexa Responsive Foam",
+          "Comfort": "Medium",
+          "Thickness": "15.0 cm (6), 17.5 cm (7), 20.0 cm (8)",
+          "Warranty": "7 Years"
+        }
+      }
     ]
   },
   {
     "id": "sleepwell-durafirm-luxury",
-    "name": "Durafirm Luxury",
+    "name": "Durafirm",
     "brand": "Sleepwell",
     "category": "mattresses",
     "image": "assets/img/catalogue/cat-sw-durafirm.webp",
@@ -241,11 +308,87 @@ window.PRODUCTS = [
       "Queen (78x60)",
       "King (75x72)",
       "King (78x72)"
+    ],
+    "variantLabel": "Select Edition",
+    "singleDimension": false,
+    "variants": [
+      {
+        "label": "Luxury",
+        "price": 17587,
+        "image": "assets/img/catalogue/cat-sw-durafirm.webp",
+        "summary": "Firm everyday back support engineered to resist sagging and maintain healthy spinal posture night after night.",
+        "specs": {
+          "Comfort": "Firm Support",
+          "Construction": "High-density rebonded and Resitec foam",
+          "Thickness": "6, 7, and 8 inch",
+          "Ideal for": "Back sleepers"
+        }
+      },
+      {
+        "label": "Classic SE",
+        "price": 22015,
+        "image": "assets/img/catalogue/cat-full-sw-durafirm-classic-se.webp",
+        "summary": "Official 2026 Sleepwell Durafirm Classic SE featuring Firm Everyday Back Support construction for restorative sleep, available in all standard and custom cot sizes.",
+        "specs": {
+          "Construction": "Firm Everyday Back Support",
+          "Comfort": "Firm",
+          "Thickness": "12.5 cm (5), 15.0 cm (6), 17.5 cm (7)",
+          "Warranty": "5 Years"
+        }
+      },
+      {
+        "label": "Classic (C) SE",
+        "price": 22015,
+        "image": "assets/img/catalogue/cat-full-sw-durafirm-classic-c-se.webp",
+        "summary": "Official 2026 Sleepwell Durafirm Classic (C) SE featuring Rubberised Coir Firm Mattress construction for restorative sleep, available in all standard and custom cot sizes.",
+        "specs": {
+          "Construction": "Rubberised Coir Firm Mattress",
+          "Comfort": "Firm",
+          "Thickness": "12.5 cm (5), 15.0 cm (6), 17.5 cm (7)",
+          "Warranty": "5 Years"
+        }
+      },
+      {
+        "label": "Premium SE",
+        "price": 27033,
+        "image": "assets/img/catalogue/cat-full-sw-durafirm-premium-se.webp",
+        "summary": "Official 2026 Sleepwell Durafirm Premium SE featuring Firm Orthopedic Support construction for restorative sleep, available in all standard and custom cot sizes.",
+        "specs": {
+          "Construction": "Firm Orthopedic Support",
+          "Comfort": "Firm",
+          "Thickness": "12.5 cm (5), 15.0 cm (6), 17.5 cm (7)",
+          "Warranty": "7 Years"
+        }
+      },
+      {
+        "label": "Premium (C) SE",
+        "price": 27033,
+        "image": "assets/img/catalogue/cat-full-sw-durafirm-premium-c-se.webp",
+        "summary": "Official 2026 Sleepwell Durafirm Premium (C) SE featuring Rubberised Coir + Ortho Foam construction for restorative sleep, available in all standard and custom cot sizes.",
+        "specs": {
+          "Construction": "Rubberised Coir + Ortho Foam",
+          "Comfort": "Firm",
+          "Thickness": "12.5 cm (5), 15.0 cm (6), 17.5 cm (7)",
+          "Warranty": "7 Years"
+        }
+      },
+      {
+        "label": "Latex",
+        "price": 30299,
+        "image": "assets/img/catalogue/cat-full-sw-durafirm-latex.webp",
+        "summary": "Official 2026 Sleepwell Durafirm Latex featuring Natural Latex + Firm Support construction for restorative sleep, available in all standard and custom cot sizes.",
+        "specs": {
+          "Construction": "Natural Latex + Firm Support",
+          "Comfort": "Firm",
+          "Thickness": "12.5 cm (5), 15.0 cm (6), 17.5 cm (7)",
+          "Warranty": "10 Years"
+        }
+      }
     ]
   },
   {
     "id": "sleepwell-fitrest-plus-luxury",
-    "name": "FitRest Plus Luxury",
+    "name": "FitRest Plus",
     "brand": "Sleepwell",
     "category": "mattresses",
     "image": "assets/img/catalogue/cat-sw-fitrest.webp",
@@ -269,11 +412,39 @@ window.PRODUCTS = [
       "Queen (78x60)",
       "King (75x72)",
       "King (78x72)"
+    ],
+    "variantLabel": "Select Edition",
+    "singleDimension": false,
+    "variants": [
+      {
+        "label": "Luxury",
+        "price": 16715,
+        "image": "assets/img/catalogue/cat-sw-fitrest.webp",
+        "summary": "Built for active lifestyles with ergonomic muscle recovery support, profiled airflow channels, and soft knitted upholstery.",
+        "specs": {
+          "Comfort": "Medium Firm",
+          "Construction": "Acuprofile ergonomic support foam",
+          "Thickness": "6, 7, and 8 inch",
+          "Ideal for": "Active recovery"
+        }
+      },
+      {
+        "label": "Premium SE",
+        "price": 25799,
+        "image": "assets/img/catalogue/cat-full-sw-fitrest-plus-premium-se.webp",
+        "summary": "Official 2026 Sleepwell FitRest Plus Premium SE featuring Ergonomic Active Recovery Foam construction for restorative sleep, available in all standard and custom cot sizes.",
+        "specs": {
+          "Construction": "Ergonomic Active Recovery Foam",
+          "Comfort": "Medium",
+          "Thickness": "12.5 cm (5), 15.0 cm (6), 17.5 cm (7)",
+          "Warranty": "7 Years"
+        }
+      }
     ]
   },
   {
     "id": "sleepwell-utsav-comfort-ortho",
-    "name": "Utsav Comfort Ortho SE",
+    "name": "Utsav Comfort",
     "brand": "Sleepwell",
     "category": "mattresses",
     "image": "assets/img/catalogue/cat-sw-utsav-ortho.webp",
@@ -298,6 +469,58 @@ window.PRODUCTS = [
       "Queen (78x60)",
       "King (75x72)",
       "King (78x72)"
+    ],
+    "variantLabel": "Select Edition",
+    "singleDimension": false,
+    "variants": [
+      {
+        "label": "Ortho SE",
+        "price": 8657,
+        "image": "assets/img/catalogue/cat-sw-utsav-ortho.webp",
+        "summary": "Dependable family orthopedic mattress offering balanced firm support and Neem Fresche anti-microbial protection at a sensible MRP.",
+        "specs": {
+          "Comfort": "Firm",
+          "Construction": "High-density orthopedic foam",
+          "Thickness": "4, 5, and 6 inch",
+          "Hygiene": "Neem Fresche technology"
+        }
+      },
+      {
+        "label": "Regular SE",
+        "price": 13446,
+        "image": "assets/img/catalogue/cat-full-sw-utsav-comfort-regular-se.webp",
+        "summary": "Official 2026 Sleepwell Utsav Comfort Regular SE featuring Everyday Value Foam Mattress construction for restorative sleep, available in all standard and custom cot sizes.",
+        "specs": {
+          "Construction": "Everyday Value Foam Mattress",
+          "Comfort": "Medium",
+          "Thickness": "10.0 cm (4), 12.5 cm (5), 15.0 cm (6)",
+          "Warranty": "5 Years"
+        }
+      },
+      {
+        "label": "Classic SE",
+        "price": 14276,
+        "image": "assets/img/catalogue/cat-full-sw-utsav-comfort-classic-se.webp",
+        "summary": "Official 2026 Sleepwell Utsav Comfort Classic SE featuring Balanced Comfort PU Foam construction for restorative sleep, available in all standard and custom cot sizes.",
+        "specs": {
+          "Construction": "Balanced Comfort PU Foam",
+          "Comfort": "Medium",
+          "Thickness": "11.5 cm (4.5), 14.0 cm (5.5), 16.5 cm (6.5)",
+          "Warranty": "5 Years"
+        }
+      },
+      {
+        "label": "Premium S",
+        "price": 22886,
+        "image": "assets/img/catalogue/cat-full-sw-utsav-comfort-premium-s.webp",
+        "summary": "Official 2026 Sleepwell Utsav Comfort Premium S featuring Quiltec Comfort Everyday Foam construction for restorative sleep, available in all standard and custom cot sizes.",
+        "specs": {
+          "Construction": "Quiltec Comfort Everyday Foam",
+          "Comfort": "Medium",
+          "Thickness": "12.5 cm (5), 15.0 cm (6), 17.5 cm (7)",
+          "Warranty": "5 Years"
+        }
+      }
     ]
   },
   {
@@ -384,6 +607,34 @@ window.PRODUCTS = [
       "Queen (78x60)",
       "King (75x72)",
       "King (78x72)"
+    ],
+    "variantLabel": "Select Edition",
+    "singleDimension": false,
+    "variants": [
+      {
+        "label": "Standard Plush",
+        "price": 16149,
+        "image": "assets/img/catalogue/cat-peps-ardene.webp",
+        "summary": "Restonic pocketed spring mattress paired with plush memory foam top in Normal, Pillow Top, and Euro Top configurations.",
+        "specs": {
+          "Comfort": "Plush Medium",
+          "Construction": "Pocketed spring with memory foam",
+          "Thickness": "6, 8, and 10 inch",
+          "Warranty": "Up to 8+2 Years"
+        }
+      },
+      {
+        "label": "Memory Foam",
+        "price": 33644,
+        "image": "assets/img/catalogue/cat-full-peps-peps-restonic-ardene-plush-memory-foam.webp",
+        "summary": "Individually pocketed Restonic spring mattress with memory foam top for zero partner disturbance.",
+        "specs": {
+          "Construction": "Inner / Pocket Spring",
+          "Comfort": "Medium",
+          "Thickness": "6, 8, and 10 inch (Normal/Pillow/Euro Top)",
+          "Warranty": "Up to 8+2 Years"
+        }
+      }
     ]
   },
   {
@@ -446,13 +697,13 @@ window.PRODUCTS = [
   },
   {
     "id": "peps-vivah-couples",
-    "name": "Peps Vivah Couples Luxury",
+    "name": "Peps Vivah Luxury",
     "brand": "Peps",
     "category": "mattresses",
     "image": "assets/img/catalogue/cat-peps-vivah.webp",
     "badge": "Signature",
     "price": 45112,
-    "stock": 5,
+    "stock": 7,
     "cod_enabled": false,
     "firmness": "soft",
     "type": "spring",
@@ -468,26 +719,54 @@ window.PRODUCTS = [
       "Queen (78x60)",
       "King (75x72)",
       "King (78x72)"
+    ],
+    "variantLabel": "Select Edition",
+    "singleDimension": false,
+    "variants": [
+      {
+        "label": "Couples Luxury",
+        "price": 45112,
+        "image": "assets/img/catalogue/cat-peps-vivah.webp",
+        "summary": "Opulent couples mattress crafted in 8, 10, and 12 inch profiles for deep plush luxury and zero motion transfer.",
+        "specs": {
+          "Comfort": "Ultra Plush",
+          "Construction": "Luxury pocketed spring architecture",
+          "Thickness": "8, 10, and 12 inch",
+          "Warranty": "Up to 8+2 Years"
+        }
+      },
+      {
+        "label": "Grand Luxury",
+        "price": 93984,
+        "image": "assets/img/catalogue/cat-full-peps-peps-vivah-luxury-mattress.webp",
+        "summary": "Luxury couple's spring mattress crafted for undisturbed sleep and grand bedroom elegance.",
+        "specs": {
+          "Construction": "Inner / Pocket Spring",
+          "Comfort": "Medium",
+          "Thickness": "8, 10, and 12 inch",
+          "Warranty": "Up to 8+2 Years"
+        }
+      }
     ]
   },
   {
     "id": "cirrus-bond-plus-memory-pt",
-    "name": "Cirrus Bond Plus Memory PT",
+    "name": "Cirrus Bond Plus",
     "brand": "Cirrus",
     "category": "mattresses",
-    "image": "assets/img/catalogue/cat-cirrus-bond-plus.webp",
+    "image": "assets/img/catalogue/cat-full-cirrus-cirrus-bond-plus-regular.webp",
     "badge": "Patented",
-    "price": 13078,
+    "price": 12697,
     "stock": 10,
     "cod_enabled": false,
     "firmness": "firm",
     "type": "foam",
     "summary": "Patented 100% rubberised coir mattress topped with memory foam pillow-top quilt and rebonded foam for sag-resistant support.",
     "specs": {
-      "Comfort": "Firm with Memory PT",
-      "Construction": "Coir block, rebonded foam, memory quilt",
-      "Thickness": "5 and 6 inch",
-      "Warranty": "5 Years"
+      "Construction": "Rubberised Coir",
+      "Comfort": "Firm",
+      "Thickness": "4, 5, 6, and 8 inch",
+      "Warranty": "3 to 5 Years"
     },
     "sizes": [
       "Single (75x36)",
@@ -497,11 +776,51 @@ window.PRODUCTS = [
       "Queen (78x60)",
       "King (75x72)",
       "King (78x72)"
+    ],
+    "variantLabel": "Select Edition",
+    "singleDimension": false,
+    "variants": [
+      {
+        "label": "Regular",
+        "price": 12697,
+        "image": "assets/img/catalogue/cat-full-cirrus-cirrus-bond-plus-regular.webp",
+        "summary": "High-density rubberised coir mattress engineered for dependable everyday spinal alignment.",
+        "specs": {
+          "Construction": "Rubberised Coir",
+          "Comfort": "Firm",
+          "Thickness": "4, 5, 6, and 8 inch",
+          "Warranty": "3 to 5 Years"
+        }
+      },
+      {
+        "label": "Memory PT",
+        "price": 13078,
+        "image": "assets/img/catalogue/cat-cirrus-bond-plus.webp",
+        "summary": "Patented 100% rubberised coir mattress topped with memory foam pillow-top quilt and rebonded foam for sag-resistant support.",
+        "specs": {
+          "Comfort": "Firm with Memory PT",
+          "Construction": "Coir block, rebonded foam, memory quilt",
+          "Thickness": "5 and 6 inch",
+          "Warranty": "5 Years"
+        }
+      },
+      {
+        "label": "Memory",
+        "price": 24039,
+        "image": "assets/img/catalogue/cat-full-cirrus-cirrus-bond-plus-memory.webp",
+        "summary": "Patented rubberised coir and memory foam hybrid mattress for balanced orthopedic support.",
+        "specs": {
+          "Construction": "Rubberised Coir",
+          "Comfort": "Firm",
+          "Thickness": "5 and 6 inch",
+          "Warranty": "5 Years"
+        }
+      }
     ]
   },
   {
     "id": "cirrus-eco-plush-et",
-    "name": "Cirrus Eco Plush Euro Top",
+    "name": "Cirrus Eco Euro Top",
     "brand": "Cirrus",
     "category": "mattresses",
     "image": "assets/img/catalogue/cat-cirrus-eco-plush.webp",
@@ -525,11 +844,39 @@ window.PRODUCTS = [
       "Queen (78x60)",
       "King (75x72)",
       "King (78x72)"
+    ],
+    "variantLabel": "Select Edition",
+    "singleDimension": false,
+    "variants": [
+      {
+        "label": "Plush Euro Top",
+        "price": 11438,
+        "image": "assets/img/catalogue/cat-cirrus-eco-plush.webp",
+        "summary": "Hypoallergenic rubberised coir mattress with plush Euro-top PU foam cushioning and breathable knitted cover.",
+        "specs": {
+          "Comfort": "Medium Firm",
+          "Construction": "Coir block, rebonded foam, Euro top",
+          "Thickness": "6 inch",
+          "Warranty": "5 Years"
+        }
+      },
+      {
+        "label": "Plus ET",
+        "price": 23829,
+        "image": "assets/img/catalogue/cat-full-cirrus-cirrus-eco-plus-et.webp",
+        "summary": "Patented Euro-top rubberised coir mattress delivering natural airflow and firm posture support.",
+        "specs": {
+          "Construction": "Rubberised Coir",
+          "Comfort": "Firm",
+          "Thickness": "6 inch",
+          "Warranty": "5 Years"
+        }
+      }
     ]
   },
   {
     "id": "cirrus-inspree-mf",
-    "name": "Cirrus Inspree Memory Foam",
+    "name": "Cirrus Inspree",
     "brand": "Cirrus",
     "category": "mattresses",
     "image": "assets/img/catalogue/cat-cirrus-inspree-mf.webp",
@@ -553,39 +900,51 @@ window.PRODUCTS = [
       "Queen (78x60)",
       "King (75x72)",
       "King (78x72)"
-    ]
-  },
-  {
-    "id": "cirrus-inspree-latex",
-    "name": "Cirrus Inspree Latex",
-    "brand": "Cirrus",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-cirrus-inspree-latex.webp",
-    "price": 13270,
-    "stock": 10,
-    "cod_enabled": false,
-    "firmness": "medium",
-    "type": "foam",
-    "summary": "Natural latex comfort layer over resilient foam base for buoyant support, cool airflow, and lasting shape retention.",
-    "specs": {
-      "Comfort": "Medium Buoyant",
-      "Construction": "Latex top with high-resilience core",
-      "Thickness": "5, 6, and 8 inch",
-      "Warranty": "Up to 5+2 Years"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
+    ],
+    "variantLabel": "Select Core Type",
+    "singleDimension": false,
+    "variants": [
+      {
+        "label": "Memory Foam",
+        "price": 9954,
+        "image": "assets/img/catalogue/cat-cirrus-inspree-mf.webp",
+        "summary": "Premium memory foam mattress from House of Peps available in Normal and Euro Top profiles across 5, 6, and 8 inch heights.",
+        "specs": {
+          "Comfort": "Plush Contouring",
+          "Construction": "Memory foam with HR support core",
+          "Thickness": "5, 6, and 8 inch",
+          "Warranty": "Up to 5+2 Years"
+        }
+      },
+      {
+        "label": "Latex",
+        "price": 13270,
+        "image": "assets/img/catalogue/cat-cirrus-inspree-latex.webp",
+        "summary": "Natural latex comfort layer over resilient foam base for buoyant support, cool airflow, and lasting shape retention.",
+        "specs": {
+          "Comfort": "Medium Buoyant",
+          "Construction": "Latex top with high-resilience core",
+          "Thickness": "5, 6, and 8 inch",
+          "Warranty": "Up to 5+2 Years"
+        }
+      },
+      {
+        "label": "PU Foam",
+        "price": 15001,
+        "image": "assets/img/catalogue/cat-full-cirrus-cirrus-inspree-pu.webp",
+        "summary": "Premium multi-layer PU foam mattress available in Normal and Euro Top finishes.",
+        "specs": {
+          "Construction": "Premium Foam / Latex",
+          "Comfort": "Medium",
+          "Thickness": "4, 5, 6, and 8 inch (Normal/Euro Top)",
+          "Warranty": "Up to 5+2 Years"
+        }
+      }
     ]
   },
   {
     "id": "kurlon-orthomagic-elite",
-    "name": "Kurlon OrthoMagic Elite",
+    "name": "Kurlon OrthoMagic",
     "brand": "Kurlon",
     "category": "mattresses",
     "image": "assets/img/catalogue/cat-kurlon-orthomagic.webp",
@@ -610,11 +969,51 @@ window.PRODUCTS = [
       "Queen (78x60)",
       "King (75x72)",
       "King (78x72)"
+    ],
+    "variantLabel": "Select Tier",
+    "singleDimension": false,
+    "variants": [
+      {
+        "label": "Elite",
+        "price": 24900,
+        "image": "assets/img/catalogue/cat-kurlon-orthomagic.webp",
+        "summary": "Natural latex construction with breathable cotton-linen fabric and Smart Grid Coir support for restorative pressure relief.",
+        "specs": {
+          "Comfort": "Soft Feel",
+          "Construction": "Natural Latex with Smart Grid Coir",
+          "Fabric": "Cotton-linen breathable",
+          "Warranty": "12 Years"
+        }
+      },
+      {
+        "label": "Premium",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-kurlon-kurlon-orthomagic-premium.webp",
+        "summary": "Enhanced natural latex delivers responsive comfort and adaptive support while helping relieve pressure points, improve body relaxation and create a naturally restorative sleep experience inspired by the.",
+        "specs": {
+          "Feel": "Medium Soft",
+          "Construction": "Coir",
+          "Warranty": "12 Years",
+          "Catalogue": "Kurlon 2026 South Zone"
+        }
+      },
+      {
+        "label": "Essential",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-kurlon-kurlon-orthomagic-essential.webp",
+        "summary": "Crafted with natural latex comfort and responsive support layers, it helps promote healthier spinal alignment, ease pressure points and create a naturally restorative sleep environment that supports overall.",
+        "specs": {
+          "Feel": "Medium Firm",
+          "Construction": "Coir",
+          "Warranty": "12 Years",
+          "Catalogue": "Kurlon 2026 South Zone"
+        }
+      }
     ]
   },
   {
     "id": "kurlon-spinekare-elite",
-    "name": "Kurlon SpineKare Elite",
+    "name": "Kurlon SpineKare",
     "brand": "Kurlon",
     "category": "mattresses",
     "image": "assets/img/catalogue/cat-kurlon-spinekare.webp",
@@ -638,11 +1037,51 @@ window.PRODUCTS = [
       "Queen (78x60)",
       "King (75x72)",
       "King (78x72)"
+    ],
+    "variantLabel": "Select Tier",
+    "singleDimension": false,
+    "variants": [
+      {
+        "label": "Elite",
+        "price": 21500,
+        "image": "assets/img/catalogue/cat-kurlon-spinekare.webp",
+        "summary": "Adaptive Body Zone HR foam with 100% pure cotton pillow-top finish for effortless spinal alignment and anti-skid base.",
+        "specs": {
+          "Comfort": "Balanced Soft",
+          "Construction": "Body Zone HR Foam with pillow top",
+          "Fabric": "100% Pure Cotton",
+          "Warranty": "12 Years"
+        }
+      },
+      {
+        "label": "Premium",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-kurlon-kurlon-spinekare-premium.webp",
+        "summary": "Enhanced comfort layers and adaptive Body Zone support help distribute body weight evenly, reduce pressure points and promote balanced spinal alignment, helping you enjoy healthier posture and more.",
+        "specs": {
+          "Feel": "Medium Soft",
+          "Construction": "Foam",
+          "Warranty": "12 Years",
+          "Catalogue": "Kurlon 2026 South Zone"
+        }
+      },
+      {
+        "label": "Essential",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-kurlon-kurlon-spinekare-essential.webp",
+        "summary": "Naturally soft bamboo fabric, gentle pressure relief and targeted Body Zone support work together to help maintain proper spinal alignment, encourage healthier posture and deliver comfortable, supportive.",
+        "specs": {
+          "Feel": "Medium Firm",
+          "Construction": "Foam",
+          "Warranty": "12 Years",
+          "Catalogue": "Kurlon 2026 South Zone"
+        }
+      }
     ]
   },
   {
     "id": "kurlon-springrest-pocket",
-    "name": "Kurlon SpringRest Pocket Premium",
+    "name": "Kurlon SpringRest",
     "brand": "Kurlon",
     "category": "mattresses",
     "image": "assets/img/catalogue/cat-kurlon-springrest.webp",
@@ -666,11 +1105,63 @@ window.PRODUCTS = [
       "Queen (78x60)",
       "King (75x72)",
       "King (78x72)"
+    ],
+    "variantLabel": "Select Spring & Tier",
+    "singleDimension": false,
+    "variants": [
+      {
+        "label": "Pocket Premium",
+        "price": 26400,
+        "image": "assets/img/catalogue/cat-kurlon-springrest.webp",
+        "summary": "Zero-disturbance pocket springs combined with memory foam, organic latex, and Body Zone HR foam under a plush top quilt.",
+        "specs": {
+          "Comfort": "Medium Firm",
+          "Construction": "Pocket spring, memory foam, organic latex",
+          "Feature": "Zero partner disturbance",
+          "Warranty": "12 Years"
+        }
+      },
+      {
+        "label": "Pocket Essential",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-kurlon-kurlon-springrest-pocket-essential.webp",
+        "summary": "Pocket springs deliver targeted body support with zero partner disturbance, while a soft cushioned top quilt and high resilience foam keep every night comfortable, without the sinking feeling.",
+        "specs": {
+          "Feel": "Medium Firm",
+          "Construction": "Spring",
+          "Warranty": "10 Years",
+          "Catalogue": "Kurlon 2026 South Zone"
+        }
+      },
+      {
+        "label": "Bonnell Premium",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-kurlon-kurlon-springrest-bonnell-premium.webp",
+        "summary": "Bonnell springs and organic latex give ultimate, responsive bounce, while memory foam relieves pressure, sidewall support helps the matress retain its shape and high resilience foam prevents sinking, under.",
+        "specs": {
+          "Feel": "Medium Firm",
+          "Construction": "Spring",
+          "Warranty": "12 Years",
+          "Catalogue": "Kurlon 2026 South Zone"
+        }
+      },
+      {
+        "label": "Bonnell Essential",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-kurlon-kurlon-springrest-bonnell-essential.webp",
+        "summary": "Bonnell springs provide ultimate bounce, while sidewall support helps the matress retain its shape and high resilience foam prevents a sinking feeling, all beneath a soft cushioned top quilt.",
+        "specs": {
+          "Feel": "Firm",
+          "Construction": "Spring",
+          "Warranty": "10 Years",
+          "Catalogue": "Kurlon 2026 South Zone"
+        }
+      }
     ]
   },
   {
     "id": "kurlon-duorest-premium",
-    "name": "Kurlon DuoRest Premium",
+    "name": "Kurlon DuoRest",
     "brand": "Kurlon",
     "category": "mattresses",
     "image": "assets/img/catalogue/cat-kurlon-duorest.webp",
@@ -694,6 +1185,58 @@ window.PRODUCTS = [
       "Queen (78x60)",
       "King (75x72)",
       "King (78x72)"
+    ],
+    "variantLabel": "Select Tier",
+    "singleDimension": false,
+    "variants": [
+      {
+        "label": "Premium",
+        "price": 16800,
+        "image": "assets/img/catalogue/cat-kurlon-duorest.webp",
+        "summary": "Cloud-soft quilted memory foam paired with HR and rebonded foam for anti-sagging posture support.",
+        "specs": {
+          "Comfort": "Medium Firm",
+          "Construction": "Memory foam, HR foam, rebonded core",
+          "Feature": "Anti-sagging posture support",
+          "Warranty": "12 Years"
+        }
+      },
+      {
+        "label": "Latex",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-kurlon-kurlon-duorest-latex.webp",
+        "summary": "Natural latex comfort and resilient support layers work together to ease pressure points, improve comfort and provide responsive support, helping create a healthier and more comfortable sleep experience.",
+        "specs": {
+          "Feel": "Medium Firm",
+          "Construction": "Coir",
+          "Warranty": "10 Years",
+          "Catalogue": "Kurlon 2026 South Zone"
+        }
+      },
+      {
+        "label": "Popular",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-kurlon-kurlon-duorest-popular.webp",
+        "summary": "A cloud-soft quilted top and resilient comfort that adapts to your body come together with balanced back support, delivering anti-sagging, long-lasting comfort for everyday sleep.",
+        "specs": {
+          "Feel": "Medium Firm",
+          "Construction": "Coir",
+          "Warranty": "10 Years",
+          "Catalogue": "Kurlon 2026 South Zone"
+        }
+      },
+      {
+        "label": "Essential",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-kurlon-kurlon-duorest-essential.webp",
+        "summary": "A soft quilted top and resilient comfort that adapts to your body provide balanced back support, with anti-sagging construction that keeps comfort long-lasting, night after night.",
+        "specs": {
+          "Feel": "Firm",
+          "Construction": "Coir",
+          "Warranty": "10 Years",
+          "Catalogue": "Kurlon 2026 South Zone"
+        }
+      }
     ]
   },
   {
@@ -754,7 +1297,7 @@ window.PRODUCTS = [
   },
   {
     "id": "interio-orthomatic-deluxe",
-    "name": "Orthomatic Deluxe",
+    "name": "Orthomatic Mattress",
     "brand": "Godrej Interio",
     "category": "mattresses",
     "image": "assets/img/catalogue/cat-interio-orthomatic.webp",
@@ -778,34 +1321,77 @@ window.PRODUCTS = [
       "Queen (78x60)",
       "King (75x72)",
       "King (78x72)"
+    ],
+    "variantLabel": "Select Edition",
+    "singleDimension": false,
+    "variants": [
+      {
+        "label": "Deluxe",
+        "price": 18900,
+        "image": "assets/img/catalogue/cat-interio-orthomatic.webp",
+        "summary": "Research-backed dual-side orthopedic mattress built with high-density bonded foam for firm spinal alignment.",
+        "specs": {
+          "Comfort": "Orthopaedic Firm",
+          "Construction": "High-density bonded foam (12.5 cm)",
+          "Usage": "Usable on both sides",
+          "Brand": "Godrej Interio"
+        }
+      },
+      {
+        "label": "DLX Nx",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-orthomatic-dlx-nx-mattress.webp",
+        "summary": "The Orthomatic Dlx NX Its high-density bonded",
+        "specs": {
+          "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
+          "Warranty": "10 Years"
+        }
+      },
+      {
+        "label": "Max",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-orthomatic-max-mattress.webp",
+        "summary": "The Orthomatic Max is more Convoluted foam top layer",
+        "specs": {
+          "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
+          "Warranty": "10 Years"
+        }
+      },
+      {
+        "label": "Super",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-orthomatic-super-mattress.webp",
+        "summary": "The Orthomatic Super Convoluted foam enhances",
+        "specs": {
+          "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
+          "Warranty": "7 Years"
+        }
+      },
+      {
+        "label": "Premium",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-orthomatic-premium-mattress.webp",
+        "summary": "The Orthomatic Premium High-density bonded foam",
+        "specs": {
+          "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
+          "Warranty": "5 Years"
+        }
+      },
+      {
+        "label": "Care PT",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-orthomatic-care-pt-mattress.webp",
+        "summary": "The Orthomatic Care PT is Plush pillow top adds an extra",
+        "specs": {
+          "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
+          "Warranty": "5 Years"
+        }
+      }
     ]
   },
   {
-    "id": "godrej-matrix-3620-digi",
-    "name": "Matrix 3620 (Digi+KL)",
-    "brand": "Godrej",
-    "category": "lockers-locks",
-    "image": "assets/img/catalogue/cat-hl-matrix-3620.webp",
-    "badge": "300X Strength",
-    "featured": 3,
-    "price": 223349,
-    "stock": 3,
-    "cod_enabled": false,
-    "summary": "Heavy-duty 300X burglary-resistant home safe with dual Digital + Key Lock, 215L capacity, and 365 kg reinforced steel build.",
-    "specs": {
-      "Strength": "300X Extreme Burglary Resistant",
-      "Lock": "Digital + Key Lock",
-      "Size": "104.8(h) x 63.8(w) x 61.1(d) cm",
-      "Volume": "215 L (365 kg)"
-    },
-    "sizes": [
-      "215L (Digi+KL)",
-      "215L (KL)"
-    ]
-  },
-  {
-    "id": "godrej-matrix-1814-kl",
-    "name": "Matrix 1814 (KL)",
+    "id": "godrej-matrix-safe",
+    "name": "Matrix Heavy-Duty Safe",
     "brand": "Godrej",
     "category": "lockers-locks",
     "image": "assets/img/catalogue/cat-hl-matrix-1814.webp",
@@ -820,19 +1406,138 @@ window.PRODUCTS = [
       "Volume": "59 L (160 kg)"
     },
     "sizes": [
-      "59L (KL)",
-      "59L (Digi)"
-    ]
+      "1814 (Key Lock)",
+      "1814 (Digital)",
+      "2414 (Key Lock)",
+      "2414 (Digi+KL)",
+      "3016 (Key Lock)",
+      "3016 (Digi+KL)",
+      "3620 (Key Lock)",
+      "3620 (Digi+KL)"
+    ],
+    "variantLabel": "Select Size & Lock",
+    "singleDimension": true,
+    "variants": [
+      {
+        "label": "1814 (Key Lock)",
+        "price": 87599,
+        "image": "assets/img/catalogue/cat-hl-matrix-1814.webp",
+        "summary": "Compact 300X extreme burglary-resistant safe delivering 59L storage and 160 kg solid protection with high-security key lock.",
+        "specs": {
+          "Strength": "300X Extreme Burglary Resistant",
+          "Lock": "Key Lock",
+          "Size": "58.8(h) x 48.6(w) x 51(d) cm",
+          "Volume": "59 L (160 kg)"
+        }
+      },
+      {
+        "label": "1814 (Digital)",
+        "price": 104299,
+        "image": "assets/img/catalogue/cat-hl-matrix-1814.webp",
+        "summary": "Godrej Matrix 1814 (Digi) (59 L, 160 kg) with 300X Extreme Strength protection and Digital Lock, backed by official Godrej Security Solutions warranty.",
+        "specs": {
+          "Strength": "300X Extreme Strength",
+          "Lock Type": "Digital Lock",
+          "Volume": "59 L",
+          "Weight": "160 kg",
+          "Dimensions": "58.8(h) x 48.6(w) x 51(d) cm",
+          "Warranty": "1 Year Brand Warranty"
+        }
+      },
+      {
+        "label": "2414 (Key Lock)",
+        "price": 105299,
+        "image": "assets/img/catalogue/cat-hl-matrix-1814.webp",
+        "summary": "Godrej Matrix 2414 (KL) (78 L, 190 kg) with 300X Extreme Strength protection and Key Lock, backed by official Godrej Security Solutions warranty.",
+        "specs": {
+          "Strength": "300X Extreme Strength",
+          "Lock Type": "Key Lock",
+          "Volume": "78 L",
+          "Weight": "190 kg",
+          "Dimensions": "74(h) x 48.6(w) x 51(d) cm",
+          "Warranty": "1 Year Brand Warranty"
+        }
+      },
+      {
+        "label": "2414 (Digi+KL)",
+        "price": 144749,
+        "image": "assets/img/catalogue/cat-full-hl-matrix-2414-digi-kl.webp",
+        "summary": "Godrej Matrix 2414 (Digi+KL) (78 L, 190 kg) with 300X Extreme Strength protection and Digital + Key Lock, backed by official Godrej Security Solutions warranty.",
+        "specs": {
+          "Strength": "300X Extreme Strength",
+          "Lock Type": "Digital + Key Lock",
+          "Volume": "78 L",
+          "Weight": "190 kg",
+          "Dimensions": "74(h) x 48.6(w) x 51(d) cm",
+          "Warranty": "1 Year Brand Warranty"
+        }
+      },
+      {
+        "label": "3016 (Key Lock)",
+        "price": 124949,
+        "image": "assets/img/catalogue/cat-full-hl-matrix-3016-kl.webp",
+        "summary": "Godrej Matrix 3016 (KL) (112 L, 255 kg) with 300X Extreme Strength protection and Key Lock, backed by official Godrej Security Solutions warranty.",
+        "specs": {
+          "Strength": "300X Extreme Strength",
+          "Lock Type": "Key Lock",
+          "Volume": "112 L",
+          "Weight": "255 kg",
+          "Dimensions": "89.5(h) x 53.6(w) x 51(d) cm",
+          "Warranty": "1 Year Brand Warranty"
+        }
+      },
+      {
+        "label": "3016 (Digi+KL)",
+        "price": 167499,
+        "image": "assets/img/catalogue/cat-full-hl-matrix-3016-digi-kl.webp",
+        "summary": "Godrej Matrix 3016 (Digi+KL) (112 L, 255 kg) with 300X Extreme Strength protection and Digital + Key Lock, backed by official Godrej Security Solutions warranty.",
+        "specs": {
+          "Strength": "300X Extreme Strength",
+          "Lock Type": "Digital + Key Lock",
+          "Volume": "112 L",
+          "Weight": "255 kg",
+          "Dimensions": "89.5(h) x 53.6(w) x 51(d) cm",
+          "Warranty": "1 Year Brand Warranty"
+        }
+      },
+      {
+        "label": "3620 (Key Lock)",
+        "price": 199749,
+        "image": "assets/img/catalogue/cat-full-hl-matrix-3620-kl.webp",
+        "summary": "Godrej Matrix 3620 (KL) (215 L, 365 kg) with 300X Extreme Strength protection and Key Lock, backed by official Godrej Security Solutions warranty.",
+        "specs": {
+          "Strength": "300X Extreme Strength",
+          "Lock Type": "Key Lock",
+          "Volume": "215 L",
+          "Weight": "365 kg",
+          "Dimensions": "104.8(h) x 63.8(w) x 61.1(d) cm",
+          "Warranty": "1 Year Brand Warranty"
+        }
+      },
+      {
+        "label": "3620 (Digi+KL)",
+        "price": 223349,
+        "image": "assets/img/catalogue/cat-hl-matrix-3620.webp",
+        "summary": "Heavy-duty 300X burglary-resistant home safe with dual Digital + Key Lock, 215L capacity, and 365 kg reinforced steel build.",
+        "specs": {
+          "Strength": "300X Extreme Burglary Resistant",
+          "Lock": "Digital + Key Lock",
+          "Size": "104.8(h) x 63.8(w) x 61.1(d) cm",
+          "Volume": "215 L (365 kg)"
+        }
+      }
+    ],
+    "featured": 3
   },
   {
     "id": "godrej-nx-advanced-160l",
-    "name": "NX Advanced V2 160L (Digi+Bio+KL)",
+    "name": "NX Advanced V2 (Digi+Bio+KL)",
     "brand": "Godrej",
     "category": "lockers-locks",
     "image": "assets/img/catalogue/cat-hl-nx-adv-160l.webp",
     "badge": "200X Strength",
     "price": 130299,
-    "stock": 4,
+    "stock": 5,
     "cod_enabled": false,
     "summary": "200X high-strength smart safe with triple Digital + Biometric + Key Lock security and 160L capacity for homes and offices.",
     "specs": {
@@ -846,37 +1551,74 @@ window.PRODUCTS = [
       "210L",
       "370L",
       "560L"
-    ]
-  },
-  {
-    "id": "godrej-rhino-regal-kl",
-    "name": "Rhino Regal (KL)",
-    "brand": "Godrej",
-    "category": "lockers-locks",
-    "image": "assets/img/catalogue/cat-hl-rhino-regal.webp",
-    "badge": "100X Strength",
-    "price": 67649,
-    "stock": 6,
-    "cod_enabled": false,
-    "summary": "100X burglary-resistant 100L steel safe in refined regal tones with heavy-duty key locking mechanism.",
-    "specs": {
-      "Strength": "100X Moderate Strength",
-      "Lock": "Key Lock",
-      "Size": "61(h) x 46(w) x 40.7(d) cm",
-      "Volume": "100 L (50 kg)"
-    },
-    "sizes": [
-      "100L (KL)"
+    ],
+    "variantLabel": "Select Capacity",
+    "singleDimension": true,
+    "variants": [
+      {
+        "label": "160L",
+        "price": 130299,
+        "image": "assets/img/catalogue/cat-hl-nx-adv-160l.webp",
+        "summary": "200X high-strength smart safe with triple Digital + Biometric + Key Lock security and 160L capacity for homes and offices.",
+        "specs": {
+          "Strength": "200X High Strength",
+          "Lock": "Digital + Biometric + Key Lock",
+          "Size": "80(h) x 50(w) x 50(d) cm",
+          "Volume": "160 L (114 kg)"
+        }
+      },
+      {
+        "label": "210L",
+        "price": 165549,
+        "image": "assets/img/catalogue/cat-full-hl-nx-advanced-v2-210l-digi-bio-kl.webp",
+        "summary": "Godrej NX Advanced V2 210L (Digi+Bio+KL) (210 L, 145 kg) with 200X High Strength protection and Digital + Biometric + Key Lock, backed by official Godrej Security Solutions warranty.",
+        "specs": {
+          "Strength": "200X High Strength",
+          "Lock Type": "Digital + Biometric + Key Lock",
+          "Volume": "210 L",
+          "Weight": "145 kg",
+          "Dimensions": "106(h) x 50(w) x 50(d) cm",
+          "Warranty": "1 Year Brand Warranty"
+        }
+      },
+      {
+        "label": "370L",
+        "price": 213949,
+        "image": "assets/img/catalogue/cat-full-hl-nx-advanced-v2-370l-digi-bio-kl.webp",
+        "summary": "Godrej NX Advanced V2 370L (Digi+Bio+KL) (370 L, 205 kg) with 200X High Strength protection and Digital + Biometric + Key Lock, backed by official Godrej Security Solutions warranty.",
+        "specs": {
+          "Strength": "200X High Strength",
+          "Lock Type": "Digital + Biometric + Key Lock",
+          "Volume": "370 L",
+          "Weight": "205 kg",
+          "Dimensions": "125(h) x 60(w) x 60(d) cm",
+          "Warranty": "1 Year Brand Warranty"
+        }
+      },
+      {
+        "label": "560L",
+        "price": 261199,
+        "image": "assets/img/catalogue/cat-full-hl-nx-advanced-v2-560l-digi-bio-kl.webp",
+        "summary": "Godrej NX Advanced V2 560L (Digi+Bio+KL) (560 L, 275 kg) with 200X High Strength protection and Digital + Biometric + Key Lock, backed by official Godrej Security Solutions warranty.",
+        "specs": {
+          "Strength": "200X High Strength",
+          "Lock Type": "Digital + Biometric + Key Lock",
+          "Volume": "560 L",
+          "Weight": "275 kg",
+          "Dimensions": "158(h) x 70(w) x 60(d) cm",
+          "Warranty": "1 Year Brand Warranty"
+        }
+      }
     ]
   },
   {
     "id": "godrej-rhino-v1-kl",
-    "name": "Rhino V1 (KL)",
+    "name": "Rhino Electronic & Key Safe",
     "brand": "Godrej",
     "category": "lockers-locks",
     "image": "assets/img/catalogue/cat-hl-rhino-v1.webp",
     "price": 32599,
-    "stock": 8,
+    "stock": 10,
     "cod_enabled": false,
     "summary": "Trusted 100X strength 55L home safe with signature yellow steel door and high-security Godrej key lock.",
     "specs": {
@@ -886,8 +1628,81 @@ window.PRODUCTS = [
       "Volume": "55 L (35 kg)"
     },
     "sizes": [
-      "55L (KL)",
-      "55L (Digi)"
+      "Rhino V1 (KL)",
+      "Rhino (Digi)",
+      "Rhino Advanced (KL)",
+      "Rhino Advanced (Digi)",
+      "Rhino Regal (KL)"
+    ],
+    "variantLabel": "Select Model",
+    "singleDimension": true,
+    "variants": [
+      {
+        "label": "Rhino V1 (KL)",
+        "price": 32599,
+        "image": "assets/img/catalogue/cat-hl-rhino-v1.webp",
+        "summary": "Trusted 100X strength 55L home safe with signature yellow steel door and high-security Godrej key lock.",
+        "specs": {
+          "Strength": "100X Burglary Resistant",
+          "Lock": "Key Lock",
+          "Size": "42.4(h) x 46(w) x 40.7(d) cm",
+          "Volume": "55 L (35 kg)"
+        }
+      },
+      {
+        "label": "Rhino (Digi)",
+        "price": 40149,
+        "image": "assets/img/catalogue/cat-full-hl-rhino-digi.webp",
+        "summary": "Godrej Rhino (Digi) (55 L, 35 kg) with 100X Moderate Strength protection and Digital Lock, backed by official Godrej Security Solutions warranty.",
+        "specs": {
+          "Strength": "100X Moderate Strength",
+          "Lock Type": "Digital Lock",
+          "Volume": "55 L",
+          "Weight": "35 kg",
+          "Dimensions": "42.4(h) x 46(w) x 41.5(d) cm",
+          "Warranty": "1 Year Brand Warranty"
+        }
+      },
+      {
+        "label": "Rhino Advanced (KL)",
+        "price": 48749,
+        "image": "assets/img/catalogue/cat-hl-rhino-v1.webp",
+        "summary": "Godrej Rhino Advanced (KL) (79 L, 51 kg) with 100X Moderate Strength protection and Key Lock, backed by official Godrej Security Solutions warranty.",
+        "specs": {
+          "Strength": "100X Moderate Strength",
+          "Lock Type": "Key Lock",
+          "Volume": "79 L",
+          "Weight": "51 kg",
+          "Dimensions": "61(h) x 46(w) x 40.7(d) cm",
+          "Warranty": "1 Year Brand Warranty"
+        }
+      },
+      {
+        "label": "Rhino Advanced (Digi)",
+        "price": 59849,
+        "image": "assets/img/catalogue/cat-full-hl-rhino-advanced-digi.webp",
+        "summary": "Godrej Rhino Advanced (Digi) (79 L, 52 kg) with 100X Moderate Strength protection and Digital Lock, backed by official Godrej Security Solutions warranty.",
+        "specs": {
+          "Strength": "100X Moderate Strength",
+          "Lock Type": "Digital Lock",
+          "Volume": "79 L",
+          "Weight": "52 kg",
+          "Dimensions": "61(h) x 46(w) x 41.5(d) cm",
+          "Warranty": "1 Year Brand Warranty"
+        }
+      },
+      {
+        "label": "Rhino Regal (KL)",
+        "price": 67649,
+        "image": "assets/img/catalogue/cat-hl-rhino-regal.webp",
+        "summary": "100X burglary-resistant 100L steel safe in refined regal tones with heavy-duty key locking mechanism.",
+        "specs": {
+          "Strength": "100X Moderate Strength",
+          "Lock": "Key Lock",
+          "Size": "61(h) x 46(w) x 40.7(d) cm",
+          "Volume": "100 L (50 kg)"
+        }
+      }
     ]
   },
   {
@@ -912,68 +1727,198 @@ window.PRODUCTS = [
     ]
   },
   {
-    "id": "godrej-nx-pro-30l-digi",
-    "name": "NX Pro 30L (Digi)",
-    "brand": "Godrej",
-    "category": "lockers-locks",
-    "image": "assets/img/catalogue/cat-hl-nx-pro-30l.webp",
-    "badge": "Bestseller",
-    "price": 23449,
-    "stock": 10,
-    "cod_enabled": false,
-    "summary": "Popular 30L digital home locker compatible with I-buzz alarm, ideal for wardrobes in Ivory and Ebony finishes.",
-    "specs": {
-      "Strength": "10X Standard Strength",
-      "Lock": "Digital Keypad",
-      "Size": "32(h) x 40(w) x 32(d) cm",
-      "Volume": "30 L (13 kg)"
-    },
-    "sizes": [
-      "30L Ivory",
-      "30L Ebony"
-    ]
-  },
-  {
     "id": "godrej-nx-pro-15l-digi",
-    "name": "NX Pro 15L (Digi)",
+    "name": "NX Pro Home Safe",
     "brand": "Godrej",
     "category": "lockers-locks",
-    "image": "assets/img/catalogue/cat-hl-nx-pro-15l.webp",
-    "price": 13899,
+    "image": "assets/img/catalogue/cat-full-hl-nx-pro-15l-kl.webp",
+    "price": 10049,
     "stock": 12,
     "cod_enabled": false,
     "summary": "Compact 15L digital locker built for jewellery, passports, and everyday valuables inside home cupboards.",
     "specs": {
       "Strength": "10X Standard Strength",
-      "Lock": "Digital Keypad",
-      "Size": "25(h) x 35(w) x 25(d) cm",
-      "Volume": "15 L (9 kg)"
+      "Lock Type": "Key Lock (Ebony & Ivory)",
+      "Volume": "15 L",
+      "Weight": "9 kg",
+      "Dimensions": "25(h) x 35(w) x 25(d) cm",
+      "Warranty": "1 Year Brand Warranty"
     },
     "sizes": [
-      "15L Ebony",
-      "15L Ivory"
+      "15L (Key Lock)",
+      "8L (Digital)",
+      "15L (Digital)",
+      "33L (Key Lock)",
+      "25L (Digital)",
+      "30L (Digital)",
+      "40L (Digital)"
+    ],
+    "variantLabel": "Select Capacity & Lock",
+    "singleDimension": true,
+    "variants": [
+      {
+        "label": "15L (Key Lock)",
+        "price": 10049,
+        "image": "assets/img/catalogue/cat-full-hl-nx-pro-15l-kl.webp",
+        "summary": "Godrej NX Pro 15L (KL) (15 L, 9 kg) with 10X Standard Strength protection and Key Lock (Ebony & Ivory), backed by official Godrej Security Solutions warranty.",
+        "specs": {
+          "Strength": "10X Standard Strength",
+          "Lock Type": "Key Lock (Ebony & Ivory)",
+          "Volume": "15 L",
+          "Weight": "9 kg",
+          "Dimensions": "25(h) x 35(w) x 25(d) cm",
+          "Warranty": "1 Year Brand Warranty"
+        }
+      },
+      {
+        "label": "8L (Digital)",
+        "price": 11249,
+        "image": "assets/img/catalogue/cat-hl-nx-pro-15l.webp",
+        "summary": "Godrej NX Pro 8L (Digi) (8 L, 5 kg) with 10X Standard Strength protection and Digital Lock (Ebony & Ivory), backed by official Godrej Security Solutions warranty.",
+        "specs": {
+          "Strength": "10X Standard Strength",
+          "Lock Type": "Digital Lock (Ebony & Ivory)",
+          "Volume": "8 L",
+          "Weight": "5 kg",
+          "Dimensions": "20(h) x 30(w) x 20(d) cm",
+          "Warranty": "1 Year Brand Warranty"
+        }
+      },
+      {
+        "label": "15L (Digital)",
+        "price": 13899,
+        "image": "assets/img/catalogue/cat-hl-nx-pro-15l.webp",
+        "summary": "Compact 15L digital locker built for jewellery, passports, and everyday valuables inside home cupboards.",
+        "specs": {
+          "Strength": "10X Standard Strength",
+          "Lock": "Digital Keypad",
+          "Size": "25(h) x 35(w) x 25(d) cm",
+          "Volume": "15 L (9 kg)"
+        }
+      },
+      {
+        "label": "33L (Key Lock)",
+        "price": 19799,
+        "image": "assets/img/catalogue/cat-full-hl-nx-pro-33l-kl.webp",
+        "summary": "Godrej NX Pro 33L (KL) (33 L, 14.5 kg) with 10X Standard Strength protection and Key Lock (Ebony & Ivory), backed by official Godrej Security Solutions warranty.",
+        "specs": {
+          "Strength": "10X Standard Strength",
+          "Lock Type": "Key Lock (Ebony & Ivory)",
+          "Volume": "33 L",
+          "Weight": "14.5 kg",
+          "Dimensions": "25(h) x 45.5(w) x 37.5(d) cm",
+          "Warranty": "1 Year Brand Warranty"
+        }
+      },
+      {
+        "label": "25L (Digital)",
+        "price": 20049,
+        "image": "assets/img/catalogue/cat-hl-nx-pro-15l.webp",
+        "summary": "Godrej NX Pro 25L (Digi) (25 L, 11 kg) with 10X Standard Strength protection and Digital Lock (Ebony & Ivory), backed by official Godrej Security Solutions warranty.",
+        "specs": {
+          "Strength": "10X Standard Strength",
+          "Lock Type": "Digital Lock (Ebony & Ivory)",
+          "Volume": "25 L",
+          "Weight": "11 kg",
+          "Dimensions": "20(h) x 42(w) x 37(d) cm",
+          "Warranty": "1 Year Brand Warranty"
+        }
+      },
+      {
+        "label": "30L (Digital)",
+        "price": 23449,
+        "image": "assets/img/catalogue/cat-hl-nx-pro-30l.webp",
+        "summary": "Popular 30L digital home locker compatible with I-buzz alarm, ideal for wardrobes in Ivory and Ebony finishes.",
+        "specs": {
+          "Strength": "10X Standard Strength",
+          "Lock": "Digital Keypad",
+          "Size": "32(h) x 40(w) x 32(d) cm",
+          "Volume": "30 L (13 kg)"
+        }
+      },
+      {
+        "label": "40L (Digital)",
+        "price": 25999,
+        "image": "assets/img/catalogue/cat-hl-nx-pro-30l.webp",
+        "summary": "Godrej NX Pro 40L (Digi) (40 L, 16 kg) with 10X Standard Strength protection and Digital Lock (Ebony & Ivory), backed by official Godrej Security Solutions warranty.",
+        "specs": {
+          "Strength": "10X Standard Strength",
+          "Lock Type": "Digital Lock (Ebony & Ivory)",
+          "Volume": "40 L",
+          "Weight": "16 kg",
+          "Dimensions": "42(h) x 35(w) x 35(d) cm",
+          "Warranty": "1 Year Brand Warranty"
+        }
+      }
     ]
   },
   {
     "id": "godrej-centiguard-560",
-    "name": "Centiguard 560 Fire Resistant",
+    "name": "Centiguard Fire Resistant Safe",
     "brand": "Godrej",
     "category": "lockers-locks",
-    "image": "assets/img/catalogue/cat-hl-centiguard-560.webp",
+    "image": "assets/img/catalogue/cat-full-hl-centiguard-445-fire-resistant-kl.webp",
     "badge": "120 Min Fire",
-    "price": 88549,
-    "stock": 4,
+    "price": 55799,
+    "stock": 5,
     "cod_enabled": false,
     "summary": "ECBS-certified 120-minute fire-resistant safe protecting critical property deeds, cash, and documents in 89L volume.",
     "specs": {
-      "Protection": "120 Min Fire Resistant (ECBS)",
-      "Lock": "Digital / Key Lock",
-      "Size": "75.4(h) x 58(w) x 58.7(d) cm",
-      "Volume": "89 L (145 kg)"
+      "Strength": "120 Min Fire Resistant (ECB-S)",
+      "Lock Type": "Key Lock",
+      "Volume": "49 L",
+      "Weight": "118 kg",
+      "Dimensions": "63.9(h) x 49.5(w) x 53.7(d) cm",
+      "Warranty": "1 Year Brand Warranty"
     },
     "sizes": [
-      "89L (Digi)",
-      "89L (KL)"
+      "445 (Key Lock)",
+      "560 (Digi+KL)",
+      "1060 (Digi+KL)"
+    ],
+    "variantLabel": "Select Capacity",
+    "singleDimension": true,
+    "variants": [
+      {
+        "label": "445 (Key Lock)",
+        "price": 55799,
+        "image": "assets/img/catalogue/cat-full-hl-centiguard-445-fire-resistant-kl.webp",
+        "summary": "Godrej Centiguard 445 Fire Resistant (KL) (49 L, 118 kg) with 120 Min Fire Resistant (ECB-S) protection and Key Lock, backed by official Godrej Security Solutions warranty.",
+        "specs": {
+          "Strength": "120 Min Fire Resistant (ECB-S)",
+          "Lock Type": "Key Lock",
+          "Volume": "49 L",
+          "Weight": "118 kg",
+          "Dimensions": "63.9(h) x 49.5(w) x 53.7(d) cm",
+          "Warranty": "1 Year Brand Warranty"
+        }
+      },
+      {
+        "label": "560 (Digi+KL)",
+        "price": 88549,
+        "image": "assets/img/catalogue/cat-hl-centiguard-560.webp",
+        "summary": "ECBS-certified 120-minute fire-resistant safe protecting critical property deeds, cash, and documents in 89L volume.",
+        "specs": {
+          "Protection": "120 Min Fire Resistant (ECBS)",
+          "Lock": "Digital / Key Lock",
+          "Size": "75.4(h) x 58(w) x 58.7(d) cm",
+          "Volume": "89 L (145 kg)"
+        }
+      },
+      {
+        "label": "1060 (Digi+KL)",
+        "price": 104149,
+        "image": "assets/img/catalogue/cat-full-hl-centiguard-1060-fire-resistant.webp",
+        "summary": "Godrej Centiguard 1060 Fire Resistant (169 L, 236 kg) with 90 Min Fire Resistant (ECB-S) protection and KL Rs. 1,04,149 / Digi Rs. 1,21,499, backed by official Godrej Security Solutions warranty.",
+        "specs": {
+          "Strength": "90 Min Fire Resistant (ECB-S)",
+          "Lock Type": "KL Rs. 1,04,149 / Digi Rs. 1,21,499",
+          "Volume": "169 L",
+          "Weight": "236 kg",
+          "Dimensions": "125.4(h) x 58(w) x 58.7(d) cm",
+          "Warranty": "1 Year Brand Warranty"
+        }
+      }
     ]
   },
   {
@@ -999,24 +1944,56 @@ window.PRODUCTS = [
   },
   {
     "id": "godrej-dreambox-digi",
-    "name": "Dreambox (Digi)",
+    "name": "Dreambox Personal Safe",
     "brand": "Godrej",
     "category": "lockers-locks",
-    "image": "assets/img/catalogue/cat-hl-dreambox.webp",
+    "image": "assets/img/catalogue/cat-full-hl-dreambox-kl.webp",
     "badge": "Gift Ready",
-    "price": 4999,
+    "price": 3999,
     "stock": 14,
     "cod_enabled": false,
     "summary": "Compact 4.5L personal digital safe in stylish pastel colourways, ideal for bedside storage and thoughtful gifting.",
     "specs": {
-      "Lock": "Digital Lock",
-      "Size": "17(h) x 23(w) x 17(d) cm",
-      "Weight": "2.5 kg",
-      "Volume": "4.5 L"
+      "Strength": "Personal Gift Safe",
+      "Lock Type": "Key Lock",
+      "Volume": "4.5 L",
+      "Weight": "2.4 kg",
+      "Dimensions": "17(h) x 23(w) x 17(d) cm",
+      "Warranty": "1 Year Brand Warranty"
     },
     "sizes": [
-      "4.5L (Digi)",
-      "4.5L (KL)"
+      "Key Lock",
+      "Digital"
+    ],
+    "variantLabel": "Select Lock Type",
+    "singleDimension": true,
+    "variants": [
+      {
+        "label": "Key Lock",
+        "price": 3999,
+        "image": "assets/img/catalogue/cat-full-hl-dreambox-kl.webp",
+        "summary": "Godrej Dreambox (KL) (4.5 L, 2.4 kg) with Personal Gift Safe protection and Key Lock, backed by official Godrej Security Solutions warranty.",
+        "specs": {
+          "Strength": "Personal Gift Safe",
+          "Lock Type": "Key Lock",
+          "Volume": "4.5 L",
+          "Weight": "2.4 kg",
+          "Dimensions": "17(h) x 23(w) x 17(d) cm",
+          "Warranty": "1 Year Brand Warranty"
+        }
+      },
+      {
+        "label": "Digital",
+        "price": 4999,
+        "image": "assets/img/catalogue/cat-hl-dreambox.webp",
+        "summary": "Compact 4.5L personal digital safe in stylish pastel colourways, ideal for bedside storage and thoughtful gifting.",
+        "specs": {
+          "Lock": "Digital Lock",
+          "Size": "17(h) x 23(w) x 17(d) cm",
+          "Weight": "2.5 kg",
+          "Volume": "4.5 L"
+        }
+      }
     ]
   },
   {
@@ -1292,12 +2269,39 @@ window.PRODUCTS = [
       "Brand": "Godrej Interio"
     },
     "sizes": [
-      "1 Seater Recliner"
+      "Power Recliner",
+      "Recliner Chair"
+    ],
+    "variantLabel": "Select Seating",
+    "singleDimension": true,
+    "variants": [
+      {
+        "label": "Power Recliner",
+        "price": 46500,
+        "image": "assets/img/catalogue/cat-interio-tunein.webp",
+        "summary": "Single-seater one-touch power recliner with adjustable lumbar and headrest support plus integrated USB-A and USB-C charging.",
+        "specs": {
+          "Mechanism": "One-touch power recline",
+          "Ports": "Integrated USB-A & USB-C",
+          "Upholstery": "Dual-tone Fabric + Syn-Leather",
+          "Brand": "Godrej Interio"
+        }
+      },
+      {
+        "label": "Recliner Chair",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-tune-in-recliner-chair.webp",
+        "summary": "The single-seater Tune-In Integrated USB-A and C ports",
+        "specs": {
+          "Collection": "Godrej Interio Living Room Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      }
     ]
   },
   {
     "id": "interio-auraline-enov",
-    "name": "Auraline Enov Modular Wardrobe",
+    "name": "Auraline Modular Wardrobe",
     "brand": "Godrej Interio",
     "category": "storage",
     "image": "assets/img/catalogue/cat-interio-auraline.webp",
@@ -1314,8 +2318,56 @@ window.PRODUCTS = [
       "Brand": "Godrej Interio"
     },
     "sizes": [
-      "2 Door",
-      "3 Door"
+      "Auraline Enov",
+      "Auraline Standard",
+      "Auraline Ele",
+      "Digital Printed"
+    ],
+    "variantLabel": "Select Edition",
+    "singleDimension": true,
+    "variants": [
+      {
+        "label": "Auraline Enov",
+        "price": 54900,
+        "image": "assets/img/catalogue/cat-interio-auraline.webp",
+        "summary": "Premium modular CRCA steel wardrobe with 3-point locking, numeric locker, interior LED lights, dual bottom drawers, and footwear drawer.",
+        "specs": {
+          "Material": "Rust-resistant CRCA steel",
+          "Security": "3-point lock + numeric locker",
+          "Lighting": "Integrated LED lighting",
+          "Brand": "Godrej Interio"
+        }
+      },
+      {
+        "label": "Auraline Standard",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-auraline-wardrobe.webp",
+        "summary": "Design Registration No.: 330987, 330988, 330986",
+        "specs": {
+          "Collection": "Godrej Interio Home Storage Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      },
+      {
+        "label": "Auraline Ele",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-auraline-ele-wardrobe.webp",
+        "summary": "The Auraline Ele offers a Modular design with",
+        "specs": {
+          "Collection": "Godrej Interio Home Storage Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      },
+      {
+        "label": "Digital Printed",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-digital-printed-range-auraline-wardrobe.webp",
+        "summary": "Godrej Interio Digital Printed Range - Auraline Wardrobe from the official 2026 Home Storage Collection, backed by manufacturer warranty and showroom support.",
+        "specs": {
+          "Collection": "Godrej Interio Home Storage Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      }
     ]
   },
   {
@@ -1336,8 +2388,45 @@ window.PRODUCTS = [
       "Brand": "Godrej Interio"
     },
     "sizes": [
-      "2 Door",
-      "2 Door with Mirror"
+      "Centurion Standard",
+      "Centurion Plus",
+      "Centurion Plus with Mirror"
+    ],
+    "variantLabel": "Select Variant",
+    "singleDimension": true,
+    "variants": [
+      {
+        "label": "Centurion Standard",
+        "price": 42500,
+        "image": "assets/img/catalogue/cat-interio-centurion.webp",
+        "summary": "Heavy-duty CRCA steel almirah featuring high-security non-duplicable EXS lock, pull-out hanger, and velvet-lined jewellery vault.",
+        "specs": {
+          "Material": "CRCA Steel",
+          "Lock": "High-security EXS lock",
+          "Interior": "Velvet secret jewellery compartment",
+          "Brand": "Godrej Interio"
+        }
+      },
+      {
+        "label": "Centurion Plus",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-centurion-plus-wardrobe.webp",
+        "summary": "A modern version of the almirah Ample space for shirts, blazers",
+        "specs": {
+          "Collection": "Godrej Interio Home Storage Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      },
+      {
+        "label": "Centurion Plus with Mirror",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-centurion-plus-with-mirror-wardrobe.webp",
+        "summary": "A modern version of the almirah Ample space for shirts, blazers",
+        "specs": {
+          "Collection": "Godrej Interio Home Storage Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      }
     ]
   },
   {
@@ -1406,9 +2495,9 @@ window.PRODUCTS = [
   },
   {
     "id": "interio-slimline-3d-locker",
-    "name": "Slimline 3 Door Locker",
+    "name": "Slimline Steel Locker",
     "brand": "Godrej Interio",
-    "category": "storage",
+    "category": "lockers-locks",
     "image": "assets/img/catalogue/cat-interio-slimline3d.webp",
     "badge": "Bestseller",
     "price": 36900,
@@ -1422,8 +2511,89 @@ window.PRODUCTS = [
       "Brand": "Godrej Interio"
     },
     "sizes": [
-      "3 Door Locker",
-      "3 Door Locker + Drawer"
+      "3 Door Standard",
+      "Minor Locker",
+      "2 Door",
+      "2 Door + Drawer",
+      "3 Door + Drawer",
+      "XL 3 Door",
+      "XL 3 Door + Drawer"
+    ],
+    "variantLabel": "Select Configuration",
+    "singleDimension": true,
+    "variants": [
+      {
+        "label": "3 Door Standard",
+        "price": 36900,
+        "image": "assets/img/catalogue/cat-interio-slimline3d.webp",
+        "summary": "Sleek 3-door steel wardrobe combining spacious categorized shelving, secure internal locker, and optional full-length mirror.",
+        "specs": {
+          "Size": "195(h) x 134.9(w) x 50.7(d) cm",
+          "Security": "Internal locker included",
+          "Mirror": "Optional integrated mirror",
+          "Brand": "Godrej Interio"
+        }
+      },
+      {
+        "label": "Minor Locker",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-slimline-minor-locker.webp",
+        "summary": "A mini locker wardrobe Ideal for small offices",
+        "specs": {
+          "Collection": "Godrej Interio Home Storage Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      },
+      {
+        "label": "2 Door",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-slimline-2-door-locker.webp",
+        "summary": "A steel wardrobe with a Comes with an internal locker",
+        "specs": {
+          "Collection": "Godrej Interio Home Storage Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      },
+      {
+        "label": "2 Door + Drawer",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-slimline-2-door-locker-drawer.webp",
+        "summary": "This wardrobe is a 2-door Fits easily into any corner of",
+        "specs": {
+          "Collection": "Godrej Interio Home Storage Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      },
+      {
+        "label": "3 Door + Drawer",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-slimline-3-door-locker-drawer.webp",
+        "summary": "Wardrobe with internal Comes equipped with",
+        "specs": {
+          "Collection": "Godrej Interio Home Storage Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      },
+      {
+        "label": "XL 3 Door",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-slimline-xl-3-door-locker.webp",
+        "summary": "With spacious shelves and Includes a locker for storing",
+        "specs": {
+          "Collection": "Godrej Interio Home Storage Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      },
+      {
+        "label": "XL 3 Door + Drawer",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-slimline-xl-3-door-locker-drawer.webp",
+        "summary": "The Slimline XL 3 Door has The sleek design and",
+        "specs": {
+          "Collection": "Godrej Interio Home Storage Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      }
     ]
   },
   {
@@ -1594,26 +2764,47 @@ window.PRODUCTS = [
   },
   {
     "id": "sleepwell-luxeshield-protector",
-    "name": "Sleepwell LuxeShield Protector",
+    "name": "Sleepwell Mattress Protector",
     "brand": "Sleepwell",
     "category": "home-essentials",
-    "image": "assets/img/catalogue/cat-mattress-latex.webp",
-    "price": 1869,
+    "image": "assets/img/catalogue/cat-pillow-studio.webp",
+    "price": 1099,
     "stock": 18,
     "cod_enabled": false,
     "summary": "Waterproof breathable Sleepwell LuxeShield mattress protector in Beige and Grey, protecting against spills and allergens.",
     "specs": {
-      "Type": "LuxeShield Waterproof Protector",
-      "Colours": "Beige & Grey",
-      "Care": "Machine washable",
-      "MRP Range": "Nov 2026 Official MRP"
+      "Brand": "Sleepwell Home Comfort",
+      "Availability": "In-showroom & online"
     },
     "sizes": [
-      "Single (72x36)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
+      "Shield",
+      "LuxeShield"
+    ],
+    "variantLabel": "Select Edition",
+    "singleDimension": true,
+    "variants": [
+      {
+        "label": "Shield",
+        "price": 1099,
+        "image": "assets/img/catalogue/cat-pillow-studio.webp",
+        "summary": "Essential waterproof mattress protector guarding against spills, dust, and allergens in Beige & Grey.",
+        "specs": {
+          "Brand": "Sleepwell Home Comfort",
+          "Availability": "In-showroom & online"
+        }
+      },
+      {
+        "label": "LuxeShield",
+        "price": 1869,
+        "image": "assets/img/catalogue/cat-mattress-latex.webp",
+        "summary": "Waterproof breathable Sleepwell LuxeShield mattress protector in Beige and Grey, protecting against spills and allergens.",
+        "specs": {
+          "Type": "LuxeShield Waterproof Protector",
+          "Colours": "Beige & Grey",
+          "Care": "Machine washable",
+          "MRP Range": "Nov 2026 Official MRP"
+        }
+      }
     ]
   },
   {
@@ -1633,7 +2824,34 @@ window.PRODUCTS = [
       "MRP Range": "Nov 2026 Official MRP"
     },
     "sizes": [
-      "Standard (27x17)"
+      "Standard",
+      "Ortho Contour"
+    ],
+    "variantLabel": "Select Style",
+    "singleDimension": true,
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 3549,
+        "image": "assets/img/catalogue/cat-pillow-studio.webp",
+        "summary": "Responsive Sleepwell Pro Nexa foam pillow (58 x 38 x 12.5 cm) supplied with primary cover for cool cervical comfort.",
+        "specs": {
+          "Model": "Pro Nexa (27 x 17 in)",
+          "Dimensions": "58 x 38 x 12.5 cm",
+          "Cover": "Primary cover included",
+          "MRP Range": "Nov 2026 Official MRP"
+        }
+      },
+      {
+        "label": "Ortho Contour",
+        "price": 3779,
+        "image": "assets/img/catalogue/cat-pillow-studio.webp",
+        "summary": "Contoured cervical ortho pillow with Pro Nexa foam (60 x 36 x 11/9 cm) for neck pain relief.",
+        "specs": {
+          "Brand": "Sleepwell Home Comfort",
+          "Availability": "In-showroom & online"
+        }
+      }
     ]
   },
   {
@@ -1679,270 +2897,6 @@ window.PRODUCTS = [
     ]
   },
   {
-    "name": "Matrix 3016 (Digi+KL)",
-    "brand": "Godrej",
-    "category": "lockers-locks",
-    "image": "assets/img/catalogue/cat-full-hl-matrix-3016-digi-kl.webp",
-    "price": 167499,
-    "stock": 5,
-    "summary": "Godrej Matrix 3016 (Digi+KL) (112 L, 255 kg) with 300X Extreme Strength protection and Digital + Key Lock, backed by official Godrej Security Solutions warranty.",
-    "specs": {
-      "Strength": "300X Extreme Strength",
-      "Lock Type": "Digital + Key Lock",
-      "Volume": "112 L",
-      "Weight": "255 kg",
-      "Dimensions": "89.5(h) x 53.6(w) x 51(d) cm",
-      "Warranty": "1 Year Brand Warranty"
-    },
-    "sizes": [
-      "112 L (Digital)"
-    ],
-    "id": "godrej-matrix-3016-digi-kl",
-    "cod_enabled": false
-  },
-  {
-    "name": "Matrix 2414 (Digi+KL)",
-    "brand": "Godrej",
-    "category": "lockers-locks",
-    "image": "assets/img/catalogue/cat-full-hl-matrix-2414-digi-kl.webp",
-    "price": 144749,
-    "stock": 5,
-    "summary": "Godrej Matrix 2414 (Digi+KL) (78 L, 190 kg) with 300X Extreme Strength protection and Digital + Key Lock, backed by official Godrej Security Solutions warranty.",
-    "specs": {
-      "Strength": "300X Extreme Strength",
-      "Lock Type": "Digital + Key Lock",
-      "Volume": "78 L",
-      "Weight": "190 kg",
-      "Dimensions": "74(h) x 48.6(w) x 51(d) cm",
-      "Warranty": "1 Year Brand Warranty"
-    },
-    "sizes": [
-      "78 L (Digital)"
-    ],
-    "id": "godrej-matrix-2414-digi-kl",
-    "cod_enabled": false
-  },
-  {
-    "name": "Matrix 1814 (Digi)",
-    "brand": "Godrej",
-    "category": "lockers-locks",
-    "image": "assets/img/catalogue/cat-hl-matrix-1814.webp",
-    "price": 104299,
-    "stock": 5,
-    "summary": "Godrej Matrix 1814 (Digi) (59 L, 160 kg) with 300X Extreme Strength protection and Digital Lock, backed by official Godrej Security Solutions warranty.",
-    "specs": {
-      "Strength": "300X Extreme Strength",
-      "Lock Type": "Digital Lock",
-      "Volume": "59 L",
-      "Weight": "160 kg",
-      "Dimensions": "58.8(h) x 48.6(w) x 51(d) cm",
-      "Warranty": "1 Year Brand Warranty"
-    },
-    "sizes": [
-      "59 L (Digital)"
-    ],
-    "id": "godrej-matrix-1814-digi",
-    "cod_enabled": false
-  },
-  {
-    "name": "Matrix 3620 (KL)",
-    "brand": "Godrej",
-    "category": "lockers-locks",
-    "image": "assets/img/catalogue/cat-full-hl-matrix-3620-kl.webp",
-    "price": 199749,
-    "stock": 5,
-    "summary": "Godrej Matrix 3620 (KL) (215 L, 365 kg) with 300X Extreme Strength protection and Key Lock, backed by official Godrej Security Solutions warranty.",
-    "specs": {
-      "Strength": "300X Extreme Strength",
-      "Lock Type": "Key Lock",
-      "Volume": "215 L",
-      "Weight": "365 kg",
-      "Dimensions": "104.8(h) x 63.8(w) x 61.1(d) cm",
-      "Warranty": "1 Year Brand Warranty"
-    },
-    "sizes": [
-      "215 L (Key)"
-    ],
-    "id": "godrej-matrix-3620-kl",
-    "cod_enabled": false
-  },
-  {
-    "name": "Matrix 3016 (KL)",
-    "brand": "Godrej",
-    "category": "lockers-locks",
-    "image": "assets/img/catalogue/cat-full-hl-matrix-3016-kl.webp",
-    "price": 124949,
-    "stock": 5,
-    "summary": "Godrej Matrix 3016 (KL) (112 L, 255 kg) with 300X Extreme Strength protection and Key Lock, backed by official Godrej Security Solutions warranty.",
-    "specs": {
-      "Strength": "300X Extreme Strength",
-      "Lock Type": "Key Lock",
-      "Volume": "112 L",
-      "Weight": "255 kg",
-      "Dimensions": "89.5(h) x 53.6(w) x 51(d) cm",
-      "Warranty": "1 Year Brand Warranty"
-    },
-    "sizes": [
-      "112 L (Key)"
-    ],
-    "id": "godrej-matrix-3016-kl",
-    "cod_enabled": false
-  },
-  {
-    "name": "Matrix 2414 (KL)",
-    "brand": "Godrej",
-    "category": "lockers-locks",
-    "image": "assets/img/catalogue/cat-hl-matrix-1814.webp",
-    "price": 105299,
-    "stock": 5,
-    "summary": "Godrej Matrix 2414 (KL) (78 L, 190 kg) with 300X Extreme Strength protection and Key Lock, backed by official Godrej Security Solutions warranty.",
-    "specs": {
-      "Strength": "300X Extreme Strength",
-      "Lock Type": "Key Lock",
-      "Volume": "78 L",
-      "Weight": "190 kg",
-      "Dimensions": "74(h) x 48.6(w) x 51(d) cm",
-      "Warranty": "1 Year Brand Warranty"
-    },
-    "sizes": [
-      "78 L (Key)"
-    ],
-    "id": "godrej-matrix-2414-kl",
-    "cod_enabled": false
-  },
-  {
-    "name": "NX Advanced V2 560L (Digi+Bio+KL)",
-    "brand": "Godrej",
-    "category": "lockers-locks",
-    "image": "assets/img/catalogue/cat-full-hl-nx-advanced-v2-560l-digi-bio-kl.webp",
-    "price": 261199,
-    "stock": 5,
-    "summary": "Godrej NX Advanced V2 560L (Digi+Bio+KL) (560 L, 275 kg) with 200X High Strength protection and Digital + Biometric + Key Lock, backed by official Godrej Security Solutions warranty.",
-    "specs": {
-      "Strength": "200X High Strength",
-      "Lock Type": "Digital + Biometric + Key Lock",
-      "Volume": "560 L",
-      "Weight": "275 kg",
-      "Dimensions": "158(h) x 70(w) x 60(d) cm",
-      "Warranty": "1 Year Brand Warranty"
-    },
-    "sizes": [
-      "560 L (Digital)"
-    ],
-    "id": "godrej-nx-advanced-v2-560l-digi-bio-kl",
-    "cod_enabled": false
-  },
-  {
-    "name": "NX Advanced V2 370L (Digi+Bio+KL)",
-    "brand": "Godrej",
-    "category": "lockers-locks",
-    "image": "assets/img/catalogue/cat-full-hl-nx-advanced-v2-370l-digi-bio-kl.webp",
-    "price": 213949,
-    "stock": 5,
-    "summary": "Godrej NX Advanced V2 370L (Digi+Bio+KL) (370 L, 205 kg) with 200X High Strength protection and Digital + Biometric + Key Lock, backed by official Godrej Security Solutions warranty.",
-    "specs": {
-      "Strength": "200X High Strength",
-      "Lock Type": "Digital + Biometric + Key Lock",
-      "Volume": "370 L",
-      "Weight": "205 kg",
-      "Dimensions": "125(h) x 60(w) x 60(d) cm",
-      "Warranty": "1 Year Brand Warranty"
-    },
-    "sizes": [
-      "370 L (Digital)"
-    ],
-    "id": "godrej-nx-advanced-v2-370l-digi-bio-kl",
-    "cod_enabled": false
-  },
-  {
-    "name": "NX Advanced V2 210L (Digi+Bio+KL)",
-    "brand": "Godrej",
-    "category": "lockers-locks",
-    "image": "assets/img/catalogue/cat-full-hl-nx-advanced-v2-210l-digi-bio-kl.webp",
-    "price": 165549,
-    "stock": 5,
-    "summary": "Godrej NX Advanced V2 210L (Digi+Bio+KL) (210 L, 145 kg) with 200X High Strength protection and Digital + Biometric + Key Lock, backed by official Godrej Security Solutions warranty.",
-    "specs": {
-      "Strength": "200X High Strength",
-      "Lock Type": "Digital + Biometric + Key Lock",
-      "Volume": "210 L",
-      "Weight": "145 kg",
-      "Dimensions": "106(h) x 50(w) x 50(d) cm",
-      "Warranty": "1 Year Brand Warranty"
-    },
-    "sizes": [
-      "210 L (Digital)"
-    ],
-    "id": "godrej-nx-advanced-v2-210l-digi-bio-kl",
-    "cod_enabled": false
-  },
-  {
-    "name": "Rhino Advanced (Digi)",
-    "brand": "Godrej",
-    "category": "lockers-locks",
-    "image": "assets/img/catalogue/cat-full-hl-rhino-advanced-digi.webp",
-    "price": 59849,
-    "stock": 5,
-    "summary": "Godrej Rhino Advanced (Digi) (79 L, 52 kg) with 100X Moderate Strength protection and Digital Lock, backed by official Godrej Security Solutions warranty.",
-    "specs": {
-      "Strength": "100X Moderate Strength",
-      "Lock Type": "Digital Lock",
-      "Volume": "79 L",
-      "Weight": "52 kg",
-      "Dimensions": "61(h) x 46(w) x 41.5(d) cm",
-      "Warranty": "1 Year Brand Warranty"
-    },
-    "sizes": [
-      "79 L (Digital)"
-    ],
-    "id": "godrej-rhino-advanced-digi",
-    "cod_enabled": false
-  },
-  {
-    "name": "Rhino Advanced (KL)",
-    "brand": "Godrej",
-    "category": "lockers-locks",
-    "image": "assets/img/catalogue/cat-hl-rhino-v1.webp",
-    "price": 48749,
-    "stock": 10,
-    "summary": "Godrej Rhino Advanced (KL) (79 L, 51 kg) with 100X Moderate Strength protection and Key Lock, backed by official Godrej Security Solutions warranty.",
-    "specs": {
-      "Strength": "100X Moderate Strength",
-      "Lock Type": "Key Lock",
-      "Volume": "79 L",
-      "Weight": "51 kg",
-      "Dimensions": "61(h) x 46(w) x 40.7(d) cm",
-      "Warranty": "1 Year Brand Warranty"
-    },
-    "sizes": [
-      "79 L (Key)"
-    ],
-    "id": "godrej-rhino-advanced-kl",
-    "cod_enabled": false
-  },
-  {
-    "name": "Rhino (Digi)",
-    "brand": "Godrej",
-    "category": "lockers-locks",
-    "image": "assets/img/catalogue/cat-full-hl-rhino-digi.webp",
-    "price": 40149,
-    "stock": 10,
-    "summary": "Godrej Rhino (Digi) (55 L, 35 kg) with 100X Moderate Strength protection and Digital Lock, backed by official Godrej Security Solutions warranty.",
-    "specs": {
-      "Strength": "100X Moderate Strength",
-      "Lock Type": "Digital Lock",
-      "Volume": "55 L",
-      "Weight": "35 kg",
-      "Dimensions": "42.4(h) x 46(w) x 41.5(d) cm",
-      "Warranty": "1 Year Brand Warranty"
-    },
-    "sizes": [
-      "55 L (Digital)"
-    ],
-    "id": "godrej-rhino-digi",
-    "cod_enabled": false
-  },
-  {
     "name": "Citadel 45 - V2 (KL)",
     "brand": "Godrej",
     "category": "lockers-locks",
@@ -1965,29 +2919,7 @@ window.PRODUCTS = [
     "cod_enabled": false
   },
   {
-    "name": "NX Pro Luxe 48L (Digi+Bio)",
-    "brand": "Godrej",
-    "category": "lockers-locks",
-    "image": "assets/img/catalogue/cat-full-hl-nx-pro-luxe-48l-digi-bio.webp",
-    "price": 51599,
-    "stock": 5,
-    "summary": "Godrej NX Pro Luxe 48L (Digi+Bio) (48 L, 29.5 kg) with 10X Standard Strength protection and Digital + Biometric, backed by official Godrej Security Solutions warranty.",
-    "specs": {
-      "Strength": "10X Standard Strength",
-      "Lock Type": "Digital + Biometric",
-      "Volume": "48 L",
-      "Weight": "29.5 kg",
-      "Dimensions": "53(h) x 40(w) x 35(d) cm",
-      "Warranty": "1 Year Brand Warranty"
-    },
-    "sizes": [
-      "48 L (Digital)"
-    ],
-    "id": "godrej-nx-pro-luxe-48l-digi-bio",
-    "cod_enabled": false
-  },
-  {
-    "name": "NX Pro Luxe 30L (Digi+Bio)",
+    "name": "NX Pro Luxe (Digi+Bio)",
     "brand": "Godrej",
     "category": "lockers-locks",
     "image": "assets/img/catalogue/cat-full-hl-nx-pro-luxe-30l-digi-bio.webp",
@@ -2003,10 +2935,43 @@ window.PRODUCTS = [
       "Warranty": "1 Year Brand Warranty"
     },
     "sizes": [
-      "30 L (Digital)"
+      "30L",
+      "48L"
     ],
-    "id": "godrej-nx-pro-luxe-30l-digi-bio",
-    "cod_enabled": false
+    "id": "godrej-nx-pro-luxe",
+    "cod_enabled": false,
+    "variantLabel": "Select Capacity",
+    "singleDimension": true,
+    "variants": [
+      {
+        "label": "30L",
+        "price": 40549,
+        "image": "assets/img/catalogue/cat-full-hl-nx-pro-luxe-30l-digi-bio.webp",
+        "summary": "Godrej NX Pro Luxe 30L (Digi+Bio) (30 L, 20.9 kg) with 10X Standard Strength protection and Digital + Biometric, backed by official Godrej Security Solutions warranty.",
+        "specs": {
+          "Strength": "10X Standard Strength",
+          "Lock Type": "Digital + Biometric",
+          "Volume": "30 L",
+          "Weight": "20.9 kg",
+          "Dimensions": "33(h) x 40(w) x 35(d) cm",
+          "Warranty": "1 Year Brand Warranty"
+        }
+      },
+      {
+        "label": "48L",
+        "price": 51599,
+        "image": "assets/img/catalogue/cat-full-hl-nx-pro-luxe-48l-digi-bio.webp",
+        "summary": "Godrej NX Pro Luxe 48L (Digi+Bio) (48 L, 29.5 kg) with 10X Standard Strength protection and Digital + Biometric, backed by official Godrej Security Solutions warranty.",
+        "specs": {
+          "Strength": "10X Standard Strength",
+          "Lock Type": "Digital + Biometric",
+          "Volume": "48 L",
+          "Weight": "29.5 kg",
+          "Dimensions": "53(h) x 40(w) x 35(d) cm",
+          "Warranty": "1 Year Brand Warranty"
+        }
+      }
+    ]
   },
   {
     "name": "NX Pro Slide (Digi+Bio)",
@@ -2053,73 +3018,7 @@ window.PRODUCTS = [
     "cod_enabled": false
   },
   {
-    "name": "NX Pro Plus 70L (Digi+Bio)",
-    "brand": "Godrej",
-    "category": "lockers-locks",
-    "image": "assets/img/catalogue/cat-full-hl-nx-pro-plus-70l-digi-bio.webp",
-    "price": 50949,
-    "stock": 5,
-    "summary": "Godrej NX Pro Plus 70L (Digi+Bio) (70 L, 27.1 kg) with 10X Standard Strength protection and Digital + Biometric, backed by official Godrej Security Solutions warranty.",
-    "specs": {
-      "Strength": "10X Standard Strength",
-      "Lock Type": "Digital + Biometric",
-      "Volume": "70 L",
-      "Weight": "27.1 kg",
-      "Dimensions": "55.8(h) x 37(w) x 44.5(d) cm",
-      "Warranty": "1 Year Brand Warranty"
-    },
-    "sizes": [
-      "70 L (Digital)"
-    ],
-    "id": "godrej-nx-pro-plus-70l-digi-bio",
-    "cod_enabled": false
-  },
-  {
-    "name": "NX Pro Plus 45L (Digi+Bio)",
-    "brand": "Godrej",
-    "category": "lockers-locks",
-    "image": "assets/img/catalogue/cat-full-hl-nx-pro-plus-45l-digi-bio.webp",
-    "price": 39449,
-    "stock": 10,
-    "summary": "Godrej NX Pro Plus 45L (Digi+Bio) (45 L, 20.9 kg) with 10X Standard Strength protection and Digital + Biometric, backed by official Godrej Security Solutions warranty.",
-    "specs": {
-      "Strength": "10X Standard Strength",
-      "Lock Type": "Digital + Biometric",
-      "Volume": "45 L",
-      "Weight": "20.9 kg",
-      "Dimensions": "50(h) x 35.5(w) x 33(d) cm",
-      "Warranty": "1 Year Brand Warranty"
-    },
-    "sizes": [
-      "45 L (Digital)"
-    ],
-    "id": "godrej-nx-pro-plus-45l-digi-bio",
-    "cod_enabled": false
-  },
-  {
-    "name": "NX Pro Plus 30L (Digi+Bio)",
-    "brand": "Godrej",
-    "category": "lockers-locks",
-    "image": "assets/img/catalogue/cat-full-hl-nx-pro-plus-30l-digi-bio.webp",
-    "price": 30399,
-    "stock": 10,
-    "summary": "Godrej NX Pro Plus 30L (Digi+Bio) (30 L, 15.8 kg) with 10X Standard Strength protection and Digital + Biometric, backed by official Godrej Security Solutions warranty.",
-    "specs": {
-      "Strength": "10X Standard Strength",
-      "Lock Type": "Digital + Biometric",
-      "Volume": "30 L",
-      "Weight": "15.8 kg",
-      "Dimensions": "32(h) x 40(w) x 32(d) cm",
-      "Warranty": "1 Year Brand Warranty"
-    },
-    "sizes": [
-      "30 L (Digital)"
-    ],
-    "id": "godrej-nx-pro-plus-30l-digi-bio",
-    "cod_enabled": false
-  },
-  {
-    "name": "NX Pro Plus 15L (Digi+Bio)",
+    "name": "NX Pro Plus (Digi+Bio)",
     "brand": "Godrej",
     "category": "lockers-locks",
     "image": "assets/img/catalogue/cat-full-hl-nx-pro-plus-15l-digi-bio.webp",
@@ -2135,120 +3034,73 @@ window.PRODUCTS = [
       "Warranty": "1 Year Brand Warranty"
     },
     "sizes": [
-      "15 L (Digital)"
+      "15L",
+      "30L",
+      "45L",
+      "70L"
     ],
-    "id": "godrej-nx-pro-plus-15l-digi-bio",
-    "cod_enabled": false
-  },
-  {
-    "name": "NX Pro 40L (Digi)",
-    "brand": "Godrej",
-    "category": "lockers-locks",
-    "image": "assets/img/catalogue/cat-hl-nx-pro-30l.webp",
-    "price": 25999,
-    "stock": 10,
-    "summary": "Godrej NX Pro 40L (Digi) (40 L, 16 kg) with 10X Standard Strength protection and Digital Lock (Ebony & Ivory), backed by official Godrej Security Solutions warranty.",
-    "specs": {
-      "Strength": "10X Standard Strength",
-      "Lock Type": "Digital Lock (Ebony & Ivory)",
-      "Volume": "40 L",
-      "Weight": "16 kg",
-      "Dimensions": "42(h) x 35(w) x 35(d) cm",
-      "Warranty": "1 Year Brand Warranty"
-    },
-    "sizes": [
-      "40 L (Digital)"
-    ],
-    "id": "godrej-nx-pro-40l-digi",
-    "cod_enabled": false
-  },
-  {
-    "name": "NX Pro 25L (Digi)",
-    "brand": "Godrej",
-    "category": "lockers-locks",
-    "image": "assets/img/catalogue/cat-hl-nx-pro-15l.webp",
-    "price": 20049,
-    "stock": 10,
-    "summary": "Godrej NX Pro 25L (Digi) (25 L, 11 kg) with 10X Standard Strength protection and Digital Lock (Ebony & Ivory), backed by official Godrej Security Solutions warranty.",
-    "specs": {
-      "Strength": "10X Standard Strength",
-      "Lock Type": "Digital Lock (Ebony & Ivory)",
-      "Volume": "25 L",
-      "Weight": "11 kg",
-      "Dimensions": "20(h) x 42(w) x 37(d) cm",
-      "Warranty": "1 Year Brand Warranty"
-    },
-    "sizes": [
-      "25 L (Digital)"
-    ],
-    "id": "godrej-nx-pro-25l-digi",
-    "cod_enabled": false
-  },
-  {
-    "name": "NX Pro 8L (Digi)",
-    "brand": "Godrej",
-    "category": "lockers-locks",
-    "image": "assets/img/catalogue/cat-hl-nx-pro-15l.webp",
-    "price": 11249,
-    "stock": 10,
-    "summary": "Godrej NX Pro 8L (Digi) (8 L, 5 kg) with 10X Standard Strength protection and Digital Lock (Ebony & Ivory), backed by official Godrej Security Solutions warranty.",
-    "specs": {
-      "Strength": "10X Standard Strength",
-      "Lock Type": "Digital Lock (Ebony & Ivory)",
-      "Volume": "8 L",
-      "Weight": "5 kg",
-      "Dimensions": "20(h) x 30(w) x 20(d) cm",
-      "Warranty": "1 Year Brand Warranty"
-    },
-    "sizes": [
-      "8 L (Digital)"
-    ],
-    "id": "godrej-nx-pro-8l-digi",
-    "cod_enabled": false
-  },
-  {
-    "name": "NX Pro 33L (KL)",
-    "brand": "Godrej",
-    "category": "lockers-locks",
-    "image": "assets/img/catalogue/cat-full-hl-nx-pro-33l-kl.webp",
-    "price": 19799,
-    "stock": 10,
-    "summary": "Godrej NX Pro 33L (KL) (33 L, 14.5 kg) with 10X Standard Strength protection and Key Lock (Ebony & Ivory), backed by official Godrej Security Solutions warranty.",
-    "specs": {
-      "Strength": "10X Standard Strength",
-      "Lock Type": "Key Lock (Ebony & Ivory)",
-      "Volume": "33 L",
-      "Weight": "14.5 kg",
-      "Dimensions": "25(h) x 45.5(w) x 37.5(d) cm",
-      "Warranty": "1 Year Brand Warranty"
-    },
-    "sizes": [
-      "33 L (Key)"
-    ],
-    "id": "godrej-nx-pro-33l-kl",
-    "cod_enabled": false
-  },
-  {
-    "name": "NX Pro 15L (KL)",
-    "brand": "Godrej",
-    "category": "lockers-locks",
-    "image": "assets/img/catalogue/cat-full-hl-nx-pro-15l-kl.webp",
-    "price": 10049,
-    "stock": 10,
-    "summary": "Godrej NX Pro 15L (KL) (15 L, 9 kg) with 10X Standard Strength protection and Key Lock (Ebony & Ivory), backed by official Godrej Security Solutions warranty.",
-    "specs": {
-      "Strength": "10X Standard Strength",
-      "Lock Type": "Key Lock (Ebony & Ivory)",
-      "Volume": "15 L",
-      "Weight": "9 kg",
-      "Dimensions": "25(h) x 35(w) x 25(d) cm",
-      "Warranty": "1 Year Brand Warranty"
-    },
-    "sizes": [
-      "15 L (Key)"
-    ],
-    "id": "godrej-nx-pro-15l-kl",
-    "cod_enabled": false
+    "id": "godrej-nx-pro-plus",
+    "cod_enabled": false,
+    "variantLabel": "Select Capacity",
+    "singleDimension": true,
+    "variants": [
+      {
+        "label": "15L",
+        "price": 21249,
+        "image": "assets/img/catalogue/cat-full-hl-nx-pro-plus-15l-digi-bio.webp",
+        "summary": "Godrej NX Pro Plus 15L (Digi+Bio) (15 L, 8.7 kg) with 10X Standard Strength protection and Digital + Biometric, backed by official Godrej Security Solutions warranty.",
+        "specs": {
+          "Strength": "10X Standard Strength",
+          "Lock Type": "Digital + Biometric",
+          "Volume": "15 L",
+          "Weight": "8.7 kg",
+          "Dimensions": "25(h) x 35(w) x 25(d) cm",
+          "Warranty": "1 Year Brand Warranty"
+        }
+      },
+      {
+        "label": "30L",
+        "price": 30399,
+        "image": "assets/img/catalogue/cat-full-hl-nx-pro-plus-30l-digi-bio.webp",
+        "summary": "Godrej NX Pro Plus 30L (Digi+Bio) (30 L, 15.8 kg) with 10X Standard Strength protection and Digital + Biometric, backed by official Godrej Security Solutions warranty.",
+        "specs": {
+          "Strength": "10X Standard Strength",
+          "Lock Type": "Digital + Biometric",
+          "Volume": "30 L",
+          "Weight": "15.8 kg",
+          "Dimensions": "32(h) x 40(w) x 32(d) cm",
+          "Warranty": "1 Year Brand Warranty"
+        }
+      },
+      {
+        "label": "45L",
+        "price": 39449,
+        "image": "assets/img/catalogue/cat-full-hl-nx-pro-plus-45l-digi-bio.webp",
+        "summary": "Godrej NX Pro Plus 45L (Digi+Bio) (45 L, 20.9 kg) with 10X Standard Strength protection and Digital + Biometric, backed by official Godrej Security Solutions warranty.",
+        "specs": {
+          "Strength": "10X Standard Strength",
+          "Lock Type": "Digital + Biometric",
+          "Volume": "45 L",
+          "Weight": "20.9 kg",
+          "Dimensions": "50(h) x 35.5(w) x 33(d) cm",
+          "Warranty": "1 Year Brand Warranty"
+        }
+      },
+      {
+        "label": "70L",
+        "price": 50949,
+        "image": "assets/img/catalogue/cat-full-hl-nx-pro-plus-70l-digi-bio.webp",
+        "summary": "Godrej NX Pro Plus 70L (Digi+Bio) (70 L, 27.1 kg) with 10X Standard Strength protection and Digital + Biometric, backed by official Godrej Security Solutions warranty.",
+        "specs": {
+          "Strength": "10X Standard Strength",
+          "Lock Type": "Digital + Biometric",
+          "Volume": "70 L",
+          "Weight": "27.1 kg",
+          "Dimensions": "55.8(h) x 37(w) x 44.5(d) cm",
+          "Warranty": "1 Year Brand Warranty"
+        }
+      }
+    ]
   },
   {
     "name": "E-Swipe (Digi)",
@@ -2361,73 +3213,7 @@ window.PRODUCTS = [
     "cod_enabled": false
   },
   {
-    "name": "Centiguard 1060 Fire Resistant",
-    "brand": "Godrej",
-    "category": "lockers-locks",
-    "image": "assets/img/catalogue/cat-full-hl-centiguard-1060-fire-resistant.webp",
-    "price": 104149,
-    "stock": 5,
-    "summary": "Godrej Centiguard 1060 Fire Resistant (169 L, 236 kg) with 90 Min Fire Resistant (ECB-S) protection and KL Rs. 1,04,149 / Digi Rs. 1,21,499, backed by official Godrej Security Solutions warranty.",
-    "specs": {
-      "Strength": "90 Min Fire Resistant (ECB-S)",
-      "Lock Type": "KL Rs. 1,04,149 / Digi Rs. 1,21,499",
-      "Volume": "169 L",
-      "Weight": "236 kg",
-      "Dimensions": "125.4(h) x 58(w) x 58.7(d) cm",
-      "Warranty": "1 Year Brand Warranty"
-    },
-    "sizes": [
-      "169 L (KL)"
-    ],
-    "id": "godrej-centiguard-1060-fire-resistant",
-    "cod_enabled": false
-  },
-  {
-    "name": "Centiguard 445 Fire Resistant (KL)",
-    "brand": "Godrej",
-    "category": "lockers-locks",
-    "image": "assets/img/catalogue/cat-full-hl-centiguard-445-fire-resistant-kl.webp",
-    "price": 55799,
-    "stock": 5,
-    "summary": "Godrej Centiguard 445 Fire Resistant (KL) (49 L, 118 kg) with 120 Min Fire Resistant (ECB-S) protection and Key Lock, backed by official Godrej Security Solutions warranty.",
-    "specs": {
-      "Strength": "120 Min Fire Resistant (ECB-S)",
-      "Lock Type": "Key Lock",
-      "Volume": "49 L",
-      "Weight": "118 kg",
-      "Dimensions": "63.9(h) x 49.5(w) x 53.7(d) cm",
-      "Warranty": "1 Year Brand Warranty"
-    },
-    "sizes": [
-      "49 L (Key)"
-    ],
-    "id": "godrej-centiguard-445-fire-resistant-kl",
-    "cod_enabled": false
-  },
-  {
-    "name": "Myst Big Book Safe (Combination Lock)",
-    "brand": "Godrej",
-    "category": "lockers-locks",
-    "image": "assets/img/catalogue/cat-full-hl-myst-big-book-safe-combination-lock.webp",
-    "price": 1749,
-    "stock": 10,
-    "summary": "Godrej Myst Big Book Safe (Combination Lock) (1.4 L, 0.78 kg) with Personal Gift Safe protection and Combination Lock (5 Book Covers), backed by official Godrej Security Solutions warranty.",
-    "specs": {
-      "Strength": "Personal Gift Safe",
-      "Lock Type": "Combination Lock (5 Book Covers)",
-      "Volume": "1.4 L",
-      "Weight": "0.78 kg",
-      "Dimensions": "24.3(h) x 15.9(w) x 5.5(d) cm",
-      "Warranty": "1 Year Brand Warranty"
-    },
-    "sizes": [
-      "1.4 L (Combination)"
-    ],
-    "id": "godrej-myst-big-book-safe-combination-lock",
-    "cod_enabled": false
-  },
-  {
-    "name": "Myst Small Book Safe (Combination Lock)",
+    "name": "Myst Book Safe (Combination Lock)",
     "brand": "Godrej",
     "category": "lockers-locks",
     "image": "assets/img/catalogue/cat-full-hl-myst-small-book-safe-combination-lock.webp",
@@ -2443,32 +3229,43 @@ window.PRODUCTS = [
       "Warranty": "1 Year Brand Warranty"
     },
     "sizes": [
-      "0.7 L (Combination)"
+      "Small",
+      "Big"
     ],
-    "id": "godrej-myst-small-book-safe-combination-lock",
-    "cod_enabled": false
-  },
-  {
-    "name": "Dreambox (KL)",
-    "brand": "Godrej",
-    "category": "lockers-locks",
-    "image": "assets/img/catalogue/cat-full-hl-dreambox-kl.webp",
-    "price": 3999,
-    "stock": 10,
-    "summary": "Godrej Dreambox (KL) (4.5 L, 2.4 kg) with Personal Gift Safe protection and Key Lock, backed by official Godrej Security Solutions warranty.",
-    "specs": {
-      "Strength": "Personal Gift Safe",
-      "Lock Type": "Key Lock",
-      "Volume": "4.5 L",
-      "Weight": "2.4 kg",
-      "Dimensions": "17(h) x 23(w) x 17(d) cm",
-      "Warranty": "1 Year Brand Warranty"
-    },
-    "sizes": [
-      "4.5 L (Key)"
-    ],
-    "id": "godrej-dreambox-kl",
-    "cod_enabled": false
+    "id": "godrej-myst-book-safe",
+    "cod_enabled": false,
+    "variantLabel": "Select Size",
+    "singleDimension": true,
+    "variants": [
+      {
+        "label": "Small",
+        "price": 1449,
+        "image": "assets/img/catalogue/cat-full-hl-myst-small-book-safe-combination-lock.webp",
+        "summary": "Godrej Myst Small Book Safe (Combination Lock) (0.7 L, 0.5 kg) with Personal Gift Safe protection and Combination Lock (5 Book Covers), backed by official Godrej Security Solutions warranty.",
+        "specs": {
+          "Strength": "Personal Gift Safe",
+          "Lock Type": "Combination Lock (5 Book Covers)",
+          "Volume": "0.7 L",
+          "Weight": "0.5 kg",
+          "Dimensions": "18(h) x 11.8(w) x 5.5(d) cm",
+          "Warranty": "1 Year Brand Warranty"
+        }
+      },
+      {
+        "label": "Big",
+        "price": 1749,
+        "image": "assets/img/catalogue/cat-full-hl-myst-big-book-safe-combination-lock.webp",
+        "summary": "Godrej Myst Big Book Safe (Combination Lock) (1.4 L, 0.78 kg) with Personal Gift Safe protection and Combination Lock (5 Book Covers), backed by official Godrej Security Solutions warranty.",
+        "specs": {
+          "Strength": "Personal Gift Safe",
+          "Lock Type": "Combination Lock (5 Book Covers)",
+          "Volume": "1.4 L",
+          "Weight": "0.78 kg",
+          "Dimensions": "24.3(h) x 15.9(w) x 5.5(d) cm",
+          "Warranty": "1 Year Brand Warranty"
+        }
+      }
+    ]
   },
   {
     "name": "Verge Drawer Safe (Bio / Digi)",
@@ -2493,427 +3290,7 @@ window.PRODUCTS = [
     "cod_enabled": false
   },
   {
-    "name": "Pro Spinetech Classic SE",
-    "brand": "Sleepwell",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-sw-pro-spinetech-classic-se.webp",
-    "price": 46235,
-    "stock": 8,
-    "firmness": "firm",
-    "type": "foam",
-    "summary": "Official 2026 Sleepwell Pro Spinetech Classic SE featuring Profiled Orthopedic Latex construction for restorative sleep, available in all standard and custom cot sizes.",
-    "specs": {
-      "Construction": "Profiled Orthopedic Latex",
-      "Comfort": "Firm",
-      "Thickness": "15.0 cm (6), 17.5 cm (7), 20.0 cm (8)",
-      "Warranty": "10 Years"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "sleepwell-pro-spinetech-classic-se",
-    "cod_enabled": false
-  },
-  {
-    "name": "Springfresh Pocket Spring Classic",
-    "brand": "Sleepwell",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-sw-springfresh-pocket-spring-classic.webp",
-    "price": 37546,
-    "stock": 8,
-    "firmness": "medium",
-    "type": "spring",
-    "summary": "Official 2026 Sleepwell Springfresh Pocket Spring Classic featuring Pocket Spring + Soft Quiltec construction for restorative sleep, available in all standard and custom cot sizes.",
-    "specs": {
-      "Construction": "Pocket Spring + Soft Quiltec",
-      "Comfort": "Medium",
-      "Thickness": "15.0 cm (6), 20.0 cm (8)",
-      "Warranty": "7 Years"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "sleepwell-springfresh-pocket-spring-classic",
-    "cod_enabled": false
-  },
-  {
-    "name": "Nexa Plus Premium",
-    "brand": "Sleepwell",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-sw-nexa-plus-premium.webp",
-    "price": 34146,
-    "stock": 8,
-    "firmness": "medium",
-    "type": "foam",
-    "summary": "Official 2026 Sleepwell Nexa Plus Premium featuring Pro Nexa Responsive Foam construction for restorative sleep, available in all standard and custom cot sizes.",
-    "specs": {
-      "Construction": "Pro Nexa Responsive Foam",
-      "Comfort": "Medium",
-      "Thickness": "15.0 cm (6), 17.5 cm (7), 20.0 cm (8)",
-      "Warranty": "7 Years"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "sleepwell-nexa-plus-premium",
-    "cod_enabled": false
-  },
-  {
-    "name": "Durafirm Latex",
-    "brand": "Sleepwell",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-sw-durafirm-latex.webp",
-    "price": 30299,
-    "stock": 8,
-    "firmness": "firm",
-    "type": "coir",
-    "summary": "Official 2026 Sleepwell Durafirm Latex featuring Natural Latex + Firm Support construction for restorative sleep, available in all standard and custom cot sizes.",
-    "specs": {
-      "Construction": "Natural Latex + Firm Support",
-      "Comfort": "Firm",
-      "Thickness": "12.5 cm (5), 15.0 cm (6), 17.5 cm (7)",
-      "Warranty": "10 Years"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "sleepwell-durafirm-latex",
-    "cod_enabled": false
-  },
-  {
-    "name": "Durafirm Premium SE",
-    "brand": "Sleepwell",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-sw-durafirm-premium-se.webp",
-    "price": 27033,
-    "stock": 8,
-    "firmness": "firm",
-    "type": "coir",
-    "summary": "Official 2026 Sleepwell Durafirm Premium SE featuring Firm Orthopedic Support construction for restorative sleep, available in all standard and custom cot sizes.",
-    "specs": {
-      "Construction": "Firm Orthopedic Support",
-      "Comfort": "Firm",
-      "Thickness": "12.5 cm (5), 15.0 cm (6), 17.5 cm (7)",
-      "Warranty": "7 Years"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "sleepwell-durafirm-premium-se",
-    "cod_enabled": false
-  },
-  {
-    "name": "Durafirm Classic SE",
-    "brand": "Sleepwell",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-sw-durafirm-classic-se.webp",
-    "price": 22015,
-    "stock": 8,
-    "firmness": "firm",
-    "type": "coir",
-    "summary": "Official 2026 Sleepwell Durafirm Classic SE featuring Firm Everyday Back Support construction for restorative sleep, available in all standard and custom cot sizes.",
-    "specs": {
-      "Construction": "Firm Everyday Back Support",
-      "Comfort": "Firm",
-      "Thickness": "12.5 cm (5), 15.0 cm (6), 17.5 cm (7)",
-      "Warranty": "5 Years"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "sleepwell-durafirm-classic-se",
-    "cod_enabled": false
-  },
-  {
-    "name": "Durafirm Premium (C) SE",
-    "brand": "Sleepwell",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-sw-durafirm-premium-c-se.webp",
-    "price": 27033,
-    "stock": 8,
-    "firmness": "firm",
-    "type": "coir",
-    "summary": "Official 2026 Sleepwell Durafirm Premium (C) SE featuring Rubberised Coir + Ortho Foam construction for restorative sleep, available in all standard and custom cot sizes.",
-    "specs": {
-      "Construction": "Rubberised Coir + Ortho Foam",
-      "Comfort": "Firm",
-      "Thickness": "12.5 cm (5), 15.0 cm (6), 17.5 cm (7)",
-      "Warranty": "7 Years"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "sleepwell-durafirm-premium-c-se",
-    "cod_enabled": false
-  },
-  {
-    "name": "Durafirm Classic (C) SE",
-    "brand": "Sleepwell",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-sw-durafirm-classic-c-se.webp",
-    "price": 22015,
-    "stock": 8,
-    "firmness": "firm",
-    "type": "coir",
-    "summary": "Official 2026 Sleepwell Durafirm Classic (C) SE featuring Rubberised Coir Firm Mattress construction for restorative sleep, available in all standard and custom cot sizes.",
-    "specs": {
-      "Construction": "Rubberised Coir Firm Mattress",
-      "Comfort": "Firm",
-      "Thickness": "12.5 cm (5), 15.0 cm (6), 17.5 cm (7)",
-      "Warranty": "5 Years"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "sleepwell-durafirm-classic-c-se",
-    "cod_enabled": false
-  },
-  {
-    "name": "FitRest Plus Premium SE",
-    "brand": "Sleepwell",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-sw-fitrest-plus-premium-se.webp",
-    "price": 25799,
-    "stock": 8,
-    "firmness": "medium",
-    "type": "foam",
-    "summary": "Official 2026 Sleepwell FitRest Plus Premium SE featuring Ergonomic Active Recovery Foam construction for restorative sleep, available in all standard and custom cot sizes.",
-    "specs": {
-      "Construction": "Ergonomic Active Recovery Foam",
-      "Comfort": "Medium",
-      "Thickness": "12.5 cm (5), 15.0 cm (6), 17.5 cm (7)",
-      "Warranty": "7 Years"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "sleepwell-fitrest-plus-premium-se",
-    "cod_enabled": false
-  },
-  {
-    "name": "Utsav Comfort Premium S",
-    "brand": "Sleepwell",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-sw-utsav-comfort-premium-s.webp",
-    "price": 22886,
-    "stock": 8,
-    "firmness": "medium",
-    "type": "foam",
-    "summary": "Official 2026 Sleepwell Utsav Comfort Premium S featuring Quiltec Comfort Everyday Foam construction for restorative sleep, available in all standard and custom cot sizes.",
-    "specs": {
-      "Construction": "Quiltec Comfort Everyday Foam",
-      "Comfort": "Medium",
-      "Thickness": "12.5 cm (5), 15.0 cm (6), 17.5 cm (7)",
-      "Warranty": "5 Years"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "sleepwell-utsav-comfort-premium-s",
-    "cod_enabled": false
-  },
-  {
-    "name": "Utsav Comfort Classic SE",
-    "brand": "Sleepwell",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-sw-utsav-comfort-classic-se.webp",
-    "price": 14276,
-    "stock": 8,
-    "firmness": "medium",
-    "type": "foam",
-    "summary": "Official 2026 Sleepwell Utsav Comfort Classic SE featuring Balanced Comfort PU Foam construction for restorative sleep, available in all standard and custom cot sizes.",
-    "specs": {
-      "Construction": "Balanced Comfort PU Foam",
-      "Comfort": "Medium",
-      "Thickness": "11.5 cm (4.5), 14.0 cm (5.5), 16.5 cm (6.5)",
-      "Warranty": "5 Years"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "sleepwell-utsav-comfort-classic-se",
-    "cod_enabled": false
-  },
-  {
-    "name": "Utsav Comfort Regular SE",
-    "brand": "Sleepwell",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-sw-utsav-comfort-regular-se.webp",
-    "price": 13446,
-    "stock": 8,
-    "firmness": "medium",
-    "type": "foam",
-    "summary": "Official 2026 Sleepwell Utsav Comfort Regular SE featuring Everyday Value Foam Mattress construction for restorative sleep, available in all standard and custom cot sizes.",
-    "specs": {
-      "Construction": "Everyday Value Foam Mattress",
-      "Comfort": "Medium",
-      "Thickness": "10.0 cm (4), 12.5 cm (5), 15.0 cm (6)",
-      "Warranty": "5 Years"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "sleepwell-utsav-comfort-regular-se",
-    "cod_enabled": false
-  },
-  {
-    "name": "Champ Classic SE",
-    "brand": "Sleepwell",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-sw-champ-classic-se.webp",
-    "price": 13820,
-    "stock": 8,
-    "firmness": "medium",
-    "type": "foam",
-    "summary": "Official 2026 Sleepwell Champ Classic SE featuring Durable Family Comfort Foam construction for restorative sleep, available in all standard and custom cot sizes.",
-    "specs": {
-      "Construction": "Durable Family Comfort Foam",
-      "Comfort": "Medium",
-      "Thickness": "12.5 cm (5), 15.0 cm (6), 17.5 cm (7)",
-      "Warranty": "5 Years"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "sleepwell-champ-classic-se",
-    "cod_enabled": false
-  },
-  {
-    "name": "Champ Classic Ortho SE",
-    "brand": "Sleepwell",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-sw-champ-classic-ortho-se.webp",
-    "price": 10754,
-    "stock": 8,
-    "firmness": "firm",
-    "type": "foam",
-    "summary": "Official 2026 Sleepwell Champ Classic Ortho SE featuring Budget Firm Ortho Mattress construction for restorative sleep, available in all standard and custom cot sizes.",
-    "specs": {
-      "Construction": "Budget Firm Ortho Mattress",
-      "Comfort": "Firm",
-      "Thickness": "10.0 cm (4), 12.5 cm (5), 15.0 cm (6)",
-      "Warranty": "5 Years"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "sleepwell-champ-classic-ortho-se",
-    "cod_enabled": false
-  },
-  {
-    "name": "Champ Regular SE",
-    "brand": "Sleepwell",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-sw-champ-regular-se.webp",
-    "price": 10330,
-    "stock": 8,
-    "firmness": "medium",
-    "type": "foam",
-    "summary": "Official 2026 Sleepwell Champ Regular SE featuring Lightweight Value Mattress construction for restorative sleep, available in all standard and custom cot sizes.",
-    "specs": {
-      "Construction": "Lightweight Value Mattress",
-      "Comfort": "Medium",
-      "Thickness": "10.0 cm (4), 12.5 cm (5), 15.0 cm (6)",
-      "Warranty": "5 Years"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "sleepwell-champ-regular-se",
-    "cod_enabled": false
-  },
-  {
-    "name": "Champ Lite SE",
+    "name": "Champ",
     "brand": "Sleepwell",
     "category": "mattresses",
     "image": "assets/img/catalogue/cat-full-sw-champ-lite-se.webp",
@@ -2937,50 +3314,60 @@ window.PRODUCTS = [
       "King (75x72)",
       "King (78x72)"
     ],
-    "id": "sleepwell-champ-lite-se",
-    "cod_enabled": false
-  },
-  {
-    "name": "Sleepwell LuxeShield Mattress Protector",
-    "brand": "Sleepwell",
-    "category": "home-essentials",
-    "image": "assets/img/catalogue/cat-pillow-studio.webp",
-    "price": 1869,
-    "stock": 14,
-    "summary": "Waterproof breathable terry mattress protector in Beige & Grey across Single to King sizes.",
-    "specs": {
-      "Brand": "Sleepwell Home Comfort",
-      "Availability": "In-showroom & online"
-    },
-    "sizes": [
-      "Single (72x36)",
-      "Queen (75x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "sleepwell-sleepwell-luxeshield-mattress-protector",
-    "cod_enabled": false
-  },
-  {
-    "name": "Sleepwell Shield Mattress Protector",
-    "brand": "Sleepwell",
-    "category": "home-essentials",
-    "image": "assets/img/catalogue/cat-pillow-studio.webp",
-    "price": 1099,
-    "stock": 14,
-    "summary": "Essential waterproof mattress protector guarding against spills, dust, and allergens in Beige & Grey.",
-    "specs": {
-      "Brand": "Sleepwell Home Comfort",
-      "Availability": "In-showroom & online"
-    },
-    "sizes": [
-      "Single (72x36)",
-      "Queen (75x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "sleepwell-sleepwell-shield-mattress-protector",
-    "cod_enabled": false
+    "id": "sleepwell-champ-classic-se",
+    "cod_enabled": false,
+    "variantLabel": "Select Edition",
+    "singleDimension": false,
+    "variants": [
+      {
+        "label": "Lite SE",
+        "price": 8187,
+        "image": "assets/img/catalogue/cat-full-sw-champ-lite-se.webp",
+        "summary": "Official 2026 Sleepwell Champ Lite SE featuring Entry-Level Sleepwell Foam construction for restorative sleep, available in all standard and custom cot sizes.",
+        "specs": {
+          "Construction": "Entry-Level Sleepwell Foam",
+          "Comfort": "Medium",
+          "Thickness": "10.0 cm (4)",
+          "Warranty": "3 Years"
+        }
+      },
+      {
+        "label": "Regular SE",
+        "price": 10330,
+        "image": "assets/img/catalogue/cat-full-sw-champ-regular-se.webp",
+        "summary": "Official 2026 Sleepwell Champ Regular SE featuring Lightweight Value Mattress construction for restorative sleep, available in all standard and custom cot sizes.",
+        "specs": {
+          "Construction": "Lightweight Value Mattress",
+          "Comfort": "Medium",
+          "Thickness": "10.0 cm (4), 12.5 cm (5), 15.0 cm (6)",
+          "Warranty": "5 Years"
+        }
+      },
+      {
+        "label": "Classic Ortho SE",
+        "price": 10754,
+        "image": "assets/img/catalogue/cat-full-sw-champ-classic-ortho-se.webp",
+        "summary": "Official 2026 Sleepwell Champ Classic Ortho SE featuring Budget Firm Ortho Mattress construction for restorative sleep, available in all standard and custom cot sizes.",
+        "specs": {
+          "Construction": "Budget Firm Ortho Mattress",
+          "Comfort": "Firm",
+          "Thickness": "10.0 cm (4), 12.5 cm (5), 15.0 cm (6)",
+          "Warranty": "5 Years"
+        }
+      },
+      {
+        "label": "Classic SE",
+        "price": 13820,
+        "image": "assets/img/catalogue/cat-full-sw-champ-classic-se.webp",
+        "summary": "Official 2026 Sleepwell Champ Classic SE featuring Durable Family Comfort Foam construction for restorative sleep, available in all standard and custom cot sizes.",
+        "specs": {
+          "Construction": "Durable Family Comfort Foam",
+          "Comfort": "Medium",
+          "Thickness": "12.5 cm (5), 15.0 cm (6), 17.5 cm (7)",
+          "Warranty": "5 Years"
+        }
+      }
+    ]
   },
   {
     "name": "Sleepwell Pro Naturalle Pillow",
@@ -3013,10 +3400,35 @@ window.PRODUCTS = [
       "Availability": "In-showroom & online"
     },
     "sizes": [
-      "Standard (27x17 in)"
+      "Standard",
+      "Ortho Contour"
     ],
     "id": "sleepwell-sleepwell-pro-latex-pillow",
-    "cod_enabled": false
+    "cod_enabled": false,
+    "variantLabel": "Select Style",
+    "singleDimension": true,
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 2549,
+        "image": "assets/img/catalogue/cat-pillow-studio.webp",
+        "summary": "Natural latex bouncy comfort pillow (58 x 38 x 12.5 cm) with breathable pin-core airflow.",
+        "specs": {
+          "Brand": "Sleepwell Home Comfort",
+          "Availability": "In-showroom & online"
+        }
+      },
+      {
+        "label": "Ortho Contour",
+        "price": 3069,
+        "image": "assets/img/catalogue/cat-pillow-studio.webp",
+        "summary": "Contoured natural latex orthopedic pillow (60 x 36 x 11/9 cm) for cervical spine alignment.",
+        "specs": {
+          "Brand": "Sleepwell Home Comfort",
+          "Availability": "In-showroom & online"
+        }
+      }
+    ]
   },
   {
     "name": "Sleepwell FitRest Pillow",
@@ -3049,28 +3461,35 @@ window.PRODUCTS = [
       "Availability": "In-showroom & online"
     },
     "sizes": [
-      "Standard (27x17 in)"
+      "Standard",
+      "Ortho Contour"
     ],
     "id": "sleepwell-sleepwell-easy-rest-pillow",
-    "cod_enabled": false
-  },
-  {
-    "name": "Sleepwell Utsav Premium Pillow",
-    "brand": "Sleepwell",
-    "category": "home-essentials",
-    "image": "assets/img/catalogue/cat-pillow-studio.webp",
-    "price": 969,
-    "stock": 14,
-    "summary": "Essential comfort plush fibre pillow (42 x 65 cm) for lightweight airy cushioning.",
-    "specs": {
-      "Brand": "Sleepwell Home Comfort",
-      "Availability": "In-showroom & online"
-    },
-    "sizes": [
-      "Standard (27x17 in)"
-    ],
-    "id": "sleepwell-sleepwell-utsav-premium-pillow",
-    "cod_enabled": false
+    "cod_enabled": false,
+    "variantLabel": "Select Style",
+    "singleDimension": true,
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 1139,
+        "image": "assets/img/catalogue/cat-pillow-studio.webp",
+        "summary": "Soft supportive everyday Sleepwell pillow (63.5 x 38 x 9 cm) with breathable knitted cover.",
+        "specs": {
+          "Brand": "Sleepwell Home Comfort",
+          "Availability": "In-showroom & online"
+        }
+      },
+      {
+        "label": "Ortho Contour",
+        "price": 1249,
+        "image": "assets/img/catalogue/cat-pillow-studio.webp",
+        "summary": "Contoured orthopedic support pillow (61 x 35.5 x 9/7.5 cm) for firm neck alignment.",
+        "specs": {
+          "Brand": "Sleepwell Home Comfort",
+          "Availability": "In-showroom & online"
+        }
+      }
+    ]
   },
   {
     "name": "Sleepwell Utsav Pillow",
@@ -3085,31 +3504,38 @@ window.PRODUCTS = [
       "Availability": "In-showroom & online"
     },
     "sizes": [
-      "Standard (27x17 in)"
+      "Standard",
+      "Premium"
     ],
     "id": "sleepwell-sleepwell-utsav-pillow",
-    "cod_enabled": false
+    "cod_enabled": false,
+    "variantLabel": "Select Variant",
+    "singleDimension": true,
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 759,
+        "image": "assets/img/catalogue/cat-pillow-studio.webp",
+        "summary": "Soft everyday Sleepwell fibre pillow (43 x 69 cm) for reliable daily sleep comfort.",
+        "specs": {
+          "Brand": "Sleepwell Home Comfort",
+          "Availability": "In-showroom & online"
+        }
+      },
+      {
+        "label": "Premium",
+        "price": 969,
+        "image": "assets/img/catalogue/cat-pillow-studio.webp",
+        "summary": "Essential comfort plush fibre pillow (42 x 65 cm) for lightweight airy cushioning.",
+        "specs": {
+          "Brand": "Sleepwell Home Comfort",
+          "Availability": "In-showroom & online"
+        }
+      }
+    ]
   },
   {
-    "name": "Sleepwell Umang XL Pillow (Set of 2)",
-    "brand": "Sleepwell",
-    "category": "home-essentials",
-    "image": "assets/img/catalogue/cat-pillow-studio.webp",
-    "price": 1179,
-    "stock": 14,
-    "summary": "Value pack of two extra-large soft conjugated fibre pillows (43 x 69 cm).",
-    "specs": {
-      "Brand": "Sleepwell Home Comfort",
-      "Availability": "In-showroom & online"
-    },
-    "sizes": [
-      "Set of 2 (27x17 in)"
-    ],
-    "id": "sleepwell-sleepwell-umang-xl-pillow-set-of-2",
-    "cod_enabled": false
-  },
-  {
-    "name": "Sleepwell Umang L Pillow (Set of 2)",
+    "name": "Sleepwell Umang Pillow (Set of 2)",
     "brand": "Sleepwell",
     "category": "home-essentials",
     "image": "assets/img/catalogue/cat-pillow-studio.webp",
@@ -3121,64 +3547,35 @@ window.PRODUCTS = [
       "Availability": "In-showroom & online"
     },
     "sizes": [
-      "Set of 2 (16x24 in)"
+      "L (Set of 2)",
+      "XL (Set of 2)"
     ],
-    "id": "sleepwell-sleepwell-umang-l-pillow-set-of-2",
-    "cod_enabled": false
-  },
-  {
-    "name": "Sleepwell Ortho Pro Nexa Pillow",
-    "brand": "Sleepwell",
-    "category": "home-essentials",
-    "image": "assets/img/catalogue/cat-pillow-studio.webp",
-    "price": 3779,
-    "stock": 14,
-    "summary": "Contoured cervical ortho pillow with Pro Nexa foam (60 x 36 x 11/9 cm) for neck pain relief.",
-    "specs": {
-      "Brand": "Sleepwell Home Comfort",
-      "Availability": "In-showroom & online"
-    },
-    "sizes": [
-      "Ortho Contour (27x17 in)"
-    ],
-    "id": "sleepwell-sleepwell-ortho-pro-nexa-pillow",
-    "cod_enabled": false
-  },
-  {
-    "name": "Sleepwell Ortho Pro Latex Pillow",
-    "brand": "Sleepwell",
-    "category": "home-essentials",
-    "image": "assets/img/catalogue/cat-pillow-studio.webp",
-    "price": 3069,
-    "stock": 14,
-    "summary": "Contoured natural latex orthopedic pillow (60 x 36 x 11/9 cm) for cervical spine alignment.",
-    "specs": {
-      "Brand": "Sleepwell Home Comfort",
-      "Availability": "In-showroom & online"
-    },
-    "sizes": [
-      "Ortho Contour (27x17 in)"
-    ],
-    "id": "sleepwell-sleepwell-ortho-pro-latex-pillow",
-    "cod_enabled": false
-  },
-  {
-    "name": "Sleepwell Ortho Easy Rest Pillow",
-    "brand": "Sleepwell",
-    "category": "home-essentials",
-    "image": "assets/img/catalogue/cat-pillow-studio.webp",
-    "price": 1249,
-    "stock": 14,
-    "summary": "Contoured orthopedic support pillow (61 x 35.5 x 9/7.5 cm) for firm neck alignment.",
-    "specs": {
-      "Brand": "Sleepwell Home Comfort",
-      "Availability": "In-showroom & online"
-    },
-    "sizes": [
-      "Ortho Contour (27x17 in)"
-    ],
-    "id": "sleepwell-sleepwell-ortho-easy-rest-pillow",
-    "cod_enabled": false
+    "id": "sleepwell-sleepwell-umang-pillow-set",
+    "cod_enabled": false,
+    "variantLabel": "Select Size",
+    "singleDimension": true,
+    "variants": [
+      {
+        "label": "L (Set of 2)",
+        "price": 929,
+        "image": "assets/img/catalogue/cat-pillow-studio.webp",
+        "summary": "Value pack of two compact everyday fibre pillows (41 x 61 cm).",
+        "specs": {
+          "Brand": "Sleepwell Home Comfort",
+          "Availability": "In-showroom & online"
+        }
+      },
+      {
+        "label": "XL (Set of 2)",
+        "price": 1179,
+        "image": "assets/img/catalogue/cat-pillow-studio.webp",
+        "summary": "Value pack of two extra-large soft conjugated fibre pillows (43 x 69 cm).",
+        "specs": {
+          "Brand": "Sleepwell Home Comfort",
+          "Availability": "In-showroom & online"
+        }
+      }
+    ]
   },
   {
     "name": "Peps Supreme Spring",
@@ -3234,34 +3631,6 @@ window.PRODUCTS = [
       "King (78x72)"
     ],
     "id": "peps-peps-restonic-sanibel-plush-memory-foam",
-    "cod_enabled": false
-  },
-  {
-    "name": "Peps Restonic Ardene Plush Memory Foam",
-    "brand": "Peps",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-peps-peps-restonic-ardene-plush-memory-foam.webp",
-    "price": 33644,
-    "stock": 7,
-    "firmness": "medium",
-    "type": "spring",
-    "summary": "Individually pocketed Restonic spring mattress with memory foam top for zero partner disturbance.",
-    "specs": {
-      "Construction": "Inner / Pocket Spring",
-      "Comfort": "Medium",
-      "Thickness": "6, 8, and 10 inch (Normal/Pillow/Euro Top)",
-      "Warranty": "Up to 8+2 Years"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "peps-peps-restonic-ardene-plush-memory-foam",
     "cod_enabled": false
   },
   {
@@ -3349,34 +3718,6 @@ window.PRODUCTS = [
     "cod_enabled": false
   },
   {
-    "name": "Peps Vivah Luxury Mattress",
-    "brand": "Peps",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-peps-peps-vivah-luxury-mattress.webp",
-    "price": 93984,
-    "stock": 7,
-    "firmness": "medium",
-    "type": "spring",
-    "summary": "Luxury couple's spring mattress crafted for undisturbed sleep and grand bedroom elegance.",
-    "specs": {
-      "Construction": "Inner / Pocket Spring",
-      "Comfort": "Medium",
-      "Thickness": "8, 10, and 12 inch",
-      "Warranty": "Up to 8+2 Years"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "peps-peps-vivah-luxury-mattress",
-    "cod_enabled": false
-  },
-  {
     "name": "Peps Double Decker Ultraluxe",
     "brand": "Peps",
     "category": "mattresses",
@@ -3423,7 +3764,7 @@ window.PRODUCTS = [
     "cod_enabled": false
   },
   {
-    "name": "Peps Stargaze Fibre Pillow",
+    "name": "Peps Stargaze Pillow",
     "brand": "Peps",
     "category": "home-essentials",
     "image": "assets/img/catalogue/cat-full-peps-peps-stargaze-fibre-pillow.webp",
@@ -3435,28 +3776,35 @@ window.PRODUCTS = [
       "Type": "Official 2026 South Zone MRP"
     },
     "sizes": [
-      "16x26 in"
+      "Fibre",
+      "Plus"
     ],
-    "id": "peps-peps-stargaze-fibre-pillow",
-    "cod_enabled": false
-  },
-  {
-    "name": "Peps Stargaze Plus Pillow",
-    "brand": "Peps",
-    "category": "home-essentials",
-    "image": "assets/img/catalogue/cat-full-peps-peps-stargaze-plus-pillow.webp",
-    "price": 799,
-    "stock": 10,
-    "summary": "Conjugate 15D fibre filled pillow with piped Swiss cotton shell (17x27 in).",
-    "specs": {
-      "Brand": "Peps Dream Decor",
-      "Type": "Official 2026 South Zone MRP"
-    },
-    "sizes": [
-      "17x27 in"
-    ],
-    "id": "peps-peps-stargaze-plus-pillow",
-    "cod_enabled": false
+    "id": "peps-peps-stargaze-pillow",
+    "cod_enabled": false,
+    "variantLabel": "Select Variant",
+    "singleDimension": true,
+    "variants": [
+      {
+        "label": "Fibre",
+        "price": 699,
+        "image": "assets/img/catalogue/cat-full-peps-peps-stargaze-fibre-pillow.webp",
+        "summary": "Conjugate 15D fibre filled pillow with Swiss cotton shell (16x26 in).",
+        "specs": {
+          "Brand": "Peps Dream Decor",
+          "Type": "Official 2026 South Zone MRP"
+        }
+      },
+      {
+        "label": "Plus",
+        "price": 799,
+        "image": "assets/img/catalogue/cat-full-peps-peps-stargaze-plus-pillow.webp",
+        "summary": "Conjugate 15D fibre filled pillow with piped Swiss cotton shell (17x27 in).",
+        "specs": {
+          "Brand": "Peps Dream Decor",
+          "Type": "Official 2026 South Zone MRP"
+        }
+      }
+    ]
   },
   {
     "name": "Peps Tender Plush Pillow",
@@ -3477,25 +3825,7 @@ window.PRODUCTS = [
     "cod_enabled": false
   },
   {
-    "name": "Peps Natural Essense Memory Foam Pillow",
-    "brand": "Peps",
-    "category": "home-essentials",
-    "image": "assets/img/catalogue/cat-full-peps-peps-natural-essense-memory-foam-pillow.webp",
-    "price": 3006,
-    "stock": 10,
-    "summary": "100% moulded memory foam pin-core pillow for pressure relief and shape retention (24x15.4 in).",
-    "specs": {
-      "Brand": "Peps Dream Decor",
-      "Type": "Official 2026 South Zone MRP"
-    },
-    "sizes": [
-      "24x15.4 in"
-    ],
-    "id": "peps-peps-natural-essense-memory-foam-pillow",
-    "cod_enabled": false
-  },
-  {
-    "name": "Peps Natural Essense PU Foam Pillow",
+    "name": "Peps Natural Essense Pillow",
     "brand": "Peps",
     "category": "home-essentials",
     "image": "assets/img/catalogue/cat-full-peps-peps-natural-essense-pu-foam-pillow.webp",
@@ -3507,10 +3837,35 @@ window.PRODUCTS = [
       "Type": "Official 2026 South Zone MRP"
     },
     "sizes": [
-      "24x15.4 in"
+      "PU Foam",
+      "Memory Foam"
     ],
-    "id": "peps-peps-natural-essense-pu-foam-pillow",
-    "cod_enabled": false
+    "id": "peps-peps-natural-essense-pillow",
+    "cod_enabled": false,
+    "variantLabel": "Select Foam Type",
+    "singleDimension": true,
+    "variants": [
+      {
+        "label": "PU Foam",
+        "price": 2419,
+        "image": "assets/img/catalogue/cat-full-peps-peps-natural-essense-pu-foam-pillow.webp",
+        "summary": "Moulded PU foam pin-core pillow engineered for breathable everyday neck support (24x15.4 in).",
+        "specs": {
+          "Brand": "Peps Dream Decor",
+          "Type": "Official 2026 South Zone MRP"
+        }
+      },
+      {
+        "label": "Memory Foam",
+        "price": 3006,
+        "image": "assets/img/catalogue/cat-full-peps-peps-natural-essense-memory-foam-pillow.webp",
+        "summary": "100% moulded memory foam pin-core pillow for pressure relief and shape retention (24x15.4 in).",
+        "specs": {
+          "Brand": "Peps Dream Decor",
+          "Type": "Official 2026 South Zone MRP"
+        }
+      }
+    ]
   },
   {
     "name": "Peps Waterproof Mattress Protector",
@@ -3703,20 +4058,20 @@ window.PRODUCTS = [
     "cod_enabled": false
   },
   {
-    "name": "Cirrus Bond Plus Memory",
+    "name": "Cirrus Nimbo",
     "brand": "Cirrus",
     "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-cirrus-cirrus-bond-plus-memory.webp",
-    "price": 24039,
+    "image": "assets/img/catalogue/cat-full-cirrus-cirrus-nimbo-regular.webp",
+    "price": 12501,
     "stock": 8,
     "firmness": "firm",
     "type": "coir",
-    "summary": "Patented rubberised coir and memory foam hybrid mattress for balanced orthopedic support.",
+    "summary": "Value-focused firm coir mattress with breathable quilted outer fabric.",
     "specs": {
       "Construction": "Rubberised Coir",
       "Comfort": "Firm",
-      "Thickness": "5 and 6 inch",
-      "Warranty": "5 Years"
+      "Thickness": "4, 5, and 6 inch",
+      "Warranty": "3 Years"
     },
     "sizes": [
       "Single (75x36)",
@@ -3727,92 +4082,36 @@ window.PRODUCTS = [
       "King (75x72)",
       "King (78x72)"
     ],
-    "id": "cirrus-cirrus-bond-plus-memory",
-    "cod_enabled": false
-  },
-  {
-    "name": "Cirrus Eco Plus ET",
-    "brand": "Cirrus",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-cirrus-cirrus-eco-plus-et.webp",
-    "price": 23829,
-    "stock": 8,
-    "firmness": "firm",
-    "type": "coir",
-    "summary": "Patented Euro-top rubberised coir mattress delivering natural airflow and firm posture support.",
-    "specs": {
-      "Construction": "Rubberised Coir",
-      "Comfort": "Firm",
-      "Thickness": "6 inch",
-      "Warranty": "5 Years"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "cirrus-cirrus-eco-plus-et",
-    "cod_enabled": false
-  },
-  {
-    "name": "Cirrus Nimbo Plus",
-    "brand": "Cirrus",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-cirrus-cirrus-nimbo-plus.webp",
-    "price": 17193,
-    "stock": 8,
-    "firmness": "firm",
-    "type": "coir",
-    "summary": "Breathable rubberised coir mattress with plush comfort layer for cool coastal sleep.",
-    "specs": {
-      "Construction": "Rubberised Coir",
-      "Comfort": "Firm",
-      "Thickness": "5 and 6 inch",
-      "Warranty": "5 Years"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "cirrus-cirrus-nimbo-plus",
-    "cod_enabled": false
-  },
-  {
-    "name": "Cirrus Bond Plus Regular",
-    "brand": "Cirrus",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-cirrus-cirrus-bond-plus-regular.webp",
-    "price": 12697,
-    "stock": 8,
-    "firmness": "firm",
-    "type": "coir",
-    "summary": "High-density rubberised coir mattress engineered for dependable everyday spinal alignment.",
-    "specs": {
-      "Construction": "Rubberised Coir",
-      "Comfort": "Firm",
-      "Thickness": "4, 5, 6, and 8 inch",
-      "Warranty": "3 to 5 Years"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "cirrus-cirrus-bond-plus-regular",
-    "cod_enabled": false
+    "id": "cirrus-nimbo",
+    "cod_enabled": false,
+    "variantLabel": "Select Edition",
+    "singleDimension": false,
+    "variants": [
+      {
+        "label": "Regular",
+        "price": 12501,
+        "image": "assets/img/catalogue/cat-full-cirrus-cirrus-nimbo-regular.webp",
+        "summary": "Value-focused firm coir mattress with breathable quilted outer fabric.",
+        "specs": {
+          "Construction": "Rubberised Coir",
+          "Comfort": "Firm",
+          "Thickness": "4, 5, and 6 inch",
+          "Warranty": "3 Years"
+        }
+      },
+      {
+        "label": "Plus",
+        "price": 17193,
+        "image": "assets/img/catalogue/cat-full-cirrus-cirrus-nimbo-plus.webp",
+        "summary": "Breathable rubberised coir mattress with plush comfort layer for cool coastal sleep.",
+        "specs": {
+          "Construction": "Rubberised Coir",
+          "Comfort": "Firm",
+          "Thickness": "5 and 6 inch",
+          "Warranty": "5 Years"
+        }
+      }
+    ]
   },
   {
     "name": "Cirrus Coir Bond Regular",
@@ -3840,34 +4139,6 @@ window.PRODUCTS = [
       "King (78x72)"
     ],
     "id": "cirrus-cirrus-coir-bond-regular",
-    "cod_enabled": false
-  },
-  {
-    "name": "Cirrus Nimbo Regular",
-    "brand": "Cirrus",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-cirrus-cirrus-nimbo-regular.webp",
-    "price": 12501,
-    "stock": 8,
-    "firmness": "firm",
-    "type": "coir",
-    "summary": "Value-focused firm coir mattress with breathable quilted outer fabric.",
-    "specs": {
-      "Construction": "Rubberised Coir",
-      "Comfort": "Firm",
-      "Thickness": "4, 5, and 6 inch",
-      "Warranty": "3 Years"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "cirrus-cirrus-nimbo-regular",
     "cod_enabled": false
   },
   {
@@ -3955,35 +4226,7 @@ window.PRODUCTS = [
     "cod_enabled": false
   },
   {
-    "name": "Cirrus Inspree PU",
-    "brand": "Cirrus",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-cirrus-cirrus-inspree-pu.webp",
-    "price": 15001,
-    "stock": 8,
-    "firmness": "medium",
-    "type": "foam",
-    "summary": "Premium multi-layer PU foam mattress available in Normal and Euro Top finishes.",
-    "specs": {
-      "Construction": "Premium Foam / Latex",
-      "Comfort": "Medium",
-      "Thickness": "4, 5, 6, and 8 inch (Normal/Euro Top)",
-      "Warranty": "Up to 5+2 Years"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "cirrus-cirrus-inspree-pu",
-    "cod_enabled": false
-  },
-  {
-    "name": "Cirrus Caprina Gel Memory + Latex",
+    "name": "Cirrus Caprina Latex",
     "brand": "Cirrus",
     "category": "mattresses",
     "image": "assets/img/catalogue/cat-full-cirrus-cirrus-caprina-gel-memory-latex.webp",
@@ -4007,36 +4250,36 @@ window.PRODUCTS = [
       "King (75x72)",
       "King (78x72)"
     ],
-    "id": "cirrus-cirrus-caprina-gel-memory-latex",
-    "cod_enabled": false
-  },
-  {
-    "name": "Cirrus Caprina HR + Latex",
-    "brand": "Cirrus",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-cirrus-cirrus-caprina-hr-latex.webp",
-    "price": 36875,
-    "stock": 8,
-    "firmness": "firm",
-    "type": "foam",
-    "summary": "Long-life high-resilience foam and natural latex luxury mattress with up to 18+2 year warranty.",
-    "specs": {
-      "Construction": "Premium Foam / Latex",
-      "Comfort": "Firm",
-      "Thickness": "5 and 6 inch",
-      "Warranty": "Up to 18+2 Years"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "cirrus-cirrus-caprina-hr-latex",
-    "cod_enabled": false
+    "id": "cirrus-caprina",
+    "cod_enabled": false,
+    "variantLabel": "Select Core Type",
+    "singleDimension": false,
+    "variants": [
+      {
+        "label": "Gel Memory + Latex",
+        "price": 25316,
+        "image": "assets/img/catalogue/cat-full-cirrus-cirrus-caprina-gel-memory-latex.webp",
+        "summary": "Cooling gel memory foam paired with responsive latex foam for temperature-regulated sleep.",
+        "specs": {
+          "Construction": "Premium Foam / Latex",
+          "Comfort": "Medium",
+          "Thickness": "5 and 6 inch",
+          "Warranty": "Up to 8+2 Years"
+        }
+      },
+      {
+        "label": "HR + Latex",
+        "price": 36875,
+        "image": "assets/img/catalogue/cat-full-cirrus-cirrus-caprina-hr-latex.webp",
+        "summary": "Long-life high-resilience foam and natural latex luxury mattress with up to 18+2 year warranty.",
+        "specs": {
+          "Construction": "Premium Foam / Latex",
+          "Comfort": "Firm",
+          "Thickness": "5 and 6 inch",
+          "Warranty": "Up to 18+2 Years"
+        }
+      }
+    ]
   },
   {
     "name": "Cirrus Pin Core Latex",
@@ -4089,62 +4332,6 @@ window.PRODUCTS = [
     "cod_enabled": false
   },
   {
-    "name": "Kurlon OrthoMagic Premium",
-    "brand": "Kurlon",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-kurlon-kurlon-orthomagic-premium.webp",
-    "price": 0,
-    "stock": 8,
-    "firmness": "soft",
-    "type": "coir",
-    "summary": "Enhanced natural latex delivers responsive comfort and adaptive support while helping relieve pressure points, improve body relaxation and create a naturally restorative sleep experience inspired by the.",
-    "specs": {
-      "Feel": "Medium Soft",
-      "Construction": "Coir",
-      "Warranty": "12 Years",
-      "Catalogue": "Kurlon 2026 South Zone"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "kurlon-kurlon-orthomagic-premium",
-    "cod_enabled": false
-  },
-  {
-    "name": "Kurlon OrthoMagic Essential",
-    "brand": "Kurlon",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-kurlon-kurlon-orthomagic-essential.webp",
-    "price": 0,
-    "stock": 8,
-    "firmness": "medium",
-    "type": "coir",
-    "summary": "Crafted with natural latex comfort and responsive support layers, it helps promote healthier spinal alignment, ease pressure points and create a naturally restorative sleep environment that supports overall.",
-    "specs": {
-      "Feel": "Medium Firm",
-      "Construction": "Coir",
-      "Warranty": "12 Years",
-      "Catalogue": "Kurlon 2026 South Zone"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "kurlon-kurlon-orthomagic-essential",
-    "cod_enabled": false
-  },
-  {
     "name": "Kurlon Activ 5 Zone",
     "brand": "Kurlon",
     "category": "mattresses",
@@ -4173,184 +4360,16 @@ window.PRODUCTS = [
     "cod_enabled": false
   },
   {
-    "name": "Kurlon SpineKare Premium",
+    "name": "Kurlon Kurlobond",
     "brand": "Kurlon",
     "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-kurlon-kurlon-spinekare-premium.webp",
-    "price": 0,
-    "stock": 8,
-    "firmness": "soft",
-    "type": "foam",
-    "summary": "Enhanced comfort layers and adaptive Body Zone support help distribute body weight evenly, reduce pressure points and promote balanced spinal alignment, helping you enjoy healthier posture and more.",
-    "specs": {
-      "Feel": "Medium Soft",
-      "Construction": "Foam",
-      "Warranty": "12 Years",
-      "Catalogue": "Kurlon 2026 South Zone"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "kurlon-kurlon-spinekare-premium",
-    "cod_enabled": false
-  },
-  {
-    "name": "Kurlon Spinekare Essential",
-    "brand": "Kurlon",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-kurlon-kurlon-spinekare-essential.webp",
-    "price": 0,
-    "stock": 8,
-    "firmness": "medium",
-    "type": "foam",
-    "summary": "Naturally soft bamboo fabric, gentle pressure relief and targeted Body Zone support work together to help maintain proper spinal alignment, encourage healthier posture and deliver comfortable, supportive.",
-    "specs": {
-      "Feel": "Medium Firm",
-      "Construction": "Foam",
-      "Warranty": "12 Years",
-      "Catalogue": "Kurlon 2026 South Zone"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "kurlon-kurlon-spinekare-essential",
-    "cod_enabled": false
-  },
-  {
-    "name": "Kurlon SpringRest Pocket Essential",
-    "brand": "Kurlon",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-kurlon-kurlon-springrest-pocket-essential.webp",
-    "price": 0,
-    "stock": 8,
-    "firmness": "medium",
-    "type": "spring",
-    "summary": "Pocket springs deliver targeted body support with zero partner disturbance, while a soft cushioned top quilt and high resilience foam keep every night comfortable, without the sinking feeling.",
-    "specs": {
-      "Feel": "Medium Firm",
-      "Construction": "Spring",
-      "Warranty": "10 Years",
-      "Catalogue": "Kurlon 2026 South Zone"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "kurlon-kurlon-springrest-pocket-essential",
-    "cod_enabled": false
-  },
-  {
-    "name": "Kurlon SpringRest Bonnell Premium",
-    "brand": "Kurlon",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-kurlon-kurlon-springrest-bonnell-premium.webp",
-    "price": 0,
-    "stock": 8,
-    "firmness": "medium",
-    "type": "spring",
-    "summary": "Bonnell springs and organic latex give ultimate, responsive bounce, while memory foam relieves pressure, sidewall support helps the matress retain its shape and high resilience foam prevents sinking, under.",
-    "specs": {
-      "Feel": "Medium Firm",
-      "Construction": "Spring",
-      "Warranty": "12 Years",
-      "Catalogue": "Kurlon 2026 South Zone"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "kurlon-kurlon-springrest-bonnell-premium",
-    "cod_enabled": false
-  },
-  {
-    "name": "Kurlon SpringRest Bonnell Essential",
-    "brand": "Kurlon",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-kurlon-kurlon-springrest-bonnell-essential.webp",
-    "price": 0,
-    "stock": 8,
-    "firmness": "firm",
-    "type": "spring",
-    "summary": "Bonnell springs provide ultimate bounce, while sidewall support helps the matress retain its shape and high resilience foam prevents a sinking feeling, all beneath a soft cushioned top quilt.",
-    "specs": {
-      "Feel": "Firm",
-      "Construction": "Spring",
-      "Warranty": "10 Years",
-      "Catalogue": "Kurlon 2026 South Zone"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "kurlon-kurlon-springrest-bonnell-essential",
-    "cod_enabled": false
-  },
-  {
-    "name": "Kurlon Kurlobond Premium",
-    "brand": "Kurlon",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-kurlon-kurlon-kurlobond-premium.webp",
+    "image": "assets/img/catalogue/cat-full-kurlon-kurlon-kurlobond-essential.webp",
     "price": 0,
     "stock": 8,
     "firmness": "soft",
     "type": "coir",
     "summary": "Plush memory foam cushioning works together with Smart Grid Coir support to provide enhanced pressure relief, balanced comfort and dependable orthopedic support, delivering a sleep experience designed for.",
     "specs": {
-      "Feel": "Medium Soft",
-      "Construction": "Coir",
-      "Warranty": "12 Years",
-      "Catalogue": "Kurlon 2026 South Zone"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "kurlon-kurlon-kurlobond-premium",
-    "cod_enabled": false
-  },
-  {
-    "name": "Kurlon Kurlobond Essential",
-    "brand": "Kurlon",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-kurlon-kurlon-kurlobond-essential.webp",
-    "price": 0,
-    "stock": 8,
-    "firmness": "firm",
-    "type": "coir",
-    "summary": "Natural Smart Grid Coir delivers breathable comfort and dependable orthopedic support, while its durable construction helps maintain shape, stability and performance over time, making it an ideal choice for.",
-    "specs": {
       "Feel": "Firm",
       "Construction": "Coir",
       "Warranty": "10 Years",
@@ -4365,48 +4384,48 @@ window.PRODUCTS = [
       "King (75x72)",
       "King (78x72)"
     ],
-    "id": "kurlon-kurlon-kurlobond-essential",
-    "cod_enabled": false
+    "id": "kurlon-kurlobond",
+    "cod_enabled": false,
+    "variantLabel": "Select Tier",
+    "singleDimension": false,
+    "variants": [
+      {
+        "label": "Essential",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-kurlon-kurlon-kurlobond-essential.webp",
+        "summary": "Natural Smart Grid Coir delivers breathable comfort and dependable orthopedic support, while its durable construction helps maintain shape, stability and performance over time, making it an ideal choice for.",
+        "specs": {
+          "Feel": "Firm",
+          "Construction": "Coir",
+          "Warranty": "10 Years",
+          "Catalogue": "Kurlon 2026 South Zone"
+        }
+      },
+      {
+        "label": "Premium",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-kurlon-kurlon-kurlobond-premium.webp",
+        "summary": "Plush memory foam cushioning works together with Smart Grid Coir support to provide enhanced pressure relief, balanced comfort and dependable orthopedic support, delivering a sleep experience designed for.",
+        "specs": {
+          "Feel": "Medium Soft",
+          "Construction": "Coir",
+          "Warranty": "12 Years",
+          "Catalogue": "Kurlon 2026 South Zone"
+        }
+      }
+    ]
   },
   {
-    "name": "Kurlon Klassic Premium",
+    "name": "Kurlon Klassic",
     "brand": "Kurlon",
     "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-kurlon-kurlon-klassic-premium.webp",
+    "image": "assets/img/catalogue/cat-full-kurlon-kurlon-klassic-essential.webp",
     "price": 0,
     "stock": 8,
     "firmness": "medium",
     "type": "coir",
     "summary": "Memory foam comfort layers combined with Ortho 3D support help reduce pressure points, improve overall sleeping comfort and provide dependable support, creating a sleep experience that feels comfortable.",
     "specs": {
-      "Feel": "Medium Firm",
-      "Construction": "Coir",
-      "Warranty": "12 Years",
-      "Catalogue": "Kurlon 2026 South Zone"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "kurlon-kurlon-klassic-premium",
-    "cod_enabled": false
-  },
-  {
-    "name": "Kurlon Klassic Essential",
-    "brand": "Kurlon",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-kurlon-kurlon-klassic-essential.webp",
-    "price": 0,
-    "stock": 8,
-    "firmness": "firm",
-    "type": "coir",
-    "summary": "Thoughtfully designed comfort layers and reliable support come together to deliver consistent sleeping comfort, breathability and durability, making every night more relaxing while ensuring dependable.",
-    "specs": {
       "Feel": "Firm",
       "Construction": "Coir",
       "Warranty": "10 Years",
@@ -4421,95 +4440,39 @@ window.PRODUCTS = [
       "King (75x72)",
       "King (78x72)"
     ],
-    "id": "kurlon-kurlon-klassic-essential",
-    "cod_enabled": false
+    "id": "kurlon-klassic",
+    "cod_enabled": false,
+    "variantLabel": "Select Tier",
+    "singleDimension": false,
+    "variants": [
+      {
+        "label": "Essential",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-kurlon-kurlon-klassic-essential.webp",
+        "summary": "Thoughtfully designed comfort layers and reliable support come together to deliver consistent sleeping comfort, breathability and durability, making every night more relaxing while ensuring dependable.",
+        "specs": {
+          "Feel": "Firm",
+          "Construction": "Coir",
+          "Warranty": "10 Years",
+          "Catalogue": "Kurlon 2026 South Zone"
+        }
+      },
+      {
+        "label": "Premium",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-kurlon-kurlon-klassic-premium.webp",
+        "summary": "Memory foam comfort layers combined with Ortho 3D support help reduce pressure points, improve overall sleeping comfort and provide dependable support, creating a sleep experience that feels comfortable.",
+        "specs": {
+          "Feel": "Medium Firm",
+          "Construction": "Coir",
+          "Warranty": "12 Years",
+          "Catalogue": "Kurlon 2026 South Zone"
+        }
+      }
+    ]
   },
   {
-    "name": "Kurlon DuoRest Latex",
-    "brand": "Kurlon",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-kurlon-kurlon-duorest-latex.webp",
-    "price": 0,
-    "stock": 8,
-    "firmness": "medium",
-    "type": "coir",
-    "summary": "Natural latex comfort and resilient support layers work together to ease pressure points, improve comfort and provide responsive support, helping create a healthier and more comfortable sleep experience.",
-    "specs": {
-      "Feel": "Medium Firm",
-      "Construction": "Coir",
-      "Warranty": "10 Years",
-      "Catalogue": "Kurlon 2026 South Zone"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "kurlon-kurlon-duorest-latex",
-    "cod_enabled": false
-  },
-  {
-    "name": "Kurlon DuoRest Popular",
-    "brand": "Kurlon",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-kurlon-kurlon-duorest-popular.webp",
-    "price": 0,
-    "stock": 8,
-    "firmness": "medium",
-    "type": "coir",
-    "summary": "A cloud-soft quilted top and resilient comfort that adapts to your body come together with balanced back support, delivering anti-sagging, long-lasting comfort for everyday sleep.",
-    "specs": {
-      "Feel": "Medium Firm",
-      "Construction": "Coir",
-      "Warranty": "10 Years",
-      "Catalogue": "Kurlon 2026 South Zone"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "kurlon-kurlon-duorest-popular",
-    "cod_enabled": false
-  },
-  {
-    "name": "Kurlon DuoRest Essential",
-    "brand": "Kurlon",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-kurlon-kurlon-duorest-essential.webp",
-    "price": 0,
-    "stock": 8,
-    "firmness": "firm",
-    "type": "coir",
-    "summary": "A soft quilted top and resilient comfort that adapts to your body provide balanced back support, with anti-sagging construction that keeps comfort long-lasting, night after night.",
-    "specs": {
-      "Feel": "Firm",
-      "Construction": "Coir",
-      "Warranty": "10 Years",
-      "Catalogue": "Kurlon 2026 South Zone"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "kurlon-kurlon-duorest-essential",
-    "cod_enabled": false
-  },
-  {
-    "name": "Kurlon Springo Pocket",
+    "name": "Kurlon Springo",
     "brand": "Kurlon",
     "category": "mattresses",
     "image": "assets/img/catalogue/cat-full-kurlon-kurlon-springo-pocket.webp",
@@ -4533,36 +4496,36 @@ window.PRODUCTS = [
       "King (75x72)",
       "King (78x72)"
     ],
-    "id": "kurlon-kurlon-springo-pocket",
-    "cod_enabled": false
-  },
-  {
-    "name": "Kurlon Springo Bonnell",
-    "brand": "Kurlon",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-kurlon-kurlon-springo-bonnell.webp",
-    "price": 0,
-    "stock": 8,
-    "firmness": "soft",
-    "type": "spring",
-    "summary": "Responsive Bonnell springs provide reliable support, lasting resilience and consistent comfort throughout the matress, helping maintain shape over time while delivering a comfortable and refreshing sleep.",
-    "specs": {
-      "Feel": "Medium Soft",
-      "Construction": "Spring",
-      "Warranty": "10 Years",
-      "Catalogue": "Kurlon 2026 South Zone"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "kurlon-kurlon-springo-bonnell",
-    "cod_enabled": false
+    "id": "kurlon-springo",
+    "cod_enabled": false,
+    "variantLabel": "Select Spring Type",
+    "singleDimension": false,
+    "variants": [
+      {
+        "label": "Pocket Spring",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-kurlon-kurlon-springo-pocket.webp",
+        "summary": "Individually encased pocket springs minimize partner disturbance while providing personalized support and pressure relief, helping each sleeper enjoy greater comfort, improved support and uninterrupted.",
+        "specs": {
+          "Feel": "Medium Soft",
+          "Construction": "Spring",
+          "Warranty": "10 Years",
+          "Catalogue": "Kurlon 2026 South Zone"
+        }
+      },
+      {
+        "label": "Bonnell Spring",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-kurlon-kurlon-springo-bonnell.webp",
+        "summary": "Responsive Bonnell springs provide reliable support, lasting resilience and consistent comfort throughout the matress, helping maintain shape over time while delivering a comfortable and refreshing sleep.",
+        "specs": {
+          "Feel": "Medium Soft",
+          "Construction": "Spring",
+          "Warranty": "10 Years",
+          "Catalogue": "Kurlon 2026 South Zone"
+        }
+      }
+    ]
   },
   {
     "name": "Kurlon Inspire",
@@ -4649,10 +4612,10 @@ window.PRODUCTS = [
     "cod_enabled": false
   },
   {
-    "name": "Kurlon Pure Coir Premium",
+    "name": "Kurlon Pure Coir",
     "brand": "Kurlon",
     "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-kurlon-kurlon-pure-coir-premium.webp",
+    "image": "assets/img/catalogue/cat-full-kurlon-kurlon-pure-coir-essential.webp",
     "price": 0,
     "stock": 8,
     "firmness": "firm",
@@ -4673,75 +4636,47 @@ window.PRODUCTS = [
       "King (75x72)",
       "King (78x72)"
     ],
-    "id": "kurlon-kurlon-pure-coir-premium",
-    "cod_enabled": false
+    "id": "kurlon-pure-coir",
+    "cod_enabled": false,
+    "variantLabel": "Select Tier",
+    "singleDimension": false,
+    "variants": [
+      {
+        "label": "Essential",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-kurlon-kurlon-pure-coir-essential.webp",
+        "summary": "Firm Back Support, Naturally Cooler Cozy comfort with Soft Foam quilt Firmness & Support with Rubberized Coir Firm Support with STR8 Coir Pad Soft foam quilt Natural airflow for cooler sleep Firm Coir.",
+        "specs": {
+          "Feel": "Firm",
+          "Construction": "Coir",
+          "Warranty": "10 Years",
+          "Catalogue": "Kurlon 2026 South Zone"
+        }
+      },
+      {
+        "label": "Premium",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-kurlon-kurlon-pure-coir-premium.webp",
+        "summary": "Natural Airflow, Consistent Back Support Cozy comfort with Soft Foam quilt Breathable & Cool with Natural Rubberized Coir Posture maintainance with Rebonded Foam Soft foam quilt Natural airflow for cooler.",
+        "specs": {
+          "Feel": "Firm",
+          "Construction": "Coir",
+          "Warranty": "10 Years",
+          "Catalogue": "Kurlon 2026 South Zone"
+        }
+      }
+    ]
   },
   {
-    "name": "Kurlon Pure Coir Essential",
-    "brand": "Kurlon",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-kurlon-kurlon-pure-coir-essential.webp",
-    "price": 0,
-    "stock": 8,
-    "firmness": "firm",
-    "type": "coir",
-    "summary": "Firm Back Support, Naturally Cooler Cozy comfort with Soft Foam quilt Firmness & Support with Rubberized Coir Firm Support with STR8 Coir Pad Soft foam quilt Natural airflow for cooler sleep Firm Coir.",
-    "specs": {
-      "Feel": "Firm",
-      "Construction": "Coir",
-      "Warranty": "10 Years",
-      "Catalogue": "Kurlon 2026 South Zone"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "kurlon-kurlon-pure-coir-essential",
-    "cod_enabled": false
-  },
-  {
-    "name": "Kurlon Easy Plus Premium",
-    "brand": "Kurlon",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-kurlon-kurlon-easy-plus-premium.webp",
-    "price": 0,
-    "stock": 8,
-    "firmness": "soft",
-    "type": "foam",
-    "summary": "Designed with dual-side usability and balanced comfort layers, it o\ufb00ers versatility, dependable support and lasting comfort, allowing you to enjoy a sleep surface that adapts to your changing preferences.",
-    "specs": {
-      "Feel": "Medium Soft",
-      "Construction": "Foam",
-      "Warranty": "10 Years",
-      "Catalogue": "Kurlon 2026 South Zone"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "kurlon-kurlon-easy-plus-premium",
-    "cod_enabled": false
-  },
-  {
-    "name": "Kurlon Easy Plus Essential",
+    "name": "Kurlon Easy Plus",
     "brand": "Kurlon",
     "category": "mattresses",
     "image": "assets/img/catalogue/cat-full-kurlon-kurlon-easy-plus-essential.webp",
     "price": 0,
     "stock": 8,
-    "firmness": "medium",
+    "firmness": "soft",
     "type": "foam",
-    "summary": "Lightweight Comfort, Use Either Side A premium cushioning top and lightweight, durable construction make this matress easy to handle, o\ufb00ering dual side usage along with anti-microbial and hypoallergenic.",
+    "summary": "Designed with dual-side usability and balanced comfort layers, it oﬀers versatility, dependable support and lasting comfort, allowing you to enjoy a sleep surface that adapts to your changing preferences.",
     "specs": {
       "Feel": "Medium Firm",
       "Construction": "Foam",
@@ -4757,8 +4692,36 @@ window.PRODUCTS = [
       "King (75x72)",
       "King (78x72)"
     ],
-    "id": "kurlon-kurlon-easy-plus-essential",
-    "cod_enabled": false
+    "id": "kurlon-easy-plus",
+    "cod_enabled": false,
+    "variantLabel": "Select Tier",
+    "singleDimension": false,
+    "variants": [
+      {
+        "label": "Essential",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-kurlon-kurlon-easy-plus-essential.webp",
+        "summary": "Lightweight Comfort, Use Either Side A premium cushioning top and lightweight, durable construction make this matress easy to handle, oﬀering dual side usage along with anti-microbial and hypoallergenic.",
+        "specs": {
+          "Feel": "Medium Firm",
+          "Construction": "Foam",
+          "Warranty": "5 Years",
+          "Catalogue": "Kurlon 2026 South Zone"
+        }
+      },
+      {
+        "label": "Premium",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-kurlon-kurlon-easy-plus-premium.webp",
+        "summary": "Designed with dual-side usability and balanced comfort layers, it oﬀers versatility, dependable support and lasting comfort, allowing you to enjoy a sleep surface that adapts to your changing preferences.",
+        "specs": {
+          "Feel": "Medium Soft",
+          "Construction": "Foam",
+          "Warranty": "10 Years",
+          "Catalogue": "Kurlon 2026 South Zone"
+        }
+      }
+    ]
   },
   {
     "name": "Kurlon Easy Star",
@@ -4769,7 +4732,7 @@ window.PRODUCTS = [
     "stock": 8,
     "firmness": "medium",
     "type": "foam",
-    "summary": "Soft, Breathable, Hypoallergenic Comfort Soft, breathable fabric and a lightweight, durable build o\ufb00er dual side usage, while anti-microbial and hypoallergenic properties help keep your sleep space fresh.",
+    "summary": "Soft, Breathable, Hypoallergenic Comfort Soft, breathable fabric and a lightweight, durable build oﬀer dual side usage, while anti-microbial and hypoallergenic properties help keep your sleep space fresh.",
     "specs": {
       "Feel": "Medium Firm",
       "Construction": "Foam",
@@ -4845,90 +4808,6 @@ window.PRODUCTS = [
     "cod_enabled": false
   },
   {
-    "name": "Kurlon Ortho Plus Natural Grid",
-    "brand": "Kurlon",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-kurlon-kurlon-ortho-plus-natural-grid.webp",
-    "price": 0,
-    "stock": 8,
-    "firmness": "firm",
-    "type": "spring",
-    "summary": "Firm Support That Breathes Naturally Cozy comfort with Soft Foam quilt Smart Grid Coir Soft High Resilience foam High Resilience foam Airmesh botom fabric Natural Smart Grid Coir Adaptive Back Support.",
-    "specs": {
-      "Feel": "Firm",
-      "Construction": "Spring",
-      "Warranty": "10 Years",
-      "Catalogue": "Kurlon 2026 South Zone"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "kurlon-kurlon-ortho-plus-natural-grid",
-    "cod_enabled": false
-  },
-  {
-    "name": "Kurlon Ortho Plus Spring",
-    "brand": "Kurlon",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-kurlon-kurlon-ortho-plus-spring.webp",
-    "price": 0,
-    "stock": 8,
-    "firmness": "medium",
-    "type": "spring",
-    "summary": "A pocket spring core responds independently to every movement, isolating motion so partners sleep undisturbed, while ergonomic support, beter pressure relief and optimal airflow keep the medium firm comfort.",
-    "specs": {
-      "Feel": "Medium Firm",
-      "Construction": "Spring",
-      "Warranty": "10 Years",
-      "Catalogue": "Kurlon 2026 South Zone"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "kurlon-kurlon-ortho-plus-spring",
-    "cod_enabled": false
-  },
-  {
-    "name": "Kurlon Ortho Plus Latex",
-    "brand": "Kurlon",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-kurlon-kurlon-ortho-plus-latex.webp",
-    "price": 0,
-    "stock": 8,
-    "firmness": "medium",
-    "type": "foam",
-    "summary": "A natural latex layer provides responsive bounce, pressure relief and body contouring, while ergonomic support, enhanced airflow and motion isolation deliver a medium firm feel that supports every inch of you.",
-    "specs": {
-      "Feel": "medium firm",
-      "Construction": "Foam",
-      "Warranty": "10 Years",
-      "Catalogue": "Kurlon 2026 South Zone"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "kurlon-kurlon-ortho-plus-latex",
-    "cod_enabled": false
-  },
-  {
     "name": "Kurlon Ortho Plus",
     "brand": "Kurlon",
     "category": "mattresses",
@@ -4953,8 +4832,60 @@ window.PRODUCTS = [
       "King (75x72)",
       "King (78x72)"
     ],
-    "id": "kurlon-kurlon-ortho-plus",
-    "cod_enabled": false
+    "id": "kurlon-ortho-plus",
+    "cod_enabled": false,
+    "variantLabel": "Select Variant",
+    "singleDimension": false,
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-kurlon-kurlon-ortho-plus.webp",
+        "summary": "Smart Support, Lasting Comfort Polycoton Knited Fabric Body Zone Profiled High Resilience Foam High Resilience foam Airmesh botom fabric Natural & Breathable Fabric Long lasting support Body zone support.",
+        "specs": {
+          "Feel": "Medium Firm",
+          "Construction": "Foam",
+          "Warranty": "10 Years",
+          "Catalogue": "Kurlon 2026 South Zone"
+        }
+      },
+      {
+        "label": "Natural Grid",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-kurlon-kurlon-ortho-plus-natural-grid.webp",
+        "summary": "Firm Support That Breathes Naturally Cozy comfort with Soft Foam quilt Smart Grid Coir Soft High Resilience foam High Resilience foam Airmesh botom fabric Natural Smart Grid Coir Adaptive Back Support.",
+        "specs": {
+          "Feel": "Firm",
+          "Construction": "Spring",
+          "Warranty": "10 Years",
+          "Catalogue": "Kurlon 2026 South Zone"
+        }
+      },
+      {
+        "label": "Spring",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-kurlon-kurlon-ortho-plus-spring.webp",
+        "summary": "A pocket spring core responds independently to every movement, isolating motion so partners sleep undisturbed, while ergonomic support, beter pressure relief and optimal airflow keep the medium firm comfort.",
+        "specs": {
+          "Feel": "Medium Firm",
+          "Construction": "Spring",
+          "Warranty": "10 Years",
+          "Catalogue": "Kurlon 2026 South Zone"
+        }
+      },
+      {
+        "label": "Latex",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-kurlon-kurlon-ortho-plus-latex.webp",
+        "summary": "A natural latex layer provides responsive bounce, pressure relief and body contouring, while ergonomic support, enhanced airflow and motion isolation deliver a medium firm feel that supports every inch of you.",
+        "specs": {
+          "Feel": "medium firm",
+          "Construction": "Foam",
+          "Warranty": "10 Years",
+          "Catalogue": "Kurlon 2026 South Zone"
+        }
+      }
+    ]
   },
   {
     "name": "Kurlon Dual Plus",
@@ -5109,27 +5040,6 @@ window.PRODUCTS = [
     "cod_enabled": false
   },
   {
-    "name": "Ray Bed Set",
-    "brand": "Godrej Interio",
-    "category": "beds",
-    "image": "assets/img/catalogue/cat-full-gi-ray-bed-set.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "The headboard of the bed has Designed with two openable",
-    "specs": {
-      "Collection": "Godrej Interio Bedroom Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "godrej-interio-ray-bed-set",
-    "cod_enabled": false
-  },
-  {
     "name": "Grande Advance Bed",
     "brand": "Godrej Interio",
     "category": "beds",
@@ -5172,27 +5082,6 @@ window.PRODUCTS = [
     "cod_enabled": false
   },
   {
-    "name": "Allura Bed Set",
-    "brand": "Godrej Interio",
-    "category": "beds",
-    "image": "assets/img/catalogue/cat-full-gi-allura-bed-set.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "The headboard of the Allura Bed Match it with a wardrobe",
-    "specs": {
-      "Collection": "Godrej Interio Bedroom Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "godrej-interio-allura-bed-set",
-    "cod_enabled": false
-  },
-  {
     "name": "Arcadia Bed Set",
     "brand": "Godrej Interio",
     "category": "beds",
@@ -5232,27 +5121,6 @@ window.PRODUCTS = [
       "King (78x72)"
     ],
     "id": "godrej-interio-eden-bedroom-set",
-    "cod_enabled": false
-  },
-  {
-    "name": "Ergonest Bed",
-    "brand": "Godrej Interio",
-    "category": "beds",
-    "image": "assets/img/catalogue/cat-full-gi-ergonest-bed.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "The Ergonest bed redefines rest Individual mattress incline (3\u00b0-80\u00b0)",
-    "specs": {
-      "Collection": "Godrej Interio Bedroom Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "godrej-interio-ergonest-bed",
     "cod_enabled": false
   },
   {
@@ -5760,27 +5628,6 @@ window.PRODUCTS = [
     "cod_enabled": false
   },
   {
-    "name": "Zyra Bed",
-    "brand": "Godrej Interio",
-    "category": "beds",
-    "image": "assets/img/catalogue/cat-full-gi-zyra-bed.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "Designed around everyday Fully upholstered and",
-    "specs": {
-      "Collection": "Godrej Interio Bedroom Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "godrej-interio-zyra-bed",
-    "cod_enabled": false
-  },
-  {
     "name": "Summit Bed",
     "brand": "Godrej Interio",
     "category": "beds",
@@ -5841,48 +5688,6 @@ window.PRODUCTS = [
       "King (78x72)"
     ],
     "id": "godrej-interio-celestia-bed",
-    "cod_enabled": false
-  },
-  {
-    "name": "Upmods NX Bed",
-    "brand": "Godrej Interio",
-    "category": "beds",
-    "image": "assets/img/catalogue/cat-full-gi-upmods-nx-bed.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "A new furniture range designed for easy customisation. With multiple size options",
-    "specs": {
-      "Collection": "Godrej Interio Bedroom Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "godrej-interio-upmods-nx-bed",
-    "cod_enabled": false
-  },
-  {
-    "name": "Elemy NX Bed",
-    "brand": "Godrej Interio",
-    "category": "beds",
-    "image": "assets/img/catalogue/cat-full-gi-elemy-nx-bed.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "With a grooved headboard The neutral color palette",
-    "specs": {
-      "Collection": "Godrej Interio Bedroom Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "godrej-interio-elemy-nx-bed",
     "cod_enabled": false
   },
   {
@@ -6201,26 +6006,6 @@ window.PRODUCTS = [
     "cod_enabled": false
   },
   {
-    "name": "Majesta Plus Sofa",
-    "brand": "Godrej Interio",
-    "category": "sofas",
-    "image": "assets/img/catalogue/cat-full-gi-majesta-plus-sofa.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "Durable and ergonomic Clearly visible top grains of",
-    "specs": {
-      "Collection": "Godrej Interio Living Room Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "3 Seater",
-      "3+2 Set",
-      "1 Seater"
-    ],
-    "id": "godrej-interio-majesta-plus-sofa",
-    "cod_enabled": false
-  },
-  {
     "name": "Orlando Plus Sofa",
     "brand": "Godrej Interio",
     "category": "sofas",
@@ -6258,26 +6043,6 @@ window.PRODUCTS = [
       "1 Seater"
     ],
     "id": "godrej-interio-orleans-advance-sofa",
-    "cod_enabled": false
-  },
-  {
-    "name": "Bayflow Sofa",
-    "brand": "Godrej Interio",
-    "category": "sofas",
-    "image": "assets/img/catalogue/cat-full-gi-bayflow-sofa.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "A trendy, luxurious sofa with Curvaceous contours in",
-    "specs": {
-      "Collection": "Godrej Interio Living Room Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "3 Seater",
-      "3+2 Set",
-      "1 Seater"
-    ],
-    "id": "godrej-interio-bayflow-sofa",
     "cod_enabled": false
   },
   {
@@ -6361,26 +6126,6 @@ window.PRODUCTS = [
     "cod_enabled": false
   },
   {
-    "name": "Stilla Sofa",
-    "brand": "Godrej Interio",
-    "category": "sofas",
-    "image": "assets/img/catalogue/cat-full-gi-stilla-sofa.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "With its soft, nest-like form Dual-tone upholstery",
-    "specs": {
-      "Collection": "Godrej Interio Living Room Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "3 Seater",
-      "3+2 Set",
-      "1 Seater"
-    ],
-    "id": "godrej-interio-stilla-sofa",
-    "cod_enabled": false
-  },
-  {
     "name": "Chubby Sofa",
     "brand": "Godrej Interio",
     "category": "sofas",
@@ -6438,26 +6183,6 @@ window.PRODUCTS = [
       "1 Seater"
     ],
     "id": "godrej-interio-ristova-sofa",
-    "cod_enabled": false
-  },
-  {
-    "name": "Ventura Sofa",
-    "brand": "Godrej Interio",
-    "category": "sofas",
-    "image": "assets/img/catalogue/cat-full-gi-ventura-sofa.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "The Ventura is a luxurious Comfortable seating with",
-    "specs": {
-      "Collection": "Godrej Interio Living Room Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "3 Seater",
-      "3+2 Set",
-      "1 Seater"
-    ],
-    "id": "godrej-interio-ventura-sofa",
     "cod_enabled": false
   },
   {
@@ -7221,46 +6946,6 @@ window.PRODUCTS = [
     "cod_enabled": false
   },
   {
-    "name": "Types of Legs Sofa",
-    "brand": "Godrej Interio",
-    "category": "sofas",
-    "image": "assets/img/catalogue/cat-full-gi-types-of-legs-sofa.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "Choose from different armrest and backrest",
-    "specs": {
-      "Collection": "Godrej Interio Living Room Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "3 Seater",
-      "3+2 Set",
-      "1 Seater"
-    ],
-    "id": "godrej-interio-types-of-legs-sofa",
-    "cod_enabled": false
-  },
-  {
-    "name": "Transpose Sofa",
-    "brand": "Godrej Interio",
-    "category": "sofas",
-    "image": "assets/img/catalogue/cat-full-gi-transpose-sofa.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "Premium comfort plus a Upholstered sofa that",
-    "specs": {
-      "Collection": "Godrej Interio Living Room Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "3 Seater",
-      "3+2 Set",
-      "1 Seater"
-    ],
-    "id": "godrej-interio-transpose-sofa",
-    "cod_enabled": false
-  },
-  {
     "name": "Indulge Sofa",
     "brand": "Godrej Interio",
     "category": "sofas",
@@ -7378,46 +7063,6 @@ window.PRODUCTS = [
       "1 Seater"
     ],
     "id": "godrej-interio-cubed-sofa",
-    "cod_enabled": false
-  },
-  {
-    "name": "Tune-In Recliner",
-    "brand": "Godrej Interio",
-    "category": "sofas",
-    "image": "assets/img/catalogue/cat-full-gi-tune-in-recliner.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "Tune-In is a touch mechanism The smooth motorised reclining",
-    "specs": {
-      "Collection": "Godrej Interio Living Room Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "1 Seater",
-      "2 Seater",
-      "3 Seater"
-    ],
-    "id": "godrej-interio-tune-in-recliner",
-    "cod_enabled": false
-  },
-  {
-    "name": "Tune-In Recliner Chair",
-    "brand": "Godrej Interio",
-    "category": "sofas",
-    "image": "assets/img/catalogue/cat-full-gi-tune-in-recliner-chair.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "The single-seater Tune-In Integrated USB-A and C ports",
-    "specs": {
-      "Collection": "Godrej Interio Living Room Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "1 Seater",
-      "2 Seater",
-      "3 Seater"
-    ],
-    "id": "godrej-interio-tune-in-recliner-chair",
     "cod_enabled": false
   },
   {
@@ -7561,7 +7206,7 @@ window.PRODUCTS = [
     "cod_enabled": false
   },
   {
-    "name": "Nurest Sofa",
+    "name": "Nurest Seating",
     "brand": "Godrej Interio",
     "category": "sofas",
     "image": "assets/img/catalogue/cat-full-gi-nurest-sofa.webp",
@@ -7573,32 +7218,35 @@ window.PRODUCTS = [
       "Warranty": "Official Godrej Interio Warranty"
     },
     "sizes": [
-      "3 Seater",
-      "3+2 Set",
-      "1 Seater"
+      "Nurest Sofa",
+      "Nurest Rocker"
     ],
     "id": "godrej-interio-nurest-sofa",
-    "cod_enabled": false
-  },
-  {
-    "name": "Nurest Rocker",
-    "brand": "Godrej Interio",
-    "category": "sofas",
-    "image": "assets/img/catalogue/cat-full-gi-nurest-rocker.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "The Nurest Rocker is made for A smooth recline, gentle",
-    "specs": {
-      "Collection": "Godrej Interio Living Room Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "1 Seater",
-      "2 Seater",
-      "3 Seater"
-    ],
-    "id": "godrej-interio-nurest-rocker",
-    "cod_enabled": false
+    "cod_enabled": false,
+    "variantLabel": "Select Variant",
+    "singleDimension": true,
+    "variants": [
+      {
+        "label": "Nurest Sofa",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-nurest-sofa.webp",
+        "summary": "The Nurest's stylish design The recline function adjusts to",
+        "specs": {
+          "Collection": "Godrej Interio Living Room Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      },
+      {
+        "label": "Nurest Rocker",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-nurest-rocker.webp",
+        "summary": "The Nurest Rocker is made for A smooth recline, gentle",
+        "specs": {
+          "Collection": "Godrej Interio Living Room Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      }
+    ]
   },
   {
     "name": "Glide Sofa",
@@ -8037,40 +7685,58 @@ window.PRODUCTS = [
     "cod_enabled": false
   },
   {
-    "name": "Jaxon Compact Coffee Table",
+    "name": "Jaxon Coffee Table",
     "brand": "Godrej Interio",
     "category": "home-essentials",
     "image": "assets/img/catalogue/cat-full-gi-jaxon-compact-coffee-table.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Jaxon Compact coffee The walnut finish adds a",
+    "summary": "Innovative in design, the Keep a clutter-free workspace",
     "specs": {
       "Collection": "Godrej Interio Living Room Collection",
       "Warranty": "Official Godrej Interio Warranty"
     },
     "sizes": [
-      "Standard"
+      "Compact",
+      "Standard",
+      "Large"
     ],
-    "id": "godrej-interio-jaxon-compact-coffee-table",
-    "cod_enabled": false
-  },
-  {
-    "name": "Jaxon Large Coffee Table",
-    "brand": "Godrej Interio",
-    "category": "home-essentials",
-    "image": "assets/img/catalogue/cat-full-gi-jaxon-large-coffee-table.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "The Jaxon Large coffee table Dual tabletops can be easily",
-    "specs": {
-      "Collection": "Godrej Interio Living Room Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "Standard"
-    ],
-    "id": "godrej-interio-jaxon-large-coffee-table",
-    "cod_enabled": false
+    "id": "godrej-interio-jaxon-coffee-table",
+    "cod_enabled": false,
+    "variantLabel": "Select Size",
+    "singleDimension": true,
+    "variants": [
+      {
+        "label": "Compact",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-jaxon-compact-coffee-table.webp",
+        "summary": "The Jaxon Compact coffee The walnut finish adds a",
+        "specs": {
+          "Collection": "Godrej Interio Living Room Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      },
+      {
+        "label": "Standard",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-jaxon-coffee-table.webp",
+        "summary": "Innovative in design, the Keep a clutter-free workspace",
+        "specs": {
+          "Collection": "Godrej Interio Living Room Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      },
+      {
+        "label": "Large",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-jaxon-large-coffee-table.webp",
+        "summary": "The Jaxon Large coffee table Dual tabletops can be easily",
+        "specs": {
+          "Collection": "Godrej Interio Living Room Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      }
+    ]
   },
   {
     "name": "Milee Coffee Table",
@@ -8085,28 +7751,35 @@ window.PRODUCTS = [
       "Warranty": "Official Godrej Interio Warranty"
     },
     "sizes": [
-      "Standard"
+      "Standard",
+      "Coffee & Dining"
     ],
     "id": "godrej-interio-milee-coffee-table",
-    "cod_enabled": false
-  },
-  {
-    "name": "Milee Coffee Dining Coffee Table",
-    "brand": "Godrej Interio",
-    "category": "home-essentials",
-    "image": "assets/img/catalogue/cat-full-gi-milee-coffee-dining-coffee-table.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "The Milee Gazibo Whether you need a surface",
-    "specs": {
-      "Collection": "Godrej Interio Living Room Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "Standard"
-    ],
-    "id": "godrej-interio-milee-coffee-dining-coffee-table",
-    "cod_enabled": false
+    "cod_enabled": false,
+    "variantLabel": "Select Variant",
+    "singleDimension": true,
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-milee-coffee-table.webp",
+        "summary": "The Milee coffee table is Easily transform the table",
+        "specs": {
+          "Collection": "Godrej Interio Living Room Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      },
+      {
+        "label": "Coffee & Dining",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-milee-coffee-dining-coffee-table.webp",
+        "summary": "The Milee Gazibo Whether you need a surface",
+        "specs": {
+          "Collection": "Godrej Interio Living Room Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      }
+    ]
   },
   {
     "name": "Axil Coffee Table",
@@ -8451,24 +8124,6 @@ window.PRODUCTS = [
     "cod_enabled": false
   },
   {
-    "name": "Jaxon Coffee Table",
-    "brand": "Godrej Interio",
-    "category": "home-essentials",
-    "image": "assets/img/catalogue/cat-full-gi-jaxon-coffee-table.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "Innovative in design, the Keep a clutter-free workspace",
-    "specs": {
-      "Collection": "Godrej Interio Living Room Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "Standard"
-    ],
-    "id": "godrej-interio-jaxon-coffee-table",
-    "cod_enabled": false
-  },
-  {
     "name": "Opulent V2 Display Unit",
     "brand": "Godrej Interio",
     "category": "home-essentials",
@@ -8577,25 +8232,7 @@ window.PRODUCTS = [
     "cod_enabled": false
   },
   {
-    "name": "Display Expo Large",
-    "brand": "Godrej Interio",
-    "category": "home-essentials",
-    "image": "assets/img/catalogue/cat-full-gi-display-expo-large.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "Durable media unit made Economical solution for",
-    "specs": {
-      "Collection": "Godrej Interio Living Room Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "Standard"
-    ],
-    "id": "godrej-interio-display-expo-large",
-    "cod_enabled": false
-  },
-  {
-    "name": "Display Expo Small",
+    "name": "Display Expo Unit",
     "brand": "Godrej Interio",
     "category": "home-essentials",
     "image": "assets/img/catalogue/cat-full-gi-display-expo-small.webp",
@@ -8607,13 +8244,38 @@ window.PRODUCTS = [
       "Warranty": "Official Godrej Interio Warranty"
     },
     "sizes": [
-      "Standard"
+      "Small",
+      "Large"
     ],
-    "id": "godrej-interio-display-expo-small",
-    "cod_enabled": false
+    "id": "godrej-interio-display-expo",
+    "cod_enabled": false,
+    "variantLabel": "Select Size",
+    "singleDimension": true,
+    "variants": [
+      {
+        "label": "Small",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-display-expo-small.webp",
+        "summary": "Durable media unit made Perfect solution for compact",
+        "specs": {
+          "Collection": "Godrej Interio Living Room Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      },
+      {
+        "label": "Large",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-display-expo-large.webp",
+        "summary": "Durable media unit made Economical solution for",
+        "specs": {
+          "Collection": "Godrej Interio Living Room Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      }
+    ]
   },
   {
-    "name": "Display Media Unit 1",
+    "name": "Display Media Unit",
     "brand": "Godrej Interio",
     "category": "home-essentials",
     "image": "assets/img/catalogue/cat-full-gi-display-media-unit-1.webp",
@@ -8625,28 +8287,35 @@ window.PRODUCTS = [
       "Warranty": "Official Godrej Interio Warranty"
     },
     "sizes": [
-      "Standard"
+      "Unit 1",
+      "Unit 2"
     ],
-    "id": "godrej-interio-display-media-unit-1",
-    "cod_enabled": false
-  },
-  {
-    "name": "Display Media Unit 2",
-    "brand": "Godrej Interio",
-    "category": "home-essentials",
-    "image": "assets/img/catalogue/cat-full-gi-display-media-unit-2.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "Contemporary media unit Value-for-money solution",
-    "specs": {
-      "Collection": "Godrej Interio Living Room Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "Standard"
-    ],
-    "id": "godrej-interio-display-media-unit-2",
-    "cod_enabled": false
+    "id": "godrej-interio-display-media-unit",
+    "cod_enabled": false,
+    "variantLabel": "Select Variant",
+    "singleDimension": true,
+    "variants": [
+      {
+        "label": "Unit 1",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-display-media-unit-1.webp",
+        "summary": "Classic design media Durable and economical",
+        "specs": {
+          "Collection": "Godrej Interio Living Room Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      },
+      {
+        "label": "Unit 2",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-display-media-unit-2.webp",
+        "summary": "Contemporary media unit Value-for-money solution",
+        "specs": {
+          "Collection": "Godrej Interio Living Room Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      }
+    ]
   },
   {
     "name": "Sienna Display Unit",
@@ -8679,28 +8348,35 @@ window.PRODUCTS = [
       "Warranty": "Official Godrej Interio Warranty"
     },
     "sizes": [
-      "Standard"
+      "Standard",
+      "Series Set"
     ],
     "id": "godrej-interio-alessa-display-unit",
-    "cod_enabled": false
-  },
-  {
-    "name": "Alessa Series Display Unit",
-    "brand": "Godrej Interio",
-    "category": "home-essentials",
-    "image": "assets/img/catalogue/cat-full-gi-alessa-series-display-unit.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "Godrej Interio Alessa Series Display Unit from the official 2026 Living Room Collection, backed by manufacturer warranty and showroom support.",
-    "specs": {
-      "Collection": "Godrej Interio Living Room Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "Standard"
-    ],
-    "id": "godrej-interio-alessa-series-display-unit",
-    "cod_enabled": false
+    "cod_enabled": false,
+    "variantLabel": "Select Variant",
+    "singleDimension": true,
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-alessa-display-unit.webp",
+        "summary": "Home entertainment centre A neo-modernistic product",
+        "specs": {
+          "Collection": "Godrej Interio Living Room Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      },
+      {
+        "label": "Series Set",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-alessa-series-display-unit.webp",
+        "summary": "Godrej Interio Alessa Series Display Unit from the official 2026 Living Room Collection, backed by manufacturer warranty and showroom support.",
+        "specs": {
+          "Collection": "Godrej Interio Living Room Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      }
+    ]
   },
   {
     "name": "Osiris Display Unit",
@@ -8715,28 +8391,35 @@ window.PRODUCTS = [
       "Warranty": "Official Godrej Interio Warranty"
     },
     "sizes": [
-      "Standard"
+      "Standard",
+      "Series Set"
     ],
     "id": "godrej-interio-osiris-display-unit",
-    "cod_enabled": false
-  },
-  {
-    "name": "Osiris Series Display Unit",
-    "brand": "Godrej Interio",
-    "category": "home-essentials",
-    "image": "assets/img/catalogue/cat-full-gi-osiris-series-display-unit.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "Godrej Interio Osiris Series Display Unit from the official 2026 Living Room Collection, backed by manufacturer warranty and showroom support.",
-    "specs": {
-      "Collection": "Godrej Interio Living Room Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "Standard"
-    ],
-    "id": "godrej-interio-osiris-series-display-unit",
-    "cod_enabled": false
+    "cod_enabled": false,
+    "variantLabel": "Select Variant",
+    "singleDimension": true,
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-osiris-display-unit.webp",
+        "summary": "All-in-one solution, as a Minimal design and",
+        "specs": {
+          "Collection": "Godrej Interio Living Room Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      },
+      {
+        "label": "Series Set",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-osiris-series-display-unit.webp",
+        "summary": "Godrej Interio Osiris Series Display Unit from the official 2026 Living Room Collection, backed by manufacturer warranty and showroom support.",
+        "specs": {
+          "Collection": "Godrej Interio Living Room Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      }
+    ]
   },
   {
     "name": "Senate Display Unit",
@@ -8793,139 +8476,6 @@ window.PRODUCTS = [
     "cod_enabled": false
   },
   {
-    "name": "Auraline Wardrobe",
-    "brand": "Godrej Interio",
-    "category": "storage",
-    "image": "assets/img/catalogue/cat-full-gi-auraline-wardrobe.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "Design Registration No.: 330987, 330988, 330986",
-    "specs": {
-      "Collection": "Godrej Interio Home Storage Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "2 Door",
-      "3 Door"
-    ],
-    "id": "godrej-interio-auraline-wardrobe",
-    "cod_enabled": false
-  },
-  {
-    "name": "Auraline Enov Wardrobe",
-    "brand": "Godrej Interio",
-    "category": "storage",
-    "image": "assets/img/catalogue/cat-full-gi-auraline-enov-wardrobe.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "The Auraline Enov offers modular It includes a hanging compartment",
-    "specs": {
-      "Collection": "Godrej Interio Home Storage Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "2 Door",
-      "3 Door"
-    ],
-    "id": "godrej-interio-auraline-enov-wardrobe",
-    "cod_enabled": false
-  },
-  {
-    "name": "Auraline Ele Wardrobe",
-    "brand": "Godrej Interio",
-    "category": "storage",
-    "image": "assets/img/catalogue/cat-full-gi-auraline-ele-wardrobe.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "The Auraline Ele offers a Modular design with",
-    "specs": {
-      "Collection": "Godrej Interio Home Storage Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "2 Door",
-      "3 Door"
-    ],
-    "id": "godrej-interio-auraline-ele-wardrobe",
-    "cod_enabled": false
-  },
-  {
-    "name": "Digital Printed Range - Auraline Wardrobe",
-    "brand": "Godrej Interio",
-    "category": "storage",
-    "image": "assets/img/catalogue/cat-full-gi-digital-printed-range-auraline-wardrobe.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "Godrej Interio Digital Printed Range - Auraline Wardrobe from the official 2026 Home Storage Collection, backed by manufacturer warranty and showroom support.",
-    "specs": {
-      "Collection": "Godrej Interio Home Storage Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "2 Door",
-      "3 Door"
-    ],
-    "id": "godrej-interio-digital-printed-range-auraline-wardrobe",
-    "cod_enabled": false
-  },
-  {
-    "name": "Centurion Wardrobe",
-    "brand": "Godrej Interio",
-    "category": "storage",
-    "image": "assets/img/catalogue/cat-full-gi-centurion-wardrobe.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "This almirah uses high quality Includes a pull-out clothes",
-    "specs": {
-      "Collection": "Godrej Interio Home Storage Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "2 Door",
-      "3 Door"
-    ],
-    "id": "godrej-interio-centurion-wardrobe",
-    "cod_enabled": false
-  },
-  {
-    "name": "Centurion Plus Wardrobe",
-    "brand": "Godrej Interio",
-    "category": "storage",
-    "image": "assets/img/catalogue/cat-full-gi-centurion-plus-wardrobe.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "A modern version of the almirah Ample space for shirts, blazers",
-    "specs": {
-      "Collection": "Godrej Interio Home Storage Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "2 Door",
-      "3 Door"
-    ],
-    "id": "godrej-interio-centurion-plus-wardrobe",
-    "cod_enabled": false
-  },
-  {
-    "name": "Centurion Plus With Mirror Wardrobe",
-    "brand": "Godrej Interio",
-    "category": "storage",
-    "image": "assets/img/catalogue/cat-full-gi-centurion-plus-with-mirror-wardrobe.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "A modern version of the almirah Ample space for shirts, blazers",
-    "specs": {
-      "Collection": "Godrej Interio Home Storage Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "2 Door",
-      "3 Door"
-    ],
-    "id": "godrej-interio-centurion-plus-with-mirror-wardrobe",
-    "cod_enabled": false
-  },
-  {
     "name": "Wardrobe H1",
     "brand": "Godrej Interio",
     "category": "storage",
@@ -8945,25 +8495,6 @@ window.PRODUCTS = [
     "cod_enabled": false
   },
   {
-    "name": "Slide N Store Wardrobe",
-    "brand": "Godrej Interio",
-    "category": "storage",
-    "image": "assets/img/catalogue/cat-full-gi-slide-n-store-wardrobe.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "The sliding doors provide the Contemporary colour options",
-    "specs": {
-      "Collection": "Godrej Interio Home Storage Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "2 Door",
-      "3 Door"
-    ],
-    "id": "godrej-interio-slide-n-store-wardrobe",
-    "cod_enabled": false
-  },
-  {
     "name": "Aceline Wardrobe",
     "brand": "Godrej Interio",
     "category": "storage",
@@ -8976,49 +8507,46 @@ window.PRODUCTS = [
       "Warranty": "Official Godrej Interio Warranty"
     },
     "sizes": [
-      "2 Door",
-      "3 Door"
+      "Standard",
+      "Premium",
+      "Digital Printed"
     ],
     "id": "godrej-interio-aceline-wardrobe",
-    "cod_enabled": false
-  },
-  {
-    "name": "Aceline Premium Wardrobe",
-    "brand": "Godrej Interio",
-    "category": "storage",
-    "image": "assets/img/catalogue/cat-full-gi-aceline-premium-wardrobe.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "A striking addtion to any Slam-shut locking system for",
-    "specs": {
-      "Collection": "Godrej Interio Home Storage Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "2 Door",
-      "3 Door"
-    ],
-    "id": "godrej-interio-aceline-premium-wardrobe",
-    "cod_enabled": false
-  },
-  {
-    "name": "Digital Printed Range - Aceline Wardrobe",
-    "brand": "Godrej Interio",
-    "category": "storage",
-    "image": "assets/img/catalogue/cat-full-gi-digital-printed-range-aceline-wardrobe.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "The Aceline wardrobe brings Superior quality digital prints",
-    "specs": {
-      "Collection": "Godrej Interio Home Storage Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "2 Door",
-      "3 Door"
-    ],
-    "id": "godrej-interio-digital-printed-range-aceline-wardrobe",
-    "cod_enabled": false
+    "cod_enabled": false,
+    "variantLabel": "Select Edition",
+    "singleDimension": true,
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-aceline-wardrobe.webp",
+        "summary": "2-door steel wardrobe The product stands out",
+        "specs": {
+          "Collection": "Godrej Interio Home Storage Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      },
+      {
+        "label": "Premium",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-aceline-premium-wardrobe.webp",
+        "summary": "A striking addtion to any Slam-shut locking system for",
+        "specs": {
+          "Collection": "Godrej Interio Home Storage Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      },
+      {
+        "label": "Digital Printed",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-digital-printed-range-aceline-wardrobe.webp",
+        "summary": "The Aceline wardrobe brings Superior quality digital prints",
+        "specs": {
+          "Collection": "Godrej Interio Home Storage Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      }
+    ]
   },
   {
     "name": "Neolite Wardrobe",
@@ -9075,25 +8603,6 @@ window.PRODUCTS = [
       "3 Door"
     ],
     "id": "godrej-interio-storease-wardrobe",
-    "cod_enabled": false
-  },
-  {
-    "name": "Storwel M2",
-    "brand": "Godrej Interio",
-    "category": "storage",
-    "image": "assets/img/catalogue/cat-full-gi-storwel-m2.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "The CRCA steel used in An internal locker with its own",
-    "specs": {
-      "Collection": "Godrej Interio Home Storage Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "2 Door",
-      "3 Door"
-    ],
-    "id": "godrej-interio-storwel-m2",
     "cod_enabled": false
   },
   {
@@ -9173,26 +8682,7 @@ window.PRODUCTS = [
     "cod_enabled": false
   },
   {
-    "name": "Kreation X3 Wardrobe",
-    "brand": "Godrej Interio",
-    "category": "storage",
-    "image": "assets/img/catalogue/cat-full-gi-kreation-x3-wardrobe.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "Godrej Interio Kreation X3 Wardrobe from the official 2026 Home Storage Collection, backed by manufacturer warranty and showroom support.",
-    "specs": {
-      "Collection": "Godrej Interio Home Storage Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "2 Door",
-      "3 Door"
-    ],
-    "id": "godrej-interio-kreation-x3-wardrobe",
-    "cod_enabled": false
-  },
-  {
-    "name": "Slimline 2SH",
+    "name": "Slimline Steel Wardrobe",
     "brand": "Godrej Interio",
     "category": "storage",
     "image": "assets/img/catalogue/cat-full-gi-slimline-2sh.webp",
@@ -9204,239 +8694,101 @@ window.PRODUCTS = [
       "Warranty": "Official Godrej Interio Warranty"
     },
     "sizes": [
-      "2 Door",
-      "3 Door"
+      "2SH (2-Door)",
+      "4SH (4-Shelf)",
+      "Blend",
+      "Dual",
+      "Minor 2S",
+      "XL 2-Door",
+      "Digital Printed",
+      "With Dresser"
     ],
-    "id": "godrej-interio-slimline-2sh",
-    "cod_enabled": false
-  },
-  {
-    "name": "Slimline 4SH",
-    "brand": "Godrej Interio",
-    "category": "storage",
-    "image": "assets/img/catalogue/cat-full-gi-slimline-4sh.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "Four shelves offer more Comes in dual colour",
-    "specs": {
-      "Collection": "Godrej Interio Home Storage Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "2 Door",
-      "3 Door"
-    ],
-    "id": "godrej-interio-slimline-4sh",
-    "cod_enabled": false
-  },
-  {
-    "name": "Slimline 2 Door Locker",
-    "brand": "Godrej Interio",
-    "category": "lockers-locks",
-    "image": "assets/img/catalogue/cat-full-gi-slimline-2-door-locker.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "A steel wardrobe with a Comes with an internal locker",
-    "specs": {
-      "Collection": "Godrej Interio Home Storage Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "2 Door Locker",
-      "3 Door Locker"
-    ],
-    "id": "godrej-interio-slimline-2-door-locker",
-    "cod_enabled": false
-  },
-  {
-    "name": "Slimline 2 Door Locker + Drawer",
-    "brand": "Godrej Interio",
-    "category": "lockers-locks",
-    "image": "assets/img/catalogue/cat-full-gi-slimline-2-door-locker-drawer.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "This wardrobe is a 2-door Fits easily into any corner of",
-    "specs": {
-      "Collection": "Godrej Interio Home Storage Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "2 Door Locker",
-      "3 Door Locker"
-    ],
-    "id": "godrej-interio-slimline-2-door-locker-drawer",
-    "cod_enabled": false
-  },
-  {
-    "name": "Slimline 3 Door Locker + Drawer",
-    "brand": "Godrej Interio",
-    "category": "lockers-locks",
-    "image": "assets/img/catalogue/cat-full-gi-slimline-3-door-locker-drawer.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "Wardrobe with internal Comes equipped with",
-    "specs": {
-      "Collection": "Godrej Interio Home Storage Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "2 Door Locker",
-      "3 Door Locker"
-    ],
-    "id": "godrej-interio-slimline-3-door-locker-drawer",
-    "cod_enabled": false
-  },
-  {
-    "name": "Slimline Blend",
-    "brand": "Godrej Interio",
-    "category": "storage",
-    "image": "assets/img/catalogue/cat-full-gi-slimline-blend.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "A 3-door wardrobe with an Designed for efficiency, it",
-    "specs": {
-      "Collection": "Godrej Interio Home Storage Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "2 Door",
-      "3 Door"
-    ],
-    "id": "godrej-interio-slimline-blend",
-    "cod_enabled": false
-  },
-  {
-    "name": "Slimline Dual",
-    "brand": "Godrej Interio",
-    "category": "storage",
-    "image": "assets/img/catalogue/cat-full-gi-slimline-dual.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "This 2\u2011door wardrobe with an It includes drawers, a full",
-    "specs": {
-      "Collection": "Godrej Interio Home Storage Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "2 Door",
-      "3 Door"
-    ],
-    "id": "godrej-interio-slimline-dual",
-    "cod_enabled": false
-  },
-  {
-    "name": "Slimline Minor Locker",
-    "brand": "Godrej Interio",
-    "category": "lockers-locks",
-    "image": "assets/img/catalogue/cat-full-gi-slimline-minor-locker.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "A mini locker wardrobe Ideal for small offices",
-    "specs": {
-      "Collection": "Godrej Interio Home Storage Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "2 Door Locker",
-      "3 Door Locker"
-    ],
-    "id": "godrej-interio-slimline-minor-locker",
-    "cod_enabled": false
-  },
-  {
-    "name": "Slimline Minor 2S",
-    "brand": "Godrej Interio",
-    "category": "storage",
-    "image": "assets/img/catalogue/cat-full-gi-slimline-minor-2s.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "This variant of Slimline Minor Has a compact design that fits",
-    "specs": {
-      "Collection": "Godrej Interio Home Storage Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "2 Door",
-      "3 Door"
-    ],
-    "id": "godrej-interio-slimline-minor-2s",
-    "cod_enabled": false
-  },
-  {
-    "name": "Digital Printed Range - Slimline",
-    "brand": "Godrej Interio",
-    "category": "storage",
-    "image": "assets/img/catalogue/cat-full-gi-digital-printed-range-slimline.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "The sleek Slimline wardrobe Superior quality digital prints",
-    "specs": {
-      "Collection": "Godrej Interio Home Storage Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "2 Door",
-      "3 Door"
-    ],
-    "id": "godrej-interio-digital-printed-range-slimline",
-    "cod_enabled": false
-  },
-  {
-    "name": "Slimline XL 2 Door",
-    "brand": "Godrej Interio",
-    "category": "storage",
-    "image": "assets/img/catalogue/cat-full-gi-slimline-xl-2-door.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "Maximise storage space with Aesthetically appealing and",
-    "specs": {
-      "Collection": "Godrej Interio Home Storage Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "2 Door",
-      "3 Door"
-    ],
-    "id": "godrej-interio-slimline-xl-2-door",
-    "cod_enabled": false
-  },
-  {
-    "name": "Slimline XL 3 Door Locker + Drawer",
-    "brand": "Godrej Interio",
-    "category": "lockers-locks",
-    "image": "assets/img/catalogue/cat-full-gi-slimline-xl-3-door-locker-drawer.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "The Slimline XL 3 Door has The sleek design and",
-    "specs": {
-      "Collection": "Godrej Interio Home Storage Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "2 Door Locker",
-      "3 Door Locker"
-    ],
-    "id": "godrej-interio-slimline-xl-3-door-locker-drawer",
-    "cod_enabled": false
-  },
-  {
-    "name": "Slimline XL 3 Door Locker",
-    "brand": "Godrej Interio",
-    "category": "lockers-locks",
-    "image": "assets/img/catalogue/cat-full-gi-slimline-xl-3-door-locker.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "With spacious shelves and Includes a locker for storing",
-    "specs": {
-      "Collection": "Godrej Interio Home Storage Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "2 Door Locker",
-      "3 Door Locker"
-    ],
-    "id": "godrej-interio-slimline-xl-3-door-locker",
-    "cod_enabled": false
+    "id": "godrej-interio-slimline-wardrobe",
+    "cod_enabled": false,
+    "variantLabel": "Select Configuration",
+    "singleDimension": true,
+    "variants": [
+      {
+        "label": "2SH (2-Door)",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-slimline-2sh.webp",
+        "summary": "Steel wardrobe with Ideal for youngsters",
+        "specs": {
+          "Collection": "Godrej Interio Home Storage Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      },
+      {
+        "label": "4SH (4-Shelf)",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-slimline-4sh.webp",
+        "summary": "Four shelves offer more Comes in dual colour",
+        "specs": {
+          "Collection": "Godrej Interio Home Storage Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      },
+      {
+        "label": "Blend",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-slimline-blend.webp",
+        "summary": "A 3-door wardrobe with an Designed for efficiency, it",
+        "specs": {
+          "Collection": "Godrej Interio Home Storage Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      },
+      {
+        "label": "Dual",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-slimline-dual.webp",
+        "summary": "This 2‑door wardrobe with an It includes drawers, a full",
+        "specs": {
+          "Collection": "Godrej Interio Home Storage Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      },
+      {
+        "label": "Minor 2S",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-slimline-minor-2s.webp",
+        "summary": "This variant of Slimline Minor Has a compact design that fits",
+        "specs": {
+          "Collection": "Godrej Interio Home Storage Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      },
+      {
+        "label": "XL 2-Door",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-slimline-xl-2-door.webp",
+        "summary": "Maximise storage space with Aesthetically appealing and",
+        "specs": {
+          "Collection": "Godrej Interio Home Storage Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      },
+      {
+        "label": "Digital Printed",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-digital-printed-range-slimline.webp",
+        "summary": "The sleek Slimline wardrobe Superior quality digital prints",
+        "specs": {
+          "Collection": "Godrej Interio Home Storage Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      },
+      {
+        "label": "With Dresser",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-slimline-dresser.webp",
+        "summary": "A compact storage solution Wide dresser top, closed",
+        "specs": {
+          "Collection": "Godrej Interio Home Storage Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      }
+    ]
   },
   {
     "name": "Slideo Wardrobe",
@@ -9455,44 +8807,6 @@ window.PRODUCTS = [
       "3 Door"
     ],
     "id": "godrej-interio-slideo-wardrobe",
-    "cod_enabled": false
-  },
-  {
-    "name": "Slimline Dresser",
-    "brand": "Godrej Interio",
-    "category": "storage",
-    "image": "assets/img/catalogue/cat-full-gi-slimline-dresser.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "A compact storage solution Wide dresser top, closed",
-    "specs": {
-      "Collection": "Godrej Interio Home Storage Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "2 Door",
-      "3 Door"
-    ],
-    "id": "godrej-interio-slimline-dresser",
-    "cod_enabled": false
-  },
-  {
-    "name": "Salt & Pepper Dining Table",
-    "brand": "Godrej Interio",
-    "category": "office",
-    "image": "assets/img/catalogue/cat-full-gi-salt-pepper-dining-table.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "Contemporary, glossy Can be converted to a",
-    "specs": {
-      "Collection": "Godrej Interio Dining Room Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "4 Seater",
-      "6 Seater"
-    ],
-    "id": "godrej-interio-salt-pepper-dining-table",
     "cod_enabled": false
   },
   {
@@ -9569,25 +8883,6 @@ window.PRODUCTS = [
       "6 Seater"
     ],
     "id": "godrej-interio-classy-dining-table",
-    "cod_enabled": false
-  },
-  {
-    "name": "Kyle V2 Dining Table",
-    "brand": "Godrej Interio",
-    "category": "office",
-    "image": "assets/img/catalogue/cat-full-gi-kyle-v2-dining-table.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "The Kyle V2 dining table An elegant, black sintered-stone",
-    "specs": {
-      "Collection": "Godrej Interio Dining Room Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "4 Seater",
-      "6 Seater"
-    ],
-    "id": "godrej-interio-kyle-v2-dining-table",
     "cod_enabled": false
   },
   {
@@ -9762,25 +9057,6 @@ window.PRODUCTS = [
     "cod_enabled": false
   },
   {
-    "name": "Pebble Dining Table",
-    "brand": "Godrej Interio",
-    "category": "office",
-    "image": "assets/img/catalogue/cat-full-gi-pebble-dining-table.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "The Pebble dining table The artificial marble top is",
-    "specs": {
-      "Collection": "Godrej Interio Dining Room Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "4 Seater",
-      "6 Seater"
-    ],
-    "id": "godrej-interio-pebble-dining-table",
-    "cod_enabled": false
-  },
-  {
     "name": "Lyon Dining Table",
     "brand": "Godrej Interio",
     "category": "office",
@@ -9800,26 +9076,7 @@ window.PRODUCTS = [
     "cod_enabled": false
   },
   {
-    "name": "Plenteous Dining Table",
-    "brand": "Godrej Interio",
-    "category": "office",
-    "image": "assets/img/catalogue/cat-full-gi-plenteous-dining-table.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "The Plenteous dining table has a Rich, dark brown finish exudes",
-    "specs": {
-      "Collection": "Godrej Interio Dining Room Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "4 Seater",
-      "6 Seater"
-    ],
-    "id": "godrej-interio-plenteous-dining-table",
-    "cod_enabled": false
-  },
-  {
-    "name": "Atlanta Excel Dining Table",
+    "name": "Atlanta Dining Table",
     "brand": "Godrej Interio",
     "category": "office",
     "image": "assets/img/catalogue/cat-full-gi-atlanta-excel-dining-table.webp",
@@ -9831,11 +9088,35 @@ window.PRODUCTS = [
       "Warranty": "Official Godrej Interio Warranty"
     },
     "sizes": [
-      "4 Seater",
-      "6 Seater"
+      "Atlanta Excel",
+      "Atlanta Plus"
     ],
-    "id": "godrej-interio-atlanta-excel-dining-table",
-    "cod_enabled": false
+    "id": "godrej-interio-atlanta-dining-table",
+    "cod_enabled": false,
+    "variantLabel": "Select Variant",
+    "singleDimension": true,
+    "variants": [
+      {
+        "label": "Atlanta Excel",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-atlanta-excel-dining-table.webp",
+        "summary": "The Atlanta Excel dining set The design features an",
+        "specs": {
+          "Collection": "Godrej Interio Dining Room Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      },
+      {
+        "label": "Atlanta Plus",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-atlanta-plus-dining-table.webp",
+        "summary": "The Atlanta Plus dining This table has a sleek",
+        "specs": {
+          "Collection": "Godrej Interio Dining Room Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      }
+    ]
   },
   {
     "name": "Cilantro Dining Table",
@@ -10066,25 +9347,6 @@ window.PRODUCTS = [
     "cod_enabled": false
   },
   {
-    "name": "Atlanta Plus Dining Table",
-    "brand": "Godrej Interio",
-    "category": "office",
-    "image": "assets/img/catalogue/cat-full-gi-atlanta-plus-dining-table.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "The Atlanta Plus dining This table has a sleek",
-    "specs": {
-      "Collection": "Godrej Interio Dining Room Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "4 Seater",
-      "6 Seater"
-    ],
-    "id": "godrej-interio-atlanta-plus-dining-table",
-    "cod_enabled": false
-  },
-  {
     "name": "Onyx Dining Table",
     "brand": "Godrej Interio",
     "category": "office",
@@ -10211,33 +9473,38 @@ window.PRODUCTS = [
       "Warranty": "Official Godrej Interio Warranty"
     },
     "sizes": [
-      "4 Seater",
-      "6 Seater"
+      "Standard",
+      "Franky 24"
     ],
     "id": "godrej-interio-franky-dining-table",
-    "cod_enabled": false
+    "cod_enabled": false,
+    "variantLabel": "Select Variant",
+    "singleDimension": true,
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-franky-dining-table.webp",
+        "summary": "Franky offers dining tables Tabletops with marble finishes",
+        "specs": {
+          "Collection": "Godrej Interio Dining Room Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      },
+      {
+        "label": "Franky 24",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-franky-24-dining-table.webp",
+        "summary": "The uniquely designed Easily shift from a 2- to 3- to",
+        "specs": {
+          "Collection": "Godrej Interio Dining Room Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      }
+    ]
   },
   {
-    "name": "Franky 24 Dining Table",
-    "brand": "Godrej Interio",
-    "category": "office",
-    "image": "assets/img/catalogue/cat-full-gi-franky-24-dining-table.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "The uniquely designed Easily shift from a 2- to 3- to",
-    "specs": {
-      "Collection": "Godrej Interio Dining Room Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "4 Seater",
-      "6 Seater"
-    ],
-    "id": "godrej-interio-franky-24-dining-table",
-    "cod_enabled": false
-  },
-  {
-    "name": "Upmods Dining Balance style with functionality",
+    "name": "Upmods Dining Table",
     "brand": "Godrej Interio",
     "category": "office",
     "image": "assets/img/catalogue/cat-full-gi-upmods-dining-balance-style-with-functionality.webp",
@@ -10268,11 +9535,35 @@ window.PRODUCTS = [
       "Warranty": "Official Godrej Interio Warranty"
     },
     "sizes": [
-      "4 Seater",
-      "6 Seater"
+      "Rectangular",
+      "Circular"
     ],
     "id": "godrej-interio-aclectic-dining-table",
-    "cod_enabled": false
+    "cod_enabled": false,
+    "variantLabel": "Select Shape",
+    "singleDimension": true,
+    "variants": [
+      {
+        "label": "Rectangular",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-aclectic-dining-table.webp",
+        "summary": "Simple, stylish design with The 4-, 6- and 8-seater",
+        "specs": {
+          "Collection": "Godrej Interio Dining Room Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      },
+      {
+        "label": "Circular",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-aclectic-circular-dining-table.webp",
+        "summary": "The Aclectic table is available With attractive options for",
+        "specs": {
+          "Collection": "Godrej Interio Dining Room Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      }
+    ]
   },
   {
     "name": "Pedestal Dining Table",
@@ -10329,25 +9620,6 @@ window.PRODUCTS = [
       "6 Seater"
     ],
     "id": "godrej-interio-mysterio-dining-table",
-    "cod_enabled": false
-  },
-  {
-    "name": "Aclectic Circular Dining Table",
-    "brand": "Godrej Interio",
-    "category": "office",
-    "image": "assets/img/catalogue/cat-full-gi-aclectic-circular-dining-table.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "The Aclectic table is available With attractive options for",
-    "specs": {
-      "Collection": "Godrej Interio Dining Room Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "4 Seater",
-      "6 Seater"
-    ],
-    "id": "godrej-interio-aclectic-circular-dining-table",
     "cod_enabled": false
   },
   {
@@ -10501,25 +9773,7 @@ window.PRODUCTS = [
     "cod_enabled": false
   },
   {
-    "name": "Shoe Cabinet 203M",
-    "brand": "Godrej Interio",
-    "category": "office",
-    "image": "assets/img/catalogue/cat-full-gi-shoe-cabinet-203m.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "Compact shoe cabinet Built with a special",
-    "specs": {
-      "Collection": "Godrej Interio Occasional & Office Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "Standard"
-    ],
-    "id": "godrej-interio-shoe-cabinet-203m",
-    "cod_enabled": false
-  },
-  {
-    "name": "Shoe Cabinet 202M Advance",
+    "name": "Godrej Steel Shoe Cabinet",
     "brand": "Godrej Interio",
     "category": "office",
     "image": "assets/img/catalogue/cat-full-gi-shoe-cabinet-202m-advance.webp",
@@ -10531,10 +9785,35 @@ window.PRODUCTS = [
       "Warranty": "Official Godrej Interio Warranty"
     },
     "sizes": [
-      "Standard"
+      "202M Advance",
+      "203M"
     ],
-    "id": "godrej-interio-shoe-cabinet-202m-advance",
-    "cod_enabled": false
+    "id": "godrej-interio-shoe-cabinet-200m",
+    "cod_enabled": false,
+    "variantLabel": "Select Model",
+    "singleDimension": true,
+    "variants": [
+      {
+        "label": "202M Advance",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-shoe-cabinet-202m-advance.webp",
+        "summary": "A smaller variant of 203M This warm wood-finished",
+        "specs": {
+          "Collection": "Godrej Interio Occasional & Office Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      },
+      {
+        "label": "203M",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-shoe-cabinet-203m.webp",
+        "summary": "Compact shoe cabinet Built with a special",
+        "specs": {
+          "Collection": "Godrej Interio Occasional & Office Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      }
+    ]
   },
   {
     "name": "Cinq Shoe Cabinet",
@@ -10633,7 +9912,7 @@ window.PRODUCTS = [
     "image": "assets/img/catalogue/cat-full-gi-raffin-swivel-chair.webp",
     "price": 0,
     "stock": 6,
-    "summary": "Smooth, 360\u00b0 swivel lets you Seamless curved design offers",
+    "summary": "Smooth, 360° swivel lets you Seamless curved design offers",
     "specs": {
       "Collection": "Godrej Interio Occasional & Office Collection",
       "Warranty": "Official Godrej Interio Warranty"
@@ -10879,24 +10158,6 @@ window.PRODUCTS = [
     "cod_enabled": false
   },
   {
-    "name": "Virtue Work Chair",
-    "brand": "Godrej Interio",
-    "category": "office",
-    "image": "assets/img/catalogue/cat-full-gi-virtue-work-chair.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "Designed for long hours of Comfortable, cushioned seat",
-    "specs": {
-      "Collection": "Godrej Interio Occasional & Office Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "Standard"
-    ],
-    "id": "godrej-interio-virtue-work-chair",
-    "cod_enabled": false
-  },
-  {
     "name": "Tufty Chair",
     "brand": "Godrej Interio",
     "category": "office",
@@ -10969,7 +10230,7 @@ window.PRODUCTS = [
     "cod_enabled": false
   },
   {
-    "name": "Companion C2 Advance Work Chair",
+    "name": "Companion Advance Work Chair",
     "brand": "Godrej Interio",
     "category": "office",
     "image": "assets/img/catalogue/cat-full-gi-companion-c2-advance-work-chair.webp",
@@ -10981,82 +10242,68 @@ window.PRODUCTS = [
       "Warranty": "Official Godrej Interio Warranty"
     },
     "sizes": [
-      "Standard"
+      "C2 Advance",
+      "C9 Advance",
+      "C10 Advance",
+      "C11 Advance",
+      "C13"
     ],
-    "id": "godrej-interio-companion-c2-advance-work-chair",
-    "cod_enabled": false
-  },
-  {
-    "name": "Companion C9 Advance Work Chair",
-    "brand": "Godrej Interio",
-    "category": "office",
-    "image": "assets/img/catalogue/cat-full-gi-companion-c9-advance-work-chair.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "A more open variant of the The table comes with a",
-    "specs": {
-      "Collection": "Godrej Interio Occasional & Office Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "Standard"
-    ],
-    "id": "godrej-interio-companion-c9-advance-work-chair",
-    "cod_enabled": false
-  },
-  {
-    "name": "Companion C10 Advance Work Chair",
-    "brand": "Godrej Interio",
-    "category": "office",
-    "image": "assets/img/catalogue/cat-full-gi-companion-c10-advance-work-chair.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "This sleek table is part of A space-saving computer",
-    "specs": {
-      "Collection": "Godrej Interio Occasional & Office Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "Standard"
-    ],
-    "id": "godrej-interio-companion-c10-advance-work-chair",
-    "cod_enabled": false
-  },
-  {
-    "name": "Companion C11 Advance Work Chair",
-    "brand": "Godrej Interio",
-    "category": "office",
-    "image": "assets/img/catalogue/cat-full-gi-companion-c11-advance-work-chair.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "This computer table provides The tabletop is designed to",
-    "specs": {
-      "Collection": "Godrej Interio Occasional & Office Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "Standard"
-    ],
-    "id": "godrej-interio-companion-c11-advance-work-chair",
-    "cod_enabled": false
-  },
-  {
-    "name": "Companion C13 Work Chair",
-    "brand": "Godrej Interio",
-    "category": "office",
-    "image": "assets/img/catalogue/cat-full-gi-companion-c13-work-chair.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "Compact work table with a Available in a Wenge finish",
-    "specs": {
-      "Collection": "Godrej Interio Occasional & Office Collection",
-      "Warranty": "Official Godrej Interio Warranty"
-    },
-    "sizes": [
-      "Standard"
-    ],
-    "id": "godrej-interio-companion-c13-work-chair",
-    "cod_enabled": false
+    "id": "godrej-interio-companion-work-chair",
+    "cod_enabled": false,
+    "variantLabel": "Select Model",
+    "singleDimension": true,
+    "variants": [
+      {
+        "label": "C2 Advance",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-companion-c2-advance-work-chair.webp",
+        "summary": "A simple and minimal The table comes with wheels",
+        "specs": {
+          "Collection": "Godrej Interio Occasional & Office Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      },
+      {
+        "label": "C9 Advance",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-companion-c9-advance-work-chair.webp",
+        "summary": "A more open variant of the The table comes with a",
+        "specs": {
+          "Collection": "Godrej Interio Occasional & Office Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      },
+      {
+        "label": "C10 Advance",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-companion-c10-advance-work-chair.webp",
+        "summary": "This sleek table is part of A space-saving computer",
+        "specs": {
+          "Collection": "Godrej Interio Occasional & Office Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      },
+      {
+        "label": "C11 Advance",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-companion-c11-advance-work-chair.webp",
+        "summary": "This computer table provides The tabletop is designed to",
+        "specs": {
+          "Collection": "Godrej Interio Occasional & Office Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      },
+      {
+        "label": "C13",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-companion-c13-work-chair.webp",
+        "summary": "Compact work table with a Available in a Wenge finish",
+        "specs": {
+          "Collection": "Godrej Interio Occasional & Office Collection",
+          "Warranty": "Official Godrej Interio Warranty"
+        }
+      }
+    ]
   },
   {
     "name": "Buddy Work Chair",
@@ -11147,32 +10394,6 @@ window.PRODUCTS = [
     "cod_enabled": false
   },
   {
-    "name": "Sleep Grande Mattress",
-    "brand": "Godrej Interio",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-gi-sleep-grande-mattress.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "Mattress with seven-zone pocket The zones are symmetrical",
-    "specs": {
-      "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
-      "Warranty": "5 Years"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "firmness": "medium",
-    "type": "foam",
-    "id": "godrej-interio-sleep-grande-mattress",
-    "cod_enabled": false
-  },
-  {
     "name": "Spinefine Mattress",
     "brand": "Godrej Interio",
     "category": "mattresses",
@@ -11196,32 +10417,6 @@ window.PRODUCTS = [
     "firmness": "firm",
     "type": "foam",
     "id": "godrej-interio-spinefine-mattress",
-    "cod_enabled": false
-  },
-  {
-    "name": "Reborn Mattress",
-    "brand": "Godrej Interio",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-gi-reborn-mattress.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "Made from 100% natural latex Reduces pressure points while",
-    "specs": {
-      "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
-      "Warranty": "5 Years"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "firmness": "medium",
-    "type": "foam",
-    "id": "godrej-interio-reborn-mattress",
     "cod_enabled": false
   },
   {
@@ -11355,7 +10550,7 @@ window.PRODUCTS = [
     "cod_enabled": false
   },
   {
-    "name": "Springomatic Pocket Spring Mattress",
+    "name": "Springomatic Mattress",
     "brand": "Godrej Interio",
     "category": "mattresses",
     "image": "assets/img/catalogue/cat-full-gi-springomatic-pocket-spring-mattress.webp",
@@ -11377,34 +10572,32 @@ window.PRODUCTS = [
     ],
     "firmness": "medium",
     "type": "spring",
-    "id": "godrej-interio-springomatic-pocket-spring-mattress",
-    "cod_enabled": false
-  },
-  {
-    "name": "Springomatic Bonnell Spring Mattress",
-    "brand": "Godrej Interio",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-gi-springomatic-bonnell-spring-mattress.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "The Springomatic mattress The plush PU foam quilting",
-    "specs": {
-      "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
-      "Warranty": "5 Years"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "firmness": "medium",
-    "type": "spring",
-    "id": "godrej-interio-springomatic-bonnell-spring-mattress",
-    "cod_enabled": false
+    "id": "godrej-interio-springomatic-mattress",
+    "cod_enabled": false,
+    "variantLabel": "Select Spring Type",
+    "singleDimension": false,
+    "variants": [
+      {
+        "label": "Pocket Spring",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-springomatic-pocket-spring-mattress.webp",
+        "summary": "The Springomatic mattress The plush PU foam quilting",
+        "specs": {
+          "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
+          "Warranty": "5 Years"
+        }
+      },
+      {
+        "label": "Bonnell Spring",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-springomatic-bonnell-spring-mattress.webp",
+        "summary": "The Springomatic mattress The plush PU foam quilting",
+        "specs": {
+          "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
+          "Warranty": "5 Years"
+        }
+      }
+    ]
   },
   {
     "name": "Expressiv Mattress",
@@ -11511,13 +10704,13 @@ window.PRODUCTS = [
     "cod_enabled": false
   },
   {
-    "name": "Freshca Memory Mattress",
+    "name": "Freshca Mattress",
     "brand": "Godrej Interio",
     "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-gi-freshca-memory-mattress.webp",
+    "image": "assets/img/catalogue/cat-full-gi-freshca-dual-mattress.webp",
     "price": 0,
     "stock": 6,
-    "summary": "The Freshca Memory mattress A layer of memory foam gently",
+    "summary": "The Freshca Dual mattress Softy foam creates a cosy",
     "specs": {
       "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
       "Warranty": "5 Years"
@@ -11533,34 +10726,42 @@ window.PRODUCTS = [
     ],
     "firmness": "medium",
     "type": "foam",
-    "id": "godrej-interio-freshca-memory-mattress",
-    "cod_enabled": false
-  },
-  {
-    "name": "Freshca Lux Mattress",
-    "brand": "Godrej Interio",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-gi-freshca-lux-mattress.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "Designed for those who like A layer of latex foam gently",
-    "specs": {
-      "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
-      "Warranty": "5 Years"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "firmness": "medium",
-    "type": "foam",
-    "id": "godrej-interio-freshca-lux-mattress",
-    "cod_enabled": false
+    "id": "godrej-interio-freshca-mattress",
+    "cod_enabled": false,
+    "variantLabel": "Select Variant",
+    "singleDimension": false,
+    "variants": [
+      {
+        "label": "Dual",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-freshca-dual-mattress.webp",
+        "summary": "The Freshca Dual mattress Softy foam creates a cosy",
+        "specs": {
+          "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
+          "Warranty": "5 Years"
+        }
+      },
+      {
+        "label": "Memory",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-freshca-memory-mattress.webp",
+        "summary": "The Freshca Memory mattress A layer of memory foam gently",
+        "specs": {
+          "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
+          "Warranty": "5 Years"
+        }
+      },
+      {
+        "label": "Lux",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-freshca-lux-mattress.webp",
+        "summary": "Designed for those who like A layer of latex foam gently",
+        "specs": {
+          "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
+          "Warranty": "5 Years"
+        }
+      }
+    ]
   },
   {
     "name": "Accupadic Mattress",
@@ -11589,7 +10790,7 @@ window.PRODUCTS = [
     "cod_enabled": false
   },
   {
-    "name": "Aqmatic Pocket Spring Mattress",
+    "name": "Aqmatic Mattress",
     "brand": "Godrej Interio",
     "category": "mattresses",
     "image": "assets/img/catalogue/cat-full-gi-aqmatic-pocket-spring-mattress.webp",
@@ -11611,34 +10812,32 @@ window.PRODUCTS = [
     ],
     "firmness": "medium",
     "type": "spring",
-    "id": "godrej-interio-aqmatic-pocket-spring-mattress",
-    "cod_enabled": false
-  },
-  {
-    "name": "Aqmatic Bonnell Spring Mattress",
-    "brand": "Godrej Interio",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-gi-aqmatic-bonnell-spring-mattress.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "Quilted Top Cover: Quilted top cover Convoluted Foam: Convoluted foam",
-    "specs": {
-      "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
-      "Warranty": "5 Years"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "firmness": "medium",
-    "type": "spring",
-    "id": "godrej-interio-aqmatic-bonnell-spring-mattress",
-    "cod_enabled": false
+    "id": "godrej-interio-aqmatic-mattress",
+    "cod_enabled": false,
+    "variantLabel": "Select Spring Type",
+    "singleDimension": false,
+    "variants": [
+      {
+        "label": "Pocket Spring",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-aqmatic-pocket-spring-mattress.webp",
+        "summary": "Comes with a combination These convolutions in the",
+        "specs": {
+          "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
+          "Warranty": "5 Years"
+        }
+      },
+      {
+        "label": "Bonnell Spring",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-aqmatic-bonnell-spring-mattress.webp",
+        "summary": "Quilted Top Cover: Quilted top cover Convoluted Foam: Convoluted foam",
+        "specs": {
+          "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
+          "Warranty": "5 Years"
+        }
+      }
+    ]
   },
   {
     "name": "Neofeel Mattress",
@@ -11690,7 +10889,31 @@ window.PRODUCTS = [
     "firmness": "firm",
     "type": "foam",
     "id": "godrej-interio-ortho-plus-mattress",
-    "cod_enabled": false
+    "cod_enabled": false,
+    "variantLabel": "Select Variant",
+    "singleDimension": false,
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-ortho-plus-mattress.webp",
+        "summary": "Comes with a combination of Premium double Jacquard",
+        "specs": {
+          "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
+          "Warranty": "10 Years"
+        }
+      },
+      {
+        "label": "Nx",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-ortho-plus-nx-mattress.webp",
+        "summary": "The Ortho Plus NX mattress is The convoluted foam top layer",
+        "specs": {
+          "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
+          "Warranty": "10 Years"
+        }
+      }
+    ]
   },
   {
     "name": "Dr. Jogy Mattress",
@@ -11716,110 +10939,6 @@ window.PRODUCTS = [
     "firmness": "medium",
     "type": "foam",
     "id": "godrej-interio-dr-jogy-mattress",
-    "cod_enabled": false
-  },
-  {
-    "name": "Orthomatic Max Mattress",
-    "brand": "Godrej Interio",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-gi-orthomatic-max-mattress.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "The Orthomatic Max is more Convoluted foam top layer",
-    "specs": {
-      "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
-      "Warranty": "10 Years"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "firmness": "firm",
-    "type": "foam",
-    "id": "godrej-interio-orthomatic-max-mattress",
-    "cod_enabled": false
-  },
-  {
-    "name": "Orthomatic Super Mattress",
-    "brand": "Godrej Interio",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-gi-orthomatic-super-mattress.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "The Orthomatic Super Convoluted foam enhances",
-    "specs": {
-      "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
-      "Warranty": "7 Years"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "firmness": "firm",
-    "type": "foam",
-    "id": "godrej-interio-orthomatic-super-mattress",
-    "cod_enabled": false
-  },
-  {
-    "name": "Orthomatic Premium Mattress",
-    "brand": "Godrej Interio",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-gi-orthomatic-premium-mattress.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "The Orthomatic Premium High-density bonded foam",
-    "specs": {
-      "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
-      "Warranty": "5 Years"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "firmness": "firm",
-    "type": "foam",
-    "id": "godrej-interio-orthomatic-premium-mattress",
-    "cod_enabled": false
-  },
-  {
-    "name": "Orthomatic Care PT Mattress",
-    "brand": "Godrej Interio",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-gi-orthomatic-care-pt-mattress.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "The Orthomatic Care PT is Plush pillow top adds an extra",
-    "specs": {
-      "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
-      "Warranty": "5 Years"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "firmness": "firm",
-    "type": "foam",
-    "id": "godrej-interio-orthomatic-care-pt-mattress",
     "cod_enabled": false
   },
   {
@@ -11901,58 +11020,6 @@ window.PRODUCTS = [
     "cod_enabled": false
   },
   {
-    "name": "Ortho Plus Nx Mattress",
-    "brand": "Godrej Interio",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-gi-ortho-plus-nx-mattress.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "The Ortho Plus NX mattress is The convoluted foam top layer",
-    "specs": {
-      "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
-      "Warranty": "10 Years"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "firmness": "firm",
-    "type": "foam",
-    "id": "godrej-interio-ortho-plus-nx-mattress",
-    "cod_enabled": false
-  },
-  {
-    "name": "Orthomatic DLX Nx Mattress",
-    "brand": "Godrej Interio",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-gi-orthomatic-dlx-nx-mattress.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "The Orthomatic Dlx NX Its high-density bonded",
-    "specs": {
-      "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
-      "Warranty": "10 Years"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "firmness": "firm",
-    "type": "foam",
-    "id": "godrej-interio-orthomatic-dlx-nx-mattress",
-    "cod_enabled": false
-  },
-  {
     "name": "Superbond NX Mattress",
     "brand": "Godrej Interio",
     "category": "mattresses",
@@ -12002,32 +11069,6 @@ window.PRODUCTS = [
     "firmness": "medium",
     "type": "foam",
     "id": "godrej-interio-ogma-mattress",
-    "cod_enabled": false
-  },
-  {
-    "name": "Freshca Dual Mattress",
-    "brand": "Godrej Interio",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-gi-freshca-dual-mattress.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "The Freshca Dual mattress Softy foam creates a cosy",
-    "specs": {
-      "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
-      "Warranty": "5 Years"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "firmness": "medium",
-    "type": "foam",
-    "id": "godrej-interio-freshca-dual-mattress",
     "cod_enabled": false
   },
   {
@@ -12083,7 +11124,7 @@ window.PRODUCTS = [
     "cod_enabled": false
   },
   {
-    "name": "Bravo Soft Mattress",
+    "name": "Bravo Mattress",
     "brand": "Godrej Interio",
     "category": "mattresses",
     "image": "assets/img/catalogue/cat-full-gi-bravo-soft-mattress.webp",
@@ -12105,60 +11146,42 @@ window.PRODUCTS = [
     ],
     "firmness": "medium",
     "type": "foam",
-    "id": "godrej-interio-bravo-soft-mattress",
-    "cod_enabled": false
-  },
-  {
-    "name": "Bravo Firm Mattress",
-    "brand": "Godrej Interio",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-gi-bravo-firm-mattress.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "High-density PU foam Top layer of PU foam quilting",
-    "specs": {
-      "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
-      "Warranty": "4 Years"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "firmness": "firm",
-    "type": "foam",
-    "id": "godrej-interio-bravo-firm-mattress",
-    "cod_enabled": false
-  },
-  {
-    "name": "Bravo Hard Mattress",
-    "brand": "Godrej Interio",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-gi-bravo-hard-mattress.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "The Bravo Hard mattress The high-density PU foam",
-    "specs": {
-      "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
-      "Warranty": "4 Years"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "firmness": "firm",
-    "type": "foam",
-    "id": "godrej-interio-bravo-hard-mattress",
-    "cod_enabled": false
+    "id": "godrej-interio-bravo-mattress",
+    "cod_enabled": false,
+    "variantLabel": "Select Firmness",
+    "singleDimension": false,
+    "variants": [
+      {
+        "label": "Soft",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-bravo-soft-mattress.webp",
+        "summary": "Crafted with a core of Cradles your body with a soft",
+        "specs": {
+          "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
+          "Warranty": "4 Years"
+        }
+      },
+      {
+        "label": "Firm",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-bravo-firm-mattress.webp",
+        "summary": "High-density PU foam Top layer of PU foam quilting",
+        "specs": {
+          "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
+          "Warranty": "4 Years"
+        }
+      },
+      {
+        "label": "Hard",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-bravo-hard-mattress.webp",
+        "summary": "The Bravo Hard mattress The high-density PU foam",
+        "specs": {
+          "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
+          "Warranty": "4 Years"
+        }
+      }
+    ]
   },
   {
     "name": "Dual Delite Mattress",
@@ -12210,59 +11233,41 @@ window.PRODUCTS = [
     "firmness": "medium",
     "type": "foam",
     "id": "godrej-interio-hyrise-mattress",
-    "cod_enabled": false
-  },
-  {
-    "name": "Hyrise Memory Mattress",
-    "brand": "Godrej Interio",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-gi-hyrise-memory-mattress.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "The Hyrise Memory mattress is The smooth, breathable high",
-    "specs": {
-      "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
-      "Warranty": "5 Years"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "firmness": "medium",
-    "type": "foam",
-    "id": "godrej-interio-hyrise-memory-mattress",
-    "cod_enabled": false
-  },
-  {
-    "name": "Hyrise Fusion Mattress",
-    "brand": "Godrej Interio",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-gi-hyrise-fusion-mattress.webp",
-    "price": 0,
-    "stock": 6,
-    "summary": "The Hyrise Fusion mattress is A plush quilted top and softy",
-    "specs": {
-      "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
-      "Warranty": "5 Years"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "firmness": "medium",
-    "type": "foam",
-    "id": "godrej-interio-hyrise-fusion-mattress",
-    "cod_enabled": false
+    "cod_enabled": false,
+    "variantLabel": "Select Variant",
+    "singleDimension": false,
+    "variants": [
+      {
+        "label": "Standard",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-hyrise-mattress.webp",
+        "summary": "The Hyrise mattress is made for Soft quilting on both sides",
+        "specs": {
+          "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
+          "Warranty": "5 Years"
+        }
+      },
+      {
+        "label": "Memory",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-hyrise-memory-mattress.webp",
+        "summary": "The Hyrise Memory mattress is The smooth, breathable high",
+        "specs": {
+          "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
+          "Warranty": "5 Years"
+        }
+      },
+      {
+        "label": "Fusion",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-gi-hyrise-fusion-mattress.webp",
+        "summary": "The Hyrise Fusion mattress is A plush quilted top and softy",
+        "specs": {
+          "Collection": "Godrej Interio Interio Mattress & Sleep Collection",
+          "Warranty": "5 Years"
+        }
+      }
+    ]
   },
   {
     "name": "Ace Pro Mattress",

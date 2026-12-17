@@ -115,6 +115,14 @@ const safeImagePath = z
     "Image must be a valid local assets/img/ path or HTTPS URL"
   );
 
+const variantSchema = z.object({
+  label: z.string().trim().min(1).max(80),
+  price: z.number().int().min(0).max(10000000).default(0),
+  image: safeImagePath.optional(),
+  summary: z.string().trim().max(1000).optional(),
+  specs: z.record(z.string().trim().max(60), z.string().trim().max(200)).optional()
+});
+
 const productSchema = z
   .object({
     id: z.string().trim().min(1, "Product ID is required").max(120).regex(/^[a-z0-9-]+$/i, "Product ID may only contain letters, numbers, and hyphens"),
@@ -126,6 +134,9 @@ const productSchema = z
     badge: z.string().trim().max(60).nullable().optional(),
     featured: z.number().int().min(1).max(99).nullable().optional(),
     sizes: z.array(z.string().trim().max(60)).max(30).default([]),
+    variantLabel: z.string().trim().max(60).optional(),
+    singleDimension: z.boolean().optional(),
+    variants: z.array(variantSchema).max(30).optional(),
     summary: z.string().trim().max(1000).default(""),
     specs: z.record(z.string().trim().max(60), z.string().trim().max(200)).optional().default({}),
     firmness: z.string().trim().max(30).nullable().optional(),
@@ -149,20 +160,31 @@ const codSchema = z
 
 function normalizeProductRow(row) {
   if (!row) return row;
-  const specs = row.specs && typeof row.specs === "object" ? row.specs : {};
+  const specs = row.specs && typeof row.specs === "object" ? { ...row.specs } : {};
   const codEnabled = typeof row.cod_enabled === "boolean" ? row.cod_enabled : Boolean(specs.cod_enabled);
-  return { ...row, cod_enabled: codEnabled };
+  const variants = Array.isArray(row.variants) ? row.variants : Array.isArray(specs._variants) ? specs._variants : undefined;
+  const variantLabel = row.variantLabel || specs._variantLabel || undefined;
+  const singleDimension = typeof row.singleDimension === "boolean" ? row.singleDimension : (typeof specs._singleDimension === "boolean" ? specs._singleDimension : undefined);
+  delete specs._variants;
+  delete specs._variantLabel;
+  delete specs._singleDimension;
+  delete specs.cod_enabled;
+  const out = { ...row, specs, cod_enabled: codEnabled };
+  if (variants && variants.length) out.variants = variants;
+  if (variantLabel) out.variantLabel = variantLabel;
+  if (typeof singleDimension === "boolean") out.singleDimension = singleDimension;
+  return out;
 }
 
 function isMissingCodColumn(err) {
   const msg = String((err && (err.message || err.details || err.hint)) || "").toLowerCase();
-  return msg.includes("cod_enabled");
+  return msg.includes("cod_enabled") || msg.includes("variants") || msg.includes("variantlabel") || msg.includes("singledimension");
 }
 
 // Public: list products (strict query allowlists prevent injection/WAF abuse)
 router.get("/", async (req, res) => {
   try {
-    let query = supabase.from("products").select("*").order("created_at", { ascending: false }).limit(200);
+    let query = supabase.from("products").select("*").order("created_at", { ascending: false }).limit(1000);
 
     if (req.query.category) {
       const cat = String(req.query.category).trim();

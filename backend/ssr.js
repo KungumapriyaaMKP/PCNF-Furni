@@ -173,11 +173,12 @@ function fuzzyScoreProduct(product, query) {
   const cat = CATEGORIES.find((c) => c.id === product.category);
   const specVals = product.specs && typeof product.specs === "object" ? Object.values(product.specs).join(" ") : "";
   const sizesStr = Array.isArray(product.sizes) ? product.sizes.join(" ") : "";
+  const variantsStr = Array.isArray(product.variants) ? product.variants.map((v) => v.label).join(" ") : "";
   const fields = [
     prepField(product.name, 4.0),
     prepField(product.brand, 3.0),
     prepField(`${cat ? cat.label : ""} ${product.category || ""}`, 2.5),
-    prepField(`${sizesStr} ${product.type || ""} ${product.firmness || ""}`, 2.0),
+    prepField(`${variantsStr} ${sizesStr} ${product.type || ""} ${product.firmness || ""}`, 2.2),
     prepField(`${product.summary || ""} ${specVals} ${product.id || ""}`, 1.2)
   ];
 
@@ -297,14 +298,23 @@ function renderProductCard(p, k) {
   const cat = CATEGORIES.find((c) => c.id === p.category) || {};
   const stock = typeof p.stock === "number" ? p.stock : 10;
   const oos = stock === 0;
+  const variants = Array.isArray(p.variants) && p.variants.length > 1 ? p.variants : null;
   const priced = Number(p.price) > 0;
+  const hasRange = Boolean(variants && new Set(variants.map((v) => Number(v.price) || 0).filter((n) => n > 0)).size > 1);
   const badgeLabel = oos ? "Out of Stock" : stock <= 3 ? `Only ${stock} Left` : p.badge;
-  const searchAttr = `${(p.name || "").toLowerCase()} ${(p.brand || "").toLowerCase()} ${(cat.label || "").toLowerCase()}`;
+  const variantWords = variants ? variants.map((v) => v.label.toLowerCase()).join(" ") : "";
+  const searchAttr = `${(p.name || "").toLowerCase()} ${(p.brand || "").toLowerCase()} ${(cat.label || "").toLowerCase()} ${variantWords}`.trim();
   const waMsg = encodeURIComponent(`Hello P Chinnakannu Nadar Firm, could you please share the showroom price and availability for ${p.name} (${p.brand})?`);
-  const actionsHtml = priced
-    ? `<button type="button" data-add="${esc(p.id)}"${oos ? " disabled" : ""}>${oos ? "Out of Stock" : "Add to Cart"}</button>
-          <button type="button" class="buy-btn" data-buy="${esc(p.id)}"${oos ? " disabled" : ""}>Buy Now</button>`
-    : `<a class="buy-btn" style="flex:1;display:grid;place-items:center;text-decoration:none" href="https://wa.me/918248893174?text=${waMsg}" target="_blank" rel="noopener">Enquire Price</a>`;
+  let actionsHtml;
+  if (variants) {
+    actionsHtml = `<button type="button" class="buy-btn" style="flex:1" data-quickview="${esc(p.id)}">Select Options (${variants.length})</button>`;
+  } else if (priced) {
+    actionsHtml = `<button type="button" data-add="${esc(p.id)}"${oos ? " disabled" : ""}>${oos ? "Out of Stock" : "Add to Cart"}</button>
+          <button type="button" class="buy-btn" data-buy="${esc(p.id)}"${oos ? " disabled" : ""}>Buy Now</button>`;
+  } else {
+    actionsHtml = `<a class="buy-btn" style="flex:1;display:grid;place-items:center;text-decoration:none" href="https://wa.me/918248893174?text=${waMsg}" target="_blank" rel="noopener">Enquire Price</a>`;
+  }
+  const priceHtml = priced && hasRange ? `<small>From</small>${fmtPrice(p.price)}` : fmtPrice(p.price);
 
   return `<article class="product reveal is-in" data-delay="${(k % 3) + 1}" data-cat="${esc(p.category)}" data-brand="${esc(p.brand)}" data-name="${esc(searchAttr)}">
       <div class="product-media" data-quickview="${esc(p.id)}" data-cursor="view" role="button" tabindex="0" aria-label="View details for ${esc(p.name)}">
@@ -316,8 +326,12 @@ function renderProductCard(p, k) {
         </div>
       </div>
       <div class="product-info">
-        <div><h3 data-quickview="${esc(p.id)}">${esc(p.name)}</h3><p>${esc(p.brand)} . ${esc(cat.label || "")}</p></div>
-        <span class="price${priced ? "" : " is-quote"}">${fmtPrice(p.price)}</span>
+        <div>
+          <h3 data-quickview="${esc(p.id)}">${esc(p.name)}</h3>
+          <p>${esc(p.brand)} . ${esc(cat.label || "")}</p>
+          ${variants ? `<span class="product-variants-hint">${variants.length} variations available</span>` : ""}
+        </div>
+        <span class="price${priced ? "" : " is-quote"}">${priceHtml}</span>
       </div>
     </article>`;
 }

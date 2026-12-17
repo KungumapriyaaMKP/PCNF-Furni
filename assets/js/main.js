@@ -57,9 +57,43 @@
   };
   window.ICON = ICON;
   const fmtPrice = n => "\u20B9" + Number(n || 0).toLocaleString("en-IN");
-  const hasPrice = p => Boolean(p && Number(p.price) > 0);
+  const getVariants = p => (p && Array.isArray(p.variants) && p.variants.length > 1 ? p.variants : null);
+  const findVariantForSize = (p, size) => {
+    const vars = getVariants(p);
+    if (!vars || !size) return null;
+    const clean = String(size).trim();
+    return vars.find(v => v.label === clean || clean.startsWith(v.label + " - ")) || null;
+  };
+  const getUnitPrice = (p, size) => {
+    if (!p) return 0;
+    const v = findVariantForSize(p, size);
+    if (v) return Number(v.price) || 0;
+    return Number(p.price) || 0;
+  };
+  const getItemImage = (p, size) => {
+    if (!p) return "";
+    const v = findVariantForSize(p, size);
+    return (v && v.image) || p.image || "";
+  };
+  const hasPrice = (p, size) => Boolean(p && getUnitPrice(p, size) > 0);
+  const hasPriceRange = p => {
+    const vars = getVariants(p);
+    if (!vars) return false;
+    return new Set(vars.map(v => Number(v.price) || 0).filter(n => n > 0)).size > 1;
+  };
+  const getDefaultCartSize = p => {
+    if (!p) return "Standard";
+    const vars = getVariants(p);
+    if (vars) {
+      const defVar = vars.find(v => Number(v.price) > 0 && Number(v.price) === Number(p.price)) || vars.find(v => Number(v.price) > 0) || vars[0];
+      if (p.singleDimension) return defVar.label;
+      const sz = (Array.isArray(p.sizes) && p.sizes[0]) || "Standard";
+      return `${defVar.label} - ${sz}`;
+    }
+    return (Array.isArray(p.sizes) && p.sizes[0]) || "Standard";
+  };
   const fmtProductPrice = n => (Number(n) > 0 ? fmtPrice(n) : "Price on Request");
-  const enquirePriceLink = p => waLink(`Hello ${SITE.name}, could you please share the showroom price and availability for ${p.name} (${p.brand})?`);
+  const enquirePriceLink = (p, variantLabel) => waLink(`Hello ${SITE.name}, could you please share the showroom price and availability for ${p.name}${variantLabel ? ` (${variantLabel})` : ""} (${p.brand})?`);
   const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   /* ------------------------------------------------------------------
@@ -190,11 +224,12 @@
     const cat = CATEGORIES.find(c => c.id === product.category);
     const specVals = product.specs && typeof product.specs === "object" ? Object.values(product.specs).join(" ") : "";
     const sizesStr = Array.isArray(product.sizes) ? product.sizes.join(" ") : "";
+    const variantsStr = Array.isArray(product.variants) ? product.variants.map(v => v.label).join(" ") : "";
     const fields = [
       prepField(product.name, 4.0),
       prepField(product.brand, 3.0),
       prepField(`${cat ? cat.label : ""} ${product.category || ""}`, 2.5),
-      prepField(`${sizesStr} ${product.type || ""} ${product.firmness || ""}`, 2.0),
+      prepField(`${variantsStr} ${sizesStr} ${product.type || ""} ${product.firmness || ""}`, 2.2),
       prepField(`${product.summary || ""} ${specVals} ${product.id || ""}`, 1.2)
     ];
 
@@ -403,8 +438,14 @@
             </div>
             <div class="body-copy"><p data-qv-summary></p></div>
             <ul class="spec-list" data-qv-specs></ul>
-            <div class="option-label">Select size</div>
-            <div class="option-row" data-qv-sizes></div>
+            <div class="qv-variants-block" data-qv-variants-block hidden>
+              <div class="option-label" data-qv-variant-label>Select variation</div>
+              <div class="option-row" data-qv-variants></div>
+            </div>
+            <div class="qv-sizes-block" data-qv-sizes-block>
+              <div class="option-label" data-qv-size-label>Select size</div>
+              <div class="option-row" data-qv-sizes></div>
+            </div>
             <div class="qv-actions mt-3">
               <div class="qv-actions-grid">
                 <button class="btn block" type="button" data-qv-add>Add to Cart</button>
@@ -1007,19 +1048,19 @@
     total() {
       return this.items.reduce((sum, it) => {
         const p = PRODUCTS.find(x => x.id === it.id);
-        return sum + ((p && p.price) || 0) * it.qty;
+        return sum + getUnitPrice(p, it.size) * it.qty;
       }, 0);
     },
     add(id, size, silent) {
       const p = PRODUCTS.find(x => x.id === id);
       if (!p) return;
-      if (!hasPrice(p)) {
+      size = size || getDefaultCartSize(p);
+      if (!hasPrice(p, size)) {
         if (!silent) toast("Price on request. Use Enquire Price on WhatsApp for a showroom quote.");
         return;
       }
       const stock = getStock(p);
       if (stock <= 0) { if (!silent) toast(`${p.name} is currently out of stock`); return; }
-      size = size || (p.sizes && p.sizes[0]) || "Standard";
       const totalInCart = this.items.filter(x => x.id === id).reduce((s, x) => s + x.qty, 0);
       if (totalInCart >= stock) { if (!silent) toast(`Only ${stock} available in showroom stock`); return; }
       const ex = this.items.find(x => x.id === id && x.size === size);
@@ -1027,7 +1068,7 @@
       this.save();
       const badge = $("[data-cart-count]");
       if (badge) { badge.classList.remove("bump"); void badge.offsetWidth; badge.classList.add("bump"); }
-      if (!silent) toast(`${p.name} added to cart`, "View Cart", openCartDrawer);
+      if (!silent) toast(`${p.name} (${size}) added to cart`, "View Cart", openCartDrawer);
     },
     remove(i) { this.items.splice(i, 1); this.save(); },
     qty(i, d) {
@@ -1042,7 +1083,7 @@
     message() {
       const lines = this.items.map((it, k) => {
         const p = PRODUCTS.find(x => x.id === it.id) || { name: it.id, brand: "", price: 0 };
-        return `${k + 1}. ${p.name} (${p.brand}), Size: ${it.size}, Qty: ${it.qty} . ${fmtPrice(p.price * it.qty)}`;
+        return `${k + 1}. ${p.name} (${p.brand}), Option: ${it.size}, Qty: ${it.qty} . ${fmtPrice(getUnitPrice(p, it.size) * it.qty)}`;
       });
       return `Hello ${SITE.name}, I would like to place an order:\n\n${lines.join("\n")}\n\nTotal: ${fmtPrice(this.total())}\nPlease confirm delivery details. Thank you.`;
     },
@@ -1058,10 +1099,12 @@
       } else {
         bodyEl.innerHTML = this.items.map((it, k) => {
           const p = PRODUCTS.find(x => x.id === it.id) || { price: 0 };
+          const unit = getUnitPrice(p, it.size);
+          const img = getItemImage(p, it.size);
           return `<div class="drawer-item">
-            <img src="${p.image}" alt="${p.name}">
+            <img src="${img}" alt="${p.name}">
             <div><h4>${p.name}</h4><p>${p.brand} . ${it.size}</p>
-              <div class="drawer-item-price">${fmtPrice(p.price * it.qty)}</div>
+              <div class="drawer-item-price">${fmtPrice(unit * it.qty)}</div>
               <div class="qty"><button type="button" data-qty="${k}" data-d="-1" aria-label="Decrease quantity">&minus;</button><span>${it.qty}</span><button type="button" data-qty="${k}" data-d="1" aria-label="Increase quantity">+</button></div>
             </div>
             <button class="remove-btn" type="button" data-remove="${k}" aria-label="Remove ${p.name}">${ICON.close}</button>
@@ -1481,7 +1524,7 @@
     let sum = 0;
     checkoutItems.forEach(it => {
       const p = PRODUCTS.find(x => x.id === it.id);
-      sum += ((p && p.price) || 0) * it.qty;
+      sum += getUnitPrice(p, it.size) * it.qty;
     });
     const res = calcCoupon(activeCouponCode, sum);
     const discRow = $("[data-co-discount-row]", m);
@@ -1628,7 +1671,7 @@
         const p = PRODUCTS.find(x => x.id === id);
         if (!p) return;
         Recent.add(id);
-        const size = buy.dataset.size || (p.sizes && p.sizes[0]) || "Standard";
+        const size = buy.dataset.size || getDefaultCartSize(p);
         openCheckout([{ id, size, qty: 1 }]);
         return;
       }
@@ -2204,33 +2247,122 @@
     Recent.add(id);
     const m = $("#quickView");
     lastFocus = document.activeElement;
-    $("[data-qv-img]", m).src = p.image;
-    $("[data-qv-img]", m).alt = p.name;
+    const imgEl = $("[data-qv-img]", m);
+    const priceEl = $("[data-qv-price]", m);
+    const qvTax = $(".qv-tax", m);
+    const summaryEl = $("[data-qv-summary]", m);
+    const specsEl = $("[data-qv-specs]", m);
+    const vBlock = $("[data-qv-variants-block]", m);
+    const vLabel = $("[data-qv-variant-label]", m);
+    const vWrap = $("[data-qv-variants]", m);
+    const sBlock = $("[data-qv-sizes-block]", m);
+    const sWrap = $("[data-qv-sizes]", m);
+    const qvAdd = $("[data-qv-add]", m);
+    const qvBuy = $("[data-qv-buy]", m);
+
     $("[data-qv-brand]", m).textContent = `${p.brand} . ${(CATEGORIES.find(c => c.id === p.category) || {}).label || ""}`;
     $("[data-qv-name]", m).textContent = p.name;
+
     const stock = getStock(p);
-    const priced = hasPrice(p);
     const stockNote = stock === 0 ? "Out of stock" : stock <= 3 ? `Only ${stock} left in showroom` : "In stock . Ready for delivery";
-    $("[data-qv-price]", m).innerHTML = `${fmtProductPrice(p.price)} <span class="stock-tag ${stock === 0 ? "is-out" : stock <= 3 ? "is-low" : "is-in"}" style="margin-left:10px;vertical-align:middle">${stockNote}</span>`;
-    const qvTax = $(".qv-tax", m);
-    if (qvTax) qvTax.textContent = priced ? "Inclusive of all taxes" : "Contact showroom for latest price";
-    $("[data-qv-summary]", m).textContent = p.summary;
-    $("[data-qv-specs]", m).innerHTML = Object.entries(p.specs || {}).map(([k, v]) => `<li><span>${k}</span><span>${v}</span></li>`).join("");
-    const sizes = Array.isArray(p.sizes) && p.sizes.length ? p.sizes : ["Standard"];
-    let chosen = sizes[0];
-    const sWrap = $("[data-qv-sizes]", m);
     const escAttr = (v) => String(v || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
     const formatSizeBtn = (s) => {
       const match = String(s).match(/^(.+?)\s*\(([^)]+)\)$/);
       if (match) return `<span>${escAttr(match[1])}</span><small>${escAttr(match[2])}</small>`;
-      return escAttr(s);
+      return `<span>${escAttr(s)}</span>`;
     };
-    sWrap.innerHTML = sizes.map((s, k) => `<button type="button" class="size-opt${k === 0 ? " is-active" : ""}" data-size="${escAttr(s)}">${formatSizeBtn(s)}</button>`).join("");
-    sWrap.onclick = e => {
-      const b = e.target.closest(".size-opt"); if (!b) return;
-      $$(".size-opt", sWrap).forEach(x => x.classList.remove("is-active"));
-      b.classList.add("is-active"); chosen = b.dataset.size;
+
+    const variants = getVariants(p);
+    const showSizeRow = !variants || !p.singleDimension;
+    const sizes = Array.isArray(p.sizes) && p.sizes.length ? p.sizes : ["Standard"];
+
+    let activeVariantIdx = 0;
+    if (variants) {
+      const matchIdx = variants.findIndex(v => Number(v.price) > 0 && Number(v.price) === Number(p.price));
+      if (matchIdx >= 0) activeVariantIdx = matchIdx;
+    }
+    let chosenSize = sizes[0];
+
+    const getSelectionLabel = () => {
+      if (variants) {
+        const v = variants[activeVariantIdx] || variants[0];
+        return showSizeRow ? `${v.label} - ${chosenSize}` : v.label;
+      }
+      return chosenSize;
     };
+
+    const syncSelectedView = () => {
+      const activeVar = variants ? (variants[activeVariantIdx] || variants[0]) : null;
+      const activePrice = activeVar ? (Number(activeVar.price) || 0) : (Number(p.price) || 0);
+      const priced = activePrice > 0;
+      const activeImg = (activeVar && activeVar.image) || p.image;
+      const activeSummary = (activeVar && activeVar.summary) || p.summary;
+      const activeSpecs = (activeVar && activeVar.specs && Object.keys(activeVar.specs).length) ? activeVar.specs : (p.specs || {});
+
+      imgEl.src = activeImg;
+      imgEl.alt = activeVar ? `${p.name} - ${activeVar.label}` : p.name;
+      priceEl.innerHTML = `${fmtProductPrice(activePrice)} <span class="stock-tag ${stock === 0 ? "is-out" : stock <= 3 ? "is-low" : "is-in"}" style="margin-left:10px;vertical-align:middle">${stockNote}</span>`;
+      if (qvTax) qvTax.textContent = priced ? "Inclusive of all taxes" : "Contact showroom for latest price";
+      summaryEl.textContent = activeSummary;
+      specsEl.innerHTML = Object.entries(activeSpecs)
+        .filter(([k]) => !String(k).startsWith("_") && k !== "cod_enabled")
+        .map(([k, v]) => `<li><span>${esc(k)}</span><span>${esc(v)}</span></li>`)
+        .join("");
+
+      const selection = getSelectionLabel();
+      if (!priced) {
+        qvAdd.hidden = true;
+        qvBuy.disabled = false;
+        qvBuy.textContent = "Enquire Price on WhatsApp";
+        qvBuy.onclick = () => { window.open(enquirePriceLink(p, activeVar ? activeVar.label : ""), "_blank", "noopener"); };
+      } else {
+        qvAdd.hidden = false;
+        qvAdd.disabled = stock === 0;
+        qvBuy.disabled = stock === 0;
+        qvAdd.textContent = stock === 0 ? "Out of Stock" : "Add to Cart";
+        qvBuy.textContent = "Buy Now";
+        qvAdd.onclick = () => { Cart.add(p.id, selection); closeQuickView(); };
+        qvBuy.onclick = () => { if (stock > 0) openCheckout([{ id: p.id, size: selection, qty: 1 }]); };
+      }
+    };
+
+    if (variants && vBlock && vWrap) {
+      vBlock.hidden = false;
+      if (vLabel) vLabel.textContent = p.variantLabel || "Select variation";
+      const showChipPrices = new Set(variants.map(v => Number(v.price) || 0)).size > 1;
+      vWrap.innerHTML = variants.map((v, idx) => {
+        const sub = showChipPrices ? `<small>${Number(v.price) > 0 ? fmtPrice(v.price) : "Enquire"}</small>` : "";
+        return `<button type="button" class="size-opt${idx === activeVariantIdx ? " is-active" : ""}" data-variant-idx="${idx}"><span>${escAttr(v.label)}</span>${sub}</button>`;
+      }).join("");
+      vWrap.onclick = e => {
+        const b = e.target.closest("[data-variant-idx]");
+        if (!b) return;
+        $$("[data-variant-idx]", vWrap).forEach(x => x.classList.remove("is-active"));
+        b.classList.add("is-active");
+        activeVariantIdx = Number(b.dataset.variantIdx) || 0;
+        syncSelectedView();
+      };
+    } else if (vBlock) {
+      vBlock.hidden = true;
+      if (vWrap) vWrap.innerHTML = "";
+    }
+
+    if (showSizeRow) {
+      if (sBlock) sBlock.hidden = false;
+      sWrap.innerHTML = sizes.map((s, k) => `<button type="button" class="size-opt${k === 0 ? " is-active" : ""}" data-size="${escAttr(s)}">${formatSizeBtn(s)}</button>`).join("");
+      sWrap.onclick = e => {
+        const b = e.target.closest(".size-opt"); if (!b) return;
+        $$(".size-opt", sWrap).forEach(x => x.classList.remove("is-active"));
+        b.classList.add("is-active"); chosenSize = b.dataset.size;
+        syncSelectedView();
+      };
+    } else if (sBlock) {
+      sBlock.hidden = true;
+      sWrap.innerHTML = "";
+    }
+
+    syncSelectedView();
+
     const wishBtn = $("[data-qv-wish]", m);
     const syncWish = () => {
       const inW = Wishlist.has(p.id);
@@ -2238,21 +2370,6 @@
     };
     syncWish();
     wishBtn.onclick = () => { Wishlist.toggle(p.id); syncWish(); };
-    const qvAdd = $("[data-qv-add]", m), qvBuy = $("[data-qv-buy]", m);
-    if (!priced) {
-      qvAdd.hidden = true;
-      qvBuy.disabled = false;
-      qvBuy.textContent = "Enquire Price on WhatsApp";
-      qvBuy.onclick = () => { window.open(enquirePriceLink(p), "_blank", "noopener"); };
-    } else {
-      qvAdd.hidden = false;
-      qvAdd.disabled = stock === 0;
-      qvBuy.disabled = stock === 0;
-      qvAdd.textContent = stock === 0 ? "Out of Stock" : "Add to Cart";
-      qvBuy.textContent = "Buy Now";
-      qvAdd.onclick = () => { Cart.add(p.id, chosen); closeQuickView(); };
-      qvBuy.onclick = () => { if (stock > 0) openCheckout([{ id: p.id, size: chosen, qty: 1 }]); };
-    }
     m.classList.add("is-open"); m.setAttribute("aria-hidden", "false"); body.classList.add("is-locked");
     setTimeout(() => $(".modal-close", m).focus(), 50);
   }
@@ -2273,13 +2390,22 @@
     const wished = Wishlist.has(p.id);
     const stock = getStock(p);
     const oos = stock === 0;
-    const priced = hasPrice(p);
+    const variants = getVariants(p);
+    const priced = Number(p.price) > 0;
+    const priceRange = hasPriceRange(p);
     const badgeLabel = oos ? "Out of Stock" : (stock <= 3 ? `Only ${stock} Left` : p.badge);
-    const actionHtml = priced
-      ? `<button type="button" data-add="${esc(p.id)}"${oos ? " disabled" : ""}>${oos ? "Out of Stock" : "Add to Cart"}</button>
-          <button type="button" class="buy-btn" data-buy="${esc(p.id)}"${oos ? " disabled" : ""}>Buy Now</button>`
-      : `<a class="buy-btn" style="flex:1;display:grid;place-items:center;text-decoration:none" href="${enquirePriceLink(p)}" target="_blank" rel="noopener">Enquire Price</a>`;
-    return `<article class="product reveal" data-delay="${(k % 3) + 1}" data-cat="${esc(p.category)}" data-brand="${esc(p.brand)}" data-name="${esc(p.name.toLowerCase())} ${esc(p.brand.toLowerCase())} ${esc(cat.label ? cat.label.toLowerCase() : "")}">
+    let actionHtml;
+    if (variants) {
+      actionHtml = `<button type="button" class="buy-btn" style="flex:1" data-quickview="${esc(p.id)}">Select Options (${variants.length})</button>`;
+    } else if (priced) {
+      actionHtml = `<button type="button" data-add="${esc(p.id)}"${oos ? " disabled" : ""}>${oos ? "Out of Stock" : "Add to Cart"}</button>
+          <button type="button" class="buy-btn" data-buy="${esc(p.id)}"${oos ? " disabled" : ""}>Buy Now</button>`;
+    } else {
+      actionHtml = `<a class="buy-btn" style="flex:1;display:grid;place-items:center;text-decoration:none" href="${enquirePriceLink(p)}" target="_blank" rel="noopener">Enquire Price</a>`;
+    }
+    const priceHtml = priced && priceRange ? `<small>From</small>${fmtPrice(p.price)}` : fmtProductPrice(p.price);
+    const variantWords = variants ? " " + variants.map(v => v.label.toLowerCase()).join(" ") : "";
+    return `<article class="product reveal" data-delay="${(k % 3) + 1}" data-cat="${esc(p.category)}" data-brand="${esc(p.brand)}" data-name="${esc(p.name.toLowerCase())} ${esc(p.brand.toLowerCase())} ${esc(cat.label ? cat.label.toLowerCase() : "")}${esc(variantWords)}">
       <div class="product-media" data-quickview="${esc(p.id)}" data-cursor="view" role="button" tabindex="0" aria-label="View details for ${esc(p.name)}">
         ${badgeLabel ? `<span class="product-badge">${esc(badgeLabel)}</span>` : ""}
         <button class="wishlist-btn${wished ? " is-active" : ""}" type="button" data-wishlist="${esc(p.id)}" aria-label="Save ${esc(p.name)} to wishlist" aria-pressed="${wished}">${ICON.heart}</button>
@@ -2289,8 +2415,12 @@
         </div>
       </div>
       <div class="product-info">
-        <div><h3 data-quickview="${esc(p.id)}">${esc(p.name)}</h3><p>${esc(p.brand)} . ${esc(cat.label || "")}</p></div>
-        <span class="price${priced ? "" : " is-quote"}">${fmtProductPrice(p.price)}</span>
+        <div>
+          <h3 data-quickview="${esc(p.id)}">${esc(p.name)}</h3>
+          <p>${esc(p.brand)} . ${esc(cat.label || "")}</p>
+          ${variants ? `<span class="product-variants-hint">${variants.length} variations available</span>` : ""}
+        </div>
+        <span class="price${priced ? "" : " is-quote"}">${priceHtml}</span>
       </div>
     </article>`;
   }
@@ -2354,19 +2484,26 @@
       } else {
         const top = matches.slice(0, 6);
         panel.innerHTML = `<div class="hs-label">${matches.length} ${matches.length === 1 ? "Match" : "Matches"}</div>` +
-          top.map(p => `<div class="hs-item">
+          top.map(p => {
+            const vars = getVariants(p);
+            const priceLabel = Number(p.price) > 0 && hasPriceRange(p) ? `From ${fmtPrice(p.price)}` : fmtProductPrice(p.price);
+            const cta = vars
+              ? `<button type="button" class="hs-buy" data-quickview="${esc(p.id)}">Options</button>`
+              : hasPrice(p)
+                ? `<button type="button" class="hs-buy" data-buy="${esc(p.id)}">Buy</button>`
+                : `<a class="hs-buy" style="text-decoration:none;display:inline-grid;place-items:center" href="${enquirePriceLink(p)}" target="_blank" rel="noopener">Enquire</a>`;
+            return `<div class="hs-item">
             <img src="${esc(p.image)}" alt="${esc(p.name)}" data-quickview="${esc(p.id)}" loading="lazy" decoding="async">
             <div class="hs-item-info" data-quickview="${esc(p.id)}">
               <strong>${esc(p.name)}</strong>
-              <small>${esc(p.brand)}</small>
+              <small>${esc(p.brand)}${vars ? ` . ${vars.length} variations` : ""}</small>
             </div>
             <div class="hs-item-right">
-              <span class="hs-price">${fmtProductPrice(p.price)}</span>
-              ${hasPrice(p)
-                ? `<button type="button" class="hs-buy" data-buy="${esc(p.id)}">Buy</button>`
-                : `<a class="hs-buy" style="text-decoration:none;display:inline-grid;place-items:center" href="${enquirePriceLink(p)}" target="_blank" rel="noopener">Enquire</a>`}
+              <span class="hs-price">${priceLabel}</span>
+              ${cta}
             </div>
-          </div>`).join("") +
+          </div>`;
+          }).join("") +
           `<a class="hs-all" href="collections.html?q=${encodeURIComponent(q)}">View all ${matches.length} results in Collections <span>&rarr;</span></a>`;
       }
       panel.hidden = false;
@@ -3260,7 +3397,7 @@
     let items, fromCart;
     if (buyParam) {
       const bp = PRODUCTS.find(x => x.id === buyParam);
-      items = bp ? [{ id: bp.id, size: (bp.sizes && bp.sizes[0]) || "Standard", qty: 1 }] : [];
+      items = bp ? [{ id: bp.id, size: getDefaultCartSize(bp), qty: 1 }] : [];
       fromCart = false;
     } else if (payload && Array.isArray(payload.items) && payload.items.length) {
       items = payload.items;
@@ -3296,7 +3433,8 @@
       const paymentDetail = cust.payment || "Showroom Order";
       const subtotal = orderObj.subtotal != null ? orderObj.subtotal : orderObj.items.reduce((s, it) => {
         const p = PRODUCTS.find(x => x.id === it.id);
-        return s + ((p && p.price) || 0) * it.qty;
+        const unit = it.price != null ? Number(it.price) : getUnitPrice(p, it.size);
+        return s + unit * it.qty;
       }, 0);
       const discount = orderObj.discount || 0;
       const total = orderObj.total != null ? orderObj.total : Math.max(0, subtotal - discount);
@@ -3304,11 +3442,13 @@
       $("[data-rec-id]", receiptEl).textContent = `Order #${orderObj.orderId}`;
       $("[data-rec-name]", receiptEl).textContent = custName.split(" ")[0];
       $("[data-rec-items]", receiptEl).innerHTML = orderObj.items.map(it => {
-        const p = PRODUCTS.find(x => x.id === it.id) || { name: it.id, brand: "", price: 0, image: "" };
+        const p = PRODUCTS.find(x => x.id === it.id) || { name: it.name || it.id, brand: "", price: 0, image: "" };
+        const unit = it.price != null ? Number(it.price) : getUnitPrice(p, it.size);
+        const img = getItemImage(p, it.size);
         return `<div class="co-sum-item">
-          <img src="${p.image}" alt="${p.name}">
+          <img src="${img}" alt="${p.name}">
           <div><h4>${p.name}</h4><div class="meta">${p.brand} . ${it.size} . Qty ${it.qty}</div></div>
-          <div class="price">${fmtPrice((p.price || 0) * it.qty)}</div>
+          <div class="price">${fmtPrice(unit * it.qty)}</div>
         </div>`;
       }).join("");
       $("[data-rec-sub]", receiptEl).textContent = fmtPrice(subtotal);
@@ -3329,8 +3469,9 @@
         <div><dt>Delivery</dt><dd>${deliveryMode}<br>${custAddr}</dd></div>`;
 
       const lines = orderObj.items.map((it, k) => {
-        const p = PRODUCTS.find(x => x.id === it.id) || { name: it.id, brand: "", price: 0 };
-        return `${k + 1}. ${p.name} (${p.brand}), Size: ${it.size}, Qty: ${it.qty} . ${fmtPrice((p.price || 0) * it.qty)}`;
+        const p = PRODUCTS.find(x => x.id === it.id) || { name: it.name || it.id, brand: "", price: 0 };
+        const unit = it.price != null ? Number(it.price) : getUnitPrice(p, it.size);
+        return `${k + 1}. ${p.name} (${p.brand}), Option: ${it.size}, Qty: ${it.qty} . ${fmtPrice(unit * it.qty)}`;
       });
       const waMsg = `Hello ${SITE.name}, my order #${orderObj.orderId} is confirmed.\n\nItems:\n${lines.join("\n")}${orderObj.coupon ? `\nCoupon: ${orderObj.coupon} (-${fmtPrice(discount)})` : ""}\nTotal: ${fmtPrice(total)}\nPayment: ${paymentDetail}\n\nCustomer:\n${custName}${custPhone ? " (" + custPhone + ")" : ""}\n${custAddr}`;
       $("[data-rec-wa]", receiptEl).setAttribute("href", waLink(waMsg));
@@ -3340,8 +3481,9 @@
         day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"
       });
       const printerItems = orderObj.items.map(it => {
-        const p = PRODUCTS.find(x => x.id === it.id) || { name: it.id, price: 0 };
-        return { name: `${p.name} (${it.size})`, quantity: it.qty, price: p.price || 0 };
+        const p = PRODUCTS.find(x => x.id === it.id) || { name: it.name || it.id, price: 0 };
+        const unit = it.price != null ? Number(it.price) : getUnitPrice(p, it.size);
+        return { name: `${p.name} (${it.size})`, quantity: it.qty, price: unit };
       });
       requestAnimationFrame(() => {
         activePrinter = createReceiptPrinter(receiptPrinterHost, {
@@ -3508,11 +3650,13 @@
       let qtyTotal = 0;
       itemsEl.innerHTML = items.map((it, k) => {
         const p = PRODUCTS.find(x => x.id === it.id) || { name: it.id, brand: "", price: 0, image: "" };
-        const line = (p.price || 0) * it.qty;
+        const unit = getUnitPrice(p, it.size);
+        const img = getItemImage(p, it.size);
+        const line = unit * it.qty;
         sum += line;
         qtyTotal += it.qty;
         return `<div class="co-sum-item">
-          <img src="${p.image}" alt="${p.name}" decoding="async">
+          <img src="${img}" alt="${p.name}" decoding="async">
           <div>
             <h4>${p.name}</h4>
             <div class="meta">${p.brand} . ${it.size}</div>
@@ -3815,7 +3959,7 @@
         status: "Confirmed",
         items: items.map(x => {
           const p = PRODUCTS.find(pr => pr.id === x.id) || {};
-          return { ...x, name: p.name || x.id, price: p.price || 0 };
+          return { ...x, name: p.name || x.id, price: getUnitPrice(p, x.size) };
         }),
         subtotal: totals.sum,
         discount: totals.discount,
