@@ -4,7 +4,7 @@
    Godrej Security Solutions Home Lockers, Godrej Interio)
    ========================================================================== */
 
-window.CATALOG_VERSION = "2026-pdf-kurlon-v10";
+window.CATALOG_VERSION = "2026-pdf-kurlon-v11";
 
 window.SITE = {
   name: "P Chinnakannu Nadar Firm",
@@ -11461,6 +11461,123 @@ window.PRODUCTS = [
     ],
     "id": "godrej-interio-neon",
     "cod_enabled": false
+  },
+  {
+    "id": "at-hard-shell-trolley",
+    "name": "Hard Shell Spinner Trolley",
+    "brand": "American Tourister",
+    "category": "travel",
+    "image": "assets/img/catalogue/cat-travel-trolley.webp",
+    "badge": "Bestseller",
+    "featured": 8,
+    "price": 5900,
+    "stock": 12,
+    "cod_enabled": true,
+    "summary": "Strong, lightweight polycarbonate trolley suitcase with 4 smooth 360-degree spinner wheels and built-in number lock. Available in Cabin, Medium, and Large sizes for weekend trips and family travel.",
+    "specs": {
+      "Shell": "Lightweight Polycarbonate",
+      "Wheels": "4 Smooth Spinner Wheels",
+      "Lock": "Built-in Number Lock",
+      "Warranty": "Official Brand Warranty"
+    },
+    "sizes": [
+      "Cabin (55 cm)",
+      "Medium (68 cm)",
+      "Large (79 cm)"
+    ],
+    "singleDimension": true,
+    "variantLabel": "Select Size",
+    "variants": [
+      {
+        "id": "at-hard-shell-trolley-cabin",
+        "label": "Cabin (55 cm)",
+        "price": 5900,
+        "summary": "Compact cabin-size hard shell spinner trolley that fits airline overhead bins easily.",
+        "specs": {
+          "Shell": "Lightweight Polycarbonate",
+          "Size": "55 cm (Cabin)",
+          "Wheels": "4 Smooth Spinner Wheels",
+          "Lock": "Built-in Number Lock",
+          "Warranty": "Official Brand Warranty"
+        }
+      },
+      {
+        "id": "at-hard-shell-trolley-medium",
+        "label": "Medium (68 cm)",
+        "price": 6900,
+        "summary": "Medium check-in hard shell trolley with spacious dual compartments for 4 to 7 day trips.",
+        "specs": {
+          "Shell": "Lightweight Polycarbonate",
+          "Size": "68 cm (Medium Check-in)",
+          "Wheels": "4 Smooth Spinner Wheels",
+          "Lock": "Built-in Number Lock",
+          "Warranty": "Official Brand Warranty"
+        }
+      },
+      {
+        "id": "at-hard-shell-trolley-large",
+        "label": "Large (79 cm)",
+        "price": 8400,
+        "summary": "Large family-size hard shell spinner suitcase built for long holidays and international travel.",
+        "specs": {
+          "Shell": "Lightweight Polycarbonate",
+          "Size": "79 cm (Large Check-in)",
+          "Wheels": "4 Smooth Spinner Wheels",
+          "Lock": "Built-in Number Lock",
+          "Warranty": "Official Brand Warranty"
+        }
+      }
+    ]
+  },
+  {
+    "id": "at-everyday-backpack",
+    "name": "Everyday & Laptop Backpack",
+    "brand": "American Tourister",
+    "category": "travel",
+    "image": "assets/img/catalogue/cat-travel-backpack.webp",
+    "featured": 9,
+    "price": 2290,
+    "stock": 15,
+    "cod_enabled": true,
+    "summary": "Durable everyday backpack with padded laptop sleeve, multiple organizer pockets, and comfortable shoulder straps. Ideal for school, college, office commute, and short trips.",
+    "specs": {
+      "Material": "Water-resistant Polyester",
+      "Use": "School, College, Office & Travel",
+      "Storage": "Multi-compartment + Laptop Sleeve",
+      "Warranty": "Official Brand Warranty"
+    },
+    "sizes": [
+      "Standard (28 L)",
+      "Large (34 L)"
+    ],
+    "singleDimension": true,
+    "variantLabel": "Select Capacity",
+    "variants": [
+      {
+        "id": "at-everyday-backpack-std",
+        "label": "Standard (28 L)",
+        "price": 2290,
+        "summary": "Slim 28-litre daily backpack with padded laptop compartment and side bottle pockets.",
+        "specs": {
+          "Material": "Water-resistant Polyester",
+          "Capacity": "28 Litres",
+          "Use": "School, College & Office",
+          "Warranty": "Official Brand Warranty"
+        }
+      },
+      {
+        "id": "at-everyday-backpack-lg",
+        "label": "Large (34 L)",
+        "price": 2790,
+        "summary": "Roomy 34-litre travel and college backpack with extra front organizer and cushioned back panel.",
+        "specs": {
+          "Material": "Water-resistant Polyester",
+          "Capacity": "34 Litres",
+          "Use": "Office, College & Overnight Travel",
+          "Warranty": "Official Brand Warranty"
+        }
+      }
+    ]
   }
 ];
 

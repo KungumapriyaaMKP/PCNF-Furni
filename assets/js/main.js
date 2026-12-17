@@ -2770,9 +2770,8 @@
     let state = { cat: params.get("cat") || "all", brand: params.get("brand") || "all", q: (params.get("q") || "").trim(), sort: "featured" };
     const chips = $("[data-cat-chips]");
     const brandSel = $("[data-brand-select]");
-    const activeCats = CATEGORIES.filter(c => c.id === state.cat || PRODUCTS.some(p => p.category === c.id));
     chips.innerHTML = [`<button class="chip" type="button" data-cat="all">All</button>`]
-      .concat(activeCats.map(c => `<button class="chip" type="button" data-cat="${c.id}">${c.label}</button>`)).join("");
+      .concat(CATEGORIES.map(c => `<button class="chip" type="button" data-cat="${c.id}">${c.label}</button>`)).join("");
 
     const syncBrandOptions = () => {
       if (!brandSel) return;
