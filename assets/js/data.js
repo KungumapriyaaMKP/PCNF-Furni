@@ -4,7 +4,7 @@
    Godrej Security Solutions Home Lockers, Godrej Interio)
    ========================================================================== */
 
-window.CATALOG_VERSION = "2026-pdf-cirrus-v9";
+window.CATALOG_VERSION = "2026-pdf-kurlon-v10";
 
 window.SITE = {
   name: "P Chinnakannu Nadar Firm",
@@ -4623,7 +4623,7 @@ window.PRODUCTS = [
     "cod_enabled": false
   },
   {
-    "name": "Kurlon Pure Coir",
+    "name": "Kurlon Pure Coir & KurloCoir",
     "brand": "Kurlon",
     "category": "mattresses",
     "image": "assets/img/catalogue/cat-full-kurlon-kurlon-pure-coir-essential.webp",
@@ -4649,7 +4649,7 @@ window.PRODUCTS = [
     ],
     "id": "kurlon-pure-coir",
     "cod_enabled": false,
-    "variantLabel": "Select Tier",
+    "variantLabel": "Select Edition",
     "singleDimension": false,
     "variants": [
       {
@@ -4675,11 +4675,23 @@ window.PRODUCTS = [
           "Warranty": "10 Years",
           "Catalogue": "Kurlon 2026 South Zone"
         }
+      },
+      {
+        "label": "KurloCoir Essential",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-kurlon-kurlon-pure-coir-essential.webp",
+        "summary": "Natural rubberised coir Kurlon mattress that gives firm back support and stays cool and breathable in warm weather. Comes with 2-year Kurlon warranty.",
+        "specs": {
+          "Feel": "Medium Firm",
+          "Construction": "Coir",
+          "Warranty": "2 Years",
+          "Catalogue": "Kurlon 2026 South Zone"
+        }
       }
     ]
   },
   {
-    "name": "Kurlon Easy Plus",
+    "name": "Kurlon Easy Series",
     "brand": "Kurlon",
     "category": "mattresses",
     "image": "assets/img/catalogue/cat-full-kurlon-kurlon-easy-plus-essential.webp",
@@ -4705,7 +4717,7 @@ window.PRODUCTS = [
     ],
     "id": "kurlon-easy-plus",
     "cod_enabled": false,
-    "variantLabel": "Select Tier",
+    "variantLabel": "Select Edition",
     "singleDimension": false,
     "variants": [
       {
@@ -4731,64 +4743,20 @@ window.PRODUCTS = [
           "Warranty": "10 Years",
           "Catalogue": "Kurlon 2026 South Zone"
         }
+      },
+      {
+        "label": "Easy Star",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-kurlon-kurlon-easy-plus-essential.webp",
+        "summary": "Firm back-support Kurlon mattress that keeps your spine straight and prevents sagging. Great for people who prefer firm, healthy sleep. Comes with 5-year Kurlon warranty.",
+        "specs": {
+          "Feel": "Medium Firm",
+          "Construction": "Foam",
+          "Warranty": "5 Years",
+          "Catalogue": "Kurlon 2026 South Zone"
+        }
       }
     ]
-  },
-  {
-    "name": "Kurlon Easy Star",
-    "brand": "Kurlon",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-kurlon-kurlon-easy-star.webp",
-    "price": 0,
-    "stock": 8,
-    "firmness": "medium",
-    "type": "foam",
-    "summary": "Firm back-support Kurlon mattress that keeps your spine straight and prevents sagging. Great for people who prefer firm, healthy sleep. Comes with 5-year Kurlon warranty.",
-    "specs": {
-      "Feel": "Medium Firm",
-      "Construction": "Foam",
-      "Warranty": "5 Years",
-      "Catalogue": "Kurlon 2026 South Zone"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "kurlon-kurlon-easy-star",
-    "cod_enabled": false
-  },
-  {
-    "name": "Kurlon KurloCoir Essential",
-    "brand": "Kurlon",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-kurlon-kurlon-kurlocoir-essential.webp",
-    "price": 0,
-    "stock": 8,
-    "firmness": "medium",
-    "type": "coir",
-    "summary": "Natural rubberised coir Kurlon mattress that gives firm back support and stays cool and breathable in warm weather. Comes with 2-year Kurlon warranty.",
-    "specs": {
-      "Feel": "Medium Firm",
-      "Construction": "Coir",
-      "Warranty": "2 Years",
-      "Catalogue": "Kurlon 2026 South Zone"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "kurlon-kurlon-kurlocoir-essential",
-    "cod_enabled": false
   },
   {
     "name": "Kurlon Teensy Ortho",
@@ -4819,7 +4787,7 @@ window.PRODUCTS = [
     "cod_enabled": false
   },
   {
-    "name": "Kurlon Ortho Plus",
+    "name": "Kurlon Ortho & Dual Plus",
     "brand": "Kurlon",
     "category": "mattresses",
     "image": "assets/img/catalogue/cat-full-kurlon-kurlon-ortho-plus.webp",
@@ -4845,7 +4813,7 @@ window.PRODUCTS = [
     ],
     "id": "kurlon-ortho-plus",
     "cod_enabled": false,
-    "variantLabel": "Select Variant",
+    "variantLabel": "Select Model",
     "singleDimension": false,
     "variants": [
       {
@@ -4895,67 +4863,35 @@ window.PRODUCTS = [
           "Warranty": "10 Years",
           "Catalogue": "Kurlon 2026 South Zone"
         }
+      },
+      {
+        "label": "Dual Plus",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-kurlon-kurlon-ortho-plus.webp",
+        "summary": "Two-in-one usable Kurlon mattress with a firm side and a softer side. Flip it anytime to match the comfort you like. Comes with 10-year Kurlon warranty.",
+        "specs": {
+          "Feel": "Medium Firm",
+          "Construction": "Foam",
+          "Warranty": "10 Years",
+          "Catalogue": "Kurlon 2026 South Zone"
+        }
+      },
+      {
+        "label": "Ortho Comfort",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-kurlon-kurlon-ortho-plus.webp",
+        "summary": "Firm back-support Kurlon mattress that keeps your spine straight and prevents sagging. Great for people who prefer firm, healthy sleep. Comes with 5-year Kurlon warranty.",
+        "specs": {
+          "Feel": "Medium Firm",
+          "Construction": "Foam",
+          "Warranty": "5 Years",
+          "Catalogue": "Kurlon 2026 South Zone"
+        }
       }
     ]
   },
   {
-    "name": "Kurlon Dual Plus",
-    "brand": "Kurlon",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-kurlon-kurlon-dual-plus.webp",
-    "price": 0,
-    "stock": 8,
-    "firmness": "medium",
-    "type": "foam",
-    "summary": "Two-in-one usable Kurlon mattress with a firm side and a softer side. Flip it anytime to match the comfort you like. Comes with 10-year Kurlon warranty.",
-    "specs": {
-      "Feel": "Medium Firm",
-      "Construction": "Foam",
-      "Warranty": "10 Years",
-      "Catalogue": "Kurlon 2026 South Zone"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "kurlon-kurlon-dual-plus",
-    "cod_enabled": false
-  },
-  {
-    "name": "Kurlon Ortho Comfort",
-    "brand": "Kurlon",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-kurlon-kurlon-ortho-comfort.webp",
-    "price": 0,
-    "stock": 8,
-    "firmness": "medium",
-    "type": "foam",
-    "summary": "Firm back-support Kurlon mattress that keeps your spine straight and prevents sagging. Great for people who prefer firm, healthy sleep. Comes with 5-year Kurlon warranty.",
-    "specs": {
-      "Feel": "Medium Firm",
-      "Construction": "Foam",
-      "Warranty": "5 Years",
-      "Catalogue": "Kurlon 2026 South Zone"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "kurlon-kurlon-ortho-comfort",
-    "cod_enabled": false
-  },
-  {
-    "name": "Kurlon Orthopedic Roll Pack",
+    "name": "Kurlon Roll Pack Mattress",
     "brand": "Kurlon",
     "category": "mattresses",
     "image": "assets/img/catalogue/cat-full-kurlon-kurlon-orthopedic-roll-pack.webp",
@@ -4980,35 +4916,35 @@ window.PRODUCTS = [
       "King (78x72)"
     ],
     "id": "kurlon-kurlon-orthopedic-roll-pack",
-    "cod_enabled": false
-  },
-  {
-    "name": "Kurlon Dual Roll Pack",
-    "brand": "Kurlon",
-    "category": "mattresses",
-    "image": "assets/img/catalogue/cat-full-kurlon-kurlon-dual-roll-pack.webp",
-    "price": 0,
-    "stock": 8,
-    "firmness": "medium",
-    "type": "foam",
-    "summary": "Easy-to-carry roll-packed Kurlon mattress with two comfort sides (soft and firm). Just unroll at home for fresh, comfortable daily sleep. Comes with 5-year Kurlon warranty.",
-    "specs": {
-      "Feel": "Medium Firm",
-      "Construction": "Foam",
-      "Warranty": "5 Years",
-      "Catalogue": "Kurlon 2026 South Zone"
-    },
-    "sizes": [
-      "Single (75x36)",
-      "Single (72x30)",
-      "Double (75x48)",
-      "Queen (75x60)",
-      "Queen (78x60)",
-      "King (75x72)",
-      "King (78x72)"
-    ],
-    "id": "kurlon-kurlon-dual-roll-pack",
-    "cod_enabled": false
+    "cod_enabled": false,
+    "variantLabel": "Select Edition",
+    "singleDimension": false,
+    "variants": [
+      {
+        "label": "Orthopedic Roll Pack",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-kurlon-kurlon-orthopedic-roll-pack.webp",
+        "summary": "Easy-to-carry roll-packed Kurlon mattress for firm back support. Just unroll at home for fresh, comfortable daily sleep. Comes with 10-year Kurlon warranty.",
+        "specs": {
+          "Feel": "medium firm",
+          "Construction": "Foam",
+          "Warranty": "10 Years",
+          "Catalogue": "Kurlon 2026 South Zone"
+        }
+      },
+      {
+        "label": "Dual Comfort Roll Pack",
+        "price": 0,
+        "image": "assets/img/catalogue/cat-full-kurlon-kurlon-orthopedic-roll-pack.webp",
+        "summary": "Easy-to-carry roll-packed Kurlon mattress with two comfort sides (soft and firm). Just unroll at home for fresh, comfortable daily sleep. Comes with 5-year Kurlon warranty.",
+        "specs": {
+          "Feel": "Medium Firm",
+          "Construction": "Foam",
+          "Warranty": "5 Years",
+          "Catalogue": "Kurlon 2026 South Zone"
+        }
+      }
+    ]
   },
   {
     "name": "Waldorf",
