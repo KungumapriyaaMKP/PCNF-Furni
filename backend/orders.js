@@ -166,6 +166,9 @@ router.post("/", orderLimiter, requireAuth, async (req, res) => {
       if (!p) {
         return res.status(400).json({ error: `Product "${it.id}" is no longer available.` });
       }
+      if (Number(p.price) <= 0) {
+        return res.status(400).json({ error: `${p.name} is priced on request. Please enquire on WhatsApp or call +91 82488 93174.` });
+      }
       const codAllowed = typeof p.cod_enabled === "boolean"
         ? p.cod_enabled
         : Boolean(p.specs && typeof p.specs === "object" && p.specs.cod_enabled);

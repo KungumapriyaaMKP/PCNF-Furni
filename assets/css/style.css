@@ -993,6 +993,7 @@ h1, h2, h3, h4, h5, p, figure, blockquote { margin: 0; }
 .product-info h3:hover { color: var(--brass-3); }
 .product-info p { margin-top: 6px; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
 .product-info .price { font-family: var(--serif); font-size: 1.35rem; font-weight: 500; letter-spacing: .01em; color: var(--ink); white-space: nowrap; }
+.product-info .price.is-quote { font-family: var(--sans); font-size: 10.5px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--brass-3); }
 
 .qv-price-row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
 .qv-price { font-family: var(--serif); font-size: 2rem; line-height: 1; color: var(--brass-3); }

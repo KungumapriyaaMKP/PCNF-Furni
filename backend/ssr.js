@@ -290,15 +290,21 @@ function safeJson(obj) {
 }
 
 function fmtPrice(n) {
-  return "\u20B9" + Number(n || 0).toLocaleString("en-IN");
+  return Number(n) > 0 ? "\u20B9" + Number(n).toLocaleString("en-IN") : "Price on Request";
 }
 
 function renderProductCard(p, k) {
   const cat = CATEGORIES.find((c) => c.id === p.category) || {};
   const stock = typeof p.stock === "number" ? p.stock : 10;
   const oos = stock === 0;
+  const priced = Number(p.price) > 0;
   const badgeLabel = oos ? "Out of Stock" : stock <= 3 ? `Only ${stock} Left` : p.badge;
   const searchAttr = `${(p.name || "").toLowerCase()} ${(p.brand || "").toLowerCase()} ${(cat.label || "").toLowerCase()}`;
+  const waMsg = encodeURIComponent(`Hello P Chinnakannu Nadar Firm, could you please share the showroom price and availability for ${p.name} (${p.brand})?`);
+  const actionsHtml = priced
+    ? `<button type="button" data-add="${esc(p.id)}"${oos ? " disabled" : ""}>${oos ? "Out of Stock" : "Add to Cart"}</button>
+          <button type="button" class="buy-btn" data-buy="${esc(p.id)}"${oos ? " disabled" : ""}>Buy Now</button>`
+    : `<a class="buy-btn" style="flex:1;display:grid;place-items:center;text-decoration:none" href="https://wa.me/918248893174?text=${waMsg}" target="_blank" rel="noopener">Enquire Price</a>`;
 
   return `<article class="product reveal is-in" data-delay="${(k % 3) + 1}" data-cat="${esc(p.category)}" data-brand="${esc(p.brand)}" data-name="${esc(searchAttr)}">
       <div class="product-media" data-quickview="${esc(p.id)}" data-cursor="view" role="button" tabindex="0" aria-label="View details for ${esc(p.name)}">
@@ -306,13 +312,12 @@ function renderProductCard(p, k) {
         <button class="wishlist-btn" type="button" data-wishlist="${esc(p.id)}" aria-label="Save ${esc(p.name)} to wishlist" aria-pressed="false">${HEART_SVG}</button>
         <img src="${esc(p.image)}" alt="${esc(p.name)} by ${esc(p.brand)}" width="800" height="1000" loading="${k < 3 ? "eager" : "lazy"}" decoding="async">
         <div class="product-actions">
-          <button type="button" data-add="${esc(p.id)}"${oos ? " disabled" : ""}>${oos ? "Out of Stock" : "Add to Cart"}</button>
-          <button type="button" class="buy-btn" data-buy="${esc(p.id)}"${oos ? " disabled" : ""}>Buy Now</button>
+          ${actionsHtml}
         </div>
       </div>
       <div class="product-info">
         <div><h3 data-quickview="${esc(p.id)}">${esc(p.name)}</h3><p>${esc(p.brand)} . ${esc(cat.label || "")}</p></div>
-        <span class="price">${fmtPrice(p.price)}</span>
+        <span class="price${priced ? "" : " is-quote"}">${fmtPrice(p.price)}</span>
       </div>
     </article>`;
 }
@@ -668,7 +673,7 @@ async function renderPage(req, res, fileName) {
       );
 
       const gridHtml = filtered.length
-        ? filtered.map((p, k) => renderProductCard(p, k)).join("")
+        ? filtered.slice(0, 36).map((p, k) => renderProductCard(p, k)).join("")
         : '<div class="center" style="grid-column:1/-1;padding:64px 0"><p class="h3">No pieces match that filter.</p><p class="muted mt-2">Try clearing your search or choosing another category.</p></div>';
 
       html = html.replace(

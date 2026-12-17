@@ -57,6 +57,9 @@
   };
   window.ICON = ICON;
   const fmtPrice = n => "\u20B9" + Number(n || 0).toLocaleString("en-IN");
+  const hasPrice = p => Boolean(p && Number(p.price) > 0);
+  const fmtProductPrice = n => (Number(n) > 0 ? fmtPrice(n) : "Price on Request");
+  const enquirePriceLink = p => waLink(`Hello ${SITE.name}, could you please share the showroom price and availability for ${p.name} (${p.brand})?`);
   const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   /* ------------------------------------------------------------------
@@ -1010,6 +1013,10 @@
     add(id, size, silent) {
       const p = PRODUCTS.find(x => x.id === id);
       if (!p) return;
+      if (!hasPrice(p)) {
+        if (!silent) toast("Price on request. Use Enquire Price on WhatsApp for a showroom quote.");
+        return;
+      }
       const stock = getStock(p);
       if (stock <= 0) { if (!silent) toast(`${p.name} is currently out of stock`); return; }
       size = size || (p.sizes && p.sizes[0]) || "Standard";
@@ -2198,8 +2205,11 @@
     $("[data-qv-brand]", m).textContent = `${p.brand} . ${(CATEGORIES.find(c => c.id === p.category) || {}).label || ""}`;
     $("[data-qv-name]", m).textContent = p.name;
     const stock = getStock(p);
+    const priced = hasPrice(p);
     const stockNote = stock === 0 ? "Out of stock" : stock <= 3 ? `Only ${stock} left in showroom` : "In stock . Ready for delivery";
-    $("[data-qv-price]", m).innerHTML = `${fmtPrice(p.price)} <span class="stock-tag ${stock === 0 ? "is-out" : stock <= 3 ? "is-low" : "is-in"}" style="margin-left:10px;vertical-align:middle">${stockNote}</span>`;
+    $("[data-qv-price]", m).innerHTML = `${fmtProductPrice(p.price)} <span class="stock-tag ${stock === 0 ? "is-out" : stock <= 3 ? "is-low" : "is-in"}" style="margin-left:10px;vertical-align:middle">${stockNote}</span>`;
+    const qvTax = $(".qv-tax", m);
+    if (qvTax) qvTax.textContent = priced ? "Inclusive of all taxes" : "Contact showroom for latest price";
     $("[data-qv-summary]", m).textContent = p.summary;
     $("[data-qv-specs]", m).innerHTML = Object.entries(p.specs || {}).map(([k, v]) => `<li><span>${k}</span><span>${v}</span></li>`).join("");
     const sizes = Array.isArray(p.sizes) && p.sizes.length ? p.sizes : ["Standard"];
@@ -2225,11 +2235,20 @@
     syncWish();
     wishBtn.onclick = () => { Wishlist.toggle(p.id); syncWish(); };
     const qvAdd = $("[data-qv-add]", m), qvBuy = $("[data-qv-buy]", m);
-    qvAdd.disabled = stock === 0;
-    qvBuy.disabled = stock === 0;
-    qvAdd.textContent = stock === 0 ? "Out of Stock" : "Add to Cart";
-    qvAdd.onclick = () => { Cart.add(p.id, chosen); closeQuickView(); };
-    qvBuy.onclick = () => { if (stock > 0) openCheckout([{ id: p.id, size: chosen, qty: 1 }]); };
+    if (!priced) {
+      qvAdd.hidden = true;
+      qvBuy.disabled = false;
+      qvBuy.textContent = "Enquire Price on WhatsApp";
+      qvBuy.onclick = () => { window.open(enquirePriceLink(p), "_blank", "noopener"); };
+    } else {
+      qvAdd.hidden = false;
+      qvAdd.disabled = stock === 0;
+      qvBuy.disabled = stock === 0;
+      qvAdd.textContent = stock === 0 ? "Out of Stock" : "Add to Cart";
+      qvBuy.textContent = "Buy Now";
+      qvAdd.onclick = () => { Cart.add(p.id, chosen); closeQuickView(); };
+      qvBuy.onclick = () => { if (stock > 0) openCheckout([{ id: p.id, size: chosen, qty: 1 }]); };
+    }
     m.classList.add("is-open"); m.setAttribute("aria-hidden", "false"); body.classList.add("is-locked");
     setTimeout(() => $(".modal-close", m).focus(), 50);
   }
@@ -2250,20 +2269,24 @@
     const wished = Wishlist.has(p.id);
     const stock = getStock(p);
     const oos = stock === 0;
+    const priced = hasPrice(p);
     const badgeLabel = oos ? "Out of Stock" : (stock <= 3 ? `Only ${stock} Left` : p.badge);
-    return `<article class="product reveal" data-delay="${(k % 3) + 1}" data-cat="${p.category}" data-brand="${p.brand}" data-name="${p.name.toLowerCase()} ${p.brand.toLowerCase()} ${cat.label ? cat.label.toLowerCase() : ""}">
-      <div class="product-media" data-quickview="${p.id}" data-cursor="view" role="button" tabindex="0" aria-label="View details for ${p.name}">
-        ${badgeLabel ? `<span class="product-badge">${badgeLabel}</span>` : ""}
-        <button class="wishlist-btn${wished ? " is-active" : ""}" type="button" data-wishlist="${p.id}" aria-label="Save ${p.name} to wishlist" aria-pressed="${wished}">${ICON.heart}</button>
-        <img src="${p.image}" alt="${p.name} by ${p.brand}" width="800" height="1000" loading="lazy" decoding="async">
+    const actionHtml = priced
+      ? `<button type="button" data-add="${esc(p.id)}"${oos ? " disabled" : ""}>${oos ? "Out of Stock" : "Add to Cart"}</button>
+          <button type="button" class="buy-btn" data-buy="${esc(p.id)}"${oos ? " disabled" : ""}>Buy Now</button>`
+      : `<a class="buy-btn" style="flex:1;display:grid;place-items:center;text-decoration:none" href="${enquirePriceLink(p)}" target="_blank" rel="noopener">Enquire Price</a>`;
+    return `<article class="product reveal" data-delay="${(k % 3) + 1}" data-cat="${esc(p.category)}" data-brand="${esc(p.brand)}" data-name="${esc(p.name.toLowerCase())} ${esc(p.brand.toLowerCase())} ${esc(cat.label ? cat.label.toLowerCase() : "")}">
+      <div class="product-media" data-quickview="${esc(p.id)}" data-cursor="view" role="button" tabindex="0" aria-label="View details for ${esc(p.name)}">
+        ${badgeLabel ? `<span class="product-badge">${esc(badgeLabel)}</span>` : ""}
+        <button class="wishlist-btn${wished ? " is-active" : ""}" type="button" data-wishlist="${esc(p.id)}" aria-label="Save ${esc(p.name)} to wishlist" aria-pressed="${wished}">${ICON.heart}</button>
+        <img src="${esc(p.image)}" alt="${esc(p.name)} by ${esc(p.brand)}" width="800" height="1000" loading="lazy" decoding="async">
         <div class="product-actions">
-          <button type="button" data-add="${p.id}"${oos ? " disabled" : ""}>${oos ? "Out of Stock" : "Add to Cart"}</button>
-          <button type="button" class="buy-btn" data-buy="${p.id}"${oos ? " disabled" : ""}>Buy Now</button>
+          ${actionHtml}
         </div>
       </div>
       <div class="product-info">
-        <div><h3 data-quickview="${p.id}">${p.name}</h3><p>${p.brand} . ${cat.label || ""}</p></div>
-        <span class="price">${fmtPrice(p.price)}</span>
+        <div><h3 data-quickview="${esc(p.id)}">${esc(p.name)}</h3><p>${esc(p.brand)} . ${esc(cat.label || "")}</p></div>
+        <span class="price${priced ? "" : " is-quote"}">${fmtProductPrice(p.price)}</span>
       </div>
     </article>`;
   }
@@ -2334,8 +2357,10 @@
               <small>${esc(p.brand)}</small>
             </div>
             <div class="hs-item-right">
-              <span class="hs-price">${fmtPrice(p.price)}</span>
-              <button type="button" class="hs-buy" data-buy="${esc(p.id)}">Buy</button>
+              <span class="hs-price">${fmtProductPrice(p.price)}</span>
+              ${hasPrice(p)
+                ? `<button type="button" class="hs-buy" data-buy="${esc(p.id)}">Buy</button>`
+                : `<a class="hs-buy" style="text-decoration:none;display:inline-grid;place-items:center" href="${enquirePriceLink(p)}" target="_blank" rel="noopener">Enquire</a>`}
             </div>
           </div>`).join("") +
           `<a class="hs-all" href="collections.html?q=${encodeURIComponent(q)}">View all ${matches.length} results in Collections <span>&rarr;</span></a>`;
@@ -2405,7 +2430,18 @@
       brandSel.value = state.brand;
     };
 
-    const draw = () => {
+    const PAGE_SIZE = 36;
+    let visibleLimit = PAGE_SIZE;
+    let loadMoreWrap = $("[data-load-more-wrap]");
+    if (!loadMoreWrap) {
+      loadMoreWrap = document.createElement("div");
+      loadMoreWrap.setAttribute("data-load-more-wrap", "");
+      loadMoreWrap.style.cssText = "display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:36px;";
+      grid.parentNode.appendChild(loadMoreWrap);
+    }
+
+    const draw = (resetLimit = true) => {
+      if (resetLimit) visibleLimit = PAGE_SIZE;
       syncBrandOptions();
       let list = PRODUCTS.slice();
       if (state.cat !== "all") list = list.filter(p => p.category === state.cat);
@@ -2424,16 +2460,37 @@
       }
       if (state.sort === "az") list.sort((a, b) => a.name.localeCompare(b.name));
       else if (state.sort === "za") list.sort((a, b) => b.name.localeCompare(a.name));
-      else if (state.sort === "price-asc") list.sort((a, b) => (a.price || 0) - (b.price || 0));
-      else if (state.sort === "price-desc") list.sort((a, b) => (b.price || 0) - (a.price || 0));
-      else if (scores) list.sort((a, b) => (scores.get(b.id) || 0) - (scores.get(a.id) || 0) || (a.featured || 99) - (b.featured || 99));
-      else list.sort((a, b) => (a.featured || 99) - (b.featured || 99));
-      grid.innerHTML = list.length ? list.map(productCard).join("") :
+      else if (state.sort === "price-asc") {
+        list.sort((a, b) => {
+          const pa = Number(a.price) > 0 ? Number(a.price) : Infinity;
+          const pb = Number(b.price) > 0 ? Number(b.price) : Infinity;
+          return pa - pb || a.name.localeCompare(b.name);
+        });
+      } else if (state.sort === "price-desc") {
+        list.sort((a, b) => (Number(b.price) || 0) - (Number(a.price) || 0) || a.name.localeCompare(b.name));
+      } else if (scores) {
+        list.sort((a, b) => (scores.get(b.id) || 0) - (scores.get(a.id) || 0) || (a.featured || 99) - (b.featured || 99));
+      } else {
+        list.sort((a, b) => (a.featured || 99) - (b.featured || 99) || (Number(b.price) > 0 ? 1 : 0) - (Number(a.price) > 0 ? 1 : 0));
+      }
+      const shown = list.slice(0, visibleLimit);
+      grid.innerHTML = shown.length ? shown.map(productCard).join("") :
         `<div class="no-results"><p class="serif">Nothing matches that search yet.</p><p class="muted mt-1">Our showroom holds far more than we can show online. Ask us directly.</p><a class="btn mt-3" href="${waLink("Hello, I am looking for a specific product. Can you help?")}" target="_blank" rel="noopener">Ask on WhatsApp ${ICON.arrow}</a></div>`;
+      if (list.length > shown.length) {
+        const rem = list.length - shown.length;
+        loadMoreWrap.hidden = false;
+        loadMoreWrap.innerHTML = `<p class="small muted">Showing ${shown.length} of ${list.length} products</p><button type="button" class="btn" data-load-more-btn>Show More Products (${rem} more) ${ICON.arrow}</button>`;
+      } else if (list.length > PAGE_SIZE) {
+        loadMoreWrap.hidden = false;
+        loadMoreWrap.innerHTML = `<p class="small muted">Showing all ${list.length} products</p>`;
+      } else {
+        loadMoreWrap.hidden = true;
+        loadMoreWrap.innerHTML = "";
+      }
       $$(".chip", chips).forEach(c => c.classList.toggle("is-active", c.dataset.cat === state.cat));
       Cart.render();
       Wishlist.render();
-      requestAnimationFrame(() => $$(".product.reveal", grid).forEach((el, k) => setTimeout(() => el.classList.add("is-in"), 40 * k)));
+      requestAnimationFrame(() => $$(".product.reveal", grid).forEach((el, k) => setTimeout(() => el.classList.add("is-in"), Math.min(k, 12) * 30)));
       const title = $("[data-cat-title]");
       const c = CATEGORIES.find(x => x.id === state.cat);
       if (title) {
@@ -2447,6 +2504,12 @@
           : `<a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Collections</span>`;
       }
     };
+    loadMoreWrap.addEventListener("click", e => {
+      if (e.target.closest("[data-load-more-btn]")) {
+        visibleLimit += PAGE_SIZE;
+        draw(false);
+      }
+    });
     chips.addEventListener("click", e => {
       const c = e.target.closest(".chip"); if (!c) return;
       state.cat = c.dataset.cat;
@@ -2468,12 +2531,9 @@
     }
     if (grid.dataset.ssr === "1" && grid.children.length) {
       delete grid.dataset.ssr;
-      syncBrandOptions();
-      $$(".chip", chips).forEach(c => c.classList.toggle("is-active", c.dataset.cat === state.cat));
-      Cart.render();
-      Wishlist.render();
+      draw(true);
     } else {
-      draw();
+      draw(true);
     }
     grid.addEventListener("keydown", e => {
       if ((e.key === "Enter" || e.key === " ") && e.target.matches(".product-media")) { e.preventDefault(); openQuickView(e.target.dataset.quickview); }

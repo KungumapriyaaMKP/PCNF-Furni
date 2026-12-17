@@ -541,6 +541,11 @@
     return "\u20B9" + num.toLocaleString("en-IN");
   }
 
+  function formatProductPrice(value) {
+    const num = Number(value) || 0;
+    return num > 0 ? "\u20B9" + num.toLocaleString("en-IN") : "Price on Request";
+  }
+
   function populateCategories() {
     const cats = Array.isArray(window.CATEGORIES) ? window.CATEGORIES : [];
     const prodCat = document.getElementById("prodCategory");
@@ -807,7 +812,7 @@
           <div class="admin-card-meta">${esc(p.brand)} . ${esc(getCategoryLabel(p.category))}</div>
           <h3 class="admin-card-title">${esc(p.name)}</h3>
           <div class="admin-card-id">${esc(p.id)}</div>
-          <div class="admin-card-price">${formatPrice(p.price)}</div>
+          <div class="admin-card-price">${formatProductPrice(p.price)}</div>
           ${Array.isArray(p.sizes) && p.sizes.length ? `<div class="admin-card-sizes">${p.sizes.slice(0, 4).map((s) => `<span class="admin-card-size-tag">${esc(s)}</span>`).join("")}${p.sizes.length > 4 ? `<span class="admin-card-size-tag">+${p.sizes.length - 4} more</span>` : ""}</div>` : ""}
           <label class="admin-cod-toggle">
             <input type="checkbox" data-cod-toggle="${esc(p.id)}"${p.cod_enabled ? " checked" : ""}>
