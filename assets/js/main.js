@@ -70,11 +70,7 @@
     if (v) return Number(v.price) || 0;
     return Number(p.price) || 0;
   };
-  const getItemImage = (p, size) => {
-    if (!p) return "";
-    const v = findVariantForSize(p, size);
-    return (v && v.image) || p.image || "";
-  };
+  const getItemImage = (p) => (p && p.image) || "";
   const hasPrice = (p, size) => Boolean(p && getUnitPrice(p, size) > 0);
   const hasPriceRange = p => {
     const vars = getVariants(p);
@@ -2291,16 +2287,16 @@
       return chosenSize;
     };
 
+    imgEl.src = p.image;
+    imgEl.alt = p.name;
+
     const syncSelectedView = () => {
       const activeVar = variants ? (variants[activeVariantIdx] || variants[0]) : null;
       const activePrice = activeVar ? (Number(activeVar.price) || 0) : (Number(p.price) || 0);
       const priced = activePrice > 0;
-      const activeImg = (activeVar && activeVar.image) || p.image;
       const activeSummary = (activeVar && activeVar.summary) || p.summary;
       const activeSpecs = (activeVar && activeVar.specs && Object.keys(activeVar.specs).length) ? activeVar.specs : (p.specs || {});
 
-      imgEl.src = activeImg;
-      imgEl.alt = activeVar ? `${p.name} - ${activeVar.label}` : p.name;
       priceEl.innerHTML = `${fmtProductPrice(activePrice)} <span class="stock-tag ${stock === 0 ? "is-out" : stock <= 3 ? "is-low" : "is-in"}" style="margin-left:10px;vertical-align:middle">${stockNote}</span>`;
       if (qvTax) qvTax.textContent = priced ? "Inclusive of all taxes" : "Contact showroom for latest price";
       summaryEl.textContent = activeSummary;
