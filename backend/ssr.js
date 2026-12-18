@@ -494,14 +494,36 @@ async function getLiveProducts() {
     const { data, error } = await supabase
       .from("products")
       .select("*")
+      .gt("price", 0)
       .order("featured", { ascending: true, nullsFirst: false })
       .order("created_at", { ascending: false });
     if (!error && Array.isArray(data) && data.length) {
-      const normalized = data.map((row) => {
-        const specs = row.specs && typeof row.specs === "object" ? row.specs : {};
-        const codEnabled = typeof row.cod_enabled === "boolean" ? row.cod_enabled : Boolean(specs.cod_enabled);
-        return { ...row, cod_enabled: codEnabled };
-      });
+      const normalized = data
+        .map((row) => {
+          const specs = row.specs && typeof row.specs === "object" ? { ...row.specs } : {};
+          const codEnabled = typeof row.cod_enabled === "boolean" ? row.cod_enabled : Boolean(specs.cod_enabled);
+          const rawVars = Array.isArray(row.variants) ? row.variants : (Array.isArray(specs._variants) ? specs._variants : null);
+          const pricedVars = rawVars ? rawVars.filter((v) => Number(v && v.price) > 0) : null;
+          const variantLabel = row.variantLabel || specs._variantLabel;
+          const singleDimension = typeof row.singleDimension === "boolean" ? row.singleDimension : (typeof specs._singleDimension === "boolean" ? specs._singleDimension : undefined);
+          delete specs._variants;
+          delete specs._variantLabel;
+          delete specs._singleDimension;
+          delete specs.cod_enabled;
+          const out = { ...row, specs, cod_enabled: codEnabled };
+          if (pricedVars && pricedVars.length > 1) {
+            out.variants = pricedVars;
+            out.price = Math.min(...pricedVars.map((v) => Number(v.price)));
+            if (variantLabel) out.variantLabel = variantLabel;
+          } else {
+            delete out.variants;
+            delete out.variantLabel;
+            if (pricedVars && pricedVars.length === 1) out.price = Number(pricedVars[0].price);
+          }
+          if (typeof singleDimension === "boolean") out.singleDimension = singleDimension;
+          return out;
+        })
+        .filter((p) => Number(p.price) > 0);
       productsCache = { items: normalized, expiresAt: now + CACHE_TTL_MS };
       return normalized;
     }

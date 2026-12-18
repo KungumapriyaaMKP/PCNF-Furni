@@ -6,9 +6,26 @@
 
   const SITE = window.SITE;
   const SSR = window.__SSR_STATE__ || null;
-  const PRODUCTS = window.PRODUCTS || [];
+  const keepPricedProducts = list => (Array.isArray(list) ? list : [])
+    .map(p => {
+      if (!p) return null;
+      if (Array.isArray(p.variants) && p.variants.length) {
+        const pv = p.variants.filter(v => Number(v && v.price) > 0);
+        if (pv.length > 1) return { ...p, variants: pv, price: Math.min(...pv.map(v => Number(v.price))) };
+        if (pv.length === 1) {
+          const next = { ...p, price: Number(pv[0].price) };
+          delete next.variants;
+          delete next.variantLabel;
+          return next;
+        }
+      }
+      return p;
+    })
+    .filter(p => p && Number(p.price) > 0);
+
+  const PRODUCTS = keepPricedProducts(window.PRODUCTS || []);
   if (SSR && Array.isArray(SSR.products) && SSR.products.length) {
-    PRODUCTS.splice(0, PRODUCTS.length, ...SSR.products);
+    PRODUCTS.splice(0, PRODUCTS.length, ...keepPricedProducts(SSR.products));
   } else {
     try {
       const ver = window.CATALOG_VERSION || "2026-pdf-v1";
@@ -20,7 +37,7 @@
         const adminSaved = JSON.parse(localStorage.getItem("pcn-admin-products") || "null");
         if (Array.isArray(adminSaved) && adminSaved.length) {
           const catFix = { dining: "office", "sleep-essentials": "home-essentials" };
-          PRODUCTS.splice(0, PRODUCTS.length, ...adminSaved.map(p => (catFix[p.category] ? { ...p, category: catFix[p.category] } : p)));
+          PRODUCTS.splice(0, PRODUCTS.length, ...keepPricedProducts(adminSaved.map(p => (catFix[p.category] ? { ...p, category: catFix[p.category] } : p))));
         }
       }
     } catch (_) {}
@@ -4474,7 +4491,7 @@
         try {
           const saved = JSON.parse(localStorage.getItem("pcn-admin-products") || "null");
           if (Array.isArray(saved) && saved.length) {
-            PRODUCTS.splice(0, PRODUCTS.length, ...saved);
+            PRODUCTS.splice(0, PRODUCTS.length, ...keepPricedProducts(saved));
             syncTotals();
           }
         } catch (_) {}
@@ -4538,7 +4555,7 @@
       if (res.ok && ct.includes("application/json")) {
         const data = await res.json();
         if (Array.isArray(data.products) && data.products.length) {
-          PRODUCTS.splice(0, PRODUCTS.length, ...data.products);
+          PRODUCTS.splice(0, PRODUCTS.length, ...keepPricedProducts(data.products));
           featuredProducts();
           if ($("[data-products]")) collectionsPage();
           if ($("[data-profile-page]")) renderProfile();

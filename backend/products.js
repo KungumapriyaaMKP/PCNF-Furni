@@ -129,7 +129,7 @@ const productSchema = z
     name: z.string().trim().min(1, "Product name is required").max(200),
     brand: z.string().trim().min(1, "Brand is required").max(120),
     category: z.string().trim().min(1, "Category is required").max(80),
-    price: z.number().int().min(0, "Price must be >= 0").max(10000000),
+    price: z.number().int().min(1, "Price must be greater than 0").max(10000000),
     image: safeImagePath,
     badge: z.string().trim().max(60).nullable().optional(),
     featured: z.number().int().min(1).max(99).nullable().optional(),
@@ -162,7 +162,8 @@ function normalizeProductRow(row) {
   if (!row) return row;
   const specs = row.specs && typeof row.specs === "object" ? { ...row.specs } : {};
   const codEnabled = typeof row.cod_enabled === "boolean" ? row.cod_enabled : Boolean(specs.cod_enabled);
-  const variants = Array.isArray(row.variants) ? row.variants : Array.isArray(specs._variants) ? specs._variants : undefined;
+  const rawVariants = Array.isArray(row.variants) ? row.variants : Array.isArray(specs._variants) ? specs._variants : undefined;
+  const pricedVariants = Array.isArray(rawVariants) ? rawVariants.filter((v) => Number(v && v.price) > 0) : undefined;
   const variantLabel = row.variantLabel || specs._variantLabel || undefined;
   const singleDimension = typeof row.singleDimension === "boolean" ? row.singleDimension : (typeof specs._singleDimension === "boolean" ? specs._singleDimension : undefined);
   delete specs._variants;
@@ -170,8 +171,17 @@ function normalizeProductRow(row) {
   delete specs._singleDimension;
   delete specs.cod_enabled;
   const out = { ...row, specs, cod_enabled: codEnabled };
-  if (variants && variants.length) out.variants = variants;
-  if (variantLabel) out.variantLabel = variantLabel;
+  if (pricedVariants && pricedVariants.length > 1) {
+    out.variants = pricedVariants;
+    out.price = Math.min(...pricedVariants.map((v) => Number(v.price)));
+    if (variantLabel) out.variantLabel = variantLabel;
+  } else {
+    delete out.variants;
+    delete out.variantLabel;
+    if (pricedVariants && pricedVariants.length === 1) {
+      out.price = Number(pricedVariants[0].price);
+    }
+  }
   if (typeof singleDimension === "boolean") out.singleDimension = singleDimension;
   return out;
 }
@@ -184,7 +194,7 @@ function isMissingCodColumn(err) {
 // Public: list products (strict query allowlists prevent injection/WAF abuse)
 router.get("/", async (req, res) => {
   try {
-    let query = supabase.from("products").select("*").order("created_at", { ascending: false }).limit(1000);
+    let query = supabase.from("products").select("*").gt("price", 0).order("created_at", { ascending: false }).limit(1000);
 
     if (req.query.category) {
       const cat = String(req.query.category).trim();
@@ -203,7 +213,7 @@ router.get("/", async (req, res) => {
 
     const { data, error } = await query;
     if (error) throw error;
-    return res.json({ products: (data || []).map(normalizeProductRow) });
+    return res.json({ products: (data || []).map(normalizeProductRow).filter((p) => Number(p.price) > 0) });
   } catch (err) {
     console.error("GET /api/products error:", err.message);
     return res.status(500).json({ error: "Failed to load products" });
