@@ -1335,12 +1335,42 @@
     return yr > now.getFullYear() || (yr === now.getFullYear() && mo >= now.getMonth() + 1);
   };
 
+  function resolveProductId(id) {
+    if (!id) return null;
+    if (PRODUCTS.some(x => x.id === id)) return id;
+    const parent = PRODUCTS.find(x => Array.isArray(x.variants) && x.variants.some(v => v.id === id));
+    return parent ? parent.id : null;
+  }
+
   const Cart = {
     key: "pcn-cart",
     items: [],
-    load() { try { this.items = JSON.parse(localStorage.getItem(this.key)) || []; } catch (e) { this.items = []; } },
+    prune() {
+      if (!PRODUCTS.length) return;
+      const clean = [];
+      let changed = false;
+      for (const it of (Array.isArray(this.items) ? this.items : [])) {
+        if (!it || !it.id) { changed = true; continue; }
+        const validId = resolveProductId(it.id);
+        if (!validId) { changed = true; continue; }
+        if (validId !== it.id) changed = true;
+        const size = it.size || "Standard";
+        const qty = Math.max(1, Number(it.qty) || 1);
+        const ex = clean.find(x => x.id === validId && x.size === size);
+        if (ex) { ex.qty += qty; changed = true; }
+        else clean.push({ id: validId, size, qty });
+      }
+      if (changed) {
+        this.items = clean;
+        try { localStorage.setItem(this.key, JSON.stringify(this.items)); } catch (e) {}
+      }
+    },
+    load() {
+      try { this.items = JSON.parse(localStorage.getItem(this.key)) || []; } catch (e) { this.items = []; }
+      this.prune();
+    },
     save() { try { localStorage.setItem(this.key, JSON.stringify(this.items)); } catch (e) {} this.render(); },
-    count() { return this.items.reduce((a, b) => a + b.qty, 0); },
+    count() { this.prune(); return this.items.reduce((a, b) => a + b.qty, 0); },
     total() {
       return this.items.reduce((sum, it) => {
         const p = PRODUCTS.find(x => x.id === it.id);
@@ -1425,7 +1455,27 @@
   const Wishlist = {
     key: "pcn-wishlist",
     items: [],
-    load() { try { this.items = JSON.parse(localStorage.getItem(this.key)) || []; } catch (e) { this.items = []; } },
+    prune() {
+      if (!PRODUCTS.length) return;
+      const seen = new Set();
+      const clean = [];
+      let changed = false;
+      for (const rawId of (Array.isArray(this.items) ? this.items : [])) {
+        const validId = resolveProductId(rawId);
+        if (!validId || seen.has(validId)) { changed = true; continue; }
+        if (validId !== rawId) changed = true;
+        seen.add(validId);
+        clean.push(validId);
+      }
+      if (changed) {
+        this.items = clean;
+        try { localStorage.setItem(this.key, JSON.stringify(this.items)); } catch (e) {}
+      }
+    },
+    load() {
+      try { this.items = JSON.parse(localStorage.getItem(this.key)) || []; } catch (e) { this.items = []; }
+      this.prune();
+    },
     save() { try { localStorage.setItem(this.key, JSON.stringify(this.items)); } catch (e) {} this.render(); },
     has(id) { return this.items.includes(id); },
     toggle(id) {
@@ -1449,6 +1499,7 @@
       if (idx >= 0) { this.items.splice(idx, 1); this.save(); }
     },
     render() {
+      this.prune();
       const n = this.items.length;
       $$("[data-wishlist-count]").forEach(b => { b.textContent = n; b.classList.toggle("is-visible", n > 0); });
       $$("[data-wishlist-count-text]").forEach(b => (b.textContent = `${n} ${n === 1 ? "item" : "items"}`));
