@@ -176,8 +176,8 @@
                   <div class="co-field field" data-addr-field><label for="cp-address">Street address</label><input id="cp-address" name="address" type="text" autocomplete="street-address" placeholder="House no., street &amp; locality" required><span class="error"></span></div>
                   <div class="co-row-3" data-addr-row>
                     <div class="co-field field" data-addr-field><label for="cp-landmark">Landmark <span class="co-opt">(optional)</span></label><input id="cp-landmark" name="landmark" type="text" placeholder="Near school or bank"><span class="error"></span></div>
-                    <div class="co-field field" data-addr-field><label for="cp-city">City</label><input id="cp-city" name="city" type="text" value="Thoothukudi" required><span class="error"></span></div>
-                    <div class="co-field field" data-addr-field><label for="cp-pin">Pincode</label><input id="cp-pin" name="pin" type="text" value="628002" inputmode="numeric" required><span class="error"></span></div>
+                    <div class="co-field field" data-addr-field><label for="cp-city">City</label><input id="cp-city" name="city" type="text" autocomplete="off" placeholder="Enter your city" required><span class="error"></span></div>
+                    <div class="co-field field" data-addr-field><label for="cp-pin">Pincode</label><input id="cp-pin" name="pin" type="text" autocomplete="off" inputmode="numeric" maxlength="6" placeholder="6-digit pincode" required><span class="error"></span></div>
                   </div>
                 </div>
 
@@ -421,6 +421,6 @@
   </main>
 
   <script src="assets/js/data.js?v=79" defer></script>
-  <script src="assets/js/main.js?v=88" defer></script>
+  <script src="assets/js/main.js?v=89" defer></script>
 </body>
 </html>

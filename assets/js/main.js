@@ -1789,8 +1789,8 @@
       pf.phone.value = u.phone || "";
       pf.email.value = u.email || "";
       pf.address.value = u.address || "";
-      pf.city.value = u.city || "Thoothukudi";
-      pf.pin.value = u.pin || "628002";
+      pf.city.value = u.city || "";
+      pf.pin.value = u.pin || "";
     }
 
     const oWrap = $("[data-prof-orders-list]", root);
@@ -2150,7 +2150,7 @@
               window.location.href = "admin.html";
               return;
             }
-            Account.save({ ...data.user, city: "Thoothukudi", pin: "628002", tier: "Member" });
+            Account.save({ ...data.user, city: data.user.city || "", pin: data.user.pin || "", tier: "Member" });
             loginForm.reset();
             closeAuthModal();
             if (body.dataset.page !== "checkout") openProfileModal("info");
@@ -2222,7 +2222,7 @@
               setAuthError(data.error || "Unable to create account.");
               return;
             }
-            Account.save({ ...data.user, city: "Thoothukudi", pin: "628002", tier: "Member" });
+            Account.save({ ...data.user, city: data.user.city || "", pin: data.user.pin || "", tier: "Member" });
             signupForm.reset();
             updatePwMeter();
             closeAuthModal();
@@ -2245,8 +2245,8 @@
           phone: payload.phone,
           email: payload.email,
           address: "",
-          city: "Thoothukudi",
-          pin: "628002",
+          city: "",
+          pin: "",
           tier: "Member",
           created_at: new Date().toISOString()
         };
@@ -2459,8 +2459,8 @@
           phone: profForm.phone.value.trim(),
           email: profForm.email.value.trim(),
           address: profForm.address.value.trim(),
-          city: profForm.city.value.trim() || "Thoothukudi",
-          pin: profForm.pin.value.trim() || "628002"
+          city: profForm.city.value.trim(),
+          pin: profForm.pin.value.trim()
         };
         try {
           const res = await fetch("/api/auth/me", {
@@ -4029,12 +4029,6 @@
         return;
       }
       if (!form) return;
-      if (!form.name.value) form.name.value = Account.user.name || "";
-      if (!form.phone.value) form.phone.value = Account.user.phone || "";
-      if (!form.email.value) form.email.value = Account.user.email || "";
-      if (!form.address.value && Account.user.address) form.address.value = Account.user.address;
-      if (Account.user.city) form.city.value = Account.user.city;
-      if (Account.user.pin) form.pin.value = Account.user.pin;
       if (pendingStep2) {
         pendingStep2 = false;
         if (validateStep1()) goToStep(2);
