@@ -1267,8 +1267,8 @@ h1, h2, h3, h4, h5, p, figure, blockquote { margin: 0; }
   transition: transform .7s var(--ease), opacity .5s var(--ease), visibility .5s; max-width: calc(100% - 40px);
 }
 .toast.is-visible { transform: translate(-50%, 0); opacity: 1; visibility: visible; pointer-events: auto; }
-.toast i { width: 28px; height: 28px; border-radius: 50%; background: var(--brass); display: grid; place-items: center; flex: none; }
-.toast i svg { width: 12px; height: 12px; }
+.toast i { width: 28px; height: 28px; border-radius: 50%; background: #22a559; color: #ffffff; display: grid; place-items: center; flex: none; }
+.toast i svg { width: 13px; height: 13px; stroke-width: 2.2; }
 .toast button { margin-left: 10px; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--brass-2); }
 
 /* Utility spacing */
