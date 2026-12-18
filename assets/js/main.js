@@ -2339,6 +2339,10 @@
     const requestResetCode = async email => {
       setAuthError("");
       setAuthInfo("");
+      if (location.protocol === "file:") {
+        setAuthError("Email verification requires the live website or local Node server (http://localhost:3000). It cannot run from a file:// tab.");
+        return false;
+      }
       try {
         const res = await fetch("/api/auth/forgot-password", {
           method: "POST",
@@ -2349,7 +2353,10 @@
         const data = await res.json().catch(() => ({}));
         if (!res.ok) {
           if (data.retryAfter) startResendCooldown(data.retryAfter);
-          setAuthError(data.error || "Unable to send verification code.");
+          const fallback = (res.status === 404 || res.status === 405)
+            ? "Backend API not reachable here. Open the site on http://localhost:3000 or the live Vercel URL."
+            : "Unable to send verification code right now. Please try again.";
+          setAuthError(data.error || fallback);
           return false;
         }
         resetEmail = email;
