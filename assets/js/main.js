@@ -1879,7 +1879,7 @@
     };
 
     const rWrap = $("[data-prof-recent-list]", root);
-    rWrap.innerHTML = Recent.items.length ? Recent.items.map(cardHtml).join("") : `<p class="muted mt-2">Browse our collections to see your recently viewed pieces here.</p>`;
+    if (rWrap) rWrap.innerHTML = Recent.items.length ? Recent.items.map(cardHtml).join("") : `<p class="muted mt-2">Browse our collections to see your recently viewed pieces here.</p>`;
 
     const wWrap = $("[data-prof-wish-list]", root);
     if (wWrap) wWrap.innerHTML = Wishlist.items.length ? Wishlist.items.map(cardHtml).join("") : `<p class="muted mt-2">No saved items yet. Tap the heart icon on any product to save it here.</p>`;

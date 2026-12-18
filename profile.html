@@ -94,10 +94,6 @@
                 <span>My Orders</span>
                 <em data-prof-orders-count>0</em>
               </button>
-              <button type="button" data-prof-tab="recent">
-                <span>Recently Viewed</span>
-                <em data-prof-recent-count>0</em>
-              </button>
             </nav>
 
             <button class="pf-signout" type="button" data-signout>Sign Out</button>
@@ -113,14 +109,10 @@
                 </div>
               </div>
 
-              <div class="pf-kpis" style="grid-template-columns:repeat(2,1fr)">
+              <div class="pf-kpis" style="grid-template-columns:1fr">
                 <button type="button" class="pf-kpi" data-prof-tab-jump="orders">
                   <strong data-kpi-orders>0</strong>
                   <span>Orders</span>
-                </button>
-                <button type="button" class="pf-kpi" data-prof-tab-jump="recent">
-                  <strong data-kpi-recent>0</strong>
-                  <span>Viewed</span>
                 </button>
               </div>
 
@@ -152,17 +144,6 @@
               </div>
               <div class="order-list" data-prof-orders-list></div>
             </div>
-
-            <!-- Recently Viewed -->
-            <div class="profile-pane" data-prof-pane="recent">
-              <div class="co-card-head">
-                <div>
-                  <span class="co-kicker">Browsing History</span>
-                  <h2 class="co-heading">Recently <em>viewed</em></h2>
-                </div>
-              </div>
-              <div class="recent-grid" data-prof-recent-list></div>
-            </div>
           </div>
         </div>
 
@@ -172,6 +153,6 @@
   </main>
 
   <script src="assets/js/data.js?v=80" defer></script>
-  <script src="assets/js/main.js?v=90" defer></script>
+  <script src="assets/js/main.js?v=91" defer></script>
 </body>
 </html>
