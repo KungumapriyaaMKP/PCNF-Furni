@@ -70,12 +70,81 @@ GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO service_role;
 NOTIFY pgrst, 'reload schema';
 `;
 
+async function syncViaSupabaseRest() {
+  const sb = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, {
+    auth: { autoRefreshToken: false, persistSession: false }
+  });
+  const validSet = new Set(products.map((p) => p.id));
+
+  // Fetch existing product IDs so we can delete any unpriced / removed rows
+  const { data: existing, error: listErr } = await sb.from("products").select("id, price").limit(2000);
+  if (listErr) throw listErr;
+  const toDelete = (existing || []).map((r) => r.id).filter((id) => !validSet.has(id));
+  let deleted = 0;
+  for (let i = 0; i < toDelete.length; i += 100) {
+    const chunk = toDelete.slice(i, i + 100);
+    const { error: delErr } = await sb.from("products").delete().in("id", chunk);
+    if (delErr) throw delErr;
+    deleted += chunk.length;
+  }
+  console.log("Deleted unpriced/legacy products via Supabase API:", deleted);
+
+  const rows = products.map((p) => {
+    const defaultStock = p.stock != null ? Number(p.stock) : (p.price >= 40000 ? 5 : p.price >= 20000 ? 8 : 12);
+    const mergedSpecs = { ...(p.specs || {}), cod_enabled: Boolean(p.cod_enabled) };
+    if (Array.isArray(p.variants) && p.variants.length) mergedSpecs._variants = p.variants;
+    if (p.variantLabel) mergedSpecs._variantLabel = p.variantLabel;
+    if (typeof p.singleDimension === "boolean") mergedSpecs._singleDimension = p.singleDimension;
+    return {
+      id: p.id,
+      name: p.name,
+      brand: p.brand,
+      category: p.category,
+      price: Number(p.price),
+      image: p.image,
+      badge: p.badge || null,
+      featured: p.featured || null,
+      sizes: p.sizes || [],
+      summary: p.summary || "",
+      specs: mergedSpecs,
+      firmness: p.firmness || null,
+      type: p.type || null,
+      stock: defaultStock,
+      cod_enabled: Boolean(p.cod_enabled),
+      updated_at: new Date().toISOString()
+    };
+  });
+
+  for (let i = 0; i < rows.length; i += 50) {
+    const chunk = rows.slice(i, i + 50);
+    let { error: upErr } = await sb.from("products").upsert(chunk, { onConflict: "id" });
+    if (upErr && String(upErr.message || "").includes("cod_enabled")) {
+      const stripped = chunk.map(({ cod_enabled, ...rest }) => rest);
+      const retry = await sb.from("products").upsert(stripped, { onConflict: "id" });
+      upErr = retry.error;
+    }
+    if (upErr) throw upErr;
+  }
+
+  const { count, error: cntErr } = await sb.from("products").select("id", { count: "exact", head: true });
+  if (cntErr) throw cntErr;
+  const { count: zeroCnt, error: zErr } = await sb.from("products").select("id", { count: "exact", head: true }).lte("price", 0);
+  if (zErr) throw zErr;
+  console.log(`Supabase DB synced cleanly: ${count} products total, ${zeroCnt} unpriced.`);
+}
+
 (async () => {
   const client = new Client({
     connectionString: process.env.DATABASE_URL,
     ssl: { rejectUnauthorized: false }
   });
-  await client.connect();
+  try {
+    await client.connect();
+  } catch (pgErr) {
+    console.log("Direct Postgres host unavailable on IPv4 (" + pgErr.message + "), syncing via Supabase HTTPS API...");
+    await syncViaSupabaseRest();
+    return;
+  }
   console.log("Connected to Supabase Postgres.");
   await client.query(MIGRATION_SQL);
   console.log("Schema migration applied and PostgREST schema reload triggered.");
