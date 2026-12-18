@@ -2686,6 +2686,8 @@ body[data-page="checkout"] .float-actions { display: none; }
   background: rgba(44, 110, 73, .08); border-left: 2px solid #2c6e49; color: #1f5135;
 }
 .auth-foot-links { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 2px; }
+.auth-switch { text-align: center; font-size: 13.5px; color: var(--muted); margin: 4px 0 0; }
+.auth-switch .auth-text-link { font-size: inherit; font-weight: 600; letter-spacing: .02em; }
 .otp-input {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
   font-size: 1.35rem !important; font-weight: 600; letter-spacing: .42em;

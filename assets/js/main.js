@@ -779,6 +779,7 @@
                 <span class="bar"></span><span class="error"></span>
               </div>
               <div class="full"><button class="btn solid block" type="submit">Log In ${ICON.arrow}</button></div>
+              <p class="auth-switch full">If you are a new user, <button type="button" class="auth-text-link" data-auth-tab="signup">sign up</button>.</p>
             </div>
           </form>
           <form data-forgot-form hidden novalidate>
@@ -864,6 +865,7 @@
                 <span class="bar"></span><span class="error"></span>
               </div>
               <div class="full"><button class="btn solid block" type="submit">Create Account ${ICON.arrow}</button></div>
+              <p class="auth-switch full">Already have an account? <button type="button" class="auth-text-link" data-auth-tab="login">Log in</button>.</p>
             </div>
           </form>
         </div>
@@ -1706,7 +1708,7 @@
     const isResetFlow = tab === "forgot" || tab === "reset";
     const tabsWrap = $(".auth-tabs", m);
     if (tabsWrap) tabsWrap.hidden = isResetFlow;
-    $$("[data-auth-tab]", m).forEach(b => {
+    $$(".auth-tabs [data-auth-tab]", m).forEach(b => {
       const on = b.dataset.authTab === tab;
       b.classList.toggle("is-active", on);
       b.setAttribute("aria-selected", on);
